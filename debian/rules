@@ -61,6 +61,7 @@ install: build
 
 	install $(INSTALL_PROGRAM) src/cryptsetup $(CURDIR)/debian/cryptsetup/sbin
 	install debian/cryptdisks $(CURDIR)/debian/cryptsetup/etc/init.d
+	install -m 0644 debian/cryptdisks.default $(CURDIR)/debian/cryptsetup/etc/default/cryptdisks
 	install -m 0644 debian/cryptsetup.8 $(CURDIR)/debian/cryptsetup/usr/share/man/man8
 
 binary-indep: build install
