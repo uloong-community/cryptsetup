@@ -1,3 +1,4 @@
 /sbin
 /etc/init.d
+/etc/default
 /usr/share/man/man8

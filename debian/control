@@ -8,6 +8,7 @@ Standards-Version: 3.6.1.0
 Package: cryptsetup
 Architecture: any
 Depends: ${shlibs:Depends}, dmsetup
+Conflicts: hashalot (<= 0.3-1)
 Description: configures encrypted block devices
  Since kernel 2.6.4, encrypted filesystem support is provided by the device
  mapper target dm-crypt. This utility provides a command-line interface for

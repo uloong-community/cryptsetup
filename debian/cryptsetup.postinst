@@ -2,7 +2,7 @@
 
 case "$1" in
 	configure)
-	update-rc.d cryptdisks start 27 S . start 49 0 6 .
+	update-rc.d cryptdisks start 28 S . start 48 0 6 .
 	;;
 	
 	abort-upgrade|abort-remove|abort-deconfigure)
