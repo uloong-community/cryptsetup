@@ -1,0 +1,24 @@
+2004-03-04 Thursday 21:06   Christophe Saout <christophe@saout.de>
+
+	* Makefile.am, po/de.po, src/cryptsetup.c, src/cryptsetup.h,
+	  src/libdevmapper.c, src/setup.c, src/setup.h, src/utils.c: First
+	  backward compatible working version.
+
+2004-03-04 Thursday 00:42   Christophe Saout <christophe@saout.de>
+
+	* NEWS, AUTHORS, ChangeLog, Makefile.am, README, autogen.sh,
+	  configure.in, setup-gettext, po/ChangeLog, po/LINGUAS,
+	  po/POTFILES.in, po/de.po, src/cryptsetup.c, src/cryptsetup.h,
+	  src/gcrypt.c, src/setup.c, src/Makefile.am, src/backends.c,
+	  src/blockdev.h, src/setup.h, src/utils.c, src/libdevmapper.c
+	  (utags: initial): Initial checkin.
+
+2004-03-04 Thursday 00:42   Christophe Saout <christophe@saout.de>
+
+	* NEWS, AUTHORS, ChangeLog, Makefile.am, README, autogen.sh,
+	  configure.in, setup-gettext, po/ChangeLog, po/LINGUAS,
+	  po/POTFILES.in, po/de.po, src/cryptsetup.c, src/cryptsetup.h,
+	  src/gcrypt.c, src/setup.c, src/Makefile.am, src/backends.c,
+	  src/blockdev.h, src/setup.h, src/utils.c, src/libdevmapper.c:
+	  Initial revision
+

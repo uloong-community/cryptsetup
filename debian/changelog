@@ -1,0 +1,36 @@
+cryptsetup (0.1-1) unstable; urgency=low
+
+  * Package uploaded to debian (closes: #237716)
+  * Forced static linking to libgcrypt and libgpg-error
+    - needed so that /sbin/cryptsetup does not need /usr/lib/*
+    - otherwise could not be used to mount /usr (!!)
+  * Wrote preinst, postinst, and postrm
+    - setup init script links (right after lvm)
+    - create a blank /etc/crypttab and /etc/keys dir
+  * Included a startup script to configure disks
+    - sets up all devices listed in /etc/crypttab
+    - detects whether or not changes will work
+  * Cleaned up debian/ directory
+    - removed all example files
+    - added a package description
+    - include Build-Depends
+    - depend on dmsetup
+    - updated standards version
+  * New maintainer
+    - relabeled previous versions to -0.x to appease dupload
+
+ -- Wesley W. Terpstra (Debian) <terpstra@debian.org>  Sat,  5 Jun 2004 23:29:11 +0200
+
+cryptsetup (0.1-0.2) unstable; urgency=low
+
+  * Add README.html
+  * cryptsetup in /sbin directory
+
+ -- Milan Kocian <milon@wq.cz>  Thu, 18 Mar 2004 13:27:50 +0100
+
+cryptsetup (0.1-0.1) unstable; urgency=low
+
+  * Initial Release.
+  * This is my first Debian package
+  
+ -- Milan Kocian <milon@wq.cz>  Thu, 18 Mar 2004 09:28:18 +0100

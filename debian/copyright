@@ -1,0 +1,14 @@
+This package was debianized by Milan Kocian <milon@wq.cz> on
+Thu, 18 Mar 2004 09:28:18 +0100.
+
+It was downloaded from http://www.saout.de/misc/dm-crypt/
+
+Upstream Author: christophe@saout.de
+
+This software is copyright (C) by Christophe Saout
+
+You are free to distribute this software under the terms of the 
+GNU General Public License (GPL) version 2.
+
+On Debian systems, the complete text of the GNU General Public
+License can be found in the file `/usr/share/common-licenses/GPL'.
