@@ -1,0 +1,7 @@
+For 1.01
+
+Fix CD rom issue. 
+Apply sha 64bit fix.
+Add LUKS self check action, luksCheck
+More verbose error handling
+Add LUKS key copy cmd: luksKeyCopy

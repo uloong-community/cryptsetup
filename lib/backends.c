@@ -2,21 +2,29 @@
 #include <string.h>
 #include <errno.h>
 
-#include "setup.h"
+#include "libcryptsetup.h"
+#include "internal.h"
 
 extern struct hash_backend hash_gcrypt_backend;
-
 extern struct setup_backend setup_libdevmapper_backend;
 
+#ifdef USE_PLUGINS
+static void init_plugins(void)
+{
+}
+#else /* USE_PLUGINS */
+#	define init_plugins()	do { } while(0)
+#endif /* USE_PLUGINS */
+
 static struct hash_backend *hash_backends[] = {
-#if 1
+#ifdef BUILTIN_GCRYPT
 	&hash_gcrypt_backend,
 #endif
 	NULL
 };
 
 static struct setup_backend *setup_backends[] = {
-#if 1
+#ifdef BUILTIN_LIBDEVMAPPER
 	&setup_libdevmapper_backend,
 #endif
 	NULL
@@ -25,6 +33,8 @@ static struct setup_backend *setup_backends[] = {
 struct hash_backend *get_hash_backend(const char *name)
 {
 	struct hash_backend **backend;
+
+	init_plugins();
 
 	for(backend = hash_backends; *backend; backend++)
 		if (!name || strcmp(name, (*backend)->name) == 0)
@@ -82,6 +92,8 @@ struct setup_backend *get_setup_backend(const char *name)
 {
 	struct setup_backend **backend;
 
+	init_plugins();
+
 	for(backend = setup_backends; *backend; backend++)
 		if (!name || strcmp(name, (*backend)->name) == 0)
 			break;
@@ -91,4 +103,6 @@ struct setup_backend *get_setup_backend(const char *name)
 
 void put_setup_backend(struct setup_backend *backend)
 {
+#ifdef USE_PLUGINS
+#endif
 }

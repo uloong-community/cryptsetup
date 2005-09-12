@@ -1,0 +1,26 @@
+This document describes how to configure an encrypted swap partition
+on Debian systems. An encrypted swap partition prevents spying on
+plaintext secrets (passwords) that may be written to disk when memory
+is swapped to disk.
+
+Your /etc/fstab file should have a swap entry like this (/dev/hda9
+might be a different partition on your system):
+# <file system> <mount point>   <type>  <options>     <dump>  <pass>
+/dev/hda9        none           swap    sw            0       0
+
+Now just replace /dev/hda9 (or whatever your swap own partition is)
+with the new device name /dev/mapper/cswap:
+# <file system> <mount point>   <type>  <options>     <dump>  <pass>
+/dev/mapper/cswap  none         swap    sw            0       0
+
+After that add an entry in /etc/crypttab (replace /dev/hda9 with
+your own swap partition):
+# <target device> <source device> <key file> <options>
+cswap /dev/hda9 /dev/random swap
+
+Reboot, and that's it! You have a crypted swap device.
+
+Read the crypttab(5) manpage for more information, for example options
+to use a different encryption algorithm than the default.
+
+-- Bastian Kleineidam <calvin@debian.org>

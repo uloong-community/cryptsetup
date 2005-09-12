@@ -1,3 +1,104 @@
+cryptsetup (1:1.0.1-0ubuntu4) breezy; urgency=low
+
+  * debian/cryptdisks:
+    - Tell usplash to die if it exists and we go interactive.
+
+ -- Christian Bjälevik <nafallo@ubuntu.com>  Mon, 12 Sep 2005 23:48:22 +0200
+
+cryptsetup (1:1.0.1-0ubuntu3) breezy; urgency=low
+
+  * debian/cryptdisks:
+    - Use LSB init-functions.
+  * debian/control:
+    - Bumped Standards-Version to 3.6.2.
+
+ -- Christian Bjälevik <nafallo@magicalforest.se>  Mon,  5 Sep 2005 14:25:54 +0200
+
+cryptsetup (1:1.0.1-0ubuntu2) breezy; urgency=low
+
+  * Added debian/luksformat: Small commandline tool to easily create and
+    format an encrypted device, which saves fiddling with cryptsetup.
+  * debian/control: Add build dependency perl to get pod2man.
+  * debian/rules: Install luksformat and generate manpage.
+
+ -- Martin Pitt <martin.pitt@ubuntu.com>  Tue,  5 Jul 2005 15:25:49 +0200
+
+cryptsetup (1:1.0.1-0ubuntu1) breezy; urgency=low
+
+  * New upstream bugfix release.
+
+ -- Martin Pitt <martin.pitt@ubuntu.com>  Tue,  5 Jul 2005 13:44:42 +0200
+
+cryptsetup (1:1.0-0ubuntu2) breezy; urgency=low
+
+  * Build-depend on uuid-dev to fix FTBFS.
+
+ -- Martin Pitt <martin.pitt@ubuntu.com>  Wed, 25 May 2005 14:44:55 +0200
+
+cryptsetup (1:1.0-0ubuntu1) breezy; urgency=low
+
+  * New upstream release; use stable cryptsetup-luks upstream source now.
+  * configure.in: changed package name from cryptsetup-luks to cryptsetup, ran
+    autoconf to update configure.
+  * debian/copyright: State cryptsetup-luks upstream URL.
+  * Set epoch to 1 to be newer than date-based versions.
+  * debian/control, debian/rules: Upstream version includes all autotools
+    files; removed build dependencies and autotools file generation.
+  * Removed debian/cryptsetup.sgml, install upstream provided manpage.
+  * debian/rules: Fixed building of cryptsetup.static.
+
+ -- Martin Pitt <martin.pitt@ubuntu.com>  Tue, 10 May 2005 12:43:23 +0200
+
+cryptsetup (20050111-3) unstable; urgency=low
+
+  * Switch to using automake-1.8 (closes: #298325, #291500)
+  * Rebuilt again against newest libdevmapper (closes: #296006)
+  * Applied patch from Christian Reitwiessner to add 'tmp' option
+
+ -- Wesley W. Terpstra (Debian) <terpstra@debian.org>  Tue,  8 Mar 2005 17:11:42 +0100
+
+cryptsetup (20050111-2.1) unstable; urgency=medium
+
+  * Non-maintainer upload.
+  * Rebuild against new libdevmapper.
+
+ -- Bastian Blank <waldi@debian.org>  Fri, 04 Mar 2005 16:07:43 +0100
+
+cryptsetup (20050111-2) unstable; urgency=low
+
+  * autogen.sh calls autopoint (gettext), which needs cvs
+  * Removed reference to patch for mkinitrd-tools (closes: #290017)
+
+ -- Wesley W. Terpstra (Debian) <terpstra@debian.org>  Wed, 12 Jan 2005 13:34:38 +0100
+
+cryptsetup (20050111-1) unstable; urgency=low
+
+  * Switched to using CVS
+    - important new option '-r' supports read-only media (eg: dvds)
+    - requires a new cryptdisks option: readonly
+    - use install rule instead of manual cp
+    - relink cryptsetup manually
+    - install the library and header (small)
+  * using autogen.sh
+    - no longer need to patch broken config*
+    - depends on autoconf, automake1.8, libtool, gettext
+    - attempt to clean all files produced by autogen.sh
+  * Applied patches from Bastian Kleineidam <calvin@debian.org>
+    - CryptoSwap.HowTo (closes: #287689)
+    - fix web page links (closes: #271475)
+    - accept more comments (closes: #287676)
+    - added manpage for crypttab (closes: #279015)
+    - improved manpage for cryptsetup (closes: #274666)
+      - also thanks to Thorsten Gunkel for an earlier version
+    - thanks for all the improvements!
+  * Applied startup script help patch from Marco Bertorello (closes: #277078)
+  * Included Volker Sauer's hotplug script for automounting an encrypted
+    volume once the keys are plugged in via a usb stick (usbcrypto.hotplug)
+  * Included script for booting using keys on a usbstick (closes: #266137)
+  * Included another usb script from Stephan A Suerken
+
+ -- Wesley W. Terpstra (Debian) <terpstra@debian.org>  Tue, 11 Jan 2005 16:24:49 +0100
+
 cryptsetup (0.1-6) unstable; urgency=low
 
   * Don't load module loop if it is compiled in (closes: #270836)

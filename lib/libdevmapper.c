@@ -11,7 +11,8 @@
 #include <errno.h>
 #include <libdevmapper.h>
 
-#include "setup.h"
+#include "libcryptsetup.h"
+#include "internal.h"
 
 #define DEVICE_DIR	"/dev"
 
@@ -33,7 +34,6 @@ static void set_dm_error(int level, const char *file, int line,
 static int dm_init(void)
 {
 	dm_log_init(set_dm_error);
-
 	return 1;	/* unsafe memory */
 }
 
@@ -41,6 +41,16 @@ static void dm_exit(void)
 {
 	dm_log_init(NULL);
 	dm_lib_release();
+}
+
+static void flush_dm_workqueue(void)
+{
+	/* 
+	 * Unfortunately this is the only way to trigger libdevmapper's
+	 * update_nodes function 
+	 */ 
+	dm_exit(); 
+	dm_init();
 }
 
 static char *__lookup_dev(char *path, dev_t dev)
@@ -139,6 +149,7 @@ static int dm_create_device(int reload, struct crypt_options *options,
                             const char *key)
 {
 	struct dm_task *dmt = NULL;
+	struct dm_info dmi;
 	char *params = NULL;
 	int r = -EINVAL;
 
@@ -150,6 +161,8 @@ static int dm_create_device(int reload, struct crypt_options *options,
 		goto out;
 	if (!dm_task_set_name(dmt, options->name))
 		goto out;
+	if (options->flags & CRYPT_FLAG_READONLY && !dm_task_set_ro(dmt))
+                goto out;
 	if (!dm_task_add_target(dmt, 0, options->size, CRYPT_TARGET, params))
 		goto out;
 	if (!dm_task_run(dmt))
@@ -165,8 +178,13 @@ static int dm_create_device(int reload, struct crypt_options *options,
 			goto out;
 	}
 
-	r = 0;
+	if (!dm_task_get_info(dmt, &dmi))
+		goto out;
+	if (dmi.read_only)
+		options->flags |= CRYPT_FLAG_READONLY;
 
+	r = 0;
+	
 out:
 	if (r < 0 && !reload) {
 		char *error = (char *)get_error();
@@ -191,6 +209,7 @@ out_restore_error:
 		safe_free(params);
 	if (dmt)
 		dm_task_destroy(dmt);
+	flush_dm_workqueue();
 	return r;
 }
 
@@ -290,6 +309,26 @@ static int dm_query_device(int details, struct crypt_options *options,
 out:
 	if (dmt)
 		dm_task_destroy(dmt);
+	if (r >= 0) {
+		if (options->device)
+			options->flags |= CRYPT_FLAG_FREE_DEVICE;
+		if (options->cipher)
+			options->flags |= CRYPT_FLAG_FREE_CIPHER;
+		options->flags &= ~CRYPT_FLAG_READONLY;
+		if (dmi.read_only)
+			options->flags |= CRYPT_FLAG_READONLY;
+	} else {
+		if (options->device) {
+			free((char *)options->device);
+			options->device = NULL;
+			options->flags &= ~CRYPT_FLAG_FREE_DEVICE;
+		}
+		if (options->cipher) {
+			free((char *)options->cipher);
+			options->cipher = NULL;
+			options->flags &= ~CRYPT_FLAG_FREE_CIPHER;
+		}
+	}
 	return r;
 }
 
@@ -310,7 +349,14 @@ static int dm_remove_device(struct crypt_options *options)
 out:	
 	if (dmt)
 		dm_task_destroy(dmt);
+	flush_dm_workqueue();
 	return r;
+}
+
+
+static const char *dm_get_dir(void)
+{
+	return dm_dir();
 }
 
 struct setup_backend setup_libdevmapper_backend = {
@@ -319,5 +365,6 @@ struct setup_backend setup_libdevmapper_backend = {
 	.exit = dm_exit,
 	.create = dm_create_device,
 	.status = dm_query_device,
-	.remove = dm_remove_device
+	.remove = dm_remove_device,
+	.dir = dm_get_dir
 };

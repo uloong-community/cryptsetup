@@ -1,33 +1,23 @@
-#ifndef SETUP_H
-#define SETUP_H
+#ifndef INTERNAL_H
+#define INTERNAL_H
+
+#ifdef HAVE_CONFIG_H
+#	include "config.h"
+#endif
 
 #include <stdint.h>
 #include <stdarg.h>
+#include <unistd.h>
 
 #define SECTOR_SHIFT		9
 #define SECTOR_SIZE		(1 << SECTOR_SHIFT)
 
-#define	CRYPT_FLAG_PASSPHRASE	(1 << 0)
-#define	CRYPT_FLAG_VERIFY	(1 << 1)
+/* private struct crypt_options flags */
 
-struct crypt_options {
-	const char	*name;
-	const char	*device;
+#define	CRYPT_FLAG_FREE_DEVICE	(1 << 24)
+#define	CRYPT_FLAG_FREE_CIPHER	(1 << 25)
 
-	const char	*cipher;
-	const char	*hash;
-
-	const char	*passphrase;
-	int		passphrase_fd;
-	const char	*key_file;
-	int		key_size;
-
-	unsigned int	flags;
-
-	uint64_t	size;
-	uint64_t	offset;
-	uint64_t	skip;
-};
+#define CRYPT_FLAG_PRIVATE_MASK ((unsigned int)-1 << 24)
 
 struct hash_type {
 	const char	*name;
@@ -51,6 +41,8 @@ struct setup_backend {
 	int		(*status)(int details, struct crypt_options *options,
 			          char **key);
 	int		(*remove)(struct crypt_options *options);
+
+	const char *	(*dir)(void);
 };
 
 void set_error_va(const char *fmt, va_list va);
@@ -69,12 +61,8 @@ int hash(const char *backend_name, const char *hash_name,
 struct setup_backend *get_setup_backend(const char *name);
 void put_setup_backend(struct setup_backend *backend);
 
-int crypt_create_device(struct crypt_options *options);
-int crypt_update_device(struct crypt_options *options);
-int crypt_resize_device(struct crypt_options *options);
-int crypt_query_device(struct crypt_options *options);
-int crypt_remove_device(struct crypt_options *options);
+ssize_t write_blockwise(int fd, const void *buf, size_t count);
+ssize_t read_blockwise(int fd, void *_buf, size_t count);
+ssize_t write_lseek_blockwise(int fd, const char *buf, size_t count, off_t offset);
 
-void crypt_get_error(char *buf, size_t size);
-
-#endif /* SETUP_H */
+#endif /* INTERNAL_H */

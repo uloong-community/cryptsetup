@@ -2,8 +2,8 @@ Source: cryptsetup
 Section: admin
 Priority: optional
 Maintainer: Wesley W. Terpstra (Debian) <terpstra@debian.org>
-Build-Depends: debhelper (>= 4.0.0), libgcrypt11-dev, gettext, libdevmapper-dev, libpopt-dev, docbook-to-man
-Standards-Version: 3.6.1.0
+Build-Depends: debhelper (>= 4.0.0), libgcrypt11-dev, libdevmapper-dev (>= 2:1.01.00), libpopt-dev, docbook-to-man, gettext, uuid-dev, perl
+Standards-Version: 3.6.2
 
 Package: cryptsetup
 Architecture: any
