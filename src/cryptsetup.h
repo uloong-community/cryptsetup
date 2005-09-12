@@ -29,5 +29,6 @@
 #define DEFAULT_CIPHER		"aes"
 #define DEFAULT_HASH		"ripemd160"
 #define DEFAULT_KEY_SIZE	256
+#define DEFAULT_LUKS_KEY_SIZE	128
 
 #endif /* CRYPTSETUP_H */

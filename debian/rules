@@ -20,20 +20,28 @@ ifeq (,$(findstring nostrip,$(DEB_BUILD_OPTIONS)))
 	INSTALL_PROGRAM += -s
 endif
 
-config.status: configure
+config.status: configure.in
 	dh_testdir
-	chmod +x debian/hack
-	CFLAGS="$(CFLAGS)" LIBGCRYPT_CONFIG=$(CURDIR)/debian/hack \
+	find -xtype f ! -name manifest > manifest
+
 	./configure \
 		--host=$(DEB_HOST_GNU_TYPE) \
-		--build=$(DEB_BUILD_GNU_TYPE)
+		--build=$(DEB_BUILD_GNU_TYPE) \
+		--prefix=/usr \
+		--sbindir=/sbin
+
+	find -xtype f > manifest.new
+	diff manifest manifest.new | grep '>' | cut -b3- > config.mess
 
 build: build-stamp
 
 build-stamp:  config.status
 	dh_testdir
-	docbook-to-man debian/cryptsetup.sgml > debian/cryptsetup.8
+	docbook-to-man debian/crypttab.sgml > debian/crypttab.5
 	$(MAKE)
+	# cannot depend on libraries in /usr !
+	gcc lib/.libs/*.o src/*.o luks/.libs/*.o -o src/cryptsetup.static \
+	-lpopt -ldevmapper -luuid /usr/lib/libgcrypt.a /usr/lib/libgpg-error.a
 	touch build-stamp
 
 clean:
@@ -41,15 +49,11 @@ clean:
 	dh_testroot
 	rm -f build-stamp 
 
-	if test -f Makefile; then $(MAKE) distclean; fi
-	rm -f config.log debian/cryptsetup.8
-	
-ifneq "$(wildcard /usr/share/misc/config.sub)" ""
-	cp -f /usr/share/misc/config.sub config.sub
-endif
-ifneq "$(wildcard /usr/share/misc/config.guess)" ""
-	cp -f /usr/share/misc/config.guess config.guess
-endif
+	if test -f Makefile; then $(MAKE) clean; fi
+	if test -f config.mess; then rm -f `cat config.mess`; fi
+
+	rm -f debian/crypttab.5 config.mess
+	rm -f src/cryptsetup.static
 
 	dh_clean 
 
@@ -59,10 +63,19 @@ install: build
 	dh_clean -k 
 	dh_installdirs
 
-	install $(INSTALL_PROGRAM) src/cryptsetup $(CURDIR)/debian/cryptsetup/sbin
+	$(MAKE) DESTDIR=$(CURDIR)/debian/cryptsetup install
+	cp src/cryptsetup.static $(CURDIR)/debian/cryptsetup/sbin/cryptsetup
+
 	install debian/cryptdisks $(CURDIR)/debian/cryptsetup/etc/init.d
 	install -m 0644 debian/cryptdisks.default $(CURDIR)/debian/cryptsetup/etc/default/cryptdisks
-	install -m 0644 debian/cryptsetup.8 $(CURDIR)/debian/cryptsetup/usr/share/man/man8
+	install -m 0644 man/cryptsetup.8 $(CURDIR)/debian/cryptsetup/usr/share/man/man8
+	install -m 0644 debian/crypttab.5 $(CURDIR)/debian/cryptsetup/usr/share/man/man5
+
+	# Install luksformat
+	install debian/luksformat $(CURDIR)/debian/cryptsetup/sbin/
+	# Generate manpage for luksformat
+	pod2man --section=8 --center="Administrative commands" \
+	    debian/luksformat --release="" > $(CURDIR)/debian/cryptsetup/usr/share/man/man8/luksformat.8
 
 binary-indep: build install
 # We have nothing to do by default.
@@ -90,7 +103,7 @@ binary-arch: build install
 	dh_fixperms
 #	dh_perl
 #	dh_python
-#	dh_makeshlibs
+	dh_makeshlibs
 	dh_installdeb
 	dh_shlibdeps
 	dh_gencontrol

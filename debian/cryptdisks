@@ -8,6 +8,8 @@ DEVMAPCMD=/sbin/dmsetup
 TABFILE=/etc/crypttab
 MAPPER=/dev/mapper
 
+. /lib/lsb/init-functions
+
 test -x $CRYPTCMD  || exit 0
 test -x $DEVMAPCMD || exit 0
 test -f $TABFILE   || exit 0             
@@ -24,11 +26,8 @@ $DEVMAPCMD mknodes
 
 case "$1" in
 start)
-	echo -n "Starting crypto disks:"
-	cat $TABFILE | while read dst src key opt; do
-		# Skip empty lines and comments.
-		case "$dst" in \#*|"") continue ;; esac
-		
+	log_begin_msg "Starting crypto disks..."
+	egrep -v "^[[:space:]]*(#|$)" $TABFILE | while read dst src key opt; do
 		echo -n " $dst"
 		if test -b $MAPPER/$dst; then
 			echo -n "(running)"
@@ -54,11 +53,13 @@ start)
 				fi
 			else
 				INTERACTIVE="yes"
+				[ -x /sbin/usplash_write ] && /sbin/usplash_write "QUIT"
 				echo "..."
 			fi
 			
 			PARAMS=""
 			MAKESWAP=""
+			MAKETMP=""
 			SKIP=""
 
 			# Parse the options field, convert to cryptsetup parameters
@@ -71,6 +72,10 @@ start)
 				VALUE=${ARG##$PARAM=}
 				
 				case "$PARAM" in 
+					readonly)
+						PARAM=-r
+						VALUE=""
+						;;
 					cipher)
 						PARAM=-c
 						if test "x$VALUE" = "x" ; then
@@ -98,6 +103,11 @@ start)
 						;;
 					swap)
 						MAKESWAP=yes
+						PARAM=""
+						VALUE=""
+						;;
+					tmp)
+						MAKETMP=yes
 						PARAM=""
 						VALUE=""
 				esac
@@ -135,16 +145,17 @@ start)
 			if test "x$MAKESWAP" = "xyes" && test -b $MAPPER/$dst; then
 				mkswap $MAPPER/$dst 2>/dev/null >/dev/null
 			fi
+
+			if test "x$MAKETMP" = "xyes" && test -b $MAPPER/$dst; then
+				mke2fs $MAPPER/$dst 2>/dev/null >/dev/null
+			fi
 		fi
 	done
-	echo "."
+	log_end_msg $?
 	;;
 stop)
-	echo -n "Stopping crypto disks:"
-	cat $TABFILE | while read dst src key; do
-		# Skip empty lines and comments.
-		case "$dst" in \#*|"") continue ;; esac
-		
+	log_begin_msg "Stopping crypto disks..."
+	egrep -v "^[[:space:]]*(#|$)" $TABFILE | while read dst src key; do
 		echo -n " $dst"
 		if test -b $MAPPER/$dst; then
 			if $DEVMAPCMD info $dst | grep -q '^Open count: *0$'; then
@@ -167,10 +178,14 @@ stop)
 		fi
 	done
 
-	echo "."
+	log_end_msg $?
 	;;
 restart|reload|force-reload)
 	$0 stop
 	$0 start
+	;;
+*)
+	log_success_msg "Usage: $0 {start|stop|restart|reload|force-reload}"
+	exit 1
 	;;
 esac

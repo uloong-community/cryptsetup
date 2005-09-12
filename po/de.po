@@ -1,13 +1,13 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR Free Software Foundation, Inc.
 # This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# Christophe Saout <christophe@saout.de>, 2004
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: cryptsetup 0.1\n"
+"Project-Id-Version: cryptsetup 0.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-03-04 21:06+0100\n"
+"POT-Creation-Date: 2005-03-25 15:50+0100\n"
 "PO-Revision-Date: 2004-03-02 14:47+0100\n"
 "Last-Translator: Christophe Saout <christophe@saout.de>\n"
 "Language-Team: German <de@li.org>\n"
@@ -15,31 +15,88 @@ msgstr ""
 "Content-Type: text/plain; charset=ISO-8859-15\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/cryptsetup.c:40
+#: src/cryptsetup.c:49
+#, fuzzy
+msgid "<name> <device>"
+msgstr "Gerät erstellen"
+
+#: src/cryptsetup.c:49
 msgid "create device"
 msgstr "Gerät erstellen"
 
-#: src/cryptsetup.c:41
+#: src/cryptsetup.c:50 src/cryptsetup.c:51 src/cryptsetup.c:52
+#: src/cryptsetup.c:53 src/cryptsetup.c:60
+msgid "<name>"
+msgstr ""
+
+#: src/cryptsetup.c:50
 msgid "remove device"
 msgstr "Gerät entfernen"
 
-#: src/cryptsetup.c:42
+#: src/cryptsetup.c:51
 msgid "modify active device"
 msgstr "aktives Gerät verändern"
 
-#: src/cryptsetup.c:43
+#: src/cryptsetup.c:52
 msgid "resize active device"
 msgstr "Größe eines aktiven Gerätes verändern"
 
-#: src/cryptsetup.c:44
+#: src/cryptsetup.c:53
 msgid "show device status"
 msgstr "Zustand des Gerätes anzeigen"
 
+#: src/cryptsetup.c:54 src/cryptsetup.c:57
+msgid "<device> [<new key file>]"
+msgstr ""
+
+#: src/cryptsetup.c:54
+#, fuzzy
+msgid "formats a LUKS device"
+msgstr "Gerät entfernen"
+
+#: src/cryptsetup.c:55
+msgid "<device> <name> "
+msgstr ""
+
+#: src/cryptsetup.c:55
+#, fuzzy
+msgid "open LUKS device as mapping <name>"
+msgstr "Gerät entfernen"
+
+#: src/cryptsetup.c:56
+msgid "<device> <key slot>"
+msgstr ""
+
+#: src/cryptsetup.c:56
+msgid "wipes key with number <key slot> from LUKS device"
+msgstr ""
+
+#: src/cryptsetup.c:57 src/cryptsetup.c:59
+msgid "add key to LUKS device"
+msgstr ""
+
+#: src/cryptsetup.c:58 src/cryptsetup.c:59 src/cryptsetup.c:61
+msgid "<device>"
+msgstr ""
+
+#: src/cryptsetup.c:58
+#, fuzzy
+msgid "print UUID of LUKS device"
+msgstr "Gerät entfernen"
+
+#: src/cryptsetup.c:60
+msgid "remove LUKS mapping"
+msgstr ""
+
 #: src/cryptsetup.c:61
+msgid "dump LUKS partition information"
+msgstr ""
+
+#: src/cryptsetup.c:78
 msgid "Command failed"
 msgstr "Befehl fehlgeschlagen"
 
-#: src/cryptsetup.c:177
+#: src/cryptsetup.c:301
 msgid ""
 "\n"
 "<action> is one of:\n"
@@ -47,91 +104,119 @@ msgstr ""
 "\n"
 "<Aktion> ist eine von:\n"
 
-#: src/cryptsetup.c:184
+#: src/cryptsetup.c:308
 #, c-format
 msgid ""
+"\n"
 "<name> is the device to create under %s\n"
 "<device> is the encrypted device\n"
+"<key slot> is the LUKS key slot number to modify\n"
+"<key file> optional key file for the new key for luksAddKey action\n"
 msgstr ""
-"<Name> ist der Name des unter %s zu erstellenden Gerätes\n"
-"<Gerät> ist das verschlüsselte Gerät\n"
 
-#: src/cryptsetup.c:196 src/cryptsetup.c:197
+#: src/cryptsetup.c:324
 msgid "Show this help message"
 msgstr "Diese Hilfemeldung anzeigen"
 
-#: src/cryptsetup.c:201
+#: src/cryptsetup.c:325
+msgid "Display brief usage"
+msgstr "Kurze Verwendungsbeschreibung anzeigen"
+
+#: src/cryptsetup.c:329
 msgid "Help options:"
 msgstr "Hilfe-Optionen:"
 
-#: src/cryptsetup.c:202
+#: src/cryptsetup.c:330
 #, fuzzy
 msgid "Shows more detailed error messages"
 msgstr "Diese Hilfemeldung anzeigen"
 
-#: src/cryptsetup.c:203
+#: src/cryptsetup.c:331
 msgid "The cipher used to encrypt the disk (see /proc/crypto)"
 msgstr "Der für die Verschlüsselung zu verwendende Cipher (siehe /proc/crypto)"
 
-#: src/cryptsetup.c:204
+#: src/cryptsetup.c:332
 msgid "The hash used to create the encryption key from the passphrase"
 msgstr ""
 "Der für die Erzeugung des Schlüssels aus der Phassphrase zu verwendende Hash"
 
-#: src/cryptsetup.c:205
+#: src/cryptsetup.c:333
 msgid "Verifies the passphrase by asking for it twice"
 msgstr "Überprüft das Paßwort durch eine Sicherheitsabfrage"
 
-#: src/cryptsetup.c:206
+#: src/cryptsetup.c:334
 msgid "Read the key from a file (can be /dev/random)"
 msgstr "Liest den Schlüssel aus einer Datei (kann /dev/random sein)"
 
-#: src/cryptsetup.c:207
+#: src/cryptsetup.c:335
 msgid "The size of the encryption key"
 msgstr "Die Größe des Schlüssels"
 
-#: src/cryptsetup.c:207
+#: src/cryptsetup.c:335
 msgid "BITS"
 msgstr "BITS"
 
-#: src/cryptsetup.c:208
+#: src/cryptsetup.c:336
 msgid "The size of the device"
 msgstr "Die Größe des Gerätes"
 
-#: src/cryptsetup.c:208 src/cryptsetup.c:209 src/cryptsetup.c:210
+#: src/cryptsetup.c:336 src/cryptsetup.c:337 src/cryptsetup.c:338
 msgid "SECTORS"
 msgstr "SEKTOREN"
 
-#: src/cryptsetup.c:209
+#: src/cryptsetup.c:337
 msgid "The start offset in the backend device"
 msgstr "Der Start-Offset im Backend-Gerät"
 
-#: src/cryptsetup.c:210
+#: src/cryptsetup.c:338
 msgid "How many sectors of the encrypted data to skip at the beginning"
 msgstr ""
 "Wieviele Sektoren der verschlüsselten Daten am Beginn übersprungen werden "
 "sollen"
 
-#: src/cryptsetup.c:225
-msgid "[OPTION...] <action> <name> [<device>]"
+#: src/cryptsetup.c:339
+msgid "Create a readonly mapping"
+msgstr ""
+
+#: src/cryptsetup.c:340
+msgid "PBKDF2 iteration time for LUKS (in ms)"
+msgstr ""
+
+#: src/cryptsetup.c:341
+msgid "msecs"
+msgstr ""
+
+#: src/cryptsetup.c:357
+#, fuzzy
+msgid "[OPTION...] <action> <action-specific>]"
 msgstr "[OPTION...] <Aktion> <Name> [<Gerät>]"
 
-#: src/cryptsetup.c:256
+#: src/cryptsetup.c:389
+msgid "Key size must be a multiple of 8 bits"
+msgstr "Schlüsselgröße muß ein Vielfaches von 8 Bit sein"
+
+#: src/cryptsetup.c:393
 msgid "Argument <action> missing."
 msgstr "Argument <Aktion> fehlt."
 
-#: src/cryptsetup.c:262
+#: src/cryptsetup.c:399
 msgid "Unknown action."
 msgstr "Unbekannte Aktion."
 
-#: src/cryptsetup.c:266
-msgid "Argument <name> missing."
-msgstr "Argument <Name> fehlt."
+#: src/cryptsetup.c:414
+#, c-format
+msgid "%s: requires %s as arguments"
+msgstr ""
 
-#: src/cryptsetup.c:271
-msgid "Argument <device> missing."
-msgstr "Argument <Gerät> fehlt."
+#~ msgid ""
+#~ "<name> is the device to create under %s\n"
+#~ "<device> is the encrypted device\n"
+#~ msgstr ""
+#~ "<Name> ist der Name des unter %s zu erstellenden Gerätes\n"
+#~ "<Gerät> ist das verschlüsselte Gerät\n"
 
-#: src/cryptsetup.c:276
-msgid "Key size must be a multiple of 8 bits"
-msgstr "Schlüsselgröße muß ein Vielfaches von 8 Bit sein"
+#~ msgid "Argument <name> missing."
+#~ msgstr "Argument <Name> fehlt."
+
+#~ msgid "Argument <device> missing."
+#~ msgstr "Argument <Gerät> fehlt."

@@ -1,8 +1,10 @@
+#include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
 #include <gcrypt.h>
 
-#include "setup.h"
+#include "libcryptsetup.h"
+#include "internal.h"
 
 #define MAX_DIGESTS		64
 #define GCRYPT_REQ_VERSION	"1.1.42"
@@ -49,7 +51,7 @@ static struct hash_type *gcrypt_get_hashes(void)
 	if (!gcry_check_version(GCRYPT_REQ_VERSION))
 		return NULL;
 
-	list = malloc(sizeof(*list) * size);
+	list = (int *)malloc(sizeof(*list) * size);
 	if (!list)
 		return NULL;
 

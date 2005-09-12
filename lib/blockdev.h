@@ -1,6 +1,9 @@
 #ifndef BLOCKDEV_H
 #define BLOCKDEV_H
 
+#ifdef HAVE_CONFIG_H
+#	include "config.h"
+#endif
 #include <unistd.h>
 #include <asm/types.h>
 #include <sys/ioctl.h>
