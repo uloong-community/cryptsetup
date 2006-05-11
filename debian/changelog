@@ -1,3 +1,9 @@
+cryptsetup (1:1.0.1-0ubuntu5) dapper; urgency=low
+
+  * Rebuild for libdevmapper1.01 -> libdevmapper1.02 ABI change.
+
+ -- Scott James Remnant <scott@ubuntu.com>  Thu, 11 May 2006 09:32:14 +0100
+
 cryptsetup (1:1.0.1-0ubuntu4) breezy; urgency=low
 
   * debian/cryptdisks:
