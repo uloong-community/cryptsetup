@@ -1,0 +1,44 @@
+#! /bin/sh
+### BEGIN INIT INFO
+# Provides:          cryptdisks
+# Required-Start:    checkroot
+# Required-Stop:     umountroot
+# Should-Start:      udev devfsd raid2 mdadm lvm evms
+# Should-Stop:       udev devfsd raid2 mdadm lvm evms
+# Default-Start:     S
+# Default-Stop:      0 6
+# Short-Description: Setup remaining encrypted block devices.
+# Description:
+### END INIT INFO
+
+. /lib/lsb/init-functions
+
+INITSTATE="remaining"
+LOUD="yes"
+
+[ -r /etc/default/cryptdisks ] && . /etc/default/cryptdisks
+
+[ -r /lib/cryptsetup/cryptdisks.functions ] && . /lib/cryptsetup/cryptdisks.functions
+
+case "$CRYPTDISKS_ENABLE" in
+  [Nn]*)
+  	exit 0
+  	;;
+esac
+
+case "$1" in
+  start)
+  	do_start
+	;;
+  stop)
+	do_stop
+	;;
+  restart|reload|force-reload)
+	do_start
+	do_stop
+	;;
+  *)
+	echo "Usage: cryptdisks {start|stop|restart|reload|force-reload}"
+	exit 1
+	;;
+esac
