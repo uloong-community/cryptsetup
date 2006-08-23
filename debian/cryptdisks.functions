@@ -377,6 +377,8 @@ do_close () {
 }
 
 do_start () {
+	modprobe -Qb dm-crypt
+
 	$DEVMAPCMD mknodes
 	log_action_begin_msg "Starting $INITSTATE crypto disks"
 	mount_fs
