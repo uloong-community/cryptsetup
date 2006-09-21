@@ -10,6 +10,11 @@ test -x $CRYPTCMD  || exit 0
 test -x $DEVMAPCMD || exit 0
 test -f $TABFILE   || exit 0
 
+# Always output to console
+stdin=`readlink /proc/self/fd/0`
+if [ "${stdin#/dev/null}" != "$stdin" ]; then
+    exec </dev/console >/dev/console 2>&1
+fi
 
 parse_opts () {
 	PARAMS=""
@@ -172,7 +177,7 @@ decrypt_ssl () {
 	while ( ! /usr/bin/openssl enc -aes256 -d -salt -in $key -out $tmpkey \
 	          -k $password > /dev/null 2>&1 ); do
 		echo -en "\nSecond password for key $key: "
-		read -s password <${CONSOLE:-/dev/tty}
+		read -s password
 		echo
 		[ "$password" = "" ] && return 0
 	done
@@ -181,7 +186,7 @@ decrypt_ssl () {
 	while ( ! /usr/bin/openssl dsa -in $tmpkey -out $deckey -passin \
 	          pass:$password > /dev/null 2>&1 ); do
 		echo -en "\nFirst password for key $key: "
-		read -s password <${CONSOLE:-/dev/tty}
+		read -s password
 		echo
 		[ "$password" = "" ] && return 0
 	done
@@ -202,7 +207,7 @@ decrypt_gpg () {
 	while ( ! echo $password | /usr/bin/gpg --passphrase-fd 0 -o $deckey \
 	          --decrypt $key >/dev/null 2>&1 ); do
 		echo -en "\nPassphrase for key $key: "
-		read -s password <${CONSOLE:-/dev/tty}
+		read -s password
 		echo
 		[ "$password" = "" ] && return 0
 	done
