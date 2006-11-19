@@ -4,3 +4,5 @@ SUBDIRS = \
 	src \
 	man \
 	po
+
+ACLOCAL_AMFLAGS = -I m4

@@ -33,7 +33,7 @@ UDEBNAME=$(CRYPTSETUP_UDEB)_$(DEBVERSION)_$(shell dpkg --print-architecture).ude
 # Include dpatch stuff.
 include /usr/share/dpatch/dpatch.make
 
-config.status: configure.in
+config.status: configure.in patch
 	dh_testdir
 	find -xtype f ! -name manifest > manifest
 
@@ -59,7 +59,7 @@ config.status: configure.in
 
 build: build-stamp
 
-build-stamp: config.status patch-stamp
+build-stamp: config.status
 	dh_testdir
 	asciidoc -d manpage -b docbook debian/crypttab.5.txt
 	sed -i 's/<emphasis role="strong">/<emphasis role="bold">/g' debian/crypttab.5.xml
@@ -74,7 +74,9 @@ build-stamp: config.status patch-stamp
 		/usr/lib/libgpg-error.a
 	touch build-stamp
 
-clean: unpatch
+clean: clean-patched unpatch
+
+clean-patched:
 	dh_testdir
 	dh_testroot
 	rm -f build-stamp 
@@ -104,9 +106,9 @@ install: build
 	install -m 0755 debian/scripts/luksformat $(CURDIR)/debian/cryptsetup/usr/sbin/
 	install -m 0755 debian/scripts/decrypt_* $(CURDIR)/debian/cryptsetup/lib/cryptsetup/scripts/
 	install -m 0644 debian/cryptsetup.lintian-override \
-			$(CURDIR)/debian/cryptsetup/usr/share/lintian/overrides/cryptsetup
+		$(CURDIR)/debian/cryptsetup/usr/share/lintian/overrides/cryptsetup
 	install -m 0755 debian/initramfs-cryptroot-hook \
-			$(CURDIR)/debian/cryptsetup/usr/share/initramfs-tools/hooks/cryptroot
+		$(CURDIR)/debian/cryptsetup/usr/share/initramfs-tools/hooks/cryptroot
 	install -m 0755 debian/initramfs-cryptroot-script \
 		$(CURDIR)/debian/cryptsetup/usr/share/initramfs-tools/scripts/local-top/cryptroot
 	rmdir $(CURDIR)/debian/cryptsetup/usr/lib/cryptsetup
@@ -120,6 +122,7 @@ binary-arch: build install
 	dh_installchangelogs ChangeLog
 	dh_installdocs
 	dh_installexamples debian/scripts/gen-ssl-key
+	dh_installexamples debian/scripts/gen-old-ssl-key
 	dh_installinit -a --no-start --name=cryptdisks-early --update-rcd-params="start 26 S . start 59 0 6 ."
 	dh_installinit -a --no-start --name=cryptdisks --update-rcd-params="start 28 S . start 48 0 6 ."
 	cp -a $(CURDIR)/debian/cryptsetup/etc $(CURDIR)/debian/cryptsetup-udeb/
@@ -139,4 +142,5 @@ binary-arch: build install
 	dh_builddeb -a
 
 binary: binary-indep binary-arch
-.PHONY: binary clean binary-indep binary-arch build install patch unpatch
+
+.PHONY: build clean clean-patched install binary-indep binary-arch binary patch unpatch

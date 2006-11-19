@@ -15,7 +15,6 @@ import sys
 class changes:
 	pass
 
-
 def parseArgs(args):
 	aFileName = args[1]
 	bFileName = args[2]
