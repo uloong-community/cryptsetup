@@ -11,7 +11,7 @@ crypttab - static information about crypted filesystems
 SYNOPSIS
 --------
 *crypttab*::
-'<target device>' '<source device>' '[key file]' '[options]'
+'<target device>' '<source device>' '<key file>' '<options>'
 
     
 DESCRIPTION
@@ -20,6 +20,7 @@ The file *crypttab* (usually located at */etc/crypttab*) contains descriptive in
 *crypttab* is only read by programs, and not written; it is the duty of the system administrator to properly create and maintain this file.
 Each file system is described on a separate line; fields on each line are separated by tabs or spaces. Lines starting with "'#'" are comments, empty lines are ignored.
 The order of records in *crypttab* is important because the */etc/init.d/cryptdisks* script sequentially iterates through *crypttab* doing its thing.
+Note that all four fields are mandatory and that a missing field will lead to unspecified behaviour.
 
 The first field 'target device' describes the mapped 'device name'.
 It must be a plain filename without any directories.
@@ -32,10 +33,11 @@ The third field 'key file' describes the file to use for decrypting the encrypte
 It can also be a device name (eg. */dev/random*, which is useful for encrypted swap devices).
 Warning: luks does not support random data keys (like */dev/random*), it requires a persistent key.
 
-If the 'key file' is empty or the string *none*, the key data (ie. a password) will be read interactively from the console.
-In this case, the options precheck, check, checkfor and tries may be useful.
+If the 'key file' is the string *none*, the key data (ie. a password) will be read interactively from the console.
+In this case, the options precheck, check, checkargs and tries may be useful.
 
-The fourth field 'options' describes the cryptsetup options associated with the encryption process.
+The fourth field 'options' describes the cryptsetup options associated with the encryption process. At minimum, the field should contain the string *luks* or the 'cipher', 'hash' and 'size' options.
+
 Options are in the format: 'key'='value'[,'key'='value' ...] The following options are supported:
 
 
@@ -78,8 +80,8 @@ option as second argument. Cryptdisks searches for the given program in
 /lib/cryptsetup/checks/. Default is vol_id.
 
 *checkargs*=<arguments>::
-Give <arguments> as second argument to the check script. See description for CHECKSCRIPTS
-for more information.
+Give <arguments> as second argument to the check script. See description for
+CHECKSCRIPTS for more information.
 
 *tries*=<num>::
 The input of the passphrase is tried <num> times in case that it fails. If you
@@ -96,12 +98,22 @@ Be loud. Print warnings if a device does not exist.
 *ssl*::
 Decrypt the keyfile with openssl before actually using it for cryptsetup. This
 requires /usr/bin/openssl to be available. Thus it doesn't work for encrypted
-root filesystems or if /usr is a seperate filesystem.
+root filesystems or if /usr is a seperate filesystem. *Note:* this option is 
+deprecated and will be removed in the future, you should use 
+"'keyscript=/lib/cryptsetup/scripts/decrypt_old_ssl'" instead.
 
 *gpg*::
 Decrypt the keyfile with gnupg before actually using it for cryptsetup. This
 requires /usr/bin/gnupg to be available. Thus it doesn't work for encrypted
-root filesystems or if /usr is a seperate filesystem.
+root filesystems or if /usr is a seperate filesystem. *Note*: this option is 
+deprecated and will be removed in the future, you should use 
+"'keyscript=/lib/cryptsetup/scripts/decrypt_gpg'" instead.
+
+*keyscript*=<path>::
+The executable at the inidicated path is executed with the 'key file' from the third 
+field of the crypttab as its only argument and the output is used as the key. This
+also works with encrypted root filesystems via initramfs if the executable is 
+self-contained (i.e. not a shell script which relies on external programs).
 
 CHECKSCRIPTS
 ------------
@@ -138,9 +150,6 @@ cdisk2 /dev/hdc1 none check=customscript,tries=1
 
 *Encrypted disk with interactive password and twofish as cipher*::
 cdisk3 /dev/sda3 none cipher=twofish
-
-*Encrypted luks disk with a openssl-encrypted keyfile*::
-cdisk4 /dev/hda2 /etc/keys/keyfile luks,ssl
 
 ENVIRONMENT
 -----------

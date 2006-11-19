@@ -338,7 +338,7 @@ int LUKS_open_any_key(const char *device,
 			break;
 	}
 	if(i!=LUKS_NUMKEYS) printf("key slot %d unlocked.\n",i);
-	return i==LUKS_NUMKEYS?-EPERM:0;
+	return i==LUKS_NUMKEYS?-EPERM:i;
 }
 
 /*

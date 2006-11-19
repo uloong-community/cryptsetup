@@ -12,7 +12,7 @@
 static int gcrypt_hash(void *data, int size, char *key, const char *passphrase)
 {
 	gcry_md_hd_t md;
-	int algo = (int)data;
+	int algo = *((int *)data);
 	int len = gcry_md_get_algo_dlen(algo);
 	int round, i;
 
@@ -68,12 +68,22 @@ static struct hash_type *gcrypt_get_hashes(void)
 	}
 
 	for(i = 0; i < size; i++) {
+		hashes[i].name = NULL;
+		hashes[i].private = NULL;
+	}
+
+	for(i = 0; i < size; i++) {
 		char *p;
 
 		hashes[i].name = strdup(gcry_md_algo_name(list[i]));
+		if(!hashes[i].name)
+			goto err;
 		for(p = (char *)hashes[i].name; *p; p++)
 			*p = tolower(*p);
-		hashes[i].private = (void *)list[i];
+		hashes[i].private = malloc(sizeof(int));
+		if(!hashes[i].private)
+			goto err;
+		*((int *)hashes[i].private) = list[i];
 		hashes[i].fn = gcrypt_hash;
 	}
 	hashes[i].name = NULL;
@@ -83,14 +93,25 @@ static struct hash_type *gcrypt_get_hashes(void)
 	free(list);
 
 	return hashes;
+
+err:
+	free(list);
+	for(i = 0; i < size; i++) {
+		free(hashes[i].name);
+		free(hashes[i].private);
+	}
+	free(hashes);
+	return NULL;
 }
 
 static void gcrypt_free_hashes(struct hash_type *hashes)
 {
 	struct hash_type *hash;
 
-	for(hash = hashes; hash->name; hash++)
+	for(hash = hashes; hash->name; hash++) {
 		free(hash->name);
+		free(hash->private);
+	}
 
 	free(hashes);
 }

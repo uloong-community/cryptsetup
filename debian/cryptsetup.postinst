@@ -13,10 +13,39 @@ set -e
 
 case "$1" in
     configure)
-	if [ -z "$2" ] && [ -x /usr/sbin/update-initramfs ]; then
-		# First install => update initramfs
+	# check for the obsolete cryptopts kernel boot arg
+	if [ -r /proc/cmdline ] && grep -q "cryptopts=" /proc/cmdline; then
+		echo "WARNING: the cryptopts kernel boot argument is no longer supported." >&2
+	fi
+
+	if [ -x /usr/sbin/update-initramfs ]; then
 		update-initramfs -u
 	fi
+
+	# Do a number of checks on the currently installed crypttab
+	egrep -v "^[[:space:]]*(#|$)" /etc/crypttab | while read dst src key opts; do
+		if [ -z "$dst" ]; then
+			continue
+		elif [ -z "$src" ] || [ -z "$key" ] || [ -z "$opts" ]; then
+			# All fields must be present
+			echo "WARNING: $dst in /etc/crypttab is missing some arguments, see man cryptab(5)." >&2
+			continue
+		else
+			# Some options are deprecated
+			while [ -n "$opts" ]; do
+				opt=$(echo $opts | sed "s/,.*//")
+				opts=${opts##$opt}
+				opts=${opts##,}
+
+				if [ "$opt" = "ssl" ]; then
+					echo "WARNING: $dst in /etc/crypttab uses the deprecated ssl option, see man crypttab(5)." >&2
+				elif [ "$opt" = "gpg" ]; then
+					echo "WARNING: $dst in /etc/crypttab uses the deprecated gpg option, see man crypttab(5)." >&2
+				fi
+			done
+		fi
+
+	done
     ;;
 
     abort-upgrade|abort-remove|abort-deconfigure)

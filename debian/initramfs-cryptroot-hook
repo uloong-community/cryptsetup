@@ -17,147 +17,387 @@ esac
 . /usr/share/initramfs-tools/hook-functions
 
 get_root_device() {
-	[ -r /etc/fstab ] || return
+	local device mount type options dump pass
 
-	grep '^[^#]' /etc/fstab | ( \
+	if [ ! -r /etc/fstab ]; then
+		return 1
+	fi
+
+	grep '^[^#]' /etc/fstab | \
 	while read device mount type options dump pass; do
 		if [ "$mount" = "/" ]; then
 			echo "$device"
 			return
 		fi
-	done )
+	done
+}
+
+get_resume_devices() {
+	local device opt count dupe candidates devices
+	candidates=""
+
+	# First, get a list of potential resume devices
+
+	# uswsusp
+	if [ -e /etc/uswsusp.conf ]; then
+		device=$(sed -rn 's/^resume device[[:space:]]+[:=][[:space:]]+// p' /etc/uswsusp.conf)
+		if [ -n "$device" ]; then
+			candidates="$candidates $device"
+		fi
+	fi
+
+	# uswsusp - again...
+	if [ -e /etc/suspend.conf ]; then
+		device=$(sed -rn 's/^resume device[[:space:]]+[:=][[:space:]]+// p' /etc/suspend.conf)
+		if [ -n "$device" ]; then
+			candidates="$candidates $device"
+		fi
+	fi
+
+	# regular swsusp
+	for opt in $(cat /proc/cmdline); do
+		case $opt in
+		resume=*)
+			device="${opt#resume=}"
+			candidates="$candidates $device"
+			;;
+		esac
+	done
+
+	# initramfs-tools
+	if [ -e /etc/initramfs-tools/conf.d/resume ]; then
+		device=$(sed -rn 's/^RESUME[[:space:]]+=[[:space:]]+// p' /etc/initramfs-tools/conf.d/resume)
+		if [ -n "$device" ]; then
+			candidates="$candidates $device"
+		fi
+	fi
+
+	# Now check the sanity of all candidates
+	devices=""
+	count=0
+	for device in $candidates; do
+		# Weed out clever defaults
+		if [ "$device" = "<path_to_resume_device_file>" ]; then
+			continue
+		fi
+
+		# Weed out duplicates
+		dupe=0
+		for opt in $devices; do
+			if [ "$device" = "$opt" ]; then
+				dupe=1
+			fi
+		done
+		if [ $dupe -eq 1 ]; then
+			continue
+		fi
+
+		# This device seems ok
+		devices="$devices $device"
+		count=$(( $count + 1 ))
+	done
+
+	if [ $count -gt 1 ]; then
+		echo "cryptsetup: WARNING: found more than one resume device candidate:" >&2
+		for device in $devices; do
+			echo "                     $device" >&2
+		done
+	fi
+
+	if [ $count -gt 0 ]; then
+		echo $devices
+	fi
+
+	return 0
 }
 
 node_is_in_crypttab() {
 	local node
-	node=$1
-	
+	node="$1"
+
 	grep -q ^$node /etc/crypttab
 	return $?
 }
 
-get_lvm_device() {
-	local node majorminor
-	node=$1
+get_lvm_deps() {
+	local node deps maj min depnode
+	node="$1"
 
-	[ -z $node ] && return
+	if [ -z $node ]; then
+		echo "cryptsetup: WARNING: get_lvm_deps - invalid arguments" >&2
+		return 1
+	fi
 
-	majorminor=$( dmsetup deps $node | \
-		      sed 's/[^:]*: *(\([0-9]*\), *\([0-9]\).*/\1 \2/') || return
-	major=$( echo $majorminor | cut -d " " -f1 )
-	minor=$( echo $majorminor | cut -d " " -f2 )
-	depnode=$( dmsetup info -c --noheadings -j $major -m $minor | cut -d ":" -f 1 )
-	echo "$depnode"
+	if ! deps=$(dmsetup deps "$node" 2> /dev/null | sed 's/[^:]*: *//;s/[ (]//g;s/)/ /g'); then
+		echo "cryptsetup: WARNING: failed to find deps for $node" >&2
+		return 1
+	fi
+
+	# We should now have a list of major,minor pairs, e.g. "3,2 3,3"
+	for dep in $deps; do
+		maj=${dep%,*}
+		min=${dep#*,}
+		depnode=$(dmsetup ls | sed -n "s/\\([^ ]*\\) *($maj, $min)/\\1/p")
+		if [ -z "$depnode" ]; then
+			continue
+		fi
+		if [ "$(dmsetup table $depnode 2> /dev/null | cut -d' ' -f3)" != "crypt" ]; then
+			continue
+		fi
+		echo "$depnode"
+	done
+
+	return 0
 }
 
-get_root_opts() {
+get_device_opts() {
 	local target source extraopts rootopts opt
-	target=$1
-	extraopts=$2
+	target="$1"
+	extraopts="$2"
+	KEYSCRIPT=""
+	OPTIONS=""
 
-	[ ! -z $target ] || return
-	[ -r /etc/crypttab ] || return
+	if [ -z "$target" ]; then
+		echo "cryptsetup: WARNING: get_device_opts - invalid arguments" >&2
+		return 1
+	fi
 
 	opt=$( grep ^$target /etc/crypttab | head -1 | sed 's/[[:space:]]\+/ /g' )
 	source=$( echo $opt | cut -d " " -f2 )
+	key=$( echo $opt | cut -d " " -f3 )
 	rootopts=$( echo $opt | cut -d " " -f4- )
 
-	[ ! -z "$opt" -a ! -z "$source" -a ! -z "$rootopts" ] || return 1
-	[ ! -z "$extraopts" ] && rootopts="${extraopts},${rootopts}"
+	if [ -z "$opt" ] || [ -z "$source" ] || [ -z "$key" ] || [ -z "$rootopts" ]; then
+		echo "cryptsetup: WARNING: invalid line in /etc/crypttab - $opt" >&2
+		return 1
+	fi
+
+	if [ "$key" = "/dev/random" ] || [ "$key" = "/dev/urandom" ]; then
+		echo "cryptsetup: WARNING: target $target has a random key, skipped" >&2
+		return 1
+	fi
+
+	if [ -n "$extraopts" ]; then
+		rootopts="$extraopts,$rootopts"
+	fi
 
 	# We have all the basic options, let's go trough them
-	echo -n "target=$target,source=$source"
+	OPTIONS="target=$target,source=$source,key=$key"
 	local IFS=", "
 	for opt in $rootopts; do
 		case $opt in
 			cipher=*)
-				echo -n ",$opt"
+				OPTIONS="$OPTIONS,$opt"
 				;;
 			hash=*)
-				echo -n ",$opt"
+				OPTIONS="$OPTIONS,$opt"
 				;;
 			size=*)
-				echo -n ",$opt"
+				OPTIONS="$OPTIONS,$opt"
 				;;
 			lvm=*)
-				echo -n ",$opt"
+				OPTIONS="$OPTIONS,$opt"
+				;;
+			keyscript=*)
+				opt=${opt#keyscript=}
+				if [ ! -x "$opt" ]; then
+					echo "cryptsetup: WARNING: target $target has an invalid keyscript, skipped" >&2
+					return 1
+				fi
+				KEYSCRIPT="$opt"
+				opt=$(basename "$opt")
+				OPTIONS="$OPTIONS,keyscript=/keyscripts/$opt"
 				;;
 			*)
 				# Presumably a non-supported option
 				;;
 		esac
 	done
+
+	# If keyscript is set, the "key" is just an argument to the script
+	if [ "$key" != "none" ] && [ -z "$KEYSCRIPT" ]; then
+		echo "cryptsetup: WARNING: target $target uses a key file, skipped" >&2
+		return 1
+	fi
 }
 
-get_root_modules() {
-	local rootnode value cipher ivhash
-	rootnode=$1
+get_device_modules() {
+	local node value cipher ivhash
+	node="$1"
 
 	# Check the ciphers used by the active root mapping
-	value=$( dmsetup table $rootnode | cut -d " " -f4 )
+	value=$(dmsetup table "$node" | cut -d " " -f4)
+	cipher=$(echo "$value" | cut -d ":" -f1 | cut -d "-" -f1)
+	ivhash=$(echo "$value" | cut -d ":" -s -f2)
 
-	cipher=$( echo $value | cut -d ":" -f1 | cut -d "-" -f1 )
-	[ -z "$cipher" ] && return
-	echo $cipher
+	if [ -z "$cipher" ]; then
+		return 1
+	fi
 
-	ivhash=$( echo $value | cut -d ":" -s -f2 )
-	[ ! -z "$ivhash" ] && echo "$ivhash"
+	echo "$cipher"
+
+	if [ -n "$ivhash" ]; then
+		echo "$ivhash"
+	fi
+	return 0
 }
 
-# Find out which device root is on
-rootdev=$(get_root_device)
-[ -z "$rootdev" ] && exit 0
+prepare_keymap() {
+	local env charmap
 
-# Check that it is a node under /dev/mapper/
-node=${rootdev#/dev/mapper/}
-[ "$node" != $rootdev ] || exit 0
-
-# Can we find this node in crypttab
-opts=""
-if ! node_is_in_crypttab $node; then
-	# It is a /dev/mapper node but not in crypttab, is it lvm?
-	lvmtest=$(get_lvm_device $node)
-
-	if [ -z "$lvmtest" ]; then
-		# Neither in crypttab, nor a lvm device, our work is done
-		exit 0
-	else
-		# It is a lvm device!
-		opts="lvm=$node"
-		node="$lvmtest"
+	# Allow the correct keymap to be loaded if possible
+	if [ ! -x /bin/loadkeys ] || [ ! -r /etc/console/boottime.kmap.gz ]; then
+		return 1
 	fi
+
+	copy_exec /bin/loadkeys /bin/
+	cp /etc/console/boottime.kmap.gz $DESTDIR/etc/
+
+	# Check for UTF8 console
+	if [ ! -x /usr/bin/kbd_mode ]; then
+		return 0
+	fi
+
+	if [ -r /etc/environment ]; then
+		env="/etc/environment"
+	elif [ -r /etc/default/locale ]; then
+		env="/etc/default/locale"
+	else
+		return 0
+	fi
+
+	for var in LANG LC_ALL LC_CTYPE; do
+		value=$(egrep "^[^#]*${var}=" $env | tail -n1 | cut -d= -f2)
+		eval $var=$value
+	done
+
+	charmap=$(LANG=$LANG LC_ALL=$LC_ALL LC_CTYPE=$LC_CTYPE locale charmap)
+	if [ "$charmap" = "UTF-8" ]; then
+		copy_exec /usr/bin/kbd_mode /bin/
+	fi
+	return 0
+}
+
+add_device() {
+	local node nodes opts lastopts i count
+	nodes="$1"
+	opts=""     # Applied to all nodes
+	lastopts="" # Applied to last node
+
+	if [ -z "$nodes" ]; then
+		return 0
+	fi
+
+	# Check that it is a node under /dev/mapper/
+	nodes="${nodes#/dev/mapper/}"
+	if [ "$nodes" = "$1" ]; then
+		return 0
+	fi
+
+	# Can we find this node in crypttab
+	if ! node_is_in_crypttab "$nodes"; then
+		# dm node but not in crypttab, is it a lvm device backed by dm-crypt nodes?
+		lvmnodes=$(get_lvm_deps "$nodes") || return 1
+
+		# not backed by any dm-crypt nodes; stop here
+		if [ -z "$lvmnodes" ]; then
+		    return 0
+		fi
+
+		# It is a lvm device!
+		lastopts="lvm=$nodes"
+		nodes="$lvmnodes"
+	fi
+
+	# Prepare to setup each node
+	count=$(echo "$nodes" | wc -w)
+	i=1
+	for node in $nodes; do
+		# Prepare the additional options
+		if [ $i -eq $count ]; then
+			if [ -z "$opts" ]; then
+				opts="$lastopts"
+			else
+				opts="$opts,$lastopts"
+			fi
+		fi
+
+		# Get crypttab root options
+		if ! get_device_opts $node $opts; then
+			continue
+		fi
+		echo "$OPTIONS" >> "$DESTDIR/conf/conf.d/cryptroot"
+
+		# If we have a keyscript, make sure it is included
+		if [ -n "$KEYSCRIPT" ]; then
+			if [ ! -d "$DESTDIR/keyscripts" ]; then
+				mkdir "$DESTDIR/keyscripts"
+			fi
+			copy_exec "$KEYSCRIPT" /keyscripts
+		fi
+
+		# Calculate needed modules
+		modules=$(get_device_modules $node | sort | uniq)
+		if [ -z "$modules" ]; then
+			echo "cryptsetup: WARNING: failed to determine cipher modules to load for $node" >&2
+			continue
+		fi
+		echo dm_mod
+		echo dm_crypt
+		echo "$modules"
+
+		i=$(( $i + 1 ))
+	done
+
+	return 0
+}
+
+
+#
+# Begin real processing
+#
+
+# Unless MODULES = "dep", we always add a basic subset of modules/tools
+if [ "$MODULES" != "dep" ]; then
+	for mod in dm_mod dm_crypt aes sha256; do
+		manual_add_modules $mod
+	done
+	copy_exec /sbin/cryptsetup /sbin
+	copy_exec /sbin/dmsetup /sbin
+	prepare_keymap
 fi
 
-# Get crypttab root options
-rootopts=$(get_root_opts $node $opts)
-if [ -z "$rootopts" ]; then
-	echo "$0: failed to determine cipher options to use"
-	exit 1
+# We can't do anything without a config file
+if [ ! -r /etc/crypttab ]; then
+	exit 0
 fi
 
-# Calculate needed modules
-force_load dm_mod
-force_load dm_crypt
-modules=$(get_root_modules $node | sort | uniq)
-if [ -z "$modules" ]; then
-	echo "$0: failed to determine cipher modules to load"
-	exit 1
+# Find out which devices to add to the config file
+rootdev=$(get_root_device)
+if [ -z "$rootdev" ]; then
+	echo "cryptsetup: WARNING: could not determine root device from /etc/fstab" >&2
 fi
-for mod in $modules; do
-	manual_add_modules $mod
+resumedevs=$(get_resume_devices)
+if [ -z "$rootdev" ] && [ -z "$resumedevs" ]; then
+	exit 0
+fi
+
+# Load the config opts and modules for each device
+for dev in $rootdev $resumedevs; do
+	if ! modules=$(add_device "$dev"); then
+		echo "cryptsetup: FAILURE: could not determine configuration for $dev" >&2
+		continue
+	fi
+
+	for mod in $modules; do
+		manual_add_modules $mod
+	done
 done
 
 # Prepare the initramfs
-echo "CRYPTOPTS=\"$rootopts\"" > ${DESTDIR}/conf/conf.d/cryptroot
 copy_exec /sbin/cryptsetup /sbin
 copy_exec /sbin/dmsetup /sbin
-[ -x "/sbin/cryptgetpw" ] && copy_exec /sbin/cryptgetpw /sbin
-
-# Allow the correct keymap to be loaded if possible
-if [ -e /bin/loadkeys -a -r /etc/console/boottime.kmap.gz ]; then
-	copy_exec /bin/loadkeys /bin/
-	cp /etc/console/boottime.kmap.gz $DESTDIR/etc/
-fi
+prepare_keymap
 
 # Done
 exit 0
