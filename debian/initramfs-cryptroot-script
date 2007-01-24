@@ -175,11 +175,15 @@ setup_mapping()
 	while [ $count -lt 3 ]; do
 		count=$(( $count + 1 ))
 
+		# 'secure' input of password is not possible yet with usplash, 
+		# patches welcome
 		if [ -x "/sbin/usplash_write" -a -p /dev/.initramfs/usplash_outfifo ]; then
-                    /sbin/usplash_write "INPUTQUIET Password:"
-                    $cryptcreate < /dev/.initramfs/usplash_outfifo
-                    /sbin/usplash_write "CLEAR"
-		elif [ -n "$cryptkeyscript" ]; then
+                    /sbin/usplash_write "QUIT"
+		    # saftey sleep to make sure the vt switch happened correctly
+		    sleep 2
+		fi
+
+		if [ -n "$cryptkeyscript" ]; then
 			if [ ! -x "$cryptkeyscript" ]; then
 				echo "cryptsetup: error - $cryptkeyscript missing"
 				return 1

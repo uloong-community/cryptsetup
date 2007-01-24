@@ -265,12 +265,13 @@ do_luks () {
 	else
 		if test "x$INTERACTIVE" != "xyes" ; then
 			PARAMS="$PARAMS --key-file=$key"
-		fi
-		if [ -x /sbin/usplash_write -a -p /dev/.initramfs/usplash_outfifo ]; then
-			/sbin/usplash_write "INPUTQUIET Password for cryptodisk:"
-			$CRYPTCMD $PARAMS luksOpen $src $dst < /dev/.initramfs/usplash_outfifo
-			/sbin/usplash_write "CLEAR"
+			$CRYPTCMD $PARAMS luksOpen $src $dst <&1
 		else
+			if [ -x /sbin/usplash_write -a -p /dev/.initramfs/usplash_outfifo ]; then
+			     	/sbin/usplash_write "QUIT"
+				# saftey sleep !
+				sleep 2
+			fi
 			$CRYPTCMD $PARAMS luksOpen $src $dst <&1
 		fi
 	fi
