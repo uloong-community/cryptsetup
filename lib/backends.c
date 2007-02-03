@@ -48,7 +48,8 @@ void put_hash_backend(struct hash_backend *backend)
 }
 
 int hash(const char *backend_name, const char *hash_name,
-         char *result, size_t size, const char *passphrase)
+         char *result, size_t size,
+         const char *passphrase, size_t sizep)
 {
 	struct hash_backend *backend;
 	struct hash_type *hashes = NULL, *hash;
@@ -74,7 +75,7 @@ int hash(const char *backend_name, const char *hash_name,
 		goto out;
 	}
 
-	r = hash->fn(hash->private, size, result, passphrase);
+	r = hash->fn(hash->private, size, result, sizep, passphrase);
 	if (r < 0) {
 		set_error("Error hashing passphrase");
 		goto out;

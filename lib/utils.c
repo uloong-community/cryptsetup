@@ -151,8 +151,10 @@ static void *aligned_malloc(char **base, int size, int alignment)
 static int sector_size(int fd) 
 {
 	int bsize;
-	ioctl(fd,BLKSSZGET, &bsize);
-	return bsize;
+	if (ioctl(fd,BLKSSZGET, &bsize) < 0)
+		return -EINVAL;
+	else
+		return bsize;
 }
 
 int sector_size_for_device(const char *device)
@@ -171,7 +173,10 @@ ssize_t write_blockwise(int fd, const void *orig_buf, size_t count)
 	char *padbuf; char *padbuf_base;
 	char *buf = (char *)orig_buf;
 	int r;
-	int hangover; int solid; int bsize = sector_size(fd);
+	int hangover; int solid; int bsize;
+
+	if ((bsize = sector_size(fd)) < 0)
+		return bsize;
 
 	hangover = count % bsize;
 	solid = count - hangover;
@@ -209,15 +214,20 @@ ssize_t read_blockwise(int fd, void *orig_buf, size_t count) {
 	char *buf = (char *)orig_buf;
 	int r;
 	int step;
-	int bsize = sector_size(fd);
+	int bsize;
+
+	if ((bsize = sector_size(fd)) < 0)
+		return bsize;
 
 	padbuf = aligned_malloc(&padbuf_base, bsize, bsize);
 	if(padbuf == NULL) return -ENOMEM;
 
 	while(count) {
 		r = read(fd,padbuf,bsize);
-		if(r < 0) goto out;
-		
+		if(r < 0 || r != bsize) {
+			fprintf(stderr, "read failed in read_blockwise.\n");
+			goto out;
+		}
 		step = count<bsize?count:bsize;
 		memcpy(buf,padbuf,step);
 		buf += step;
@@ -241,6 +251,9 @@ ssize_t write_lseek_blockwise(int fd, const char *buf, size_t count, off_t offse
 	char frontPadBuf[bsize];
 	int frontHang = offset % bsize;
 	int r;
+
+	if (bsize < 0)
+		return bsize;
 
 	lseek(fd, offset - frontHang, SEEK_SET);
 	if(offset % bsize) {

@@ -43,17 +43,28 @@
 	(__a - 1) / __b + 1;        \
 })
 
-int LUKS_generate_masterkey(struct luks_masterkey *mk)
-{
-	return getRandom(mk->key,mk->keyLength);
+
+struct luks_masterkey *LUKS_alloc_masterkey(int keylength)
+{ 
+	struct luks_masterkey *mk=malloc(sizeof(*mk) + keylength);
+	mk->keyLength=keylength;
+	return mk;
 }
 
-static inline void convert_V99toV991(char const *device, struct luks_phdr *hdr) {
-	struct luks_phdr tmp_phdr;
-	fputs(_("automatic header conversion from 0.99 to 0.991 triggered"), stderr);
-	hdr->mkDigestIterations = ntohs(htonl(hdr->mkDigestIterations));
-	memcpy(&tmp_phdr, hdr, sizeof(struct luks_phdr));
-	LUKS_write_phdr(device, &tmp_phdr); 
+void LUKS_dealloc_masterkey(struct luks_masterkey *mk)
+{
+	if(NULL != mk) {
+		memset(mk->key,0,mk->keyLength);
+		mk->keyLength=0;
+		free(mk);
+	}
+}
+
+struct luks_masterkey *LUKS_generate_masterkey(int keylength)
+{
+	struct luks_masterkey *mk=LUKS_alloc_masterkey(keylength);
+	getRandom(mk->key,keylength);
+	return mk;
 }
 
 int LUKS_read_phdr(const char *device, struct luks_phdr *hdr)
@@ -90,14 +101,6 @@ int LUKS_read_phdr(const char *device, struct luks_phdr *hdr)
 			hdr->keyblock[i].passwordIterations = ntohl(hdr->keyblock[i].passwordIterations);
 			hdr->keyblock[i].keyMaterialOffset  = ntohl(hdr->keyblock[i].keyMaterialOffset);
 			hdr->keyblock[i].stripes            = ntohl(hdr->keyblock[i].stripes);
-
-			if(hdr->keyblock[i].active == LUKS_KEY_DISABLED_OLD) {
-				hdr->keyblock[i].active = LUKS_KEY_DISABLED;
-				convert_V99toV991(device, hdr);
-			} else if(hdr->keyblock[i].active == LUKS_KEY_ENABLED_OLD) {
-				hdr->keyblock[i].active = LUKS_KEY_ENABLED;
-				convert_V99toV991(device, hdr);
-			}
 		}
 	}
 
@@ -322,7 +325,7 @@ int LUKS_open_any_key(const char *device,
 		      const char *password, 
 		      size_t passwordLen,
 		      struct luks_phdr *hdr, 
-		      struct luks_masterkey *mk,
+		      struct luks_masterkey **mk,
 		      struct setup_backend *backend)
 {
 	unsigned int i;
@@ -332,13 +335,20 @@ int LUKS_open_any_key(const char *device,
 	if(r < 0) 
       		return r;
 
-	mk->keyLength = hdr->keyBytes;
+	*mk=LUKS_alloc_masterkey(hdr->keyBytes);
 	for(i=0; i<LUKS_NUMKEYS; i++) {
-		if(LUKS_open_key(device, i, password, passwordLen, hdr, mk, backend) == 0)
-			break;
+		r = LUKS_open_key(device, i, password, passwordLen, hdr, *mk, backend);
+		
+		if(r == 0) { 
+			printf("key slot %d unlocked.\n",i);
+			return i; 
+		} 
+		/* Do not retry for errors that are no -EPERM or -EINVAL, former meaning password wrong, latter key slot inactive */
+		if ((r != -EPERM) && (r != -EINVAL)) 
+			return r;
 	}
-	if(i!=LUKS_NUMKEYS) printf("key slot %d unlocked.\n",i);
-	return i==LUKS_NUMKEYS?-EPERM:i;
+	/* Warning, early returns above */
+	return -EPERM;
 }
 
 /*

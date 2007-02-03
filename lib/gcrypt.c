@@ -9,7 +9,8 @@
 #define MAX_DIGESTS		64
 #define GCRYPT_REQ_VERSION	"1.1.42"
 
-static int gcrypt_hash(void *data, int size, char *key, const char *passphrase)
+static int gcrypt_hash(void *data, int size, char *key,
+                       int sizep, const char *passphrase)
 {
 	gcry_md_hd_t md;
 	int algo = *((int *)data);
@@ -24,7 +25,7 @@ static int gcrypt_hash(void *data, int size, char *key, const char *passphrase)
 		for(i = 0; i < round; i++)
 			gcry_md_write(md, "A", 1);
 
-		gcry_md_write(md, passphrase, strlen(passphrase));
+		gcry_md_write(md, passphrase, sizep);
 
 		if (len > size)
 			len = size;

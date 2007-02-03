@@ -1,3 +1,60 @@
+cryptsetup (2:1.0.4+svn26-1ubuntu1) feisty; urgency=low
+
+  * merge debian changes. Remaining ubuntu changes:
+    - stop usplash on user input. Ubuntu: #62751
+    - Always output and read from the console.  Ubuntu: #58794.
+
+ -- Reinhard Tartler <siretart@tauware.de>  Sat,  3 Feb 2007 21:30:03 +0100
+
+cryptsetup (2:1.0.4+svn26-1) unstable; urgency=high
+
+  [ Jonas Meurer ]
+  * New upstream svn snapshot 1.0.4+svn26
+    - contains a slightly modified patch by Rob Walker
+      <rob@tenfoot.org.uk> to fix a sector size error. (closes: #403075)
+    - fixes a LUKS header corruption on arm, which downgrades bug
+      #403426 from critical to important.
+    - prevents password retrying with I/O errors.
+  * handle chainmode/essiv "plain" correctly in initramfs hook.
+    Thanks to Leonard Norrgard. (closes: #402417)
+  * remove 'rm -rf m4' from a clean target in debian/rules.
+  * urgency=high to get this into etch.
+
+  [ David Härdeman ]
+  * Document the difference in default hash functions between the
+    initramfs scripts and the plain cryptsetup binary. (closes: #398429)
+  * Verify symlinks for source devices when initramfs is generated and
+    correct if necessary. (closes: #405301)
+
+ -- Jonas Meurer <mejo@debian.org>  Tue,  9 Jan 2007 21:53:06 +0100
+
+cryptsetup (2:1.0.4+svn16-2) unstable; urgency=high
+
+  [ David Härdeman ]
+  * Add cbc to standard list of modules. Thanks to Michael Olbrich
+    <michael.olbrich@gmx.net>. (closes: #401370)
+  * Fix support for crypto-on-evms. Thanks to Enrico Gatto
+    <cat@legnago.linux.it>. (closes: #402417)
+
+  [ Jonas Meurer ]
+  * urgency=high to get this into etch.
+
+ -- Jonas Meurer <mejo@debian.org>  Thu, 14 Dec 2006 01:41:40 +0100
+
+cryptsetup (2:1.0.4+svn16-1) unstable; urgency=medium
+
+  [ David Härdeman ]
+  * Support adding separate blockcipher modules to initramfs image
+    (necessary for kernels >= 2.6.19)
+  * Hashing was previously not done correctly when decrypt_derived was used
+
+  [ Jonas Meurer ]
+  * Add new upstream patch 02_luks_var_keysize.dpatch. Cryptsetup no longer
+    segfaults with unsupported keysize. (closes: #381973)
+  * Urgency medium as we really want these fixes in etch.
+
+ -- Jonas Meurer <mejo@debian.org>  Tue, 28 Nov 2006 18:17:12 +0100
+
 cryptsetup (2:1.0.4-8ubuntu2) feisty; urgency=low
 
   * fix and improve initramfs hook: terminate usplash if running, since
