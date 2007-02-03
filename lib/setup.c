@@ -25,6 +25,8 @@ struct device_infos {
 static int memory_unsafe = 0;
 static char *default_backend = NULL;
 
+#define at_least_one(a) ({ __typeof__(a) __at_least_one=(a); (__at_least_one)?__at_least_one:1; })
+
 static int setup_enter(struct setup_backend *backend)
 {
 	int r;
@@ -276,12 +278,14 @@ out_err:
 
 static char *process_key(struct crypt_options *options, char *pass, int passLen) {
 	char *key = safe_alloc(options->key_size);
+	memset(key, 0, options->key_size);
 
 	/* key is coming from binary file */
 	if (options->key_file && strcmp(options->key_file, "-")) {
 		if(passLen < options->key_size) {
 			set_error("Could not read %d bytes from key file",
 			          options->key_size);
+			safe_free(key);
 			return NULL;
 		} 
 		memcpy(key,pass,options->key_size);
@@ -290,20 +294,19 @@ static char *process_key(struct crypt_options *options, char *pass, int passLen)
 	
 	/* key is coming from tty, fd or binary stdin */
 	if (options->hash) {
-		if (hash(NULL, options->hash, key,
-		         options->key_size, pass) < 0)
+		if (hash(NULL, options->hash,
+			 key, options->key_size,
+			 pass, passLen) < 0)
 		{
 			safe_free(key);
 			return NULL;
 		}
+	} else if (passLen > options->key_size) {
+			memcpy(key, pass, options->key_size);
 	} else {
-		int len = strlen(pass);
-		if (len > options->key_size)
-			len = options->key_size;
-		memcpy(key, pass, len);
-		if (len < options->key_size)
-			memset(&key[len], 0, options->key_size - len);
+			memcpy(key, pass, passLen);
 	}
+
 	return key;
 }
 
@@ -542,17 +545,15 @@ static int __crypt_luks_format(int arg, struct setup_backend *backend, struct cr
 	int r;
 	
 	struct luks_phdr header;
-	struct luks_masterkey mk;
+	struct luks_masterkey *mk=NULL;
 	char *password; 
 	char cipherName[LUKS_CIPHERNAME_L];
 	char cipherMode[LUKS_CIPHERMODE_L];
 	int passwordLen;
 	int PBKDF2perSecond;
 	
-	mk.keyLength = options->key_size;
-
-	r = LUKS_generate_masterkey(&mk);
-	if(r < 0) return r; 
+	mk = LUKS_generate_masterkey(options->key_size);
+	if(NULL == mk) return -ENOMEM; 
 
 #ifdef LUKS_DEBUG
 #define printoffset(entry) printf("offset of " #entry " = %d\n", (char *)(&header.entry)-(char *)(&header))
@@ -574,14 +575,14 @@ static int __crypt_luks_format(int arg, struct setup_backend *backend, struct cr
 	r = parse_into_name_and_mode(options->cipher, cipherName, cipherMode);
 	if(r < 0) return r;
 
-	r = LUKS_generate_phdr(&header,&mk,cipherName, cipherMode,LUKS_STRIPES, options->align_payload);
+	r = LUKS_generate_phdr(&header,mk,cipherName, cipherMode,LUKS_STRIPES, options->align_payload);
 	if(r < 0) { 
 		set_error("Can't write phdr");
 		return r; 
 	}
 
 	PBKDF2perSecond = LUKS_benchmarkt_iterations();
-	header.keyblock[0].passwordIterations =  PBKDF2perSecond * ((float)options->iteration_time / 1000.0);
+	header.keyblock[0].passwordIterations = at_least_one(PBKDF2perSecond * ((float)options->iteration_time / 1000.0));
 #ifdef LUKS_DEBUG
 	fprintf(stderr, "pitr %d\n", header.keyblock[0].passwordIterations);
 #endif
@@ -592,19 +593,19 @@ static int __crypt_luks_format(int arg, struct setup_backend *backend, struct cr
 	if(!password) {
 		r = -EINVAL; goto out;
 	}
-	r = LUKS_set_key(options->device, 0, password, passwordLen, &header, &mk, backend);
+	r = LUKS_set_key(options->device, 0, password, passwordLen, &header, mk, backend);
 	if(r < 0) goto out; 
 
 	r = 0;
 out:
-	memset(&mk,0,sizeof(mk));
+	LUKS_dealloc_masterkey(mk);
 	safe_free(password);
 	return r;
 }
 
 static int __crypt_luks_open(int arg, struct setup_backend *backend, struct crypt_options *options)
 {
-	struct luks_masterkey mk;
+	struct luks_masterkey *mk=NULL;
 	struct luks_phdr hdr;
 	char *password; int passwordLen;
 	struct device_infos infos;
@@ -638,9 +639,9 @@ start:
 	if(!password) {
 		r = -EINVAL; goto out;
 	}
-	if(LUKS_open_any_key(options->device, password, passwordLen, &hdr, &mk, backend) < 0) {
+	if((r = LUKS_open_any_key(options->device, password, passwordLen, &hdr, &mk, backend) < 0)) {
 		set_error("No key available with this passphrase.\n");
-		r = -EPERM; goto out1;
+		goto out1;
 	}
 	
 	options->offset = hdr.payloadOffset;
@@ -650,7 +651,7 @@ start:
 		goto out2;
 	}
 	options->cipher = dmCipherSpec;
-	options->key_size = mk.keyLength;
+	options->key_size = mk->keyLength;
 	options->skip = 0;
 
 	options->size = infos.size;
@@ -663,16 +664,15 @@ start:
 		r = -EINVAL; goto out2;
 	}
 	options->size -= options->offset;
-	r = backend->create(0, options, mk.key);
+	r = backend->create(0, options, mk->key);
 
  out2:
 	free(dmCipherSpec);
  out1:
 	safe_free(password);
  out:
-	memset(&mk,0,sizeof(mk));
-
-	if (r != 0 && tries > 0)
+	LUKS_dealloc_masterkey(mk);
+	if (r == -EPERM && tries > 0)
 		goto start;
 
 	return r;
@@ -680,7 +680,7 @@ start:
 
 static int __crypt_luks_add_key(int arg, struct setup_backend *backend, struct crypt_options *options)
 {
-	struct luks_masterkey mk;
+	struct luks_masterkey *mk=NULL;
 	struct luks_phdr hdr;
 	char *password; unsigned int passwordLen;
 	unsigned int i; unsigned int keyIndex;
@@ -725,20 +725,21 @@ static int __crypt_luks_add_key(int arg, struct setup_backend *backend, struct c
 		r = -EINVAL; goto out;
 	}
 
-	hdr.keyblock[keyIndex].passwordIterations = LUKS_benchmarkt_iterations() * ((float)options->iteration_time / 1000);
+	hdr.keyblock[keyIndex].passwordIterations = at_least_one(LUKS_benchmarkt_iterations() * ((float)options->iteration_time / 1000));
 
-    	r = LUKS_set_key(device, keyIndex, password, passwordLen, &hdr, &mk, backend);
+    	r = LUKS_set_key(device, keyIndex, password, passwordLen, &hdr, mk, backend);
 	if(r < 0) goto out;
 
 	r = 0;
 out:
 	safe_free(password);
+	LUKS_dealloc_masterkey(mk);
 	return r;
 }
 
 static int __crypt_luks_del_key(int arg, struct setup_backend *backend, struct crypt_options *options)
 {
-	struct luks_masterkey mk;
+	struct luks_masterkey *mk;
 	struct luks_phdr hdr;
 	char *password=NULL; 
 	unsigned int passwordLen;

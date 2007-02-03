@@ -1,0 +1,68 @@
+--- /home/clemens/luks/cryptsetup-devel/lib/backends.c	2005-09-11 18:14:30.000000000 +0200
++++ cryptsetup-luks-1.0.1.fk02/lib/backends.c	2005-08-20 15:02:06.000000000 +0200
+@@ -48,7 +48,7 @@
+ }
+ 
+ int hash(const char *backend_name, const char *hash_name,
+-         char *result, int size, const char *passphrase)
++         char *result, size_t size, const char *passphrase)
+ {
+ 	struct hash_backend *backend;
+ 	struct hash_type *hashes = NULL, *hash;
+@@ -56,33 +56,26 @@
+ 
+ 	backend = get_hash_backend(backend_name);
+ 	if (!backend) {
+-		set_error("No hash backend found");
++		set_error(_("No hash backend found"));
+ 		return -ENOSYS;
+ 	}
+ 
+ 	hashes = backend->get_hashes();
+ 	if (!hashes) {
+-		set_error("No hash functions available");
+-		goto out;
+-	}
+-
+-	for(hash = hashes; hash->name; hash++)
+-		if (strcmp(hash->name, hash_name) == 0)
+-			break;
+-	if (!hash->name) {
+-		set_error("Unknown hash type %s", hash_name);
+-		goto out;
+-	}
++		set_error(_("No hash functions available"));
++	} else {
++		for(hash = hashes; hash->name && strcmp(hash->name, hash_name) != 0; ++hash);
++
++		if (!hash->name) {
++			set_error(_("Unknown hash type %s"), hash_name);
++		} else {
++			r = hash->fn(hash->private, size, result, passphrase);
++			if(r < 0) set_error(_("Error hashing passphrase"));
++		}
+ 
+-	r = hash->fn(hash->private, size, result, passphrase);
+-	if (r < 0) {
+-		set_error("Error hashing passphrase");
+-		goto out;
++		backend->free_hashes(hashes);
+ 	}
+ 
+-out:
+-	if (hashes)
+-		backend->free_hashes(hashes);
+ 	put_hash_backend(backend);
+ 
+ 	return r;
+@@ -94,9 +87,7 @@
+ 
+ 	init_plugins();
+ 
+-	for(backend = setup_backends; *backend; backend++)
+-		if (!name || strcmp(name, (*backend)->name) == 0)
+-			break;
++	for(backend = setup_backends; *backend && name && strcmp(name, (*backend)->name) != 0; ++backend);
+ 
+ 	return *backend;
+ }

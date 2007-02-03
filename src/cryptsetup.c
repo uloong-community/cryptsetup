@@ -114,7 +114,7 @@ static int action_create(int reload)
 	};
 	int r;
 
-	if (options.hash && strcmp(options.hash, "plain") == 0 || options.key_file)
+	if (options.hash && strcmp(options.hash, "plain") == 0)
 		options.hash = NULL;
 	if (opt_verify_passphrase)
 		options.flags |= CRYPT_FLAG_VERIFY;

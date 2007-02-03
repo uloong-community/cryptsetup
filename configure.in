@@ -1,5 +1,5 @@
 AC_PREREQ(2.57)
-AC_INIT(cryptsetup-luks,1.0.4)
+AC_INIT(cryptsetup-luks,1.0.5)
 AC_CONFIG_SRCDIR(src/cryptsetup.c)
 
 AM_CONFIG_HEADER([config.h:config.h.in])
@@ -51,7 +51,7 @@ AC_DEFINE_UNQUOTED(GETTEXT_PACKAGE,"$GETTEXT_PACKAGE",
 	[Definition for the gettext package name])
 
 AM_GNU_GETTEXT([external],[need-ngettext])
-AM_GNU_GETTEXT_VERSION([0.14.4])
+AM_GNU_GETTEXT_VERSION([0.15])
 
 dnl ==========================================================================
                                                                                                                    
@@ -115,7 +115,7 @@ AM_CONDITIONAL(DYNAMIC_CRYPTSETUP, test x$enable_static = xno)
 
 dnl ==========================================================================
 
-AC_OUTPUT([
+AC_OUTPUT([ m4/Makefile
 Makefile
 lib/Makefile
 src/Makefile

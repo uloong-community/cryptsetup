@@ -76,10 +76,14 @@ struct luks_phdr {
 
 struct luks_masterkey {
 	size_t keyLength;
-	char key[32];
+	char key[];
 };
 
-int LUKS_generate_masterkey(struct luks_masterkey *mk);
+struct luks_masterkey *LUKS_alloc_masterkey(int keylength);
+
+void LUKS_dealloc_masterkey(struct luks_masterkey *mk);
+
+struct luks_masterkey *LUKS_generate_masterkey(int keylength);
 
 int LUKS_generate_phdr(struct luks_phdr *header,
 		       const struct luks_masterkey *mk, const char *cipherName,
@@ -110,7 +114,7 @@ int LUKS_open_any_key(const char *device,
 					const char *password, 
 					size_t passwordLen, 
 					struct luks_phdr *hdr, 
-					struct luks_masterkey *mk,
+					struct luks_masterkey **mk,
 					struct setup_backend *backend);
 
 int LUKS_del_key(const char *device, unsigned int keyIndex);
