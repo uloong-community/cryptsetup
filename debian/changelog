@@ -1,3 +1,9 @@
+cryptsetup (2:1.0.4+svn26-1ubuntu1~edgy1) edgy-backports; urgency=low
+
+  * Automated backport upload; no source changes.
+
+ -- Reinhard Tartler <siretart@tauware.de>  Fri,  9 Mar 2007 15:30:08 +0000
+
 cryptsetup (2:1.0.4+svn26-1ubuntu1) feisty; urgency=low
 
   * merge debian changes. Remaining ubuntu changes:
