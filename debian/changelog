@@ -1,3 +1,9 @@
+cryptsetup (2:1.0.4+svn26-1ubuntu2) feisty; urgency=low
+
+  * Wait for Udev to be ready to avoid partition non-detection. (LP: #85640)
+
+ -- Stéphane Graber <stgraber@ubuntu.com>  Thu,  14 Apr 2007 10:03:41 +0200
+
 cryptsetup (2:1.0.4+svn26-1ubuntu1) feisty; urgency=low
 
   * merge debian changes. Remaining ubuntu changes:
