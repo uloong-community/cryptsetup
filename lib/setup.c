@@ -77,6 +77,9 @@ static int untimed_read(int fd, char *pass, size_t maxlen)
 	if (i > 0) {
 		pass[i-1] = '\0';
 		i = 0;
+	} else if (i == 0) { /* EOF */
+		*pass = 0;
+		i = -1;
 	}
 	return i;
 }
@@ -639,7 +642,7 @@ start:
 	if(!password) {
 		r = -EINVAL; goto out;
 	}
-	if((r = LUKS_open_any_key(options->device, password, passwordLen, &hdr, &mk, backend) < 0)) {
+	if((r = LUKS_open_any_key(options->device, password, passwordLen, &hdr, &mk, backend)) < 0) {
 		set_error("No key available with this passphrase.\n");
 		goto out1;
 	}

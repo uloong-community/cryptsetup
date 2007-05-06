@@ -28,9 +28,9 @@ datadir = ${datarootdir}
 localedir = ${datarootdir}/locale
 gettextsrcdir = $(datadir)/gettext/po
 
-INSTALL = /usr/bin/install -c
+INSTALL = /bin/install -c
 INSTALL_DATA = ${INSTALL} -m 644
-mkinstalldirs = $(SHELL) /home/clemens/luks/cryptsetup/install-sh -d
+mkinstalldirs = $(SHELL) /home/clemens/devel/luks/cryptsetup/install-sh -d
 mkdir_p = mkdir -p --
 
 GMSGFMT_ = /usr/bin/gmsgfmt

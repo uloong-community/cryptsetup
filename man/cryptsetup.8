@@ -148,6 +148,11 @@ Mathematic can't be bribed. Make sure you keep your passwords safe. There are a 
 cryptsetup is written by Christophe Saout <christophe@saout.de>
 .br
 LUKS extensions, and man page by Clemens Fruhwirth <clemens@endorphin.org>
+.SH "COMPATABILITY WITH OLD SUSE TWOFISH PARTITIONS"
+To read images created with SuSE Linux 9.2's loop_fish2 use --cipher
+twofish-cbc-null -s 256 -h sha512, for images created with even
+older SuSE Linux use --cipher twofish-cbc-null -s 192 -h
+ripemd160:20
 .SH "REPORTING BUGS"
 Report bugs to <dm-crypt@saout.de>.
 .SH COPYRIGHT
