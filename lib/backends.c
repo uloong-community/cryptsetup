@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include <errno.h>
 
 #include "libcryptsetup.h"
@@ -53,7 +54,28 @@ int hash(const char *backend_name, const char *hash_name,
 {
 	struct hash_backend *backend;
 	struct hash_type *hashes = NULL, *hash;
+	char hash_name_buf[256], *s;
+	size_t pad = 0;
 	int r = -ENOENT;
+
+	if (strlen(hash_name) >= sizeof(hash_name_buf)) {
+		set_error("hash name too long: %s", hash_name);
+		return -ENAMETOOLONG;
+	}
+
+	if ((s = strchr(hash_name, ':'))) {
+		size_t hlen;
+		strcpy(hash_name_buf, hash_name);
+		hash_name_buf[s-hash_name] = '\0';
+		hash_name = hash_name_buf;
+		hlen = atoi(++s);
+		if (hlen > size) {
+			set_error("requested hash length (%zd) > key length (%zd)", hlen, size);
+			return -EINVAL;
+		}
+		pad = size-hlen;
+		size = hlen;
+	}
 
 	backend = get_hash_backend(backend_name);
 	if (!backend) {
@@ -79,6 +101,10 @@ int hash(const char *backend_name, const char *hash_name,
 	if (r < 0) {
 		set_error("Error hashing passphrase");
 		goto out;
+	}
+
+	if (pad) {
+		memset(result+size, 0, pad);
 	}
 
 out:

@@ -95,20 +95,6 @@ the password before timing out.
 *loud*::
 Be loud. Print warnings if a device does not exist.
 
-*ssl*::
-Decrypt the keyfile with openssl before actually using it for cryptsetup. This
-requires /usr/bin/openssl to be available. Thus it doesn't work for encrypted
-root filesystems or if /usr is a seperate filesystem. *Note:* this option is 
-deprecated and will be removed in the future, you should use 
-"'keyscript=/lib/cryptsetup/scripts/decrypt_old_ssl'" instead.
-
-*gpg*::
-Decrypt the keyfile with gnupg before actually using it for cryptsetup. This
-requires /usr/bin/gnupg to be available. Thus it doesn't work for encrypted
-root filesystems or if /usr is a seperate filesystem. *Note*: this option is 
-deprecated and will be removed in the future, you should use 
-"'keyscript=/lib/cryptsetup/scripts/decrypt_gpg'" instead.
-
 *keyscript*=<path>::
 The executable at the inidicated path is executed with the 'key file' from the third 
 field of the crypttab as its only argument and the output is used as the key. This
@@ -125,14 +111,18 @@ no checkargs - succeeds if any valid filesystem is found on the device.
 "ext3" [or any other filesystem type like xfs, swap, crypto_LUKS, whatever] - succeeds
 if an ext3 [or another given] filesystem type is found on the device.
 
-*ext3*::
+*un_vol_id*::
+Checks for no known filesystem. Supports a filesystem type as argument via
+<checkargs>:
+no checkargs - succeeds if no valid filesystem is found on the device.
+"ext3" [or any other filesystem type like xfs, swap, crypto_LUKS, whatever] - succeeds
+if no ext3 [or another given] filesystem type is found on the device.
+
+*ext2*::
 Checks for a valid ext2/ext3 filesystem.
 
 *xfs*::
 Checks for a valid xfs filesystem.
-
-*swap*::
-Checks for partition type 'swap'. Only useful as <precheck>.
 
 EXAMPLES
 --------

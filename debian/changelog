@@ -1,3 +1,66 @@
+cryptsetup (2:1.0.4+svn29-1ubuntu1) gutsy; urgency=low
+
+  * Merge from Debian unstable. Remaining Ubuntu changes:
+    - stop usplash on user input. Ubuntu: #62751
+    - Always output and read from the console.  Ubuntu: #58794.
+    - Wait for Udev to be ready to avoid partition non-detection. (LP: #85640)
+  * Modify Maintainer value to match Debian-Maintainer-Field Spec
+  
+
+ -- Andrea Veri <bluekuja@ubuntu.com>  Sun,  6 May 2007 22:33:25 +0200
+
+cryptsetup (2:1.0.4+svn29-1) unstable; urgency=low
+
+  * New upstream svn snapshot with several bugfixes
+    - remove 01_tries_fix.dpatch, added upstream
+
+ -- Jonas Meurer <mejo@debian.org>  Wed, 02 May 2007 02:48:37 +0200
+
+cryptsetup (2:1.0.4+svn26-3) unstable; urgency=low
+
+  * Add cryptdevice name to prompt before actually starting it. Thanks
+    to Joerg Jaspert. (closes: #421803)
+
+ -- Jonas Meurer <mejo@debian.org>  Wed, 02 May 2007 01:05:22 +0200
+
+cryptsetup (2:1.0.4+svn26-2) unstable; urgency=low
+
+  [ David Härdeman ]
+  * Fix typo in crypttab(5), the ext checkscript is called ext2, not
+    ext3. (closes: #410390)
+  * Use the initramfs-tools keymap support instead of our own (requires
+    initramfs-tools >= 0.87)
+  * Add support for usplash password prompt (closes: #397981)
+  * Remove the "ssl" and "gpg" options which are supported by keyscripts
+    since October 2006 (see NEWS for details).
+  * Spring cleaning of cryptdisks.functions, now supports multiple tries
+    for keyscripts and uses lsb logging. (closes: #420105, #383808)
+
+  [ Jonas Meurer ]
+  * Add 01_tries_fix.dpatch, makes the --tries commandline option work
+    again. (closes: #414326, #412064)
+  * Document the un_vol_id check script, remove the swap check script from
+    documentation. The swap check indeed is rather useless, thanks to Frank
+    Engler <bts.to.FrankEngler@spamgourmet.com>. The script itself is kept
+    for compability issues. (closes: #406837)
+  * Add smartcard keyscript and initramfs-tools hooks/scripts. This adds
+    support for disk encryption with smartcards, even for root disks.
+    Thanks a lot to Gerald Turner <gturner@unzane.com> for the patch and a
+    smartcard reader for testing this. (closes: #416528)
+  * update copyright file: change "program" to "package", and mention GPL
+    version 2. add a full disclaimer.
+  * Add "--showkeys" to the dmsetup invocation in decrypt_derived script.
+    (closes: #420399)
+  * Fixes in cryptdisks.functions:
+    - Don't suppress error messages at mount and unmount and don't break
+      if 'mount $point' fails.
+    - Fix handling of checks and prechecks, the vars somehow where mixed
+    - Really use $CHECKARGS if it's defined
+    - Rename "stopped" to "stopping" for devices which are shutdown at
+      'cryptdisks stop' (show a difference to already stopped devices).
+
+ -- Jonas Meurer <mejo@debian.org>  Sat, 28 Apr 2007 20:45:50 +0200
+
 cryptsetup (2:1.0.4+svn26-1ubuntu2) feisty; urgency=low
 
   * Wait for Udev to be ready to avoid partition non-detection. (LP: #85640)
