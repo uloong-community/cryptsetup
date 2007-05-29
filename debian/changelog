@@ -1,3 +1,16 @@
+cryptsetup (2:1.0.4+svn29-1ubuntu3) gutsy; urgency=low
+
+  * make luksformat check if filesystem is already mounted to prevent a
+    strange error message. thanks to mvo for the patch (LP: #116633)
+  * remove file debian/initramfs-cryptroot-script from source. it is not
+    installed anywhere, and a leftover from the last merge.
+  * add missing hunk of cryptsetup.functions compared to debian package.
+  * reapply http://librarian.launchpad.net/7329604/bug85640.debdiff to
+    debian/initramfs/cryptroot-script, since stgraber's patch has been
+    lost in the last merge. (LP: #85640)
+
+ -- Reinhard Tartler <siretart@ubuntu.com>  Tue, 29 May 2007 15:02:57 +0200
+
 cryptsetup (2:1.0.4+svn29-1ubuntu2) gutsy; urgency=low
 
   * modprobe dm-mod from cryptsetup.functions. (LP: #64625, #91405)
@@ -11,7 +24,6 @@ cryptsetup (2:1.0.4+svn29-1ubuntu1) gutsy; urgency=low
     - Always output and read from the console.  Ubuntu: #58794.
     - Wait for Udev to be ready to avoid partition non-detection. (LP: #85640)
   * Modify Maintainer value to match Debian-Maintainer-Field Spec
-  
 
  -- Andrea Veri <bluekuja@ubuntu.com>  Sun,  6 May 2007 22:33:25 +0200
 
