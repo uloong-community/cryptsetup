@@ -1,3 +1,10 @@
+cryptsetup (2:1.0.4+svn29-1ubuntu4) gutsy; urgency=low
+
+  * s/$CRYPTCMD/cryptsetup/ in debian/cryptdisks.functions
+    (LP: #115617)
+
+ -- Reinhard Tartler <siretart@ubuntu.com>  Tue, 29 May 2007 17:04:05 +0200
+
 cryptsetup (2:1.0.4+svn29-1ubuntu3) gutsy; urgency=low
 
   * make luksformat check if filesystem is already mounted to prevent a
