@@ -1,4 +1,7 @@
-#!/bin/bash
+#
+# This file is for inclusion with
+#	. /lib/cryptsetup/cryptdisks.functions
+# and should not be executed directly.
 
 PATH="/sbin:/bin"
 TABFILE=/etc/crypttab
