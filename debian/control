@@ -6,6 +6,7 @@ XSBC-Original-Maintainer: Debian Cryptsetup Team <pkg-cryptsetup-devel@lists.ali
 Uploaders: Jonas Meurer <mejo@debian.org>
 Build-Depends: debhelper (>= 5.0.0), libgcrypt11-dev, libdevmapper-dev, libpopt-dev, uuid-dev, gettext, libtool, autoconf, automake1.9, dpatch, xsltproc, docbook-xsl, asciidoc
 Standards-Version: 3.7.2.2
+XSBC-Vcs-Bzr: https://code.launchpad.net/~ubuntu-core-dev/cryptsetup/ubuntu
 
 Package: cryptsetup
 Architecture: any
