@@ -1,3 +1,10 @@
+cryptsetup (2:1.0.5-1ubuntu2) gutsy; urgency=low
+
+  * Bump libgcrypt11 build-dependency to 1.2.4-2ubuntu1 and rebuild for
+    proper udeb dependencies.
+
+ -- Colin Watson <cjwatson@ubuntu.com>  Wed, 19 Sep 2007 01:37:02 +0100
+
 cryptsetup (2:1.0.5-1ubuntu1) gutsy; urgency=low
 
   * Merge new debian version. Remaining changes:
