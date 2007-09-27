@@ -1,3 +1,17 @@
+cryptsetup (2:1.0.5-1ubuntu4) gutsy; urgency=low
+
+  [ Stephan Hermann ]
+  * debian/initramfs/cryptroot-hook: (LP: #73862)
+    - Added patch to install aes optimized cypher module
+
+  [ Reinhard Tartler ]
+  * re-applying old patch to new package version
+  * try to load optimized cypher module in cryptsetup.functions as well,
+    because cryptroot-hook is only executed when we really have a
+    cryptoroot.
+
+ -- Reinhard Tartler <siretart@tauware.de>  Thu, 27 Sep 2007 19:38:48 +0200
+
 cryptsetup (2:1.0.5-1ubuntu3) gutsy; urgency=low
 
   * Bump libgcrypt11 build-dependency again to 1.2.4-2ubuntu2 to eliminate
