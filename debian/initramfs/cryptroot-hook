@@ -66,7 +66,7 @@ get_resume_devices() {
 
 	# initramfs-tools
 	if [ -e /etc/initramfs-tools/conf.d/resume ]; then
-		device=$(sed -rn 's/^RESUME[[:space:]]+=[[:space:]]+// p' /etc/initramfs-tools/conf.d/resume)
+		device=$(sed -rn 's/^RESUME[[:space:]]*=[[:space:]]*// p' /etc/initramfs-tools/conf.d/resume)
 		if [ -n "$device" ]; then
 			candidates="$candidates $device"
 		fi
@@ -122,6 +122,11 @@ node_is_in_crypttab() {
 get_lvm_deps() {
 	local node deps maj min depnode
 	node="$1"
+
+	uuid_resolv="/dev/disk/by-uuid/${node#UUID=}"
+	if [ -L "$uuid_resolv" ]; then
+		node=$(readlink -f "$uuid_resolv")
+	fi
 
 	if [ -z $node ]; then
 		echo "cryptsetup: WARNING: get_lvm_deps - invalid arguments" >&2
@@ -199,6 +204,8 @@ get_device_opts() {
 	# We have all the basic options, let's go trough them
 	OPTIONS="target=$target,source=$source,key=$key"
 	local IFS=", "
+	unset HASH_FOUND
+	unset LUKS_FOUND
 	for opt in $rootopts; do
 		case $opt in
 			cipher=*)
@@ -206,6 +213,7 @@ get_device_opts() {
 				;;
 			hash=*)
 				OPTIONS="$OPTIONS,$opt"
+				HASH_FOUND=1
 				;;
 			size=*)
 				OPTIONS="$OPTIONS,$opt"
@@ -223,11 +231,22 @@ get_device_opts() {
 				opt=$(basename "$opt")
 				OPTIONS="$OPTIONS,keyscript=/keyscripts/$opt"
 				;;
+			luks)
+				LUKS_FOUND=1
+				;;
 			*)
 				# Presumably a non-supported option
 				;;
 		esac
 	done
+
+	# Warn for missing hash option, unless we have a LUKS partition
+	if [ -z "$HASH_FOUND" ] && [ -z "$LUKS_FOUND" ]; then
+		echo "WARNING: Option hash missing in crypttab for target $target, assuming sha256." >&2
+		echo "         If this is wrong, this initramfs image will not boot." >&2
+		echo "         Please read /usr/share/doc/cryptsetup/README.initramfs.gz and add" >&2
+		echo "         the correct hash option to your /etc/crypttab."  >&2
+	fi
 
 	# If keyscript is set, the "key" is just an argument to the script
 	if [ "$key" != "none" ] && [ -z "$KEYSCRIPT" ]; then
@@ -281,7 +300,10 @@ add_device() {
 	# Check that it is a node under /dev/mapper/
 	nodes="${nodes#/dev/mapper/}"
 	if [ "$nodes" = "$1" ]; then
-		return 0
+		# check that it is a UUID
+		if [ "${nodes#UUID=}" = "$nodes" ]; then
+			return 0
+		fi
 	fi
 
 	# Can we find this node in crypttab
