@@ -27,7 +27,7 @@ INCLUDES = -D_GNU_SOURCE			\
 	-D_FILE_OFFSET_BITS=64                  \
         -I$(top_srcdir)/lib
 
-EXTRA_DIST = sha/hmac.c testing/fileDiffer.py
+EXTRA_DIST = sha/hmac.c testing/fileDiffer.py testing/compatimage.bz2
 
 ORIG_IMG = /tmp/luks-test-orig
 IMG = /tmp/luks-test
@@ -47,7 +47,7 @@ KEY_MATERIAL1_EXT = S69632-133632
 LOOPDEV = /dev/loop/5
 
 test:
-	(cd ..; make)
+	(cd ..; make clean; make CFLAGS=-Werror)
 	@if [ `id -u` != 0 ]; then 	\
 		echo Not root; \
 	fi

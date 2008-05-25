@@ -1,25 +1,20 @@
-#! /bin/sh /usr/share/dpatch/dpatch-run
-
-## 03_check_for_root.dpatch
+## 03_check_for_root.patch
 ## by Jonas Meurer <mejo@debian.org>
 ##
-## All lines beginning with `## DP:' are a description of the patch.
-## DP: check for UID == 0 before actually doing anything.
+## check for UID == 0 before actually doing anything.
 
-@DPATCH@
-
---- cryptsetup-1.0.5/src/cryptsetup.c
-+++ cryptsetup-1.0.5/src/cryptsetup.c
-@@ -5,6 +5,8 @@
- #include <inttypes.h>
+--- a/src/cryptsetup.c
++++ b/src/cryptsetup.c
+@@ -6,6 +6,8 @@
  #include <errno.h>
+ #include <unistd.h>
  #include <assert.h>
 +#include <unistd.h>
 +#include <sys/types.h>
  
  #include <libcryptsetup.h>
  #include <popt.h>
-@@ -365,6 +367,10 @@
+@@ -431,6 +433,10 @@
  
  int main(int argc, char **argv)
  {
