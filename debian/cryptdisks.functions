@@ -27,18 +27,14 @@ case "$CRYPTDISKS_ENABLE" in
 	;;
 esac
 
-# Always output to console
-stdin=`readlink /proc/self/fd/0`
-if [ "${stdin#/dev/null}" != "$stdin" ] && [ "$ON_VT" != "yes" ]; then
-    exec /usr/bin/env ON_VT=yes /usr/bin/openvt -f -c `fgconsole` -w $0 "$@"
-fi
-
 
 # Parses the option field from the crypttab file
 parse_opts () {
 	local opts opt IFS PARAM VALUE
 
-	opts="echo -n $1 | sed 's/ *#.*//'"
+	# bugfix: support comments in lines not starting with an #
+	# https://bugs.launchpad.net/bugs/185380
+	opts=$(echo -n $1 | sed 's/ *#.*//')
 	LOUD=""
 	PARAMS=""
 	CHECK=""
@@ -252,7 +248,8 @@ check_key () {
 	OMODE=$(ls -l "$key" | sed 's/[[:space:]].*//;s/^.\{7\}//')
 	GMODE=$(ls -l "$key" | sed 's/[[:space:]].*//;s/^.\{4\}\(.\{3\}\).*/\1/')
 	GROUP=$(ls -l "$key" | sed 's/^.\{11\}[^[:space:]]* [^[:space:]]* \([^[:space:]]*\).*/\1/')
-	OWNER=$( ls -l "$key" | sed 's/^.\{11\}[^[:space:]]* \([^[:space:]]*\).*/\1/')
+	# bugfix: make regex work if keyfile has extended attributes, https://launchpad.net/bugs/231339
+	OWNER=$( ls -l "$key" | sed 's/^.\{10\}[+]\?.[^[:space:]]* \([^[:space:]]*\).*/\1/')
 
 	# LUKS requires a persistent key, /dev/*random is not supported
 	if [ "$USELUKS" = "yes" ] && [ "$key" != "${key%random}" ]; then
@@ -305,6 +302,7 @@ do_luks () {
 			tried=$(( $tried + 1 ))
 		done
 	else
+		# stop usplash on user input. LP #62751
 		if [ -x /sbin/usplash_write -a -p /dev/.initramfs/usplash_outfifo ]; then
 			/sbin/usplash_write "QUIT"
 			# saftey sleep !
@@ -587,7 +585,6 @@ do_start () {
 	modprobe -qb dm-crypt || true
 	dmsetup mknodes > /dev/null 2>&1 || true
 	log_action_begin_msg "Starting $INITSTATE crypto disks"
-	load_optimized_module
 	mount_fs
 
 	egrep -v "^[[:space:]]*(#|$)" "$TABFILE" | while read dst src key opts; do
