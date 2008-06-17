@@ -1,3 +1,16 @@
+cryptsetup (2:1.0.6-2ubuntu6) intrepid; urgency=low
+
+  [ Kjell Braden ]
+  * load scripts/functions for log_{begin,end}_msg
+  * debian/initramfs/cryptroot-script: wait for the cryptsource, not the resulting mapped root device
+  * debian/initramfs/cryptroot-hook: copy binaries to the right directory
+
+  [ Reinhard Tartler ]
+  * remove versioned build-depency on libdevmapper-dev, we are using a
+    rather sophisticated loop for making sure the root filesystem appears.
+
+ -- Reinhard Tartler <siretart@tauware.de>  Wed, 18 Jun 2008 00:26:43 +0200
+
 cryptsetup (2:1.0.6-2ubuntu5) intrepid; urgency=low
 
   * Okay, I give up. include preprocessed manpages and adapt
