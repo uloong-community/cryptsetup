@@ -261,7 +261,7 @@ setup_mapping()
 
 		if [ -z "$cryptkeyscript" ]; then
 			cryptkeyscript="/lib/cryptsetup/askpass"
-			cryptkey="Enter passphrase for $crypttarget ($cryptsource): "
+			cryptkey="Enter passphrase to unlock the disk $cryptsource ($crypttarget): "
 		fi
 
 
@@ -285,7 +285,8 @@ setup_mapping()
 				message "cryptsetup: lvm fs found but no lvm configured"
 				return 1
 			elif ! activate_vg "/dev/mapper/$cryptlvm"; then
-				message "cryptsetup: failed to setup lvm device"
+			        # disable error message, LP: #151532
+				#message "cryptsetup: failed to setup lvm device"
 				return 1
 			fi
 
@@ -310,8 +311,6 @@ setup_mapping()
 #
 # Begin real processing
 #
-
-. ./scripts/functions
 
 # Do we have any kernel boot arguments?
 found=''
