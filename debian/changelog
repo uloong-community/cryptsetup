@@ -1,3 +1,11 @@
+cryptsetup (2:1.0.6-6ubuntu2.2) intrepid-proposed; urgency=low
+
+  * Revert previous update; this introduces a race condition when the
+    underlying device is a md device or similar, whose device node
+    appears before udev is done with it.  LP: #291752.
+
+ -- Steve Langasek <steve.langasek@ubuntu.com>  Tue, 24 Feb 2009 03:58:11 +0000
+
 cryptsetup (2:1.0.6-6ubuntu2.1) intrepid-proposed; urgency=low
 
   * debian/initramfs/cryptroot-script: do not require that vol_id
