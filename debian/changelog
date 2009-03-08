@@ -1,3 +1,11 @@
+cryptsetup (2:1.0.6-6ubuntu2.3) intrepid-proposed; urgency=low
+
+  * debian/initramfs/cryptroot-script: we don't require vol_id to understand
+    the encrypted device, but we should check the device is fully up first
+    before continuing by calling udevadm settle.  LP: #291752.
+
+ -- Steve Langasek <steve.langasek@ubuntu.com>  Sun, 08 Mar 2009 16:07:57 -0700
+
 cryptsetup (2:1.0.6-6ubuntu2.2) intrepid-proposed; urgency=low
 
   * Revert previous update; this introduces a race condition when the
