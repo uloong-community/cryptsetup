@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cryptsetup 1.0.1.fk01\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2009-01-13 20:50+0100\n"
+"POT-Creation-Date: 2009-06-22 16:15+0200\n"
 "PO-Revision-Date: 2005-08-18 19:52+0200\n"
 "Last-Translator: Florian Knauf <i-sys@gmx.net>\n"
 "Language-Team: German <de@li.org>\n"
@@ -16,72 +16,82 @@ msgstr ""
 "Content-Type: text/plain; charset=ISO-8859-15\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: lib/setup.c:690
+#: lib/setup.c:698
 msgid ""
 "This is the last keyslot. Device will become unusable after purging this key."
 msgstr ""
 "Dies ist der letzte aktive Schlüssel. Das Gerät wird nach dem Entfernen des "
 "Schlüssels unbenutzbar sein."
 
-#: luks/keyencryption.c:70
+#: luks/keyencryption.c:72
 #, c-format
 msgid "Unable to obtain sector size for %s"
 msgstr ""
 
-#: luks/keyencryption.c:132
+#: luks/keyencryption.c:162
 msgid "Failed to obtain device mapper directory."
 msgstr ""
 
-#: luks/keymanage.c:89
+#: luks/keymanage.c:91
 #, fuzzy, c-format
 msgid "Can't open device: %s\n"
 msgstr "Fehler beim Öffnen des Geräts: %s"
 
-#: luks/keymanage.c:96
+#: luks/keymanage.c:98
 #, c-format
 msgid "%s is not a LUKS partition\n"
 msgstr ""
 
-#: luks/keymanage.c:99
+#: luks/keymanage.c:101
 #, fuzzy
 msgid "unknown hash spec in phdr\n"
 msgstr "Unbekannter Hash im Partitions-Header"
 
-#: luks/keymanage.c:102
+#: luks/keymanage.c:104
 #, c-format
 msgid "unknown LUKS version %d\n"
 msgstr ""
 
-#: luks/keymanage.c:130 luks/keymanage.c:412
+#: luks/keymanage.c:122
+#, c-format
+msgid "LUKS header detected but device %s is too small.\n"
+msgstr ""
+
+#: luks/keymanage.c:140 luks/keymanage.c:422
 #, fuzzy, c-format
 msgid "Can't open device %s"
 msgstr "Fehler beim Öffnen des Geräts: %s"
 
-#: luks/keymanage.c:220
+#: luks/keymanage.c:230
 #, c-format
 msgid "key %d active, purge first"
 msgstr ""
 
-#: luks/keymanage.c:225
+#: luks/keymanage.c:235
 #, c-format
 msgid "key material section %d includes too few stripes. Header manipulation?"
 msgstr ""
 
-#: luks/keymanage.c:447
+#: luks/keymanage.c:457
 #, c-format
 msgid "Key %d not active. Can't wipe.\n"
 msgstr ""
 
-#: luks/keymanage.c:492
+#: luks/keymanage.c:504
+#, c-format
+msgid "Device %s doesn't exist or access denied."
+msgstr ""
+
+#: luks/keymanage.c:510
 #, fuzzy, c-format
-msgid "Can't open device for %s%saccess: %s\n"
+msgid "Can't open device %s for %s%saccess."
 msgstr "Fehler beim Öffnen des Geräts: %s"
 
-#: luks/keymanage.c:492
+#: luks/keymanage.c:511
 msgid "exclusive "
 msgstr ""
 
-#: luks/keymanage.c:492
+#: luks/keymanage.c:512
 msgid "writable "
 msgstr ""
 

@@ -42,15 +42,15 @@ configure: configure-stamp
 configure-stamp: $(QUILT_STAMPFN)
 	dh_testdir
 	find -xtype f ! -name manifest > manifest
-	# mini autogen.sh
 	rm -f ltmain.sh
 	cp /usr/share/libtool/config/ltmain.sh ltmain.sh
-	./setup-gettext
-	libtoolize --force --copy
-	aclocal-1.9
-	autoheader
-	automake-1.9 --add-missing --gnu
-	autoconf
+	#./setup-gettext
+	autoreconf --force --install
+	#libtoolize --force --copy
+	#aclocal-1.9
+	#autoheader
+	#automake-1.9 --add-missing --gnu
+	#autoconf
 	CFLAGS="$(CFLAGS)" ./configure $(confflags) \
 		--prefix=/usr \
 		--sbindir=/sbin \
@@ -66,7 +66,7 @@ build-stamp: configure-stamp
 	sed 's/VERSION/$(DEB_VERSION)/;s/DATE/$(DEB_DATE)/' \
 		debian/doc/variables.xml.in > debian/doc/variables.xml
 	xsltproc --nonet --xinclude -o debian/doc/ \
-		/usr/share/xml/docbook/stylesheet/nwalsh/manpages/docbook.xsl \
+		/usr/share/xml/docbook/stylesheet/docbook-xsl/manpages/docbook.xsl \
 		debian/doc/manpages.xml
 	pod2man --section=8 --center="Administrative commands" --release="" debian/scripts/luksformat \
 		debian/luksformat.8
