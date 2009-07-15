@@ -229,6 +229,9 @@ get_device_opts() {
 			tries=*)
 				OPTIONS="$OPTIONS,$opt"
 				;;
+			rootdev)
+				OPTIONS="$OPTIONS,$opt"
+				;;
 			luks)
 				LUKS_FOUND=1
 				;;
@@ -322,6 +325,15 @@ add_device() {
 		return 0
 	fi
 
+	# Flag root device
+	if [ "$nodes" = "$rootdev" ]; then
+		if [ -z "$opts" ]; then
+			opts="rootdev"
+		else
+			opts="$opts,rootdev"
+		fi
+	fi
+
 	# Check that it is a node under /dev/mapper/
 	nodes=$(canonical_device "$nodes") || return 0
 
@@ -348,7 +360,7 @@ add_device() {
 		if [ $i -eq $count ]; then
 			if [ -z "$opts" ]; then
 				opts="$lastopts"
-			else
+			elif [ -n "$lastopts" ]; then
 				opts="$opts,$lastopts"
 			fi
 		fi

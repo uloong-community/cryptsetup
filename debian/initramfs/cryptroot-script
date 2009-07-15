@@ -65,6 +65,7 @@ parse_options()
 	cryptkeyscript=""
 	cryptkey="" # This is only used as an argument to an eventual keyscript
 	crypttries=3
+	cryptrootdev=""
 
 	local IFS=" ,"
 	for x in $cryptopts; do
@@ -107,6 +108,9 @@ parse_options()
 				crypttries=3
 				;;
 			esac
+			;;
+		rootdev)
+			cryptrootdev="yes"
 			;;
 		esac
 	done
@@ -255,6 +259,10 @@ setup_mapping()
 			fi
 
 			NEWROOT="/dev/mapper/$cryptlvm"
+			if [ "$cryptrootdev" = "yes" ]; then
+				# required for lilo to find the root device
+				echo "ROOT=$NEWROOT" >> /conf/param.conf
+			fi
 			eval $(fstype < "$NEWROOT")
 		fi
 
@@ -265,8 +273,6 @@ setup_mapping()
 		fi
 
 		message "cryptsetup: $crypttarget setup successfully"
-		# required for lilo to find the root device
-		echo "ROOT=$NEWROOT" >> /conf/param.conf
 		break
 	done
 
