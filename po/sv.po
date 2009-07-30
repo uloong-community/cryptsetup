@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cryptsetup\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2009-06-22 16:15+0200\n"
+"POT-Creation-Date: 2009-07-22 13:14+0200\n"
 "PO-Revision-Date: 2007-09-29 20:44+0100\n"
 "Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
@@ -204,16 +204,16 @@ msgid ""
 "Ctrl-C now.\n"
 msgstr ""
 
-#: src/cryptsetup.c:267
+#: src/cryptsetup.c:273
 #, c-format
 msgid "This will overwrite data on %s irrevocably."
 msgstr "Det här kommer att skriva över data permanent på %s."
 
-#: src/cryptsetup.c:268
+#: src/cryptsetup.c:274
 msgid "memory allocation error in action_luksFormat"
 msgstr "minnesallokeringsfel i action_luksFormat"
 
-#: src/cryptsetup.c:418
+#: src/cryptsetup.c:424
 #, c-format
 msgid ""
 "\n"
@@ -222,7 +222,7 @@ msgstr ""
 "\n"
 "<åtgärd> är en av:\n"
 
-#: src/cryptsetup.c:424
+#: src/cryptsetup.c:430
 #, c-format
 msgid ""
 "\n"
@@ -237,125 +237,125 @@ msgstr ""
 "<nyckelplats> är LUKS-nyckelplatsens nummer att ändra\n"
 "<nyckelfil> valfri nyckelfil för den nya nyckeln för luksAddKey-åtgärd\n"
 
-#: src/cryptsetup.c:440
+#: src/cryptsetup.c:446
 msgid "Show this help message"
 msgstr "Visa det här hjälpmeddelandet"
 
-#: src/cryptsetup.c:441
+#: src/cryptsetup.c:447
 msgid "Display brief usage"
 msgstr "Visa kort information om användning"
 
-#: src/cryptsetup.c:445
+#: src/cryptsetup.c:451
 msgid "Help options:"
 msgstr "Hjälpflaggor:"
 
-#: src/cryptsetup.c:446
+#: src/cryptsetup.c:452
 msgid "Shows more detailed error messages"
 msgstr "Visar mer detaljerade felmeddelanden"
 
-#: src/cryptsetup.c:447
+#: src/cryptsetup.c:453
 msgid "The cipher used to encrypt the disk (see /proc/crypto)"
 msgstr "Chiffret som används för att kryptera disken (se /proc/crypto)"
 
-#: src/cryptsetup.c:448
+#: src/cryptsetup.c:454
 msgid "The hash used to create the encryption key from the passphrase"
 msgstr "Hashen som används för att skapa krypteringsnyckeln från lösenfrasen"
 
-#: src/cryptsetup.c:449
+#: src/cryptsetup.c:455
 msgid "Verifies the passphrase by asking for it twice"
 msgstr "Verifierar lösenfrasen genom att fråga efter den två gånger"
 
-#: src/cryptsetup.c:450
+#: src/cryptsetup.c:456
 msgid "Read the key from a file (can be /dev/random)"
 msgstr "Läs nyckeln från en fil (kan vara /dev/random)"
 
-#: src/cryptsetup.c:451
+#: src/cryptsetup.c:457
 msgid "The size of the encryption key"
 msgstr "Storleken på krypteringsnyckeln"
 
-#: src/cryptsetup.c:451
+#: src/cryptsetup.c:457
 msgid "BITS"
 msgstr "BITAR"
 
-#: src/cryptsetup.c:452
+#: src/cryptsetup.c:458
 msgid "Slot number for new key (default is first free)"
 msgstr ""
 
-#: src/cryptsetup.c:453
+#: src/cryptsetup.c:459
 msgid "The size of the device"
 msgstr "Storleken på enheten"
 
-#: src/cryptsetup.c:453 src/cryptsetup.c:454 src/cryptsetup.c:455
-#: src/cryptsetup.c:463
+#: src/cryptsetup.c:459 src/cryptsetup.c:460 src/cryptsetup.c:461
+#: src/cryptsetup.c:469
 msgid "SECTORS"
 msgstr "SEKTORER"
 
-#: src/cryptsetup.c:454
+#: src/cryptsetup.c:460
 msgid "The start offset in the backend device"
 msgstr "Startpositionen i bakändesenheten"
 
-#: src/cryptsetup.c:455
+#: src/cryptsetup.c:461
 msgid "How many sectors of the encrypted data to skip at the beginning"
 msgstr ""
 "Hur många sektorer av det krypterade datat som ska hoppas över i början"
 
-#: src/cryptsetup.c:456
+#: src/cryptsetup.c:462
 msgid "Create a readonly mapping"
 msgstr "Skapa en skrivskyddad mappning"
 
-#: src/cryptsetup.c:457
+#: src/cryptsetup.c:463
 msgid "PBKDF2 iteration time for LUKS (in ms)"
 msgstr "PBKDF2-iterationstid för LUKS (i ms)"
 
-#: src/cryptsetup.c:458
+#: src/cryptsetup.c:464
 msgid "msecs"
 msgstr "ms"
 
-#: src/cryptsetup.c:459
+#: src/cryptsetup.c:465
 msgid "Do not ask for confirmation"
 msgstr "Fråga inte efter bekräftelse"
 
-#: src/cryptsetup.c:460
+#: src/cryptsetup.c:466
 msgid "Print package version"
 msgstr "Skriv ut paketversion"
 
-#: src/cryptsetup.c:461
+#: src/cryptsetup.c:467
 msgid "Timeout for interactive passphrase prompt (in seconds)"
 msgstr "Tidsgräns för interaktiv prompt för lösenfras (i sekunder)"
 
-#: src/cryptsetup.c:461
+#: src/cryptsetup.c:467
 msgid "secs"
 msgstr "sekunder"
 
-#: src/cryptsetup.c:462
+#: src/cryptsetup.c:468
 msgid "How often the input of the passphrase can be retried"
 msgstr "Hur ofta inmatning av lösenfras kan upprepas"
 
-#: src/cryptsetup.c:463
+#: src/cryptsetup.c:469
 msgid "Align payload at <n> sector boundaries - for luksFormat"
 msgstr "Justera data i <n> sektorgränser - för luksFormat"
 
-#: src/cryptsetup.c:464
+#: src/cryptsetup.c:470
 msgid "Allows non-exclusive access for luksOpen, WARNING see manpage."
 msgstr ""
 
-#: src/cryptsetup.c:480
+#: src/cryptsetup.c:486
 msgid "[OPTION...] <action> <action-specific>]"
 msgstr "[FLAGGA...] <åtgärd> <åtgärdsspecifik>]"
 
-#: src/cryptsetup.c:516
+#: src/cryptsetup.c:522
 msgid "Key size must be a multiple of 8 bits"
 msgstr "Nyckelstorleken måste vara en multipel av 8 bitar"
 
-#: src/cryptsetup.c:520
+#: src/cryptsetup.c:526
 msgid "Argument <action> missing."
 msgstr "Argumentet <åtgärd> saknas."
 
-#: src/cryptsetup.c:526
+#: src/cryptsetup.c:532
 msgid "Unknown action."
 msgstr "Okänd åtgärd."
 
-#: src/cryptsetup.c:541
+#: src/cryptsetup.c:547
 #, c-format
 msgid "%s: requires %s as arguments"
 msgstr "%s: kräver %s som argument"
