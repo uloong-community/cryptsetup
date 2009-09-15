@@ -1,3 +1,10 @@
+cryptsetup (2:1.0.6+20090405.svn49-1ubuntu2) karmic; urgency=low
+
+  * debian/initramfs/cryptroot-conf: declare that we want usplash included
+    in the initramfs whenever this package is installed.  LP: #427356.
+
+ -- Steve Langasek <steve.langasek@ubuntu.com>  Tue, 15 Sep 2009 08:43:15 -0700
+
 cryptsetup (2:1.0.6+20090405.svn49-1ubuntu1) karmic; urgency=low
 
   * Merge from debian unstable, remaining changes:
