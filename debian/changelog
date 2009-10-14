@@ -1,3 +1,15 @@
+cryptsetup (2:1.0.6+20090405.svn49-1ubuntu6) karmic; urgency=low
+
+  [ Steve Langasek ]
+  * Move the Debian Vcs- fields aside.
+
+  [ Scott James Remnant ]
+  * debian/cryptdisks-enable.upstart: Don't overcompensate for my idiocy,
+    cryptsetup should not need a controlling terminal, just a terminal
+    is fine.  May fix LP: #439138.
+
+ -- Scott James Remnant <scott@ubuntu.com>  Wed, 14 Oct 2009 04:52:16 +0100
+
 cryptsetup (2:1.0.6+20090405.svn49-1ubuntu4) karmic; urgency=low
 
   * debian/cryptdisks-enable.upstart: Things that often help include
