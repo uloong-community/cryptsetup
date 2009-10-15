@@ -81,6 +81,16 @@ get_resume_devices() {
 			continue
 		fi
 
+		# Detect devices required by decrypt_derived
+		derived="$(grep "^${device#/dev/mapper/}.*decrypt_derived" /etc/crypttab 2>/dev/null | awk '{print $3}')"
+		if [ -n "$derived" ]; then
+			if grep -q "^$derived" /etc/crypttab; then
+				candidates="$candidates /dev/mapper/$derived"
+			else
+				echo "cryptsetup: WARNING: decrypt_derived device $derived not found in crypttab" >&2
+			fi
+		fi
+
 		# Weed out duplicates
 		dupe=0
 		for opt in $devices; do
@@ -301,6 +311,15 @@ canonical_device() {
 		dev=$(readlink -e "$dev")
 	fi
 
+	if [ "x${dev%/dev/dm-*}" = "x" ]; then
+		# try to detect corresponding symlink in /dev/mapper/
+		for dmdev in /dev/mapper/*; do
+			if [ "$(readlink -e "$dmdev")" = "$dev" ]; then
+				dev="$dmdev"
+			fi
+		done
+	fi
+
 	altdev="${dev#/dev/mapper/}"
 	if [ "$altdev" != "$dev" ]; then
 		echo "$altdev"
@@ -477,16 +496,22 @@ for dev in $rootdev $resumedevs; do
 		echo "cryptsetup: FAILURE: could not determine configuration for $dev" >&2
 		continue
 	fi
-
 	setup="yes"
-	for mod in $modules; do
-		add_crypto_modules $mod
-	done
+
+	if [ "$MODULES" = "most" ]; then
+		archcrypto="$(find "$MODULESDIR/kernel/arch" -type d -name "crypto")"
+		copy_modules_dir "${archcrypto##*${MODULESDIR}/}"
+		copy_modules_dir "kernel/crypto"
+	else
+		for mod in $modules; do
+			add_crypto_modules $mod
+		done
+	fi
 done
 
 # With large initramfs, we always add a basic subset of modules
 if [ "$MODULES" != "dep" ]; then
-	for mod in aes cbc chainiv cryptomgr krng sha256; do
+	for mod in aes cbc chainiv cryptomgr krng sha256 xts; do
 		add_crypto_modules $mod
 	done
 fi
