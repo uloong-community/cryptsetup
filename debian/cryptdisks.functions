@@ -39,6 +39,7 @@ parse_opts () {
 	USELUKS=""
 	KEYSCRIPT=""
 	IGNORE=""
+	CRYPTTAB_OPTIONS=""
 
 	# Parse the options field, convert to cryptsetup parameters
 	# and construct the command line
@@ -173,7 +174,12 @@ parse_opts () {
 			fi
 			;;
 		esac
+
+		CRYPTTAB_OPTIONS="$CRYPTTAB_OPTIONS $PARAM"
+		[ -z "$VALUE" ] && VALUE="yes"
+		eval export CRYPTTAB_OPTION_$PARAM="\"$VALUE\""
 	done
+	export CRYPTTAB_OPTIONS
 
 	return 0
 }
@@ -497,7 +503,6 @@ handle_crypttab_line_start () {
 		return 1
 	fi
 
-
 	# Ignore noauto devices
 	if [ "$IGNORE" = "yes" ] && [ -z "$FORCE_START" ]; then
 		device_msg "$dst" "ignored"
@@ -511,6 +516,10 @@ handle_crypttab_line_start () {
 		device_msg "$dst" "loopback failed"
 	fi
 
+	# Export crypttab fields as environment variables
+	export CRYPTTAB_NAME="$dst"
+	export CRYPTTAB_SOURCE="$src"
+	export CRYPTTAB_KEY="$key"
 
 	# Make sure source device exists
 	if [ ! -r "$src" ]; then
@@ -578,7 +587,7 @@ handle_crypttab_line_stop () {
 		device_msg "$dst" "error"
 		return 1
 	fi
-
+	
 	do_close
 
 	# Detach loopback device, if attached
