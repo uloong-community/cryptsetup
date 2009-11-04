@@ -1,3 +1,32 @@
+cryptsetup (2:1.0.6+20090405.svn49-1ubuntu7.1) karmic-proposed; urgency=low
+
+  * debian/cryptdisks.functions:
+    - wrap the call to /lib/cryptsetup/askpass with watershed, to make sure
+      we only ever have one of these running at a time; otherwise multiple
+      invocations could steal each other's input and/or write over each
+      other's output
+    - new function, crypttab_start_one_disk, to look for the named source
+      device in /etc/crypttab (by device name, UUID, or label) and start it
+      if configured to do so
+  * debian/cryptdisks-udev.upstart: new, additional upstart job run once for
+    each block device, using the new crypttab_start_one_disk function,
+    triggered by udev; this doesn't eliminate the possibility of a race with
+    gdm when the decrypted volume isn't a 'bootwait' mount point (since gdm
+    kills usplash), but it does eliminate the race between udev and
+    cryptsetup.  LP: #454898.
+    The other cryptdisks-enable job is still needed as well, to give us the
+    second pass needed to cover devices that are decrypted using keys stored
+    on other encrypted disks.  LP: #443980.
+  * debian/cryptdisk.functions: initially create the device under a temporary
+    name and rename it only at the end using 'dmsetup rename', to ensure that
+    upstart/mountall doesn't see our device before it's ready to go.
+    LP: #475936.
+  * Make the 'start' action of the init script a no-op, this should be
+    handled entirely by the upstart job now; ad remove any symlinks from
+    /etc/rcS.d on upgrade.  LP: #473615.
+
+ -- Steve Langasek <steve.langasek@ubuntu.com>  Wed, 04 Nov 2009 02:51:37 -0800
+
 cryptsetup (2:1.0.6+20090405.svn49-1ubuntu7) karmic; urgency=low
 
   * Reupload previous version, siretart had left changes in bzr which
