@@ -1,3 +1,13 @@
+cryptsetup (2:1.0.6+20090405.svn49-1ubuntu7.2) karmic-proposed; urgency=low
+
+  * Depend on watershed.
+  * cryptdisks.functions: do_tmp should mount under /var/run/cryptsetup for
+    changing the permissions of the filesystem root, not directly on /tmp,
+    since mounting on /tmp a) is racy, b) confuses mountall something fierce.
+    LP: #475936.
+
+ -- Steve Langasek <steve.langasek@ubuntu.com>  Tue, 22 Dec 2009 23:29:32 +0000
+
 cryptsetup (2:1.0.6+20090405.svn49-1ubuntu7.1) karmic-proposed; urgency=low
 
   * debian/cryptdisks.functions:
