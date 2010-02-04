@@ -11,8 +11,8 @@
 # as it has been reported that this fs my be detected erroneously by vol_id.
 
 if test ! -x "/lib/udev/vol_id"; then
-  echo " - WARNING: vol_id from udev is not available, impossible to run checks."
-  exit 0
+  echo " - WARNING: vol_id from udev is not available, impossible to run checks. Assuming the device is NOT unused."
+  exit 1 # fixes bug: LP #474327
 fi
 
 dev=$1
