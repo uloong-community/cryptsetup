@@ -18,6 +18,7 @@ case "$1" in
 	fi
 
 	# Do a number of checks on the currently installed crypttab
+	
 	egrep -v "^[[:space:]]*(#|$)" /etc/crypttab | while read dst src key opts; do
 		if [ -z "$dst" ]; then
 			continue
@@ -26,18 +27,19 @@ case "$1" in
 			echo "WARNING: $dst in /etc/crypttab is missing some arguments, see man cryptab(5)." >&2
 			continue
 		else
-			# Some options are deprecated
-			while [ -n "$opts" ]; do
-				opt=$(echo $opts | sed "s/,.*//")
-				opts=${opts##$opt}
-				opts=${opts##,}
-
+			# Strip comments - https://bugs.launchpad.net/bugs/185380
+			opts=$(echo -n $opts | sed 's/ *#.*//')
+			IFS=','
+			for opt in $opts; do
+				opt=$(echo "$opt" | sed 's/=.*//')
+				# Some options are deprecated
 				if [ "$opt" = "ssl" ]; then
 					echo "WARNING: $dst in /etc/crypttab uses the deprecated ssl option, see man crypttab(5)." >&2
 				elif [ "$opt" = "gpg" ]; then
 					echo "WARNING: $dst in /etc/crypttab uses the deprecated gpg option, see man crypttab(5)." >&2
 				fi
 			done
+			unset IFS
 		fi
 
 	done

@@ -1,3 +1,37 @@
+cryptsetup (2:1.1.0-1) unstable; urgency=low
+
+  * NOT RELEASED YET
+  * new upstream stable release (1.1.0), notable changes since rc2:
+    - default key size for LUKS changed from 128 to 256 bits
+    - default plain mode changed to aes-cbc-essiv:sha256
+    - key slot and key diggest iteration minimum set to 1000
+    - convert hash name to lower case in header
+  * update patch 02_manpage
+  * add more supported filesystems to passdev.c, isofs->iso9660. thanks to
+    Christoph Anton Mitterer. (closes: #557405)
+  * update to standards-version 3.8.4, no changes needed
+  * accept spaces in $opts at postinst script. (closes: #559184)
+  * set extended $PATH in cryptdisks.functions. thanks to christoph anton
+    mitterer. (closes: #557329)
+  * fix huge initramfs for archs which don't have kernel/arch directory.
+    thanks to martin michlmayr for bugreport and patch. (closes: #559510)
+  * support commandline options to mkfs in luksformat. thanks to eduard
+    bloch for bugreport and patch. (closes: #563975)
+  * extend error messages for evms setup in cryptroot-script
+  * add 03_luksAddKey.patch, to not verify unlocking passphrase in luksAddKey
+    command. (closes: #570418)
+  * add 04_crypto_init.patch, to properly initialise crypto backend in header
+    backup/restore commands.
+  * change build-dependency on cvs to new autopoint package (closes: #572463)
+  * rename decrypt_gpg keyscript to decrypt_gnupg, improve it based on ideas
+    by Christoph Anton Mitterer, mention the keyscript rename in NEWS.Debian.
+    Also, provide a initramfs cryptgnupg hook script. Thanks to Christoph
+    Anton Mitterer for bugreport and ideas. (closes: #560034)
+  * check for root privileges with '/usr/bin/id -u' in init scripts and
+    cryptdisks_{start|stop}. (closes: #563162)
+
+ -- Jonas Meurer <mejo@debian.org>  Mon, 08 Mar 2010 14:15:35 +0100
+
 cryptsetup (2:1.1.0~rc2-1) unstable; urgency=low
 
   * new upstream release candidate (1.1.0-rc2), highlights include:
