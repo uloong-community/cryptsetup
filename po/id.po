@@ -1,27 +1,28 @@
 # Pesan bahasa Indonesia untuk cryptsetup.
 # Copyright (C) 2009 Free Software Foundation, Inc.
 # This file is put in the public domain.
-# Arif E. Nugroho <arif_endro@yahoo.com>, 2009.
+# Arif E. Nugroho <arif_endro@yahoo.com>, 2009, 2010.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: cryptsetup 1.1.0-rc3\n"
+"Project-Id-Version: cryptsetup 1.1.0-rc4\n"
 "Report-Msgid-Bugs-To: dm-crypt@saout.de\n"
-"POT-Creation-Date: 2010-01-17 11:29+0100\n"
-"PO-Revision-Date: 2009-11-28 09:00+0700\n"
+"POT-Creation-Date: 2010-05-23 15:42+0200\n"
+"PO-Revision-Date: 2010-01-27 07:30+0700\n"
 "Last-Translator: Arif E. Nugroho <arif_endro@yahoo.com>\n"
 "Language-Team: Indonesian <translation-team-id@lists.sourceforge.net>\n"
+"Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=ISO-8859-1\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: lib/libdevmapper.c:51
+#: lib/libdevmapper.c:118
 msgid "Cannot initialize device-mapper. Is dm_mod kernel module loaded?\n"
 msgstr ""
 "Tidak dapat menginisialisasi pemeta-perangkat. Apakah kernel modul dm_mod "
 "telah dimuat?\n"
 
-#: lib/libdevmapper.c:307
+#: lib/libdevmapper.c:406
 #, c-format
 msgid "DM-UUID for device %s was truncated.\n"
 msgstr "DM-UUID untuk perangkat %s telah terpotong.\n"
@@ -32,224 +33,225 @@ msgid "Cannot not read %d bytes from key file %s.\n"
 msgstr "Tidak dapat membaca %d bytes dari berkas kunci %s.\n"
 
 #: lib/setup.c:115
-msgid "Key processing error.\n"
+#, fuzzy, c-format
+msgid "Key processing error (using hash algorithm %s).\n"
 msgstr "Terjadi kesalahan dalam pengolahan kunci.\n"
 
-#: lib/setup.c:169
+#: lib/setup.c:170
 msgid "All key slots full.\n"
 msgstr "Semua slot kunci telah penuh.\n"
 
-#: lib/setup.c:176 lib/setup.c:304 lib/setup.c:778
+#: lib/setup.c:177 lib/setup.c:305 lib/setup.c:779
 #, c-format
 msgid "Key slot %d is invalid, please select between 0 and %d.\n"
 msgstr "Slot kunci %d tidak valid, mohon pilih diantara 0 dan %d.\n"
 
-#: lib/setup.c:182
+#: lib/setup.c:183
 #, c-format
 msgid "Key slot %d is full, please select another one.\n"
 msgstr "Slot kunci %d penuh, mohon pilih yang lain.\n"
 
-#: lib/setup.c:201
+#: lib/setup.c:202
 msgid "Enter any remaining LUKS passphrase: "
 msgstr "Masukan kata sandi LUKS yang tersisa: "
 
-#: lib/setup.c:222
+#: lib/setup.c:223
 #, c-format
 msgid "Key slot %d verified.\n"
 msgstr "Slot kunci %d telah terverifikasi.\n"
 
-#: lib/setup.c:257
+#: lib/setup.c:258
 #, c-format
 msgid "Cannot get info about device %s.\n"
 msgstr "Tidak dapat mendapatkan informasi mengenai perangkat %s.\n"
 
-#: lib/setup.c:264
+#: lib/setup.c:265
 #, c-format
 msgid "Device %s has zero size.\n"
 msgstr "Perangkat %s memiliki ukuran nol.\n"
 
-#: lib/setup.c:268
+#: lib/setup.c:269
 #, c-format
 msgid "Device %s is too small.\n"
 msgstr "Perangkat %s terlalu kecil.\n"
 
-#: lib/setup.c:293
+#: lib/setup.c:294
 msgid "Enter LUKS passphrase to be deleted: "
 msgstr "Masukan kata sandi LUKS yang akan dihapus: "
 
-#: lib/setup.c:299
+#: lib/setup.c:300
 #, c-format
 msgid "key slot %d selected for deletion.\n"
 msgstr "slot kunci %d terpilih untuk penghapusan.\n"
 
-#: lib/setup.c:310
+#: lib/setup.c:311
 #, c-format
 msgid "Key %d not active. Can't wipe.\n"
 msgstr "Kunci %d tidak aktif. Tidak dapat menghapus.\n"
 
-#: lib/setup.c:316
+#: lib/setup.c:317
 msgid ""
 "This is the last keyslot. Device will become unusable after purging this key."
 msgstr ""
 "Ini adalah slot kunci terakhir. Perangkat mungkin akan menjadi tidak stabil "
 "setelah menghapus kunci ini."
 
-#: lib/setup.c:364 lib/setup.c:1657 lib/setup.c:1710 lib/setup.c:1767
+#: lib/setup.c:365 lib/setup.c:1687 lib/setup.c:1740 lib/setup.c:1797
 #, c-format
 msgid "Device %s already exists.\n"
 msgstr "Perangkat %s telah ada.\n"
 
-#: lib/setup.c:369
+#: lib/setup.c:370
 #, c-format
 msgid "Invalid key size %d.\n"
 msgstr "Besar kunci %d tidak valid.\n"
 
-#: lib/setup.c:471 lib/setup.c:1662
+#: lib/setup.c:472 lib/setup.c:1692
 #, c-format
 msgid "Enter passphrase for %s: "
 msgstr "Masukan kata sandi untuk %s: "
 
-#: lib/setup.c:600 lib/setup.c:628 lib/setup.c:1371 lib/setup.c:1718
+#: lib/setup.c:601 lib/setup.c:629 lib/setup.c:1401 lib/setup.c:1748
 msgid "Enter passphrase: "
 msgstr "Masukan kata sandi: "
 
-#: lib/setup.c:661 lib/setup.c:1040 lib/setup.c:1809
+#: lib/setup.c:662 lib/setup.c:1046 lib/setup.c:1839
 #, c-format
 msgid "Device %s is not active.\n"
 msgstr "Perangkat %s tidak aktif.\n"
 
-#: lib/setup.c:770
+#: lib/setup.c:771
 msgid "No known cipher specification pattern detected.\n"
 msgstr "Tidak ada pola spesifikasi cipher yang dikenal terdeteksi.\n"
 
-#: lib/setup.c:784
+#: lib/setup.c:785
 msgid "Enter LUKS passphrase: "
 msgstr "Masukan kata sandi LUKS: "
 
-#: lib/setup.c:1060
+#: lib/setup.c:926 lib/setup.c:1153 lib/setup.c:1207 lib/setup.c:1232
+#: lib/setup.c:1251
+msgid "Cannot initialize crypto backend.\n"
+msgstr "Tidak dapat menginisialisasi backend crypto.\n"
+
+#: lib/setup.c:1066
 msgid "Invalid plain crypt parameters.\n"
 msgstr "Parameter crypt tidak valid.\n"
 
-#: lib/setup.c:1065
+#: lib/setup.c:1071
 msgid "Invalid key size.\n"
 msgstr "Ukuran kunci tidak valid.\n"
 
-#: lib/setup.c:1097
+#: lib/setup.c:1104
 msgid "Can't format LUKS without device.\n"
 msgstr "Tidak dapat memformat LUKS tanpat perangkat.\n"
 
-#: lib/setup.c:1112
+#: lib/setup.c:1126
 #, c-format
 msgid "Can't wipe header on device %s.\n"
 msgstr "Tidak dapat menghapus kepala di perangkat %s.\n"
 
-#: lib/setup.c:1139 lib/setup.c:1193
-msgid "Cannot initialize crypto backend.\n"
-msgstr "Tidak dapat menginisialisasi backend crypto.\n"
-
-#: lib/setup.c:1160
-#, fuzzy, c-format
+#: lib/setup.c:1174
+#, c-format
 msgid "Unknown crypt device type %s requested.\n"
-msgstr "Tipe perangkat crypt %s yang diminta tidak dikenal.\n"
+msgstr "Tipe perangkat sandi %s yang diminta tidak diketahui.\n"
 
-#: lib/setup.c:1267
+#: lib/setup.c:1293
 #, c-format
 msgid "Volume %s is not active.\n"
 msgstr "Volume %s tidak aktif.\n"
 
-#: lib/setup.c:1280
+#: lib/setup.c:1306
 #, c-format
 msgid "Volume %s is already suspended.\n"
 msgstr "Volume %s telah disuspend.\n"
 
-#: lib/setup.c:1306 lib/setup.c:1353 lib/setup.c:1412 lib/setup.c:1490
-#: lib/setup.c:1562 lib/setup.c:1607 lib/setup.c:1701 lib/setup.c:1758
-#: lib/setup.c:1879 lib/setup.c:1962 lib/setup.c:2062
+#: lib/setup.c:1334 lib/setup.c:1383 lib/setup.c:1442 lib/setup.c:1520
+#: lib/setup.c:1592 lib/setup.c:1637 lib/setup.c:1731 lib/setup.c:1788
+#: lib/setup.c:1909 lib/setup.c:1992 lib/setup.c:2092
 msgid "This operation is supported only for LUKS device.\n"
 msgstr "Operasi ini hanya didukunga untuk perangkat LUKS.\n"
 
-#: lib/setup.c:1317 lib/setup.c:1364
+#: lib/setup.c:1345 lib/setup.c:1394
 #, c-format
 msgid "Volume %s is not suspended.\n"
 msgstr "Volume %s tidak disuspend.\n"
 
-#: lib/setup.c:1426 lib/setup.c:1504
+#: lib/setup.c:1456 lib/setup.c:1534
 msgid "Cannot add key slot, all slots disabled and no volume key provided.\n"
 msgstr ""
 "Tidak dapat menambahkan slot kunci, seluruh slot tidak aktif dan tidak ada "
 "volume kunci yang disediakan.\n"
 
-#: lib/setup.c:1435 lib/setup.c:1510 lib/setup.c:1513
+#: lib/setup.c:1465 lib/setup.c:1540 lib/setup.c:1543
 msgid "Enter any passphrase: "
 msgstr "Masukan kata sandi: "
 
-#: lib/setup.c:1454 lib/setup.c:1528 lib/setup.c:1532 lib/setup.c:1585
+#: lib/setup.c:1484 lib/setup.c:1558 lib/setup.c:1562 lib/setup.c:1615
 msgid "Enter new passphrase for key slot: "
 msgstr "Masukan kasa sandi baru untuk slot kunci: "
 
-#: lib/setup.c:1576 lib/setup.c:1778 lib/setup.c:1890
+#: lib/setup.c:1606 lib/setup.c:1808 lib/setup.c:1920
 msgid "Volume key does not match the volume.\n"
 msgstr "Kunci volume tidak cocok dengan volume.\n"
 
-#: lib/setup.c:1613
+#: lib/setup.c:1643
 #, c-format
 msgid "Key slot %d is invalid.\n"
 msgstr "Slot kunci %d tidak valid.\n"
 
-#: lib/setup.c:1618
+#: lib/setup.c:1648
 #, c-format
 msgid "Key slot %d is not used.\n"
 msgstr "Slot kunci %d tidak digunakan.\n"
 
-#: lib/setup.c:1805
+#: lib/setup.c:1835
 #, c-format
 msgid "Device %s is busy.\n"
 msgstr "Perangkat %s sibuk.\n"
 
-#: lib/setup.c:1813
+#: lib/setup.c:1843
 #, c-format
 msgid "Invalid device %s.\n"
 msgstr "Perangkat %s tidak valid.\n"
 
-#: lib/setup.c:1837
+#: lib/setup.c:1867
 msgid "Volume key buffer too small.\n"
 msgstr "Penyangga kunci volume terlalu kecil.\n"
 
-#: lib/setup.c:1845
+#: lib/setup.c:1875
 msgid "Cannot retrieve volume key for plain device.\n"
 msgstr "Tidak dapat mendapatkan kunci volume untuk perangkat.\n"
 
-#: lib/setup.c:1867
+#: lib/setup.c:1897
 #, c-format
 msgid "This operation is not supported for %s crypt device.\n"
 msgstr "Operasi ini tidak didukung untuk perangkat crypt %s.\n"
 
 #: lib/utils.c:416
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to open key file %s.\n"
-msgstr "Tidak dapat membuka berkas %s.\n"
+msgstr "Gagal membuka berkas kunci %s.\n"
 
 #: lib/utils.c:436
 msgid "Error reading passphrase from terminal.\n"
-msgstr ""
+msgstr "Kesalahan dalam pembacaan kata sandi dari terminal.\n"
 
 #: lib/utils.c:441
-#, fuzzy
 msgid "Verify passphrase: "
-msgstr "Masukan kata sandi: "
+msgstr "Memverifikasi kata sandi: "
 
 #: lib/utils.c:443
 msgid "Passphrases do not match.\n"
-msgstr ""
+msgstr "Kata sandi tidak cocok.\n"
 
 #: lib/utils.c:458
 msgid "Can't do passphrase verification on non-tty inputs.\n"
-msgstr ""
+msgstr "Tidak dapat melakukan verifikasi kata sandi di masukan bukan tty.\n"
 
 #: lib/utils.c:471
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to stat key file %s.\n"
-msgstr "Gagal untuk menulis di penyimpanan kunci.\n"
+msgstr "Gagal memperoleh data statistik berkas kunci %s.\n"
 
 #: lib/utils.c:475
 #, c-format
@@ -257,15 +259,16 @@ msgid ""
 "Warning: exhausting read requested, but key file %s is not a regular file, "
 "function might never return.\n"
 msgstr ""
+"Peringatan: pembacaan yang melelahkan diminta, tetapi berkas kunci %s bukan "
+"sebuah berkas biasa, fungsi mungkin tidak pernah kembali.\n"
 
 #: lib/utils.c:487
 msgid "Out of memory while reading passphrase.\n"
-msgstr ""
+msgstr "Kehabisan memori ketika membaca kata sandi.\n"
 
 #: lib/utils.c:494
-#, fuzzy
 msgid "Error reading passphrase.\n"
-msgstr "Masukan kata sandi: "
+msgstr "Kesalahan dalam pembacaan kata sandi.\n"
 
 #: lib/utils.c:531
 #, c-format
@@ -331,6 +334,24 @@ msgstr "Tidak dapat membuka kunci memori."
 #, c-format
 msgid "Unable to obtain sector size for %s"
 msgstr "Tidak dapat mendapatkan ukuran sektor untuk %s"
+
+#: luks/keyencryption.c:108
+#, fuzzy
+msgid "Key size in XTS mode must be 256 or 512 bits.\n"
+msgstr "Kunci harus kelipatan dari 8 bit"
+
+#: luks/keyencryption.c:110
+msgid "Block mode XTS is available since kernel 2.6.24.\n"
+msgstr ""
+
+#: luks/keyencryption.c:112
+#, fuzzy
+msgid "Key size in LRW mode must be 256 or 512 bits.\n"
+msgstr "Kunci harus kelipatan dari 8 bit"
+
+#: luks/keyencryption.c:114
+msgid "Block mode LRW is available since kernel 2.6.20.\n"
+msgstr ""
 
 #: luks/keyencryption.c:137
 msgid "Failed to obtain device mapper directory."
@@ -471,54 +492,54 @@ msgstr ""
 msgid "Not compatible PBKDF2 options (using hash algorithm %s).\n"
 msgstr "Pilihan PBKDF2 tidak kompatibel (menggunakan algoritma hash %s)."
 
-#: luks/keymanage.c:460
+#: luks/keymanage.c:461
 msgid "Cannot create LUKS header: reading random salt failed.\n"
 msgstr "Tidak dapat membuat header LUKS: pembacaan garam acak gagal.\n"
 
-#: luks/keymanage.c:477
+#: luks/keymanage.c:478
 #, c-format
 msgid "Cannot create LUKS header: header digest failed (using hash %s).\n"
 msgstr ""
 "Tidak dapat membuat header LUKS: digest header gagal (menggunakan hash %s).\n"
 
-#: luks/keymanage.c:494
+#: luks/keymanage.c:496
 msgid "Wrong UUID format provided, generating new one.\n"
 msgstr "Format UUID yang disediakan berbeda, membuat yang baru.\n"
 
-#: luks/keymanage.c:521
+#: luks/keymanage.c:523
 #, c-format
 msgid "Key slot %d active, purge first.\n"
 msgstr "Slot kunci %d aktif, hapus terlebih dahulu.\n"
 
-#: luks/keymanage.c:526
+#: luks/keymanage.c:528
 #, c-format
 msgid "Key slot %d material includes too few stripes. Header manipulation?\n"
 msgstr ""
 "Slot kunci %d material terdapat terlalu sedikit stripes. Manipulasi header?\n"
 
-#: luks/keymanage.c:585
+#: luks/keymanage.c:587
 msgid "Failed to write to key storage.\n"
 msgstr "Gagal untuk menulis di penyimpanan kunci.\n"
 
-#: luks/keymanage.c:662
+#: luks/keymanage.c:664
 msgid "Failed to read from key storage.\n"
 msgstr "Gagal untuk membaca dari penyimpanan kunci.\n"
 
-#: luks/keymanage.c:671
+#: luks/keymanage.c:673
 #, c-format
 msgid "Key slot %d unlocked.\n"
 msgstr "Slot kunci %d tidak terkunci.\n"
 
-#: luks/keymanage.c:704
+#: luks/keymanage.c:706
 msgid "No key available with this passphrase.\n"
 msgstr "Tidak ada kunci tersedia dengan kata sandi ini.\n"
 
-#: luks/keymanage.c:781
+#: luks/keymanage.c:783
 #, c-format
 msgid "Key slot %d is invalid, please select keyslot between 0 and %d.\n"
 msgstr "Slot kunci %d tidak valid, mohon pilih slot kunci diantara 0 dan %d.\n"
 
-#: luks/keymanage.c:793
+#: luks/keymanage.c:795
 #, c-format
 msgid "Cannot wipe device %s.\n"
 msgstr "Tidak dapat menghapus perangkat %s.\n"
@@ -702,6 +723,10 @@ msgid ""
 "\tplain: %s, Key: %d bits, Password hashing: %s\n"
 "\tLUKS1: %s, Key: %d bits, LUKS header hashing: %s\n"
 msgstr ""
+"\n"
+"Parameter baku yang terkompilasi dalam perangkat penyandi:\n"
+"\tterbuka: %s, Kunci: %d bits, Hash kata sandi : %s\n"
+"\tLUKS1  : %s, Kunci: %d bits, Hash kepala LUKS: %s\n"
 
 #: src/cryptsetup.c:697
 msgid "Show this help message"
@@ -801,7 +826,6 @@ msgid "secs"
 msgstr "detik"
 
 #: src/cryptsetup.c:720
-#, fuzzy
 msgid "How often the input of the passphrase can be retried"
 msgstr "Seberapa sering masukan dari kata sandi dapat dicoba"
 

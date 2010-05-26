@@ -23,7 +23,7 @@ get_root_device() {
 		return 1
 	fi
 
-	grep '^[^#]' /etc/fstab | \
+	grep -s '^[^#]' /etc/fstab | \
 	while read device mount type options dump pass; do
 		if [ "$mount" = "/" ]; then
 			echo "$device"
@@ -397,9 +397,9 @@ add_device() {
 			fi
 
 			if [ -e "/lib/cryptsetup/scripts/$KEYSCRIPT" ]; then
-				copy_exec "/lib/cryptsetup/scripts/$KEYSCRIPT" /lib/cryptsetup/scripts
+				copy_exec "/lib/cryptsetup/scripts/$KEYSCRIPT" /lib/cryptsetup/scripts >&2
 			elif [ -e "$KEYSCRIPT" ]; then
-				copy_exec "$KEYSCRIPT" /lib/cryptsetup/scripts
+				copy_exec "$KEYSCRIPT" /lib/cryptsetup/scripts >&2
 			else
 				echo "cryptsetup: WARNING: failed to find keyscript $KEYSCRIPT" >&2
 				continue
