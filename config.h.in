@@ -53,6 +53,9 @@
 /* Define to 1 if you have the <dlfcn.h> header file. */
 #undef HAVE_DLFCN_H
 
+/* Define to 1 if you have the `dm_task_set_cookie' function. */
+#undef HAVE_DM_TASK_SET_COOKIE
+
 /* Define to 1 if you have the <fcntl.h> header file. */
 #undef HAVE_FCNTL_H
 
@@ -94,9 +97,6 @@
 
 /* Define to 1 if you have the `posix_memalign' function. */
 #undef HAVE_POSIX_MEMALIGN
-
-/* Define to 1 if you have the `setlocale,' function. */
-#undef HAVE_SETLOCALE_
 
 /* Define to 1 if you have the <stdint.h> header file. */
 #undef HAVE_STDINT_H
@@ -195,6 +195,9 @@
 # undef __EXTENSIONS__
 #endif
 
+
+/* Try to use udev synchronisation? */
+#undef USE_UDEV
 
 /* Version number of package */
 #undef VERSION

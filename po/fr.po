@@ -6,21 +6,22 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cryptsetup 1.1.0-rc3\n"
 "Report-Msgid-Bugs-To: dm-crypt@saout.de\n"
-"POT-Creation-Date: 2010-01-17 11:29+0100\n"
+"POT-Creation-Date: 2010-05-23 15:42+0200\n"
 "PO-Revision-Date: 2009-11-27 20:10+0100\n"
 "Last-Translator: Solveig <perso@solveig.org>\n"
 "Language-Team: French <traduc@traduc.org>\n"
+"Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: lib/libdevmapper.c:51
+#: lib/libdevmapper.c:118
 msgid "Cannot initialize device-mapper. Is dm_mod kernel module loaded?\n"
 msgstr ""
 "Impossible d'initialiser le « device-mapper ». Le module noyau dm_mod est-il "
 "chargé ?\n"
 
-#: lib/libdevmapper.c:307
+#: lib/libdevmapper.c:406
 #, c-format
 msgid "DM-UUID for device %s was truncated.\n"
 msgstr "Le DM-UUID du périphérique %s a été tronqué.\n"
@@ -31,204 +32,206 @@ msgid "Cannot not read %d bytes from key file %s.\n"
 msgstr "Échec à la lecture de %d octets du fichier contenant la clé.\n"
 
 #: lib/setup.c:115
-msgid "Key processing error.\n"
+#, fuzzy, c-format
+msgid "Key processing error (using hash algorithm %s).\n"
 msgstr "Erreur de traitement de la clé.\n"
 
-#: lib/setup.c:169
+#: lib/setup.c:170
 msgid "All key slots full.\n"
 msgstr "Tous les emplacements de clés sont utilisés.\n"
 
-#: lib/setup.c:176 lib/setup.c:304 lib/setup.c:778
+#: lib/setup.c:177 lib/setup.c:305 lib/setup.c:779
 #, c-format
 msgid "Key slot %d is invalid, please select between 0 and %d.\n"
 msgstr ""
-"L'emplacement de clé %d n'est pas valide, merci d'en choisir un entre 0 et %"
-"d.\n"
+"L'emplacement de clé %d n'est pas valide, merci d'en choisir un entre 0 et "
+"%d.\n"
 
-#: lib/setup.c:182
+#: lib/setup.c:183
 #, c-format
 msgid "Key slot %d is full, please select another one.\n"
 msgstr ""
 "L'emplacement de clé %d est utilisé, merci d'en sélectionner un autre.\n"
 
-#: lib/setup.c:201
+#: lib/setup.c:202
 msgid "Enter any remaining LUKS passphrase: "
 msgstr "Entrez une phrase de passe LUKS qui restera valide :"
 
-#: lib/setup.c:222
+#: lib/setup.c:223
 #, c-format
 msgid "Key slot %d verified.\n"
 msgstr "L'emplacement de clé %d a été vérifié.\n"
 
-#: lib/setup.c:257
+#: lib/setup.c:258
 #, c-format
 msgid "Cannot get info about device %s.\n"
 msgstr "Impossible d'obtenir des informations au sujet du périphérique %s.\n"
 
-#: lib/setup.c:264
+#: lib/setup.c:265
 #, c-format
 msgid "Device %s has zero size.\n"
 msgstr "Le périphérique %s a une taille nulle.\n"
 
-#: lib/setup.c:268
+#: lib/setup.c:269
 #, c-format
 msgid "Device %s is too small.\n"
 msgstr "Le périphérique %s est trop petit.\n"
 
-#: lib/setup.c:293
+#: lib/setup.c:294
 msgid "Enter LUKS passphrase to be deleted: "
 msgstr "Entrez la phrase de passe LUKS à effacer :"
 
-#: lib/setup.c:299
+#: lib/setup.c:300
 #, c-format
 msgid "key slot %d selected for deletion.\n"
 msgstr "l'emplacement de clé %d est sélectionné pour la suppression.\n"
 
-#: lib/setup.c:310
+#: lib/setup.c:311
 #, c-format
 msgid "Key %d not active. Can't wipe.\n"
 msgstr "La clé %d n'est pas active. Impossible de l'effacer.\n"
 
-#: lib/setup.c:316
+#: lib/setup.c:317
 msgid ""
 "This is the last keyslot. Device will become unusable after purging this key."
 msgstr ""
 "Ceci est le dernier emplacement de clé. Le périphérique sera inutilisable "
 "après la suppression de cette clé."
 
-#: lib/setup.c:364 lib/setup.c:1657 lib/setup.c:1710 lib/setup.c:1767
+#: lib/setup.c:365 lib/setup.c:1687 lib/setup.c:1740 lib/setup.c:1797
 #, c-format
 msgid "Device %s already exists.\n"
 msgstr "Le périphérique %s existe déjà.\n"
 
-#: lib/setup.c:369
+#: lib/setup.c:370
 #, c-format
 msgid "Invalid key size %d.\n"
 msgstr "%d n'est pas une taille de clé valide.\n"
 
-#: lib/setup.c:471 lib/setup.c:1662
+#: lib/setup.c:472 lib/setup.c:1692
 #, c-format
 msgid "Enter passphrase for %s: "
 msgstr "Entrez la phrase de passe pour %s :"
 
-#: lib/setup.c:600 lib/setup.c:628 lib/setup.c:1371 lib/setup.c:1718
+#: lib/setup.c:601 lib/setup.c:629 lib/setup.c:1401 lib/setup.c:1748
 msgid "Enter passphrase: "
 msgstr "Entrez la phrase de passe :"
 
-#: lib/setup.c:661 lib/setup.c:1040 lib/setup.c:1809
+#: lib/setup.c:662 lib/setup.c:1046 lib/setup.c:1839
 #, c-format
 msgid "Device %s is not active.\n"
 msgstr "Le périphérique %s n'est pas activé.\n"
 
-#: lib/setup.c:770
+#: lib/setup.c:771
 msgid "No known cipher specification pattern detected.\n"
 msgstr "Aucun motif connu d'algorithme de chiffrement n'a été détecté.\n"
 
-#: lib/setup.c:784
+#: lib/setup.c:785
 msgid "Enter LUKS passphrase: "
 msgstr "Entrez la phrase de passe LUKS :"
 
-#: lib/setup.c:1060
+#: lib/setup.c:926 lib/setup.c:1153 lib/setup.c:1207 lib/setup.c:1232
+#: lib/setup.c:1251
+msgid "Cannot initialize crypto backend.\n"
+msgstr "Impossible d'initialiser le « backend » de chiffrement.\n"
+
+#: lib/setup.c:1066
 msgid "Invalid plain crypt parameters.\n"
 msgstr "Paramètres de chiffrement non valides.\n"
 
-#: lib/setup.c:1065
+#: lib/setup.c:1071
 msgid "Invalid key size.\n"
 msgstr "La taille de la clé n'est pas valide.\n"
 
-#: lib/setup.c:1097
+#: lib/setup.c:1104
 msgid "Can't format LUKS without device.\n"
 msgstr "Impossible de formater en LUKS sans périphérique.\n"
 
-#: lib/setup.c:1112
+#: lib/setup.c:1126
 #, c-format
 msgid "Can't wipe header on device %s.\n"
 msgstr "Impossible d'effacer l'en-tête du périphérique %s.\n"
 
-#: lib/setup.c:1139 lib/setup.c:1193
-msgid "Cannot initialize crypto backend.\n"
-msgstr "Impossible d'initialiser le « backend » de chiffrement.\n"
-
-#: lib/setup.c:1160
+#: lib/setup.c:1174
 #, fuzzy, c-format
 msgid "Unknown crypt device type %s requested.\n"
 msgstr "Le type de chiffrement de périphérique demandé (%s) est inconnu.\n"
 
-#: lib/setup.c:1267
+#: lib/setup.c:1293
 #, c-format
 msgid "Volume %s is not active.\n"
 msgstr "Le volume %s n'est pas actif.\n"
 
-#: lib/setup.c:1280
+#: lib/setup.c:1306
 #, c-format
 msgid "Volume %s is already suspended.\n"
 msgstr "Le volume %s est déjà en hibernation.\n"
 
-#: lib/setup.c:1306 lib/setup.c:1353 lib/setup.c:1412 lib/setup.c:1490
-#: lib/setup.c:1562 lib/setup.c:1607 lib/setup.c:1701 lib/setup.c:1758
-#: lib/setup.c:1879 lib/setup.c:1962 lib/setup.c:2062
+#: lib/setup.c:1334 lib/setup.c:1383 lib/setup.c:1442 lib/setup.c:1520
+#: lib/setup.c:1592 lib/setup.c:1637 lib/setup.c:1731 lib/setup.c:1788
+#: lib/setup.c:1909 lib/setup.c:1992 lib/setup.c:2092
 msgid "This operation is supported only for LUKS device.\n"
 msgstr "Cette opération n'est possible que pour les périphériques LUKS.\n"
 
-#: lib/setup.c:1317 lib/setup.c:1364
+#: lib/setup.c:1345 lib/setup.c:1394
 #, c-format
 msgid "Volume %s is not suspended.\n"
 msgstr "Le volume %s n'est pas en hibernation.\n"
 
-#: lib/setup.c:1426 lib/setup.c:1504
+#: lib/setup.c:1456 lib/setup.c:1534
 msgid "Cannot add key slot, all slots disabled and no volume key provided.\n"
 msgstr ""
 "Impossible d'ajouter un emplacement de clé, tous les emplacements sont "
 "désactivés et aucune clé n'a été fournie pour ce volume.\n"
 
-#: lib/setup.c:1435 lib/setup.c:1510 lib/setup.c:1513
+#: lib/setup.c:1465 lib/setup.c:1540 lib/setup.c:1543
 msgid "Enter any passphrase: "
 msgstr "Entrez une phrase de passe :"
 
-#: lib/setup.c:1454 lib/setup.c:1528 lib/setup.c:1532 lib/setup.c:1585
+#: lib/setup.c:1484 lib/setup.c:1558 lib/setup.c:1562 lib/setup.c:1615
 msgid "Enter new passphrase for key slot: "
 msgstr "Entrez une nouvelle phrase de passe pour l'emplacement de clé :"
 
-#: lib/setup.c:1576 lib/setup.c:1778 lib/setup.c:1890
+#: lib/setup.c:1606 lib/setup.c:1808 lib/setup.c:1920
 msgid "Volume key does not match the volume.\n"
 msgstr "Ceci n'est pas la clé du volume.\n"
 
-#: lib/setup.c:1613
+#: lib/setup.c:1643
 #, c-format
 msgid "Key slot %d is invalid.\n"
 msgstr "L'emplacement de clé %d n'est pas valide.\n"
 
-#: lib/setup.c:1618
+#: lib/setup.c:1648
 #, c-format
 msgid "Key slot %d is not used.\n"
 msgstr "L'emplacement de clé %d n'est pas utilisé.\n"
 
-#: lib/setup.c:1805
+#: lib/setup.c:1835
 #, c-format
 msgid "Device %s is busy.\n"
 msgstr "Le périphérique %s est occupé.\n"
 
-#: lib/setup.c:1813
+#: lib/setup.c:1843
 #, c-format
 msgid "Invalid device %s.\n"
 msgstr "Le périphérique %s n'est pas valide.\n"
 
-#: lib/setup.c:1837
+#: lib/setup.c:1867
 msgid "Volume key buffer too small.\n"
 msgstr "Le tampon de la clé du volume est trop petit.\n"
 
-#: lib/setup.c:1845
+#: lib/setup.c:1875
 msgid "Cannot retrieve volume key for plain device.\n"
 msgstr ""
 "Impossible de récupérer la clé du volume pour les périphériques de type "
 "« plain ».\n"
 
-#: lib/setup.c:1867
+#: lib/setup.c:1897
 #, c-format
 msgid "This operation is not supported for %s crypt device.\n"
 msgstr ""
-"Cette opération n'est pas possible pour les périphériques chiffrés de type « %"
-"s ».\n"
+"Cette opération n'est pas possible pour les périphériques chiffrés de type "
+"« %s ».\n"
 
 #: lib/utils.c:416
 #, fuzzy, c-format
@@ -338,6 +341,24 @@ msgstr "Impossible de débloquer la mémoire."
 #, c-format
 msgid "Unable to obtain sector size for %s"
 msgstr "Impossible d'obtenir la taille de secteur de %s"
+
+#: luks/keyencryption.c:108
+#, fuzzy
+msgid "Key size in XTS mode must be 256 or 512 bits.\n"
+msgstr "La taille de la clé doit être un multiple de 8 bits"
+
+#: luks/keyencryption.c:110
+msgid "Block mode XTS is available since kernel 2.6.24.\n"
+msgstr ""
+
+#: luks/keyencryption.c:112
+#, fuzzy
+msgid "Key size in LRW mode must be 256 or 512 bits.\n"
+msgstr "La taille de la clé doit être un multiple de 8 bits"
+
+#: luks/keyencryption.c:114
+msgid "Block mode LRW is available since kernel 2.6.20.\n"
+msgstr ""
 
 #: luks/keyencryption.c:137
 msgid "Failed to obtain device mapper directory."
@@ -485,59 +506,59 @@ msgstr ""
 "Les options PBKDF2 ne sont pas compatibles (en utilisant l'algorithme de "
 "hachage %s)."
 
-#: luks/keymanage.c:460
+#: luks/keymanage.c:461
 msgid "Cannot create LUKS header: reading random salt failed.\n"
 msgstr ""
 "Impossible de créer un en-tête LUKS : échec lors de la lecture de l'aléa.\n"
 
-#: luks/keymanage.c:477
+#: luks/keymanage.c:478
 #, c-format
 msgid "Cannot create LUKS header: header digest failed (using hash %s).\n"
 msgstr ""
 "Impossible de créer un en-tête LUKS : le résumé (« digest ») de l'en-tête a "
 "échoué (en utilisant l'algorithme de hachage %s).\n"
 
-#: luks/keymanage.c:494
+#: luks/keymanage.c:496
 msgid "Wrong UUID format provided, generating new one.\n"
 msgstr "Le format d'UUID fourni est incorrect, un nouvel UUID sera généré.\n"
 
-#: luks/keymanage.c:521
+#: luks/keymanage.c:523
 #, c-format
 msgid "Key slot %d active, purge first.\n"
 msgstr "L'emplacement de clé %d est activé, effacez-le d'abord.\n"
 
-#: luks/keymanage.c:526
+#: luks/keymanage.c:528
 #, c-format
 msgid "Key slot %d material includes too few stripes. Header manipulation?\n"
 msgstr ""
-"Le matériel de clé contenu à l'emplacement %d a trop peu de « stripes ». L'en-"
-"tête a-t-il été modifié ?\n"
+"Le matériel de clé contenu à l'emplacement %d a trop peu de « stripes ». "
+"L'en-tête a-t-il été modifié ?\n"
 
-#: luks/keymanage.c:585
+#: luks/keymanage.c:587
 msgid "Failed to write to key storage.\n"
 msgstr "Échec lors de l'écriture à l'emplacement de stockage de la clé.\n"
 
-#: luks/keymanage.c:662
+#: luks/keymanage.c:664
 msgid "Failed to read from key storage.\n"
 msgstr "Échec lors de la lecture depuis l'emplacement de stockage de la clé.\n"
 
-#: luks/keymanage.c:671
+#: luks/keymanage.c:673
 #, c-format
 msgid "Key slot %d unlocked.\n"
 msgstr "L'emplacement de clé %d a été débloqué.\n"
 
-#: luks/keymanage.c:704
+#: luks/keymanage.c:706
 msgid "No key available with this passphrase.\n"
 msgstr "Aucune clé n'est disponible avec cette phrase de passe.\n"
 
-#: luks/keymanage.c:781
+#: luks/keymanage.c:783
 #, c-format
 msgid "Key slot %d is invalid, please select keyslot between 0 and %d.\n"
 msgstr ""
 "L'emplacement de clé %d n'est pas valide, merci de sélectionner un "
 "emplacement entre 0 et %d.\n"
 
-#: luks/keymanage.c:793
+#: luks/keymanage.c:795
 #, c-format
 msgid "Cannot wipe device %s.\n"
 msgstr "Impossible d'effacer de façon sécurisée le périphérique %s.\n"
@@ -669,10 +690,10 @@ msgid ""
 "WARNING: do not use reload to touch LUKS devices. If that is the case, hit "
 "Ctrl-C now.\n"
 msgstr ""
-"L'action « reload » est obsolète. Merci d'utiliser « dmsetup reload » si vous "
-"avez vraiment besoin de cette fonctionnalité.\n"
-"ATTENTION : n'utilisez pas « reload » sur des périphériques LUKS. Si c'est le "
-"cas, tapez Ctrl-C.\n"
+"L'action « reload » est obsolète. Merci d'utiliser « dmsetup reload » si "
+"vous avez vraiment besoin de cette fonctionnalité.\n"
+"ATTENTION : n'utilisez pas « reload » sur des périphériques LUKS. Si c'est "
+"le cas, tapez Ctrl-C.\n"
 
 #: src/cryptsetup.c:390
 #, c-format

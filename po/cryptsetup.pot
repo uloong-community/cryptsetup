@@ -7,19 +7,20 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: dm-crypt@saout.de\n"
-"POT-Creation-Date: 2010-01-17 11:29+0100\n"
+"POT-Creation-Date: 2010-05-23 15:42+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: lib/libdevmapper.c:51
+#: lib/libdevmapper.c:118
 msgid "Cannot initialize device-mapper. Is dm_mod kernel module loaded?\n"
 msgstr ""
 
-#: lib/libdevmapper.c:307
+#: lib/libdevmapper.c:406
 #, c-format
 msgid "DM-UUID for device %s was truncated.\n"
 msgstr ""
@@ -30,190 +31,192 @@ msgid "Cannot not read %d bytes from key file %s.\n"
 msgstr ""
 
 #: lib/setup.c:115
-msgid "Key processing error.\n"
+#, c-format
+msgid "Key processing error (using hash algorithm %s).\n"
 msgstr ""
 
-#: lib/setup.c:169
+#: lib/setup.c:170
 msgid "All key slots full.\n"
 msgstr ""
 
-#: lib/setup.c:176 lib/setup.c:304 lib/setup.c:778
+#: lib/setup.c:177 lib/setup.c:305 lib/setup.c:779
 #, c-format
 msgid "Key slot %d is invalid, please select between 0 and %d.\n"
 msgstr ""
 
-#: lib/setup.c:182
+#: lib/setup.c:183
 #, c-format
 msgid "Key slot %d is full, please select another one.\n"
 msgstr ""
 
-#: lib/setup.c:201
+#: lib/setup.c:202
 msgid "Enter any remaining LUKS passphrase: "
 msgstr ""
 
-#: lib/setup.c:222
+#: lib/setup.c:223
 #, c-format
 msgid "Key slot %d verified.\n"
 msgstr ""
 
-#: lib/setup.c:257
+#: lib/setup.c:258
 #, c-format
 msgid "Cannot get info about device %s.\n"
 msgstr ""
 
-#: lib/setup.c:264
+#: lib/setup.c:265
 #, c-format
 msgid "Device %s has zero size.\n"
 msgstr ""
 
-#: lib/setup.c:268
+#: lib/setup.c:269
 #, c-format
 msgid "Device %s is too small.\n"
 msgstr ""
 
-#: lib/setup.c:293
+#: lib/setup.c:294
 msgid "Enter LUKS passphrase to be deleted: "
 msgstr ""
 
-#: lib/setup.c:299
+#: lib/setup.c:300
 #, c-format
 msgid "key slot %d selected for deletion.\n"
 msgstr ""
 
-#: lib/setup.c:310
+#: lib/setup.c:311
 #, c-format
 msgid "Key %d not active. Can't wipe.\n"
 msgstr ""
 
-#: lib/setup.c:316
+#: lib/setup.c:317
 msgid ""
 "This is the last keyslot. Device will become unusable after purging this key."
 msgstr ""
 
-#: lib/setup.c:364 lib/setup.c:1657 lib/setup.c:1710 lib/setup.c:1767
+#: lib/setup.c:365 lib/setup.c:1687 lib/setup.c:1740 lib/setup.c:1797
 #, c-format
 msgid "Device %s already exists.\n"
 msgstr ""
 
-#: lib/setup.c:369
+#: lib/setup.c:370
 #, c-format
 msgid "Invalid key size %d.\n"
 msgstr ""
 
-#: lib/setup.c:471 lib/setup.c:1662
+#: lib/setup.c:472 lib/setup.c:1692
 #, c-format
 msgid "Enter passphrase for %s: "
 msgstr ""
 
-#: lib/setup.c:600 lib/setup.c:628 lib/setup.c:1371 lib/setup.c:1718
+#: lib/setup.c:601 lib/setup.c:629 lib/setup.c:1401 lib/setup.c:1748
 msgid "Enter passphrase: "
 msgstr ""
 
-#: lib/setup.c:661 lib/setup.c:1040 lib/setup.c:1809
+#: lib/setup.c:662 lib/setup.c:1046 lib/setup.c:1839
 #, c-format
 msgid "Device %s is not active.\n"
 msgstr ""
 
-#: lib/setup.c:770
+#: lib/setup.c:771
 msgid "No known cipher specification pattern detected.\n"
 msgstr ""
 
-#: lib/setup.c:784
+#: lib/setup.c:785
 msgid "Enter LUKS passphrase: "
 msgstr ""
 
-#: lib/setup.c:1060
+#: lib/setup.c:926 lib/setup.c:1153 lib/setup.c:1207 lib/setup.c:1232
+#: lib/setup.c:1251
+msgid "Cannot initialize crypto backend.\n"
+msgstr ""
+
+#: lib/setup.c:1066
 msgid "Invalid plain crypt parameters.\n"
 msgstr ""
 
-#: lib/setup.c:1065
+#: lib/setup.c:1071
 msgid "Invalid key size.\n"
 msgstr ""
 
-#: lib/setup.c:1097
+#: lib/setup.c:1104
 msgid "Can't format LUKS without device.\n"
 msgstr ""
 
-#: lib/setup.c:1112
+#: lib/setup.c:1126
 #, c-format
 msgid "Can't wipe header on device %s.\n"
 msgstr ""
 
-#: lib/setup.c:1139 lib/setup.c:1193
-msgid "Cannot initialize crypto backend.\n"
-msgstr ""
-
-#: lib/setup.c:1160
+#: lib/setup.c:1174
 #, c-format
 msgid "Unknown crypt device type %s requested.\n"
 msgstr ""
 
-#: lib/setup.c:1267
+#: lib/setup.c:1293
 #, c-format
 msgid "Volume %s is not active.\n"
 msgstr ""
 
-#: lib/setup.c:1280
+#: lib/setup.c:1306
 #, c-format
 msgid "Volume %s is already suspended.\n"
 msgstr ""
 
-#: lib/setup.c:1306 lib/setup.c:1353 lib/setup.c:1412 lib/setup.c:1490
-#: lib/setup.c:1562 lib/setup.c:1607 lib/setup.c:1701 lib/setup.c:1758
-#: lib/setup.c:1879 lib/setup.c:1962 lib/setup.c:2062
+#: lib/setup.c:1334 lib/setup.c:1383 lib/setup.c:1442 lib/setup.c:1520
+#: lib/setup.c:1592 lib/setup.c:1637 lib/setup.c:1731 lib/setup.c:1788
+#: lib/setup.c:1909 lib/setup.c:1992 lib/setup.c:2092
 msgid "This operation is supported only for LUKS device.\n"
 msgstr ""
 
-#: lib/setup.c:1317 lib/setup.c:1364
+#: lib/setup.c:1345 lib/setup.c:1394
 #, c-format
 msgid "Volume %s is not suspended.\n"
 msgstr ""
 
-#: lib/setup.c:1426 lib/setup.c:1504
+#: lib/setup.c:1456 lib/setup.c:1534
 msgid "Cannot add key slot, all slots disabled and no volume key provided.\n"
 msgstr ""
 
-#: lib/setup.c:1435 lib/setup.c:1510 lib/setup.c:1513
+#: lib/setup.c:1465 lib/setup.c:1540 lib/setup.c:1543
 msgid "Enter any passphrase: "
 msgstr ""
 
-#: lib/setup.c:1454 lib/setup.c:1528 lib/setup.c:1532 lib/setup.c:1585
+#: lib/setup.c:1484 lib/setup.c:1558 lib/setup.c:1562 lib/setup.c:1615
 msgid "Enter new passphrase for key slot: "
 msgstr ""
 
-#: lib/setup.c:1576 lib/setup.c:1778 lib/setup.c:1890
+#: lib/setup.c:1606 lib/setup.c:1808 lib/setup.c:1920
 msgid "Volume key does not match the volume.\n"
 msgstr ""
 
-#: lib/setup.c:1613
+#: lib/setup.c:1643
 #, c-format
 msgid "Key slot %d is invalid.\n"
 msgstr ""
 
-#: lib/setup.c:1618
+#: lib/setup.c:1648
 #, c-format
 msgid "Key slot %d is not used.\n"
 msgstr ""
 
-#: lib/setup.c:1805
+#: lib/setup.c:1835
 #, c-format
 msgid "Device %s is busy.\n"
 msgstr ""
 
-#: lib/setup.c:1813
+#: lib/setup.c:1843
 #, c-format
 msgid "Invalid device %s.\n"
 msgstr ""
 
-#: lib/setup.c:1837
+#: lib/setup.c:1867
 msgid "Volume key buffer too small.\n"
 msgstr ""
 
-#: lib/setup.c:1845
+#: lib/setup.c:1875
 msgid "Cannot retrieve volume key for plain device.\n"
 msgstr ""
 
-#: lib/setup.c:1867
+#: lib/setup.c:1897
 #, c-format
 msgid "This operation is not supported for %s crypt device.\n"
 msgstr ""
@@ -321,6 +324,22 @@ msgstr ""
 #: luks/keyencryption.c:68
 #, c-format
 msgid "Unable to obtain sector size for %s"
+msgstr ""
+
+#: luks/keyencryption.c:108
+msgid "Key size in XTS mode must be 256 or 512 bits.\n"
+msgstr ""
+
+#: luks/keyencryption.c:110
+msgid "Block mode XTS is available since kernel 2.6.24.\n"
+msgstr ""
+
+#: luks/keyencryption.c:112
+msgid "Key size in LRW mode must be 256 or 512 bits.\n"
+msgstr ""
+
+#: luks/keyencryption.c:114
+msgid "Block mode LRW is available since kernel 2.6.20.\n"
 msgstr ""
 
 #: luks/keyencryption.c:137
@@ -449,52 +468,52 @@ msgstr ""
 msgid "Not compatible PBKDF2 options (using hash algorithm %s).\n"
 msgstr ""
 
-#: luks/keymanage.c:460
+#: luks/keymanage.c:461
 msgid "Cannot create LUKS header: reading random salt failed.\n"
 msgstr ""
 
-#: luks/keymanage.c:477
+#: luks/keymanage.c:478
 #, c-format
 msgid "Cannot create LUKS header: header digest failed (using hash %s).\n"
 msgstr ""
 
-#: luks/keymanage.c:494
+#: luks/keymanage.c:496
 msgid "Wrong UUID format provided, generating new one.\n"
 msgstr ""
 
-#: luks/keymanage.c:521
+#: luks/keymanage.c:523
 #, c-format
 msgid "Key slot %d active, purge first.\n"
 msgstr ""
 
-#: luks/keymanage.c:526
+#: luks/keymanage.c:528
 #, c-format
 msgid "Key slot %d material includes too few stripes. Header manipulation?\n"
 msgstr ""
 
-#: luks/keymanage.c:585
+#: luks/keymanage.c:587
 msgid "Failed to write to key storage.\n"
 msgstr ""
 
-#: luks/keymanage.c:662
+#: luks/keymanage.c:664
 msgid "Failed to read from key storage.\n"
 msgstr ""
 
-#: luks/keymanage.c:671
+#: luks/keymanage.c:673
 #, c-format
 msgid "Key slot %d unlocked.\n"
 msgstr ""
 
-#: luks/keymanage.c:704
+#: luks/keymanage.c:706
 msgid "No key available with this passphrase.\n"
 msgstr ""
 
-#: luks/keymanage.c:781
+#: luks/keymanage.c:783
 #, c-format
 msgid "Key slot %d is invalid, please select keyslot between 0 and %d.\n"
 msgstr ""
 
-#: luks/keymanage.c:793
+#: luks/keymanage.c:795
 #, c-format
 msgid "Cannot wipe device %s.\n"
 msgstr ""
