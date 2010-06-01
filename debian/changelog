@@ -1,3 +1,31 @@
+cryptsetup (2:1.1.2-1) unstable; urgency=low
+
+  * new upstream release, changes include:
+    - Fix luksFormat/luksOpen reading passphrase from stdin and "-" keyfile.
+      (closes: #583397)
+    - Add verbose log level and move unlocking message there.
+    - Remove device even if underlying device disappeared (remove, luksClose).
+      (closes: #554600, #574126)
+    - Fix (deprecated) reload device command to accept new device argument.
+  * merged from ubuntu:
+    - if plymouth is present in the initramfs, use this directly, bypassing
+      the cryptsetup askpass script
+    - start usplash in initramfs, since we need it for fancy passphrase input
+    - Set FRAMEBUFFER=y in cryptroot-conf, to pull plymouth into the initramfs
+    - debian/initramfs/cryptroot-hook: Properly anchor our regexps when 
+      grepping /etc/crypttab so that we don't incorrectly match device names
+      that are substrings of one another.
+    - debian/initramfs/cryptroot-script: Don't leak /conf/conf.d/cryptroot
+      file descriptor to subprocesses.
+  * sync list of supported filesystems in passdev.c and cryptpassdev-hook
+  * fix debian/watch file to work with updated code.google.com download page
+  * stop building and shipping static libs (closes: #583387, #583471)
+  * improve documentation on (pre)checks in manpage. (closes: #583568, #583567)
+  * remove xfs and ext2 check scripts documentation from crypttab manpage,
+    blkid script can be used. thanks Christoph Anton Mitterer (closes: #583570)
+
+ -- Jonas Meurer <mejo@debian.org>  Tue, 01 Jun 2010 15:37:50 +0200
+
 cryptsetup (2:1.1.1-1) unstable; urgency=low
 
   * new upstream release, changes include:

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cryptsetup 1.1.1-rc1\n"
 "Report-Msgid-Bugs-To: dm-crypt@saout.de\n"
-"POT-Creation-Date: 2010-05-23 15:42+0200\n"
+"POT-Creation-Date: 2010-05-30 19:42+0200\n"
 "PO-Revision-Date: 2010-05-03 18:14+0930\n"
 "Last-Translator: Clytie Siddall <clytie@riverland.net.au>\n"
 "Language-Team: Vietnamese <vi-VN@googlegroups.com>\n"
@@ -43,7 +43,7 @@ msgstr "Lỗi xử lý khoá (dùng thuật toán chuỗi duy nhất %s).\n"
 msgid "All key slots full.\n"
 msgstr "Mọi khe khoá đều bị đầy.\n"
 
-#: lib/setup.c:177 lib/setup.c:305 lib/setup.c:779
+#: lib/setup.c:177 lib/setup.c:306 lib/setup.c:760
 #, c-format
 msgid "Key slot %d is invalid, please select between 0 and %d.\n"
 msgstr "Khe khoá %d không đúng, hãy chọn một giá trị trong phạm vi 0 đến %d.\n"
@@ -67,194 +67,199 @@ msgstr "Khe khoá %d được thẩm định.\n"
 msgid "Cannot get info about device %s.\n"
 msgstr "Không thể lấy thông tin về thiết bị %s.\n"
 
-#: lib/setup.c:265
+#: lib/setup.c:266
 #, c-format
 msgid "Device %s has zero size.\n"
 msgstr "Thiết bị %s có kích cỡ số không.\n"
 
-#: lib/setup.c:269
+#: lib/setup.c:270
 #, c-format
 msgid "Device %s is too small.\n"
 msgstr "Thiết bị %s có kích cỡ quá nhỏ.\n"
 
-#: lib/setup.c:294
+#: lib/setup.c:295
 msgid "Enter LUKS passphrase to be deleted: "
 msgstr "Gõ cụm từ mật khẩu LUKS cần xoá:"
 
-#: lib/setup.c:300
+#: lib/setup.c:301
 #, c-format
 msgid "key slot %d selected for deletion.\n"
 msgstr "khe khoá %d được chọn để xoá.\n"
 
-#: lib/setup.c:311
+#: lib/setup.c:312
 #, c-format
 msgid "Key %d not active. Can't wipe.\n"
 msgstr "Khoá %d không hoạt động thì không xoá được.\n"
 
-#: lib/setup.c:317
+#: lib/setup.c:318
 msgid ""
 "This is the last keyslot. Device will become unusable after purging this key."
 msgstr ""
 "Đây là khe khoá cuối cùng. Sau khi tẩy khoá này thì thiết bị không dùng được."
 
-#: lib/setup.c:365 lib/setup.c:1687 lib/setup.c:1740 lib/setup.c:1797
+#: lib/setup.c:366 lib/setup.c:1674 lib/setup.c:1727 lib/setup.c:1784
 #, c-format
 msgid "Device %s already exists.\n"
 msgstr "Thiết bị %s đã có.\n"
 
-#: lib/setup.c:370
+#: lib/setup.c:371
 #, c-format
 msgid "Invalid key size %d.\n"
 msgstr "Kích cỡ khoá không đúng %d.\n"
 
-#: lib/setup.c:472 lib/setup.c:1692
+#: lib/setup.c:473 lib/setup.c:1679
 #, c-format
 msgid "Enter passphrase for %s: "
 msgstr "Gõ cụm từ mật khẩu cho %s: "
 
-#: lib/setup.c:601 lib/setup.c:629 lib/setup.c:1401 lib/setup.c:1748
+#: lib/setup.c:602 lib/setup.c:1388 lib/setup.c:1735
 msgid "Enter passphrase: "
 msgstr "Gõ cụm từ mật khẩu: "
 
-#: lib/setup.c:662 lib/setup.c:1046 lib/setup.c:1839
+#: lib/setup.c:645 lib/setup.c:1027 lib/setup.c:1826
 #, c-format
 msgid "Device %s is not active.\n"
 msgstr "Thiết bị %s không hoạt động.\n"
 
-#: lib/setup.c:771
+#: lib/setup.c:752
 msgid "No known cipher specification pattern detected.\n"
 msgstr "Không phát hiện mẫu chỉ thị mật mã đã biết.\n"
 
-#: lib/setup.c:785
+#: lib/setup.c:766
 msgid "Enter LUKS passphrase: "
 msgstr "Gõ cụm từ mật khẩu LUKS: "
 
-#: lib/setup.c:926 lib/setup.c:1153 lib/setup.c:1207 lib/setup.c:1232
-#: lib/setup.c:1251
+#: lib/setup.c:907 lib/setup.c:1140 lib/setup.c:1194 lib/setup.c:1219
+#: lib/setup.c:1238
 msgid "Cannot initialize crypto backend.\n"
 msgstr "Không thể sơ khởi hậu phương mật mã.\n"
 
-#: lib/setup.c:1066
+#: lib/setup.c:1036
+#, c-format
+msgid "Underlying device for crypt device %s disappeared.\n"
+msgstr ""
+
+#: lib/setup.c:1053
 msgid "Invalid plain crypt parameters.\n"
 msgstr "Sai lập tham số mật mã bình thường.\n"
 
-#: lib/setup.c:1071
+#: lib/setup.c:1058
 msgid "Invalid key size.\n"
 msgstr "Kích cỡ khoá không đúng.\n"
 
-#: lib/setup.c:1104
+#: lib/setup.c:1091
 msgid "Can't format LUKS without device.\n"
 msgstr "Không thể định dạng LUKS mà không có thiết bị.\n"
 
-#: lib/setup.c:1126
+#: lib/setup.c:1113
 #, c-format
 msgid "Can't wipe header on device %s.\n"
 msgstr "Không thể xoá phần đầu trên thiết bị %s.\n"
 
-#: lib/setup.c:1174
+#: lib/setup.c:1161
 #, c-format
 msgid "Unknown crypt device type %s requested.\n"
 msgstr "Không rõ kiểu thiết bị mật mã %s được yêu cầu.\n"
 
-#: lib/setup.c:1293
+#: lib/setup.c:1280
 #, c-format
 msgid "Volume %s is not active.\n"
 msgstr "Khối tin %s không hoạt động.\n"
 
-#: lib/setup.c:1306
+#: lib/setup.c:1293
 #, c-format
 msgid "Volume %s is already suspended.\n"
 msgstr "Khối %s đã bị ngưng.\n"
 
-#: lib/setup.c:1334 lib/setup.c:1383 lib/setup.c:1442 lib/setup.c:1520
-#: lib/setup.c:1592 lib/setup.c:1637 lib/setup.c:1731 lib/setup.c:1788
-#: lib/setup.c:1909 lib/setup.c:1992 lib/setup.c:2092
+#: lib/setup.c:1321 lib/setup.c:1370 lib/setup.c:1429 lib/setup.c:1507
+#: lib/setup.c:1579 lib/setup.c:1624 lib/setup.c:1718 lib/setup.c:1775
+#: lib/setup.c:1896 lib/setup.c:1979 lib/setup.c:2079
 msgid "This operation is supported only for LUKS device.\n"
 msgstr "Thao tác này được hỗ trợ chỉ cho thiết bị LUKS.\n"
 
-#: lib/setup.c:1345 lib/setup.c:1394
+#: lib/setup.c:1332 lib/setup.c:1381
 #, c-format
 msgid "Volume %s is not suspended.\n"
 msgstr "Khối %s không bị ngưng.\n"
 
-#: lib/setup.c:1456 lib/setup.c:1534
+#: lib/setup.c:1443 lib/setup.c:1521
 msgid "Cannot add key slot, all slots disabled and no volume key provided.\n"
 msgstr ""
 "Không thể thêm khe khoá vì mọi khe đều bị tắt và không cung cấp khoá khối "
 "tin.\n"
 
-#: lib/setup.c:1465 lib/setup.c:1540 lib/setup.c:1543
+#: lib/setup.c:1452 lib/setup.c:1527 lib/setup.c:1530
 msgid "Enter any passphrase: "
 msgstr "Gõ bất cứ cụm từ mật khẩu nào: "
 
-#: lib/setup.c:1484 lib/setup.c:1558 lib/setup.c:1562 lib/setup.c:1615
+#: lib/setup.c:1471 lib/setup.c:1545 lib/setup.c:1549 lib/setup.c:1602
 msgid "Enter new passphrase for key slot: "
 msgstr "Gõ cụm từ mật khẩu mới cho khe khoá: "
 
-#: lib/setup.c:1606 lib/setup.c:1808 lib/setup.c:1920
+#: lib/setup.c:1593 lib/setup.c:1795 lib/setup.c:1907
 msgid "Volume key does not match the volume.\n"
 msgstr "Khoá khối tin không tương ứng với khối tin đó.\n"
 
-#: lib/setup.c:1643
+#: lib/setup.c:1630
 #, c-format
 msgid "Key slot %d is invalid.\n"
 msgstr "Khe khoá %d không đúng.\n"
 
-#: lib/setup.c:1648
+#: lib/setup.c:1635
 #, c-format
 msgid "Key slot %d is not used.\n"
 msgstr "Khe khoá %d không được dùng.\n"
 
-#: lib/setup.c:1835
+#: lib/setup.c:1822
 #, c-format
 msgid "Device %s is busy.\n"
 msgstr "Thiết bị %s đang bận.\n"
 
-#: lib/setup.c:1843
+#: lib/setup.c:1830
 #, c-format
 msgid "Invalid device %s.\n"
 msgstr "Thiết bị không đúng %s.\n"
 
-#: lib/setup.c:1867
+#: lib/setup.c:1854
 msgid "Volume key buffer too small.\n"
 msgstr "Vùng đệm khoá khối tin quá nhỏ.\n"
 
-#: lib/setup.c:1875
+#: lib/setup.c:1862
 msgid "Cannot retrieve volume key for plain device.\n"
 msgstr "Không thể lấy khoá khối tin cho thiết bị bình thường.\n"
 
-#: lib/setup.c:1897
+#: lib/setup.c:1884
 #, c-format
 msgid "This operation is not supported for %s crypt device.\n"
 msgstr "Thao tác này không được hỗ trợ cho thiết bị mật mã %s.\n"
 
-#: lib/utils.c:416
+#: lib/utils.c:418
 #, c-format
 msgid "Failed to open key file %s.\n"
 msgstr "Lỗi mở tập tin khoá %s.\n"
 
-#: lib/utils.c:436
+#: lib/utils.c:428
 msgid "Error reading passphrase from terminal.\n"
 msgstr "Gặp lỗi khi đọc cụm từ mật khẩu từ thiết bị cuối.\n"
 
-#: lib/utils.c:441
+#: lib/utils.c:433
 msgid "Verify passphrase: "
 msgstr "Thẩm tra cụm từ mật khẩu: "
 
-#: lib/utils.c:443
+#: lib/utils.c:435
 msgid "Passphrases do not match.\n"
 msgstr "Hai cụm từ mật khẩu không trùng nhau.\n"
 
-#: lib/utils.c:458
+#: lib/utils.c:450
 msgid "Can't do passphrase verification on non-tty inputs.\n"
 msgstr "Không thể thẩm tra cụm từ mật khẩu trên đầu vào khác TTY.\n"
 
-#: lib/utils.c:471
+#: lib/utils.c:462
 #, c-format
 msgid "Failed to stat key file %s.\n"
 msgstr "Lỗi lấy trạng thái về tập tin khoá %s.\n"
 
-#: lib/utils.c:475
+#: lib/utils.c:466
 #, c-format
 msgid ""
 "Warning: exhausting read requested, but key file %s is not a regular file, "
@@ -263,72 +268,72 @@ msgstr ""
 "Cảnh báo : yêu cầu một hàm đọc vét kiệt mà tập tin khoá %s không phải là một "
 "tập tin thông thường thì có thể là hàm chưa bao giờ trả lại.\n"
 
-#: lib/utils.c:487
+#: lib/utils.c:478
 msgid "Out of memory while reading passphrase.\n"
 msgstr "Tràn bộ nhớ trong khi đọc cụm từ mật khẩu.\n"
 
-#: lib/utils.c:494
+#: lib/utils.c:485
 msgid "Error reading passphrase.\n"
 msgstr "Lỗi đọc cụm từ mật khẩu.\n"
 
-#: lib/utils.c:531
+#: lib/utils.c:523
 #, c-format
 msgid "Device %s doesn't exist or access denied.\n"
 msgstr "Thiết bị %s không tồn tại hoặc không đủ quyền truy cập.\n"
 
-#: lib/utils.c:538
+#: lib/utils.c:530
 #, c-format
 msgid "Cannot open device %s for %s%s access.\n"
 msgstr "Không thể mở thiết bị %s cho truy cập %s%s.\n"
 
-#: lib/utils.c:539
+#: lib/utils.c:531
 msgid "exclusive "
 msgstr "dành riêng"
 
-#: lib/utils.c:540
+#: lib/utils.c:532
 msgid "writable"
 msgstr "ghi được"
 
-#: lib/utils.c:540
+#: lib/utils.c:532
 msgid "read-only"
 msgstr "chỉ đọc"
 
-#: lib/utils.c:547
+#: lib/utils.c:539
 #, c-format
 msgid "Cannot read device %s.\n"
 msgstr "Không thể đọc thiết bị %s.\n"
 
-#: lib/utils.c:577
+#: lib/utils.c:569
 #, c-format
 msgid "Cannot open device: %s\n"
 msgstr "Không thể mở thiết bị: %s\n"
 
-#: lib/utils.c:587
+#: lib/utils.c:579
 #, c-format
 msgid "BLKROGET failed on device %s.\n"
 msgstr "BLKROGET bị lỗi trên thiết bị %s.\n"
 
-#: lib/utils.c:612
+#: lib/utils.c:604
 #, c-format
 msgid "BLKGETSIZE failed on device %s.\n"
 msgstr "BLKGETSIZE bị lỗi trên thiết bị %s.\n"
 
-#: lib/utils.c:660
+#: lib/utils.c:652
 msgid "WARNING!!! Possibly insecure memory. Are you root?\n"
 msgstr ""
 "CẢNH BÁO ! Có thể là vùng nhớ không an toàn. Bạn đang chạy dưới người chủ "
 "(root) không?\n"
 
-#: lib/utils.c:666
+#: lib/utils.c:658
 msgid "Cannot get process priority.\n"
 msgstr "Không thể lấy mức ưu tiên của tiến trình.\n"
 
-#: lib/utils.c:669 lib/utils.c:682
+#: lib/utils.c:661 lib/utils.c:674
 #, c-format
 msgid "setpriority %u failed: %s"
 msgstr "setpriority %u bị lỗi: %s"
 
-#: lib/utils.c:680
+#: lib/utils.c:672
 msgid "Cannot unlock memory."
 msgstr "Không thể mở khoá vùng nhớ."
 
@@ -654,16 +659,16 @@ msgstr "trùng với luksKillSlot - BỊ PHẢN ĐỐI - xem trang hướng dẫ
 msgid "modify active device - DEPRECATED - see man page"
 msgstr "sửa đổi thiết bị hoạt động - BỊ PHẢN ĐỐI - xem trang hướng dẫn"
 
-#: src/cryptsetup.c:180
+#: src/cryptsetup.c:184
 msgid "Command successful.\n"
 msgstr "Câu lệnh đã chạy thành công.\n"
 
-#: src/cryptsetup.c:194
+#: src/cryptsetup.c:198
 #, c-format
 msgid "Command failed with code %i"
 msgstr "Câu lệnh đã thất bại với mã %i"
 
-#: src/cryptsetup.c:222
+#: src/cryptsetup.c:226
 msgid ""
 "The reload action is deprecated. Please use \"dmsetup reload\" in case you "
 "really need this functionality.\n"
@@ -675,26 +680,30 @@ msgstr ""
 "CẢNH BÁO : đừng sử dụng chức năng nạp lại để thao tác thiết bị kiểu LUKS. "
 "Trong trường hợp đó, bấm tổ hợp phím Ctrl-C ngay bây giờ.\n"
 
-#: src/cryptsetup.c:390
+#: src/cryptsetup.c:395
+msgid "Option --key-file takes precedence over specified key file argument.\n"
+msgstr ""
+
+#: src/cryptsetup.c:397
 #, c-format
 msgid "This will overwrite data on %s irrevocably."
 msgstr ""
 "Hành động này sẽ ghi đè lên dữ liệu trên thiết bị %s một cách không phục hồi "
 "được."
 
-#: src/cryptsetup.c:391
+#: src/cryptsetup.c:398
 msgid "memory allocation error in action_luksFormat"
 msgstr "gặp lỗi phân cấp vùng nhớ trong « action_luksFormat »"
 
-#: src/cryptsetup.c:421
+#: src/cryptsetup.c:428
 msgid "Obsolete option --non-exclusive is ignored.\n"
 msgstr "Tuỳ chọn cũ « --non-exclusive » bị bỏ qua.\n"
 
-#: src/cryptsetup.c:581 src/cryptsetup.c:603
+#: src/cryptsetup.c:588 src/cryptsetup.c:610
 msgid "Option --header-backup-file is required.\n"
 msgstr "Tuỳ chọn « --header-backup-file » cũng cần thiết.\n"
 
-#: src/cryptsetup.c:637
+#: src/cryptsetup.c:644
 msgid ""
 "\n"
 "<action> is one of:\n"
@@ -702,7 +711,7 @@ msgstr ""
 "\n"
 "<hành_vi> là một của những điều dưới đây:\n"
 
-#: src/cryptsetup.c:643
+#: src/cryptsetup.c:650
 #, c-format
 msgid ""
 "\n"
@@ -718,7 +727,7 @@ msgstr ""
 "<tập_tin_khoá> là tập tin khoá tuỳ chọn cho khoá mới trong hành động "
 "luksAddKey\n"
 
-#: src/cryptsetup.c:650
+#: src/cryptsetup.c:657
 #, c-format
 msgid ""
 "\n"
@@ -731,136 +740,136 @@ msgstr ""
 "\tbình thường: %s, Khoá: %d bit, Tạo chuỗi duy nhất mật khẩu: %s\n"
 "\tLUKS1: %s, Khoá: %d bit, Tạo chuỗi duy nhất phần đầu LUKS: %s\n"
 
-#: src/cryptsetup.c:697
+#: src/cryptsetup.c:704
 msgid "Show this help message"
 msgstr "Hiển thị trợ giúp này"
 
-#: src/cryptsetup.c:698
+#: src/cryptsetup.c:705
 msgid "Display brief usage"
 msgstr " Hiển thị thông điệp ngắn về cách sử dụng"
 
-#: src/cryptsetup.c:702
+#: src/cryptsetup.c:709
 msgid "Help options:"
 msgstr "Tùy chọn trợ giúp:"
 
-#: src/cryptsetup.c:703
+#: src/cryptsetup.c:710
 msgid "Shows more detailed error messages"
 msgstr "Hiển thị các thông điệp lỗi chi tiết hơn"
 
-#: src/cryptsetup.c:704
+#: src/cryptsetup.c:711
 msgid "Show debug messages"
 msgstr "Hiển thị thông điệp gỡ lỗi"
 
-#: src/cryptsetup.c:705
+#: src/cryptsetup.c:712
 msgid "The cipher used to encrypt the disk (see /proc/crypto)"
 msgstr "Mật mã dùng để bảo vệ đĩa (xem « /proc/crypto »)"
 
-#: src/cryptsetup.c:706
+#: src/cryptsetup.c:713
 msgid "The hash used to create the encryption key from the passphrase"
 msgstr "Chuỗi duy nhất dùng để tạo khoá mật mã từ cụm từ mật khẩu"
 
-#: src/cryptsetup.c:707
+#: src/cryptsetup.c:714
 msgid "Verifies the passphrase by asking for it twice"
 msgstr "Thẩm tra cụm từ mật khẩu bằng cách yêu cầu nó hai lần"
 
-#: src/cryptsetup.c:708
+#: src/cryptsetup.c:715
 msgid "Read the key from a file (can be /dev/random)"
 msgstr "Đọc khoá từ một tập tin nào đó (có thể là « /dev/random »)"
 
-#: src/cryptsetup.c:709
+#: src/cryptsetup.c:716
 msgid "Read the volume (master) key from file."
 msgstr "Đọc khoá khối tin (chủ) từ tập tin."
 
-#: src/cryptsetup.c:710
+#: src/cryptsetup.c:717
 msgid "The size of the encryption key"
 msgstr "Kích cỡ của khoá mật mã"
 
-#: src/cryptsetup.c:710
+#: src/cryptsetup.c:717
 msgid "BITS"
 msgstr "BIT"
 
-#: src/cryptsetup.c:711
+#: src/cryptsetup.c:718
 msgid "Slot number for new key (default is first free)"
 msgstr "Số thứ tự khe cho khoá mới (mặc định là khe trống thứ nhất)"
 
-#: src/cryptsetup.c:712
+#: src/cryptsetup.c:719
 msgid "The size of the device"
 msgstr "Kích cỡ của thiết bị"
 
-#: src/cryptsetup.c:712 src/cryptsetup.c:713 src/cryptsetup.c:714
-#: src/cryptsetup.c:721
+#: src/cryptsetup.c:719 src/cryptsetup.c:720 src/cryptsetup.c:721
+#: src/cryptsetup.c:728
 msgid "SECTORS"
 msgstr "RÃNH GHI"
 
-#: src/cryptsetup.c:713
+#: src/cryptsetup.c:720
 msgid "The start offset in the backend device"
 msgstr "Khoảng bù đầu tiên trong thiết bị hậu phương"
 
-#: src/cryptsetup.c:714
+#: src/cryptsetup.c:721
 msgid "How many sectors of the encrypted data to skip at the beginning"
 msgstr "Bao nhiêu rãnh ghi dữ liệu mật mã cần bỏ qua ở đầu"
 
-#: src/cryptsetup.c:715
+#: src/cryptsetup.c:722
 msgid "Create a readonly mapping"
 msgstr "Tạo một sự ánh xạ chỉ cho phép đọc"
 
-#: src/cryptsetup.c:716
+#: src/cryptsetup.c:723
 msgid "PBKDF2 iteration time for LUKS (in ms)"
 msgstr "Thời gian lặp lại PBKDF2 cho LUKS (theo mili-giây)"
 
-#: src/cryptsetup.c:716
+#: src/cryptsetup.c:723
 msgid "msecs"
 msgstr "mili-giây"
 
-#: src/cryptsetup.c:717
+#: src/cryptsetup.c:724
 msgid "Do not ask for confirmation"
 msgstr "Đừng yêu cầu xác nhận"
 
-#: src/cryptsetup.c:718
+#: src/cryptsetup.c:725
 msgid "Print package version"
 msgstr "In ra phiên bản gói"
 
-#: src/cryptsetup.c:719
+#: src/cryptsetup.c:726
 msgid "Timeout for interactive passphrase prompt (in seconds)"
 msgstr "Thời hạn khi nhắc gõ cụm từ mật khẩu (theo giây)"
 
-#: src/cryptsetup.c:719
+#: src/cryptsetup.c:726
 msgid "secs"
 msgstr "giây"
 
-#: src/cryptsetup.c:720
+#: src/cryptsetup.c:727
 msgid "How often the input of the passphrase can be retried"
 msgstr "Số các lần có thể thử lại gõ cụm từ mật khẩu"
 
-#: src/cryptsetup.c:721
+#: src/cryptsetup.c:728
 msgid "Align payload at <n> sector boundaries - for luksFormat"
 msgstr "Sắp hàng trọng tải ở <n> biên giới rãnh ghi — cho định dạng luksFormat"
 
-#: src/cryptsetup.c:722
+#: src/cryptsetup.c:729
 msgid "(Obsoleted, see man page.)"
 msgstr "(Bị phản đối, xem trang hướng dẫn.)"
 
-#: src/cryptsetup.c:723
+#: src/cryptsetup.c:730
 msgid "File with LUKS header and keyslots backup."
 msgstr "Tập tin chứa bản sao lưu phần đầu và các khe khoá của thiết bị LUKS."
 
-#: src/cryptsetup.c:741
+#: src/cryptsetup.c:748
 msgid "[OPTION...] <action> <action-specific>]"
 msgstr "[TÙY_CHỌN...] <hành_vi> <đặc_trưng_cho_hành_vi>]"
 
-#: src/cryptsetup.c:777
+#: src/cryptsetup.c:784
 msgid "Key size must be a multiple of 8 bits"
 msgstr "Kích cỡ khoá phải là bội số cho 8 bit"
 
-#: src/cryptsetup.c:781
+#: src/cryptsetup.c:788
 msgid "Argument <action> missing."
 msgstr "Đối số <hành_vi> còn thiếu."
 
-#: src/cryptsetup.c:787
+#: src/cryptsetup.c:794
 msgid "Unknown action."
 msgstr "Hành động không rõ."
 
-#: src/cryptsetup.c:802
+#: src/cryptsetup.c:809
 #, c-format
 msgid "%s: requires %s as arguments"
 msgstr "%s: cần thiết %s làm đối số"
