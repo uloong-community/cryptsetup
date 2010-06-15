@@ -292,7 +292,7 @@ do_luks () {
 			KEYSCRIPT="plymouth ask-for-password --prompt"
 			keyscriptarg=$(printf "$keyscriptarg")
 		else
-			KEYSCRIPT="/lib/cryptsetup/askpass"
+			KEYSCRIPT="/lib/udev/watershed /lib/cryptsetup/askpass"
 		fi
 	elif [ "$key" != "${key%/dev/*}" ]; then
 		# no keyscript, device key => special treatment
@@ -310,11 +310,11 @@ do_luks () {
 
 	while [ "$tried" -lt "$TRIES" ]; do
 		if [ -n "$KEYSCRIPT" ]; then
-			if "$KEYSCRIPT" "$keyscriptarg" | cryptsetup $PARAMS luksOpen "$src" "$dst"; then
+			if $KEYSCRIPT "$keyscriptarg" | cryptsetup $PARAMS luksOpen "$src" "${dst}_unformatted"; then
 				break
 			fi
 		else
-			if cryptsetup $PARAMS luksOpen "$src" "$dst"; then
+			if cryptsetup $PARAMS luksOpen "$src" "${dst}_unformatted"; then
 				break
 			fi
 		fi
@@ -325,9 +325,9 @@ do_luks () {
 		fi
 	done
 
-	if [ -n "$CHECK" ] && ! "$CHECK" "/dev/mapper/$dst" $CHECKARGS; then
+	if [ -n "$CHECK" ] && ! "$CHECK" "/dev/mapper/${dst}_unformatted" $CHECKARGS; then
 		log_warning_msg "$dst: the check for '/dev/mapper/$dst' failed"
-		cryptsetup luksClose "$dst"
+		cryptsetup luksClose "${dst}_unformatted"
 		return 1
 	fi
 
@@ -363,7 +363,7 @@ do_noluks () {
 			KEYSCRIPT="plymouth ask-for-password --prompt"
 			keyscriptarg=$(printf "$keyscriptarg")
 		else
-			KEYSCRIPT="/lib/cryptsetup/askpass"
+			KEYSCRIPT="/lib/udev/watershed /lib/cryptsetup/askpass"
 		fi
 	else
 		# no keyscript, key => file input
@@ -376,16 +376,16 @@ do_noluks () {
 
 	while [ "$tried" -lt "$TRIES" ]; do
 		if [ -n "$KEYSCRIPT" ]; then
-			"$KEYSCRIPT" "$keyscriptarg" | cryptsetup $PARAMS create "$dst" "$src"
+			$KEYSCRIPT "$keyscriptarg" | cryptsetup $PARAMS create "${dst}_unformatted" "$src"
 		else
-			cryptsetup $PARAMS create "$dst" "$src"
+			cryptsetup $PARAMS create "${dst}_unformatted" "$src"
 		fi
 
-		if [ -z "$CHECK" ] || "$CHECK" "/dev/mapper/$dst" $CHECKARGS; then
+		if [ -z "$CHECK" ] || "$CHECK" "/dev/mapper/${dst}_unformatted" $CHECKARGS; then
 			break
 		else
 			log_warning_msg "$dst: the check for '/dev/mapper/$dst' failed - maybe the password is wrong"
-			cryptsetup remove "$dst"
+			cryptsetup remove "${dst}_unformatted"
 		fi
 
 		tried=$(( $tried + 1 ))
@@ -422,13 +422,14 @@ umount_fs () {
 do_swap () {
 	local swap_out
 
-	if [ "$MAKESWAP" != "yes" ] || [ ! -b "/dev/mapper/$dst" ]; then
+	if [ "$MAKESWAP" != "yes" ] || [ ! -b "/dev/mapper/${dst}_unformatted" ]
+	then
 		return 0
 	fi
 
-	if swap_out=$(/lib/cryptsetup/checks/un_blkid "/dev/mapper/$dst" 2> /dev/null) || \
-	   /lib/cryptsetup/checks/blkid "/dev/mapper/$dst" swap > /dev/null 2>&1; then
-		mkswap "/dev/mapper/$dst" > /dev/null 2>&1
+	if swap_out=$(/lib/cryptsetup/checks/un_blkid "/dev/mapper/${dst}_unformatted" 2> /dev/null) || \
+	   /lib/cryptsetup/checks/blkid "/dev/mapper/${dst}_unformatted" swap > /dev/null 2>&1; then
+		mkswap "/dev/mapper/${dst}_unformatted" > /dev/null 2>&1
 	else
 		log_warning_msg "$dst: the check for '/dev/mapper/$dst' failed. /dev/mapper/$dst contains data: $swap_out"
 		do_close
@@ -440,15 +441,22 @@ do_swap () {
 
 # Prepares tmp partitions using random keys
 do_tmp () {
-	if [ "x$TMPFS" = "x" ] || [ ! -b "/dev/mapper/$dst" ]; then
+	if [ "x$TMPFS" = "x" ] || [ ! -b "/dev/mapper/${dst}_unformatted" ]; then
 		return 0
 	fi
 
-	mkfs -t $TMPFS -q "/dev/mapper/$dst" > /dev/null 2>&1 || return 1
-	mount -t $TMPFS "/dev/mapper/$dst" /tmp || return 1
-	chmod 1777 /tmp
-	umount /tmp
+	mkfs -t $TMPFS -q "/dev/mapper/${dst}_unformatted" > /dev/null 2>&1 || return 1
+	mkdir -p "/var/run/cryptsetup/$dst"
+	mount -t $TMPFS "/dev/mapper/${dst}_unformatted" "/var/run/cryptsetup/$dst" || return 1
+	chmod 1777 "/var/run/cryptsetup/$dst"
+	umount "/var/run/cryptsetup/$dst"
 	return 0
+}
+
+# Rename the device from its temp name to its final name, which will
+# trigger mountall
+finalize_device () {
+	dmsetup rename "${dst}_unformatted" "$dst"
 }
 
 # Removes a mapping
@@ -540,7 +548,8 @@ handle_crypttab_line_start () {
 	fi
 
 	# Make sure that target device doesn't exist
-	if [ -b "/dev/mapper/$dst" ]; then
+	if [ -b "/dev/mapper/${dst}_unformatted" ] || [ -b "/dev/mapper/$dst" ]
+	then
 		device_msg "$dst" "running"
 		return 0
 	fi
@@ -562,6 +571,7 @@ handle_crypttab_line_start () {
 	else
 		do_swap
 		do_tmp
+		finalize_device
 		device_msg "$dst" "started"
 	fi
 
@@ -614,6 +624,29 @@ handle_crypttab_line_stop () {
 	return 0
 }
 
+crypttab_start_one_disk () {
+	local dst src key opts result
+	local ret=0
+
+	egrep -v "^[[:space:]]*(#|$)" "$TABFILE" | while read dst src key opts; do
+		if [ "xUUID=$ID_FS_UUID" = "x$src" ]; then
+			src="/dev/disk/by-uuid/${src#UUID=}"
+		elif [ "xLABEL=$ID_FS_LABEL_ENC" = "x$src" ]; then
+			src="/dev/disk/by-label/${src#LABEL=}"
+		elif [ "x$1" != "x$src" ]; then
+			continue
+		fi
+		modprobe -qb dm-mod || true
+		modprobe -qb dm-crypt || true
+		dmsetup mknodes > /dev/null 2>&1 || true
+		# FIXME: no locking
+		mount_fs
+		handle_crypttab_line_start "$dst" "$src" "$key" "$opts" || ret=$?
+		umount_fs
+	done
+	return $ret
+}
+
 do_start () {
 	local dst src key opts result
 
@@ -624,6 +657,22 @@ do_start () {
 	mount_fs
 
 	egrep -v "^[[:space:]]*(#|$)" "$TABFILE" | while read dst src key opts; do
+		dev_match="$src"
+		if [ "${dev_match#UUID=}" != "$dev_match" ]; then
+			dev_match="$(readlink -f /dev/disk/by-uuid/${dev_match#UUID=})"
+		elif [ "${dev_match#LABEL=}" != "$dev_match" ]; then
+			dev_match="$(readlink -f /dev/disk/by-label/${dev_match#LABEL=})"
+		fi
+		# if there's already a udev-triggered job running for this
+		# device, wait for it to finish, then re-process to confirm
+		# that it's started successfully.  In the general case this
+		# will just be a no-op, but we don't want to defer to the
+		# other job entirely because this is the fallback for fixing
+		# up any ordering-dependent decrypting.
+		while status cryptdisks-udev DEVNAME="$dev_match" 2>&1 | grep -q 'start'
+		do
+			sleep 1
+		done
 		handle_crypttab_line_start "$dst" "$src" "$key" "$opts" <&3 || true
 	done 3<&1
 	umount_fs
