@@ -1,0 +1,17 @@
+Description: Add missing headers to fix FTBFS with GCC 4.5
+Author: Bhavani Shankar <bhavi@ubuntu.com>
+Last-Update: 2010-06-28
+
+Index: cryptsetup-1.1.0~rc2/lib/libdevmapper.c
+==================================================
+--- cryptsetup-1.1.0~rc2.orig/lib/libdevmapper.c
++++ cryptsetup-1.1.0~rc2/lib/libdevmapper.c
+@@ -6,6 +6,8 @@
+ #include <fcntl.h>
+ #include <linux/fs.h>
+ #include <uuid/uuid.h>
++#include <sys/types.h>
++#include <sys/stat.h>
+ 
+ #include "internal.h"
+ #include "luks.h"
