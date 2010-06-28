@@ -1,3 +1,11 @@
+cryptsetup (2:1.1.0~rc2-1ubuntu15) maverick; urgency=low
+
+  * debian/patches/03_add_missing_headers.patch:
+    + Add missing headers to fix undefined reference to `S_ISDIR'linker 
+      error and hence fix FTBFS LP: #599311
+
+ -- Bhavani Shankar <bhavi@ubuntu.com>  Mon, 28 Jun 2010 16:13:08 +0530
+
 cryptsetup (2:1.1.0~rc2-1ubuntu14) maverick; urgency=low
 
   [ David Stansby ]
