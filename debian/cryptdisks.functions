@@ -40,6 +40,8 @@ parse_opts () {
 	KEYSCRIPT=""
 	IGNORE=""
 	CRYPTTAB_OPTIONS=""
+	LOUD="$DEFAULT_LOUD"
+	QUIET=""
 
 	# Parse the options field, convert to cryptsetup parameters
 	# and construct the command line
@@ -150,12 +152,15 @@ parse_opts () {
 			fi
 			;;
 		noauto)
-			if [ -n "$INITSTATE" ]; then
+			if [ -n "$INITSTATE" ] && [ "$INITSTATE" != "manual" ]; then
 				IGNORE="yes"
 			fi
 			;;
 		loud)
 			LOUD="yes"
+			;;
+		quiet)
+			LOUD=""
 			;;
 		keyscript)
 			if [ -n "$KEYSCRIPT" ]; then
@@ -598,7 +603,7 @@ handle_crypttab_line_stop () {
 		return 1
 	elif [ "$opencount" != "0" ]; then
 		device_msg "$dst" "busy"
-		if [ "$INITSTATE" = "early" ]; then
+		if [ "$INITSTATE" = "early" ] || [ "$INITSTATE" = "manual" ]; then
 			return 1
 		fi
 		return 0
