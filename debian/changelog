@@ -1,3 +1,29 @@
+cryptsetup (2:1.1.3-4) unstable; urgency=high
+
+  * bump standards-version to 3.9.1, no changes required
+  * add patches/01_manpage_units: mention units (512b sectors) for -o option
+    in man page. (closes: #584174)
+  * move cryptdisks_st* scripts from /usr/sbin to /sbin, add symlinks for
+    compatibility reasons. thanks to Mario 'BitKoenig' Holbe. (closes: #589800)
+  * add decrypt_keyctl keyscript and initramfs hook from Michael Gebetsroither,
+    which supports to cache a passphrase for later use. (closes: #563961)
+  * invoke /sbin/lvm with full path in cryptroot initramfs script. thanks to
+    Bernd Zeimetz. (closes: #597648)
+  * print out a warning at initramfs cryptroot hook in case that detection of
+    canonical device failed. (closes: #594092)
+  * add manpage fixes, thanks to Stephen Gildea for patch. (closes: #598237)
+  * fix depreciated ext2 wrapper checkscript to succeed for ext2, ext3, ext4
+    and ext4dev filesystems. (closes: #595331)
+  * again remove duplicates from debian/NEWS.
+  * truncate trailing spaces for some variables at initramfs cryptroot hook.
+  * remove volume group -guessing magic from initramfs scripts and hooks,
+    instead activate all available lvm volume groups. thanks to Christoph
+    Anton Mitterer for the suggestion. (closes: #554506, #591626)
+  * remove /etc/bash_completion.d from debian/cryptsetup.dirs
+  * set urgency=high as this upload fixes two release-critical bugs.
+
+ -- Jonas Meurer <mejo@debian.org>  Thu, 04 Nov 2010 20:36:45 +0100
+
 cryptsetup (2:1.1.3-3) unstable; urgency=low
 
   * fix usage of new variable $DEFAULT_LOUD, and some cosmetical changes.
