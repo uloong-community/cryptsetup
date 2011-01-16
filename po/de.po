@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cryptsetup 1.1.0-rc4\n"
 "Report-Msgid-Bugs-To: dm-crypt@saout.de\n"
-"POT-Creation-Date: 2010-07-03 15:49+0200\n"
+"POT-Creation-Date: 2010-12-19 23:35+0100\n"
 "PO-Revision-Date: 2010-01-05 22:17+0100\n"
 "Last-Translator: Roland Illig <roland.illig@gmx.de>\n"
 "Language-Team: German <translation-team-de@lists.sourceforge.net>\n"
@@ -15,6 +15,10 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#: lib/gcrypt.c:47
+msgid "Cannot initialize crypto backend.\n"
+msgstr "Kann das Krypto-Backend nicht initialisieren.\n"
 
 #: lib/libdevmapper.c:120
 msgid "Cannot initialize device-mapper. Is dm_mod kernel module loaded?\n"
@@ -26,96 +30,127 @@ msgstr ""
 msgid "DM-UUID for device %s was truncated.\n"
 msgstr "DM-UUID für Gerät %s wurde abgeschnitten.\n"
 
-#: lib/setup.c:103
+#: lib/random.c:73
+msgid ""
+"System is out of entropy while generating volume key.\n"
+"Please move mouse or type some text in another window to gather some random "
+"events.\n"
+msgstr ""
+
+#: lib/random.c:77
+#, c-format
+msgid "Generating key (%d%% done).\n"
+msgstr ""
+
+#: lib/random.c:163
+msgid "Fatal error during RNG initialisation.\n"
+msgstr ""
+
+#: lib/random.c:190
+#, fuzzy
+msgid "Unknown RNG quality requested.\n"
+msgstr "Unbekannte Art des Verschlüsselungsgeräts %s verlangt.\n"
+
+#: lib/random.c:195
+#, fuzzy, c-format
+msgid "Error %d reading from RNG: %s\n"
+msgstr "Fehler beim Einlesen des Passsatzes.\n"
+
+#: lib/setup.c:109
 #, c-format
 msgid "Cannot not read %d bytes from key file %s.\n"
 msgstr "Kann %d Bytes aus der Schlüsseldatei %s nicht lesen.\n"
 
-#: lib/setup.c:115
+#: lib/setup.c:121
 #, fuzzy, c-format
 msgid "Key processing error (using hash algorithm %s).\n"
 msgstr "Fehler beim Verarbeiten des Schlüssels.\n"
 
-#: lib/setup.c:170
+#: lib/setup.c:151
 msgid "All key slots full.\n"
 msgstr "Alle Schlüsselfächer voll.\n"
 
-#: lib/setup.c:177 lib/setup.c:306 lib/setup.c:763
+#: lib/setup.c:158 lib/setup.c:299 lib/setup.c:763
 #, c-format
 msgid "Key slot %d is invalid, please select between 0 and %d.\n"
 msgstr ""
 "Schlüsselfach %d ist ungültig, bitte wählen Sie eins zwischen 0 und %d.\n"
 
-#: lib/setup.c:183
+#: lib/setup.c:164
 #, c-format
 msgid "Key slot %d is full, please select another one.\n"
 msgstr "Schlüsselfach %d ist voll, bitte wählen Sie ein anderes.\n"
 
-#: lib/setup.c:202
+#: lib/setup.c:182 src/cryptsetup.c:529
 msgid "Enter any remaining LUKS passphrase: "
 msgstr "Geben Sie einen eventuell weiteren LUKS-Passsatz ein: "
 
-#: lib/setup.c:223
+#: lib/setup.c:202
 #, c-format
 msgid "Key slot %d verified.\n"
 msgstr "Schlüsselfach %d verifiziert.\n"
 
-#: lib/setup.c:258
+#: lib/setup.c:247
+#, c-format
+msgid "Cannot use device %s which is in use (already mapped or mounted).\n"
+msgstr ""
+
+#: lib/setup.c:251
 #, c-format
 msgid "Cannot get info about device %s.\n"
 msgstr "Kann Infos über Gerät %s nicht bekommen.\n"
 
-#: lib/setup.c:266
+#: lib/setup.c:259
 #, c-format
 msgid "Device %s has zero size.\n"
 msgstr "Gerät %s hat die Größe 0.\n"
 
-#: lib/setup.c:270
+#: lib/setup.c:263
 #, c-format
 msgid "Device %s is too small.\n"
 msgstr "Gerät %s ist zu klein.\n"
 
-#: lib/setup.c:295
+#: lib/setup.c:288 src/cryptsetup.c:557
 msgid "Enter LUKS passphrase to be deleted: "
 msgstr "Geben Sie den zu löschenden LUKS-Passsatz ein: "
 
-#: lib/setup.c:301
-#, c-format
-msgid "key slot %d selected for deletion.\n"
+#: lib/setup.c:294 src/cryptsetup.c:518 src/cryptsetup.c:572
+#, fuzzy, c-format
+msgid "Key slot %d selected for deletion.\n"
 msgstr "Schlüsselfach %d zum Löschen ausgewählt.\n"
 
-#: lib/setup.c:312
+#: lib/setup.c:305 src/cryptsetup.c:521
 #, c-format
 msgid "Key %d not active. Can't wipe.\n"
 msgstr "Schlüssel %d nicht aktiv. Kann nicht auslöschen.\n"
 
-#: lib/setup.c:318
+#: lib/setup.c:311 src/cryptsetup.c:528 src/cryptsetup.c:575
 msgid ""
 "This is the last keyslot. Device will become unusable after purging this key."
 msgstr ""
 "Dies ist das letzte Schlüsselfach. Wenn Sie das auch noch löschen, wird das "
 "Gerät unbrauchbar."
 
-#: lib/setup.c:369 lib/setup.c:1674 lib/setup.c:1727 lib/setup.c:1785
+#: lib/setup.c:362 lib/setup.c:1791 lib/setup.c:1857 lib/setup.c:1935
 #, c-format
 msgid "Device %s already exists.\n"
 msgstr "Das Gerät %s existiert bereits.\n"
 
-#: lib/setup.c:374
+#: lib/setup.c:367
 #, c-format
 msgid "Invalid key size %d.\n"
 msgstr "Ungültige Schlüsselgröße %d.\n"
 
-#: lib/setup.c:476 lib/setup.c:1679
+#: lib/setup.c:449
 #, c-format
 msgid "Enter passphrase for %s: "
 msgstr "Geben Sie den Passsatz für %s ein: "
 
-#: lib/setup.c:605 lib/setup.c:1391 lib/setup.c:1735
+#: lib/setup.c:606 lib/setup.c:1523 lib/setup.c:1865 src/cryptsetup.c:237
 msgid "Enter passphrase: "
 msgstr "Passsatz eingeben: "
 
-#: lib/setup.c:648 lib/setup.c:1030 lib/setup.c:1827
+#: lib/setup.c:647 lib/setup.c:1032 lib/setup.c:1287 lib/setup.c:1987
 #, c-format
 msgid "Device %s is not active.\n"
 msgstr "Gerät %s ist nicht aktiv.\n"
@@ -124,245 +159,244 @@ msgstr "Gerät %s ist nicht aktiv.\n"
 msgid "No known cipher specification pattern detected.\n"
 msgstr "Kein bekanntes Verschlüsselungsmuster entdeckt.\n"
 
-#: lib/setup.c:769
+#: lib/setup.c:769 src/cryptsetup.c:396 src/cryptsetup.c:690
 msgid "Enter LUKS passphrase: "
 msgstr "LUKS-Passsatz eingeben: "
 
-#: lib/setup.c:910 lib/setup.c:1143 lib/setup.c:1197 lib/setup.c:1222
-#: lib/setup.c:1241
-msgid "Cannot initialize crypto backend.\n"
-msgstr "Kann das Krypto-Backend nicht initialisieren.\n"
-
-#: lib/setup.c:1039
+#: lib/setup.c:1044
 #, c-format
 msgid "Underlying device for crypt device %s disappeared.\n"
 msgstr ""
 
-#: lib/setup.c:1056
+#: lib/setup.c:1109
 msgid "Invalid plain crypt parameters.\n"
 msgstr "Ungültige Parameter für Plain-Verschlüsselung.\n"
 
-#: lib/setup.c:1061
+#: lib/setup.c:1114
 msgid "Invalid key size.\n"
 msgstr "Ungültige Schlüsselgröße.\n"
 
-#: lib/setup.c:1094
+#: lib/setup.c:1153
 msgid "Can't format LUKS without device.\n"
 msgstr "Ohne Gerät kann LUKS nicht formatiert werden.\n"
 
-#: lib/setup.c:1116
-#, c-format
-msgid "Can't wipe header on device %s.\n"
+#: lib/setup.c:1185
+#, fuzzy, c-format
+msgid "Cannot format device %s which is still in use.\n"
+msgstr "Kann Gerät %s nicht zum %s%szugriff öffnen.\n"
+
+#: lib/setup.c:1188
+#, fuzzy, c-format
+msgid "Cannot wipe header on device %s.\n"
 msgstr "Kann den Kopfbereich auf Gerät %s nicht auslöschen.\n"
 
-#: lib/setup.c:1164
+#: lib/setup.c:1227
 #, c-format
 msgid "Unknown crypt device type %s requested.\n"
 msgstr "Unbekannte Art des Verschlüsselungsgeräts %s verlangt.\n"
 
-#: lib/setup.c:1283
+#: lib/setup.c:1324
+#, fuzzy
+msgid "This operation is not supported for this device type.\n"
+msgstr "Diese Operation wird für Kryptogerät %s nicht unterstützt.\n"
+
+#: lib/setup.c:1339
+msgid "Do you really want to change UUID of device?"
+msgstr ""
+
+#: lib/setup.c:1415
 #, c-format
 msgid "Volume %s is not active.\n"
 msgstr "Laufwerk %s ist nicht aktiv.\n"
 
-#: lib/setup.c:1296
+#: lib/setup.c:1428
 #, c-format
 msgid "Volume %s is already suspended.\n"
 msgstr "Laufwerk %s ist bereits abgeschaltet.\n"
 
-#: lib/setup.c:1324 lib/setup.c:1373 lib/setup.c:1432 lib/setup.c:1510
-#: lib/setup.c:1582 lib/setup.c:1627 lib/setup.c:1718 lib/setup.c:1776
-#: lib/setup.c:1897 lib/setup.c:1980 lib/setup.c:2080
+#: lib/setup.c:1456 lib/setup.c:1505 lib/setup.c:1561 lib/setup.c:1635
+#: lib/setup.c:1704 lib/setup.c:1750 lib/setup.c:2056 lib/setup.c:2157
+#: lib/setup.c:2266
 msgid "This operation is supported only for LUKS device.\n"
 msgstr "Diese Operation wird nur für LUKS-Geräte unterstützt.\n"
 
-#: lib/setup.c:1335 lib/setup.c:1384
+#: lib/setup.c:1467 lib/setup.c:1516
 #, c-format
 msgid "Volume %s is not suspended.\n"
 msgstr "Laufwerk %s ist nicht abgeschaltet.\n"
 
-#: lib/setup.c:1446 lib/setup.c:1524
+#: lib/setup.c:1575 lib/setup.c:1649
 msgid "Cannot add key slot, all slots disabled and no volume key provided.\n"
 msgstr ""
 "Kann kein Schlüsselfach hinzufügen, alle Fächer sind deaktiviert und kein "
 "Laufwerksschlüssel angegeben.\n"
 
-#: lib/setup.c:1455 lib/setup.c:1530 lib/setup.c:1533
+#: lib/setup.c:1584 lib/setup.c:1655 lib/setup.c:1659
 msgid "Enter any passphrase: "
 msgstr "Geben Sie irgendeinen Passsatz ein: "
 
-#: lib/setup.c:1474 lib/setup.c:1548 lib/setup.c:1552 lib/setup.c:1605
+#: lib/setup.c:1601 lib/setup.c:1672 lib/setup.c:1676 lib/setup.c:1727
 msgid "Enter new passphrase for key slot: "
 msgstr "Geben Sie den neuen Passsatz für das Schlüsselfach ein: "
 
-#: lib/setup.c:1596 lib/setup.c:1796 lib/setup.c:1908
+#: lib/setup.c:1718 lib/setup.c:1943 lib/setup.c:1956 lib/setup.c:2067
 msgid "Volume key does not match the volume.\n"
 msgstr "Der Laufwerksschlüssel passt nicht zum Laufwerk.\n"
 
-#: lib/setup.c:1633
+#: lib/setup.c:1756
 #, c-format
 msgid "Key slot %d is invalid.\n"
 msgstr "Schlüsselfach %d ist ungültig.\n"
 
-#: lib/setup.c:1638
+#: lib/setup.c:1761
 #, c-format
 msgid "Key slot %d is not used.\n"
 msgstr "Schlüsselfach %d ist unbenutzt.\n"
 
-#: lib/setup.c:1823
+#: lib/setup.c:1915
+#, fuzzy
+msgid "Incorrect volume key specified for plain device.\n"
+msgstr "Kann Laufwerksschlüssel für Plain-Gerät nicht ermitteln.\n"
+
+#: lib/setup.c:1926
+#, fuzzy
+msgid "Device type is not properly initialised.\n"
+msgstr "Gerät %s ist nicht aktiv.\n"
+
+#: lib/setup.c:1983
 #, c-format
 msgid "Device %s is busy.\n"
 msgstr "Gerät %s ist beschäftigt.\n"
 
-#: lib/setup.c:1831
+#: lib/setup.c:1991
 #, c-format
 msgid "Invalid device %s.\n"
 msgstr "Ungültiges Gerät %s.\n"
 
-#: lib/setup.c:1855
+#: lib/setup.c:2014
 msgid "Volume key buffer too small.\n"
 msgstr "Laufwerks-Schlüsselpuffer zu klein.\n"
 
-#: lib/setup.c:1863
+#: lib/setup.c:2022
 msgid "Cannot retrieve volume key for plain device.\n"
 msgstr "Kann Laufwerksschlüssel für Plain-Gerät nicht ermitteln.\n"
 
-#: lib/setup.c:1885
+#: lib/setup.c:2044
 #, c-format
 msgid "This operation is not supported for %s crypt device.\n"
 msgstr "Diese Operation wird für Kryptogerät %s nicht unterstützt.\n"
 
-#: lib/utils.c:418
+#: lib/utils.c:247
 #, c-format
-msgid "Failed to open key file %s.\n"
+msgid "Device %s doesn't exist or access denied.\n"
+msgstr "Gerät %s existiert nicht oder ist vor Zugriffen geschützt.\n"
+
+#: lib/utils.c:254
+#, c-format
+msgid "Cannot open device %s for %s%s access.\n"
+msgstr "Kann Gerät %s nicht zum %s%szugriff öffnen.\n"
+
+#: lib/utils.c:255
+msgid "exclusive "
+msgstr "exklusiven"
+
+#: lib/utils.c:256
+msgid "writable"
+msgstr "Schreib"
+
+#: lib/utils.c:256
+msgid "read-only"
+msgstr "Lese"
+
+#: lib/utils.c:263
+#, c-format
+msgid "Cannot read device %s.\n"
+msgstr "Kann nicht von Gerät %s lesen.\n"
+
+#: lib/utils.c:388
+msgid "WARNING!!! Possibly insecure memory. Are you root?\n"
+msgstr "WARNUNG!!! Möglicherweise unsicherer Speicher. Sind Sie Root?\n"
+
+#: lib/utils.c:394
+msgid "Cannot get process priority.\n"
+msgstr "Kann Prozesspriorität nicht ermitteln.\n"
+
+#: lib/utils.c:397 lib/utils.c:410
+#, c-format
+msgid "setpriority %u failed: %s"
+msgstr "setpriority %u fehlgeschlagen: %s"
+
+#: lib/utils.c:408
+msgid "Cannot unlock memory."
+msgstr "Kann Speicher nicht entsperren."
+
+#: lib/utils_crypt.c:200
+#, fuzzy
+msgid "Failed to open key file.\n"
 msgstr "Konnte Schlüsseldatei %s nicht öffnen.\n"
 
-#: lib/utils.c:428
+#: lib/utils_crypt.c:211
 msgid "Error reading passphrase from terminal.\n"
 msgstr "Fehler beim Lesen des Passsatzes vom Terminal.\n"
 
-#: lib/utils.c:433
+#: lib/utils_crypt.c:216
 msgid "Verify passphrase: "
 msgstr "Passsatz wiederholen: "
 
-#: lib/utils.c:435
+#: lib/utils_crypt.c:219
 msgid "Passphrases do not match.\n"
 msgstr "Passsätze stimmen nicht überein.\n"
 
-#: lib/utils.c:450
-msgid "Can't do passphrase verification on non-tty inputs.\n"
-msgstr ""
-"Kann die Passsatz-Verifikation nur auf Terminal-Eingaben durchführen.\n"
-
-#: lib/utils.c:462
-#, c-format
-msgid "Failed to stat key file %s.\n"
+#: lib/utils_crypt.c:243
+#, fuzzy
+msgid "Failed to stat key file.\n"
 msgstr "Konnte Infos zur Schlüsseldatei %s nicht bekommen.\n"
 
-#: lib/utils.c:466
-#, c-format
+#: lib/utils_crypt.c:248
+#, fuzzy
 msgid ""
-"Warning: exhausting read requested, but key file %s is not a regular file, "
+"Warning: exhausting read requested, but key file is not a regular file, "
 "function might never return.\n"
 msgstr ""
 "Warnung: Ermüdendes Lesen verlangt, aber die Schlüsseldatei %s ist keine "
 "reguläre Datei, das könnte ewig dauern.\n"
 
-#: lib/utils.c:478
+#: lib/utils_crypt.c:260
 msgid "Out of memory while reading passphrase.\n"
 msgstr "Zu wenig Speicher zum Einlesen des Passsatzes.\n"
 
-#: lib/utils.c:485
+#: lib/utils_crypt.c:268
 msgid "Error reading passphrase.\n"
 msgstr "Fehler beim Einlesen des Passsatzes.\n"
 
-#: lib/utils.c:523
-#, c-format
-msgid "Device %s doesn't exist or access denied.\n"
-msgstr "Gerät %s existiert nicht oder ist vor Zugriffen geschützt.\n"
-
-#: lib/utils.c:530
-#, c-format
-msgid "Cannot open device %s for %s%s access.\n"
-msgstr "Kann Gerät %s nicht zum %s%szugriff öffnen.\n"
-
-#: lib/utils.c:531
-msgid "exclusive "
-msgstr "exklusiven"
-
-#: lib/utils.c:532
-msgid "writable"
-msgstr "Schreib"
-
-#: lib/utils.c:532
-msgid "read-only"
-msgstr "Lese"
-
-#: lib/utils.c:539
-#, c-format
-msgid "Cannot read device %s.\n"
-msgstr "Kann nicht von Gerät %s lesen.\n"
-
-#: lib/utils.c:569
-#, c-format
-msgid "Cannot open device: %s\n"
-msgstr "Kann Gerät nicht öffnen: %s\n"
-
-#: lib/utils.c:579
-#, c-format
-msgid "BLKROGET failed on device %s.\n"
-msgstr "BLKROGET fehlgeschlagen auf Gerät %s.\n"
-
-#: lib/utils.c:604
-#, c-format
-msgid "BLKGETSIZE failed on device %s.\n"
-msgstr "BLKGETSIZE fehlgeschlagen auf Gerät %s.\n"
-
-#: lib/utils.c:652
-msgid "WARNING!!! Possibly insecure memory. Are you root?\n"
-msgstr "WARNUNG!!! Möglicherweise unsicherer Speicher. Sind Sie Root?\n"
-
-#: lib/utils.c:658
-msgid "Cannot get process priority.\n"
-msgstr "Kann Prozesspriorität nicht ermitteln.\n"
-
-#: lib/utils.c:661 lib/utils.c:674
-#, c-format
-msgid "setpriority %u failed: %s"
-msgstr "setpriority %u fehlgeschlagen: %s"
-
-#: lib/utils.c:672
-msgid "Cannot unlock memory."
-msgstr "Kann Speicher nicht entsperren."
-
-#: luks/keyencryption.c:68
+#: lib/luks1/keyencryption.c:66
 #, c-format
 msgid "Unable to obtain sector size for %s"
 msgstr "Kann Sektorengröße für %s nicht ermitteln."
 
-#: luks/keyencryption.c:108
+#: lib/luks1/keyencryption.c:106
 #, fuzzy
 msgid "Key size in XTS mode must be 256 or 512 bits.\n"
 msgstr "Schlüsselgröße muss ein Vielfaches von 8 Bit sein"
 
-#: luks/keyencryption.c:110
+#: lib/luks1/keyencryption.c:108
 msgid "Block mode XTS is available since kernel 2.6.24.\n"
 msgstr ""
 
-#: luks/keyencryption.c:112
+#: lib/luks1/keyencryption.c:110
 #, fuzzy
 msgid "Key size in LRW mode must be 256 or 512 bits.\n"
 msgstr "Schlüsselgröße muss ein Vielfaches von 8 Bit sein"
 
-#: luks/keyencryption.c:114
+#: lib/luks1/keyencryption.c:112
 msgid "Block mode LRW is available since kernel 2.6.20.\n"
 msgstr ""
 
-#: luks/keyencryption.c:137
+#: lib/luks1/keyencryption.c:135
 msgid "Failed to obtain device mapper directory."
 msgstr "Kann Gerätezuordnungsverzeichnis nicht ermitteln."
 
-#: luks/keyencryption.c:153
+#: lib/luks1/keyencryption.c:151
 #, c-format
 msgid ""
 "Failed to setup dm-crypt key mapping for device %s.\n"
@@ -374,60 +408,60 @@ msgstr ""
 "(Sehen Sie im System-Log nach, ob sich dort Hinweise finden.)\n"
 "%s"
 
-#: luks/keyencryption.c:163
+#: lib/luks1/keyencryption.c:161
 msgid "Failed to open temporary keystore device.\n"
 msgstr "Öffnen des temporären Schlüsselspeichergeräts fehlgeschlagen.\n"
 
-#: luks/keyencryption.c:170
+#: lib/luks1/keyencryption.c:168
 msgid "Failed to access temporary keystore device.\n"
 msgstr "Zugriff auf das temporäre Schlüsselspeichergerät fehlgeschlagen.\n"
 
-#: luks/keymanage.c:94
+#: lib/luks1/keymanage.c:61
 #, c-format
 msgid "Requested file %s already exist.\n"
 msgstr "Angeforderte Datei %s existiert bereits.\n"
 
-#: luks/keymanage.c:114 luks/keymanage.c:257
+#: lib/luks1/keymanage.c:81 lib/luks1/keymanage.c:224
 #, fuzzy, c-format
 msgid "Device %s is not a valid LUKS device.\n"
 msgstr "Gerät %s ist kein LUKS-Gerät.\n"
 
-#: luks/keymanage.c:134
+#: lib/luks1/keymanage.c:101
 #, c-format
 msgid "Cannot write header backup file %s.\n"
 msgstr "Kann Sicherungskopie %s des Kopfbereichs nicht schreiben.\n"
 
-#: luks/keymanage.c:161
+#: lib/luks1/keymanage.c:128
 #, c-format
 msgid "Backup file %s doesn't exist.\n"
 msgstr "Sicherungskopie %s existiert nicht.\n"
 
-#: luks/keymanage.c:169
+#: lib/luks1/keymanage.c:136
 msgid "Backup file do not contain valid LUKS header.\n"
 msgstr "Sicherungskopie enthält keinen gültigen LUKS-Kopfbereich.\n"
 
-#: luks/keymanage.c:182
+#: lib/luks1/keymanage.c:149
 #, c-format
 msgid "Cannot open header backup file %s.\n"
 msgstr "Kann Sicherheitskopie %s des Kopfbereichs nicht öffnen.\n"
 
-#: luks/keymanage.c:188
+#: lib/luks1/keymanage.c:155
 #, c-format
 msgid "Cannot read header backup file %s.\n"
 msgstr "Kann Sicherheitskopie %s des Kopfbereichs nicht lesen.\n"
 
-#: luks/keymanage.c:199
+#: lib/luks1/keymanage.c:166
 msgid "Data offset or key size differs on device and backup, restore failed.\n"
 msgstr ""
 "Unterschiedliche Datenposition oder Schlüsselgröße zwischen Gerät und "
 "Sicherung, Wiederherstellung fehlgeschlagen.\n"
 
-#: luks/keymanage.c:207
+#: lib/luks1/keymanage.c:174
 #, c-format
 msgid "Device %s %s%s"
 msgstr "Gerät %s %s%s"
 
-#: luks/keymanage.c:208
+#: lib/luks1/keymanage.c:175
 msgid ""
 "does not contain LUKS header. Replacing header can destroy data on that "
 "device."
@@ -435,7 +469,7 @@ msgstr ""
 "enthält keinen LUKS-Kopfbereich. Das Ersetzen des Kopfbereichs kann Daten "
 "auf dem Gerät zerstören."
 
-#: luks/keymanage.c:209
+#: lib/luks1/keymanage.c:176
 msgid ""
 "already contains LUKS header. Replacing header will destroy existing "
 "keyslots."
@@ -443,7 +477,7 @@ msgstr ""
 "enthält bereits einen LUKS-Kopfbereich. Das Ersetzen des Kopfbereichs wird "
 "bestehende Schlüsselfächer zerstören."
 
-#: luks/keymanage.c:210
+#: lib/luks1/keymanage.c:177
 msgid ""
 "\n"
 "WARNING: real device header has different UUID than backup!"
@@ -452,264 +486,245 @@ msgstr ""
 "WARNUNG: Der Kopfbereich des echten Geräts hat eine andere UUID als die "
 "Sicherung!"
 
-#: luks/keymanage.c:225 luks/keymanage.c:338 luks/keymanage.c:373
+#: lib/luks1/keymanage.c:192 lib/luks1/keymanage.c:305
+#: lib/luks1/keymanage.c:340
 #, c-format
 msgid "Cannot open device %s.\n"
 msgstr "Kann Gerät %s nicht öffnen.\n"
 
-#: luks/keymanage.c:259
+#: lib/luks1/keymanage.c:226
 #, fuzzy, c-format
 msgid "Device %s is not a valid LUKS device."
 msgstr "Gerät %s ist kein LUKS-Gerät.\n"
 
-#: luks/keymanage.c:262
+#: lib/luks1/keymanage.c:229
 #, c-format
 msgid "Unsupported LUKS version %d.\n"
 msgstr "Nicht unterstützte LUKS-Version %d.\n"
 
-#: luks/keymanage.c:265
+#: lib/luks1/keymanage.c:232 lib/luks1/keymanage.c:410
 #, c-format
 msgid "Requested LUKS hash %s is not supported.\n"
 msgstr "Verlangter LUKS-Hash %s wird nicht unterstützt.\n"
 
-#: luks/keymanage.c:310
+#: lib/luks1/keymanage.c:277
 #, c-format
 msgid "Cannot open file %s.\n"
 msgstr "Kann Datei %s nicht öffnen.\n"
 
-#: luks/keymanage.c:350
+#: lib/luks1/keymanage.c:317
 #, c-format
 msgid "LUKS header detected but device %s is too small.\n"
 msgstr "LUKS-Kopfbereich gefunden, aber Gerät %s ist zu klein.\n"
 
-#: luks/keymanage.c:394
+#: lib/luks1/keymanage.c:361
 #, c-format
 msgid "Error during update of LUKS header on device %s.\n"
 msgstr "Fehler beim Aktualisieren des LUKS-Kopfbereichs auf Gerät %s.\n"
 
-#: luks/keymanage.c:401
+#: lib/luks1/keymanage.c:368
 #, c-format
 msgid "Error re-reading LUKS header after update on device %s.\n"
 msgstr ""
 "Fehler beim Neueinlesen des LUKS-Kopfbereichs nach dem Aktualisieren auf "
 "Gerät %s.\n"
 
-#: luks/keymanage.c:413
+#: lib/luks1/keymanage.c:380
 #, fuzzy, c-format
 msgid "Not compatible PBKDF2 options (using hash algorithm %s).\n"
 msgstr "Inkompatible PBKDF2-Optionen (mit Hash-Algorithmus %s)."
 
-#: luks/keymanage.c:461
+#: lib/luks1/keymanage.c:415 lib/luks1/keymanage.c:492
+#, fuzzy
+msgid "Wrong LUKS UUID format provided.\n"
+msgstr "Falsches UUID-Format angegeben, generiere neues.\n"
+
+#: lib/luks1/keymanage.c:440
 msgid "Cannot create LUKS header: reading random salt failed.\n"
 msgstr ""
 "Kann LUKS-Kopfbereich nicht erzeugen: Lesen der zufälligen Streuung "
 "fehlgeschlagen.\n"
 
-#: luks/keymanage.c:478
+#: lib/luks1/keymanage.c:457
 #, c-format
 msgid "Cannot create LUKS header: header digest failed (using hash %s).\n"
 msgstr ""
 "Kann LUKS-Kopfbereich nicht erzeugen: Auszug des Kopfbereich fehlgeschlagen "
 "(mit Hash %s).\n"
 
-#: luks/keymanage.c:496
-msgid "Wrong UUID format provided, generating new one.\n"
-msgstr "Falsches UUID-Format angegeben, generiere neues.\n"
-
-#: luks/keymanage.c:523
+#: lib/luks1/keymanage.c:517
 #, c-format
 msgid "Key slot %d active, purge first.\n"
 msgstr "Schlüsselfach %d aktiv, löschen Sie es erst.\n"
 
-#: luks/keymanage.c:528
+#: lib/luks1/keymanage.c:522
 #, c-format
 msgid "Key slot %d material includes too few stripes. Header manipulation?\n"
 msgstr ""
 "Material für Schlüsselfach %d enthält zu wenige Streifen. Manipulation des "
 "Kopfbereichs?\n"
 
-#: luks/keymanage.c:587
+#: lib/luks1/keymanage.c:582
 msgid "Failed to write to key storage.\n"
 msgstr "Schreiben des Schlüsselspeichers fehlgeschlagen.\n"
 
-#: luks/keymanage.c:664
+#: lib/luks1/keymanage.c:659
 msgid "Failed to read from key storage.\n"
 msgstr "Lesen des Schlüsselspeichers fehlgeschlagen.\n"
 
-#: luks/keymanage.c:673
+#: lib/luks1/keymanage.c:668
 #, c-format
 msgid "Key slot %d unlocked.\n"
 msgstr "Schlüsselfach %d entsperrt.\n"
 
-#: luks/keymanage.c:706
+#: lib/luks1/keymanage.c:703 src/cryptsetup.c:495
 msgid "No key available with this passphrase.\n"
 msgstr "Kein Schlüssel mit diesem Passsatz verfügbar.\n"
 
-#: luks/keymanage.c:783
+#: lib/luks1/keymanage.c:783
 #, c-format
 msgid "Key slot %d is invalid, please select keyslot between 0 and %d.\n"
 msgstr ""
 "Schlüsselfach %d ist ungültig, bitte wählen Sie ein Schlüsselfach zwischen 0 "
 "und %d.\n"
 
-#: luks/keymanage.c:795
+#: lib/luks1/keymanage.c:795
 #, c-format
 msgid "Cannot wipe device %s.\n"
 msgstr "Kann Gerät %s nicht auslöschen.\n"
 
-#: src/cryptsetup.c:71 src/cryptsetup.c:89
+#: src/cryptsetup.c:75
 msgid "<name> <device>"
 msgstr "<Name> <Gerät>"
 
-#: src/cryptsetup.c:71
+#: src/cryptsetup.c:75
 msgid "create device"
 msgstr "Gerät erzeugen"
 
-#: src/cryptsetup.c:72 src/cryptsetup.c:73 src/cryptsetup.c:74
-#: src/cryptsetup.c:82
+#: src/cryptsetup.c:76 src/cryptsetup.c:77 src/cryptsetup.c:78
+#: src/cryptsetup.c:86
 msgid "<name>"
 msgstr "<Name>"
 
-#: src/cryptsetup.c:72
+#: src/cryptsetup.c:76
 msgid "remove device"
 msgstr "Gerät entfernen"
 
-#: src/cryptsetup.c:73
+#: src/cryptsetup.c:77
 msgid "resize active device"
 msgstr "Größe des aktiven Geräts ändern"
 
-#: src/cryptsetup.c:74
+#: src/cryptsetup.c:78
 msgid "show device status"
 msgstr "Gerätestatus anzeigen"
 
-#: src/cryptsetup.c:75 src/cryptsetup.c:77
+#: src/cryptsetup.c:79 src/cryptsetup.c:81
 msgid "<device> [<new key file>]"
 msgstr "<Gerät> [<neue Schlüsseldatei>]"
 
-#: src/cryptsetup.c:75
+#: src/cryptsetup.c:79
 msgid "formats a LUKS device"
 msgstr "Formatiert ein LUKS-Gerät"
 
-#: src/cryptsetup.c:76
+#: src/cryptsetup.c:80
 msgid "<device> <name> "
 msgstr "<Gerät> <Name> "
 
-#: src/cryptsetup.c:76
+#: src/cryptsetup.c:80
 msgid "open LUKS device as mapping <name>"
 msgstr "LUKS-Gerät als Zuordnung <Name> öffnen"
 
-#: src/cryptsetup.c:77
+#: src/cryptsetup.c:81
 msgid "add key to LUKS device"
 msgstr "Schlüssel zu LUKS-Gerät hinzufügen"
 
-#: src/cryptsetup.c:78
+#: src/cryptsetup.c:82
 msgid "<device> [<key file>]"
 msgstr "<Gerät> [<Schlüsseldatei>]"
 
-#: src/cryptsetup.c:78
+#: src/cryptsetup.c:82
 msgid "removes supplied key or key file from LUKS device"
 msgstr "Entfernt bereitgestellten Schlüssel oder Schlüsseldatei vom LUKS-Gerät"
 
-#: src/cryptsetup.c:79 src/cryptsetup.c:88
+#: src/cryptsetup.c:83
 msgid "<device> <key slot>"
 msgstr "<Gerät> <Schlüsselfach>"
 
-#: src/cryptsetup.c:79
+#: src/cryptsetup.c:83
 msgid "wipes key with number <key slot> from LUKS device"
 msgstr "Löscht Schlüssel mit Nummer <Schlüsselfach> vom LUKS-Gerät"
 
-#: src/cryptsetup.c:80 src/cryptsetup.c:81 src/cryptsetup.c:83
-#: src/cryptsetup.c:84 src/cryptsetup.c:85 src/cryptsetup.c:86
-#: src/cryptsetup.c:87
+#: src/cryptsetup.c:84 src/cryptsetup.c:85 src/cryptsetup.c:87
+#: src/cryptsetup.c:88 src/cryptsetup.c:89 src/cryptsetup.c:90
+#: src/cryptsetup.c:91
 msgid "<device>"
 msgstr "<Gerät>"
 
-#: src/cryptsetup.c:80
+#: src/cryptsetup.c:84
 msgid "print UUID of LUKS device"
 msgstr "UUID des LUKS-Geräts ausgeben"
 
-#: src/cryptsetup.c:81
+#: src/cryptsetup.c:85
 msgid "tests <device> for LUKS partition header"
 msgstr "Testet <Gerät> auf Kopfbereich einer LUKS-Partition"
 
-#: src/cryptsetup.c:82
+#: src/cryptsetup.c:86
 msgid "remove LUKS mapping"
 msgstr "LUKS-Zuordnung entfernen"
 
-#: src/cryptsetup.c:83
+#: src/cryptsetup.c:87
 msgid "dump LUKS partition information"
 msgstr "LUKS-Partitionsinformationen ausgeben"
 
-#: src/cryptsetup.c:84
+#: src/cryptsetup.c:88
 msgid "Suspend LUKS device and wipe key (all IOs are frozen)."
 msgstr ""
 "LUKS-Gerät ausschalten und alle Schlüssel auslöschen (alle IOs werden "
 "eingefroren)."
 
-#: src/cryptsetup.c:85
+#: src/cryptsetup.c:89
 msgid "Resume suspended LUKS device."
 msgstr "Ausgeschaltetes LUKS-Gerät wiederanschalten."
 
-#: src/cryptsetup.c:86
+#: src/cryptsetup.c:90
 msgid "Backup LUKS device header and keyslots"
 msgstr "Sichern des Kopfbereichs und der Schlüsselfächer eines LUKS-Geräts"
 
-#: src/cryptsetup.c:87
+#: src/cryptsetup.c:91
 msgid "Restore LUKS device header and keyslots"
 msgstr ""
 "Wiederherstellen des Kopfbereichs und der Schlüsselfächer eines LUKS-Geräts"
 
-#: src/cryptsetup.c:88
-msgid "identical to luksKillSlot - DEPRECATED - see man page"
-msgstr "identisch zu luksKillSlot - DEPRECATED - siehe Handbuch"
-
-#: src/cryptsetup.c:89
-msgid "modify active device - DEPRECATED - see man page"
-msgstr "aktives Gerät verändern - DEPRECATED - siehe Handbuch"
-
-#: src/cryptsetup.c:184
+#: src/cryptsetup.c:169
 msgid "Command successful.\n"
 msgstr "Befehl erfolgreich.\n"
 
-#: src/cryptsetup.c:198
+#: src/cryptsetup.c:183
 #, c-format
 msgid "Command failed with code %i"
 msgstr "Befehl fehlgeschlagen mit Code %i"
 
-#: src/cryptsetup.c:226
-msgid ""
-"The reload action is deprecated. Please use \"dmsetup reload\" in case you "
-"really need this functionality.\n"
-"WARNING: do not use reload to touch LUKS devices. If that is the case, hit "
-"Ctrl-C now.\n"
-msgstr ""
-"Die »reload«-Aktion ist veraltet. Bitte nutzen Sie »dmsetup reload«, falls "
-"Sie das wirklich brauchen.\n"
-"WARNUNG: Benutzen Sie »reload« nicht, um LUKS-Geräte zu berühren. Drücken "
-"Sie in diesem Fall Strg-C.\n"
-
-#: src/cryptsetup.c:395
-msgid "Option --key-file takes precedence over specified key file argument.\n"
-msgstr ""
-
-#: src/cryptsetup.c:397
+#: src/cryptsetup.c:364
 #, c-format
 msgid "This will overwrite data on %s irrevocably."
 msgstr "Hiermit überschreiben Sie Daten auf %s unwiderruflich."
 
-#: src/cryptsetup.c:398
+#: src/cryptsetup.c:365
 msgid "memory allocation error in action_luksFormat"
 msgstr "Speicherproblem in action_luksFormat"
 
-#: src/cryptsetup.c:428
-msgid "Obsolete option --non-exclusive is ignored.\n"
-msgstr "Überholte Option --non-exclusive wird ignoriert.\n"
+#: src/cryptsetup.c:679
+msgid ""
+"LUKS header dump with volume key is sensitive information\n"
+"which allows access to encrypted partition without passphrase.\n"
+"This dump should be always stored encrypted on safe place."
+msgstr ""
 
-#: src/cryptsetup.c:588 src/cryptsetup.c:610
+#: src/cryptsetup.c:782 src/cryptsetup.c:803
 msgid "Option --header-backup-file is required.\n"
 msgstr "Option --header-backup-file wird benötigt.\n"
 
-#: src/cryptsetup.c:644
+#: src/cryptsetup.c:837
 msgid ""
 "\n"
 "<action> is one of:\n"
@@ -717,7 +732,7 @@ msgstr ""
 "\n"
 "<Aktion> ist eine von:\n"
 
-#: src/cryptsetup.c:650
+#: src/cryptsetup.c:843
 #, c-format
 msgid ""
 "\n"
@@ -733,159 +748,255 @@ msgstr ""
 "<Schlüsseldatei> optionale Schlüsseldatei für für den neuen Schlüssel der "
 "»luksAddKey«-Aktion\n"
 
-#: src/cryptsetup.c:657
-#, c-format
+#: src/cryptsetup.c:850
+#, fuzzy, c-format
 msgid ""
 "\n"
 "Default compiled-in device cipher parameters:\n"
 "\tplain: %s, Key: %d bits, Password hashing: %s\n"
-"\tLUKS1: %s, Key: %d bits, LUKS header hashing: %s\n"
+"\tLUKS1: %s, Key: %d bits, LUKS header hashing: %s, RNG: %s\n"
 msgstr ""
 "\n"
 "Standard-Verschlüsselungsparameter:\n"
 "\tplain: %s, Schlüssel: %d Bits, Passsatz-Hashen: %s\n"
 "\tLUKS1: %s, Schlüssel: %d Bits, LUKS-Kopfbereich-Hashen: %s\n"
 
-#: src/cryptsetup.c:704
+#: src/cryptsetup.c:914
 msgid "Show this help message"
 msgstr "Diese Hilfe anzeigen"
 
-#: src/cryptsetup.c:705
+#: src/cryptsetup.c:915
 msgid "Display brief usage"
 msgstr "Kurze Aufrufsyntax anzeigen"
 
-#: src/cryptsetup.c:709
+#: src/cryptsetup.c:919
 msgid "Help options:"
 msgstr "Hilfe-Optionen:"
 
-#: src/cryptsetup.c:710
+#: src/cryptsetup.c:920
+msgid "Print package version"
+msgstr "Paketversion ausgeben"
+
+#: src/cryptsetup.c:921
 msgid "Shows more detailed error messages"
 msgstr "Zeigt detailliertere Fehlermeldungen an"
 
-#: src/cryptsetup.c:711
+#: src/cryptsetup.c:922
 msgid "Show debug messages"
 msgstr "Zeigt Debugging-Meldungen an"
 
-#: src/cryptsetup.c:712
+#: src/cryptsetup.c:923
 msgid "The cipher used to encrypt the disk (see /proc/crypto)"
 msgstr "Der Algorithmus zum Verschlüsseln der Platte (siehe /proc/crypto)"
 
-#: src/cryptsetup.c:713
+#: src/cryptsetup.c:924
 msgid "The hash used to create the encryption key from the passphrase"
 msgstr ""
 "Das Hashverfahren, um den Verschlüsselungsschlüssel aus dem Passsatz zu "
 "erzeugen"
 
-#: src/cryptsetup.c:714
+#: src/cryptsetup.c:925
 msgid "Verifies the passphrase by asking for it twice"
 msgstr "Verifiziert den Passsatz durch doppeltes Nachfragen"
 
-#: src/cryptsetup.c:715
-msgid "Read the key from a file (can be /dev/random)"
-msgstr "Schlüssel aus einer Datei lesen (kann auch /dev/random sein)"
+#: src/cryptsetup.c:926
+#, fuzzy
+msgid "Read the key from a file."
+msgstr "Laufwerks-(Master-)Schlüssel aus Datei lesen."
 
-#: src/cryptsetup.c:716
+#: src/cryptsetup.c:927
 msgid "Read the volume (master) key from file."
 msgstr "Laufwerks-(Master-)Schlüssel aus Datei lesen."
 
-#: src/cryptsetup.c:717
+#: src/cryptsetup.c:928
+msgid "Dump volume (master) key instead of keyslots info."
+msgstr ""
+
+#: src/cryptsetup.c:929
 msgid "The size of the encryption key"
 msgstr "Die Größe des Verschlüsselungsschlüssels"
 
-#: src/cryptsetup.c:717
+#: src/cryptsetup.c:929
 msgid "BITS"
 msgstr "BITS"
 
-#: src/cryptsetup.c:718
+#: src/cryptsetup.c:930
+msgid "Limits the read from keyfile"
+msgstr ""
+
+#: src/cryptsetup.c:930 src/cryptsetup.c:931
+msgid "bytes"
+msgstr ""
+
+#: src/cryptsetup.c:931
+msgid "Limits the read from newly added keyfile"
+msgstr ""
+
+#: src/cryptsetup.c:932
 msgid "Slot number for new key (default is first free)"
 msgstr "Fachnummer für den neuen Schlüssel (im Zweifel das nächste leere)"
 
-#: src/cryptsetup.c:719
+#: src/cryptsetup.c:933
 msgid "The size of the device"
 msgstr "Die Größe des Geräts"
 
-#: src/cryptsetup.c:719 src/cryptsetup.c:720 src/cryptsetup.c:721
-#: src/cryptsetup.c:728
+#: src/cryptsetup.c:933 src/cryptsetup.c:934 src/cryptsetup.c:935
+#: src/cryptsetup.c:941
 msgid "SECTORS"
 msgstr "SEKTOREN"
 
-#: src/cryptsetup.c:720
+#: src/cryptsetup.c:934
 msgid "The start offset in the backend device"
 msgstr "Der Startabstand im Backend-Gerät"
 
-#: src/cryptsetup.c:721
+#: src/cryptsetup.c:935
 msgid "How many sectors of the encrypted data to skip at the beginning"
 msgstr ""
 "Wieviele Sektoren der verschlüsselten Daten am Anfang übersprungen werden "
 "sollen"
 
-#: src/cryptsetup.c:722
+#: src/cryptsetup.c:936
 msgid "Create a readonly mapping"
 msgstr "Eine schreibgeschützte Zuordnung erzeugen"
 
-#: src/cryptsetup.c:723
+#: src/cryptsetup.c:937
 msgid "PBKDF2 iteration time for LUKS (in ms)"
 msgstr "PBKDF2 Iterationszeit for LUKS (in ms)"
 
-#: src/cryptsetup.c:723
+#: src/cryptsetup.c:937
 msgid "msecs"
 msgstr "msek"
 
-#: src/cryptsetup.c:724
+#: src/cryptsetup.c:938
 msgid "Do not ask for confirmation"
 msgstr "Nicht auf Bestätigung warten"
 
-#: src/cryptsetup.c:725
-msgid "Print package version"
-msgstr "Paketversion ausgeben"
-
-#: src/cryptsetup.c:726
+#: src/cryptsetup.c:939
 msgid "Timeout for interactive passphrase prompt (in seconds)"
 msgstr "Frist für interaktive Eingabe des Passsatzes (in Sekunden)"
 
-#: src/cryptsetup.c:726
+#: src/cryptsetup.c:939
 msgid "secs"
 msgstr "sek"
 
-#: src/cryptsetup.c:727
+#: src/cryptsetup.c:940
 msgid "How often the input of the passphrase can be retried"
 msgstr "Wie oft die Eingabe des Passsatzes wiederholt werden kann"
 
-#: src/cryptsetup.c:728
+#: src/cryptsetup.c:941
 msgid "Align payload at <n> sector boundaries - for luksFormat"
 msgstr "Nutzdaten an Grenzen von <n> Sektoren ausrichten - für luksFormat"
 
-#: src/cryptsetup.c:729
-msgid "(Obsoleted, see man page.)"
-msgstr "(Überholt, siehe Handbuch.)"
-
-#: src/cryptsetup.c:730
+#: src/cryptsetup.c:942
 msgid "File with LUKS header and keyslots backup."
 msgstr "Datei mit der Sicherung der LUKS-Kopfdateien und den Schlüsselfächern."
 
-#: src/cryptsetup.c:748
+#: src/cryptsetup.c:943
+msgid "Use /dev/random for generating volume key."
+msgstr ""
+
+#: src/cryptsetup.c:944
+msgid "Use /dev/urandom for generating volume key."
+msgstr ""
+
+#: src/cryptsetup.c:945
+#, fuzzy
+msgid "UUID for device to use."
+msgstr "DM-UUID für Gerät %s wurde abgeschnitten.\n"
+
+#: src/cryptsetup.c:963
 msgid "[OPTION...] <action> <action-specific>]"
 msgstr "[OPTION...] <Aktion> <aktionsabhängig>]"
 
-#: src/cryptsetup.c:784
-msgid "Key size must be a multiple of 8 bits"
-msgstr "Schlüsselgröße muss ein Vielfaches von 8 Bit sein"
-
-#: src/cryptsetup.c:788
+#: src/cryptsetup.c:998
 msgid "Argument <action> missing."
 msgstr "Argument <Aktion> fehlt."
 
-#: src/cryptsetup.c:794
+#: src/cryptsetup.c:1004
 msgid "Unknown action."
 msgstr "Unbekannte Aktion."
 
-#: src/cryptsetup.c:809
+#: src/cryptsetup.c:1019
 #, c-format
 msgid "%s: requires %s as arguments"
 msgstr "%s: Benötigt %s als Argumente"
+
+#: src/cryptsetup.c:1030
+msgid ""
+"Option --key-size is allowed only for luksFormat and create.\n"
+"To limit read from keyfile use --keyfile-size=(bytes)."
+msgstr ""
+
+#: src/cryptsetup.c:1037
+msgid "Key size must be a multiple of 8 bits"
+msgstr "Schlüsselgröße muss ein Vielfaches von 8 Bit sein"
+
+#: src/cryptsetup.c:1044
+#, fuzzy
+msgid "Key slot is invalid."
+msgstr "Schlüsselfach %d ist ungültig.\n"
+
+#: src/cryptsetup.c:1051
+msgid "Option --key-file takes precedence over specified key file argument.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1057
+msgid "Only one of --use-[u]random options is allowed."
+msgstr ""
+
+#: src/cryptsetup.c:1060
+msgid "Option --use-[u]random is allowed only for luksFormat."
+msgstr ""
+
+#: src/cryptsetup.c:1064
+msgid "Option --uuid is allowed only for luksFormat and luksUUID."
+msgstr ""
+
+#: src/cryptsetup.c:1068
+msgid "Options --offset and --skip are supported only for create command.\n"
+msgstr ""
+
+#~ msgid "Can't do passphrase verification on non-tty inputs.\n"
+#~ msgstr ""
+#~ "Kann die Passsatz-Verifikation nur auf Terminal-Eingaben durchführen.\n"
+
+#~ msgid "Cannot open device: %s\n"
+#~ msgstr "Kann Gerät nicht öffnen: %s\n"
+
+#~ msgid "BLKROGET failed on device %s.\n"
+#~ msgstr "BLKROGET fehlgeschlagen auf Gerät %s.\n"
+
+#~ msgid "BLKGETSIZE failed on device %s.\n"
+#~ msgstr "BLKGETSIZE fehlgeschlagen auf Gerät %s.\n"
 
 #~ msgid "%s is not LUKS device.\n"
 #~ msgstr "%s ist kein LUKS-Gerät.\n"
 
 #~ msgid "%s is not LUKS device."
 #~ msgstr "%s ist kein LUKS-Gerät."
+
+#~ msgid "identical to luksKillSlot - DEPRECATED - see man page"
+#~ msgstr "identisch zu luksKillSlot - DEPRECATED - siehe Handbuch"
+
+#~ msgid "modify active device - DEPRECATED - see man page"
+#~ msgstr "aktives Gerät verändern - DEPRECATED - siehe Handbuch"
+
+#~ msgid ""
+#~ "The reload action is deprecated. Please use \"dmsetup reload\" in case "
+#~ "you really need this functionality.\n"
+#~ "WARNING: do not use reload to touch LUKS devices. If that is the case, "
+#~ "hit Ctrl-C now.\n"
+#~ msgstr ""
+#~ "Die »reload«-Aktion ist veraltet. Bitte nutzen Sie »dmsetup reload«, "
+#~ "falls Sie das wirklich brauchen.\n"
+#~ "WARNUNG: Benutzen Sie »reload« nicht, um LUKS-Geräte zu berühren. Drücken "
+#~ "Sie in diesem Fall Strg-C.\n"
+
+#~ msgid "Obsolete option --non-exclusive is ignored.\n"
+#~ msgstr "Überholte Option --non-exclusive wird ignoriert.\n"
+
+#~ msgid "Read the key from a file (can be /dev/random)"
+#~ msgstr "Schlüssel aus einer Datei lesen (kann auch /dev/random sein)"
+
+#~ msgid "(Obsoleted, see man page.)"
+#~ msgstr "(Überholt, siehe Handbuch.)"

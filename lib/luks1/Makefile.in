@@ -34,7 +34,7 @@ PRE_UNINSTALL = :
 POST_UNINSTALL = :
 build_triplet = @build@
 host_triplet = @host@
-subdir = luks
+subdir = lib/luks1
 DIST_COMMON = $(srcdir)/Makefile.am $(srcdir)/Makefile.in
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
 am__aclocal_m4_deps = $(top_srcdir)/m4/gettext.m4 \
@@ -52,13 +52,12 @@ CONFIG_HEADER = $(top_builddir)/config.h
 CONFIG_CLEAN_FILES =
 CONFIG_CLEAN_VPATH_FILES =
 LTLIBRARIES = $(noinst_LTLIBRARIES)
-libluks_la_LIBADD =
-am_libluks_la_OBJECTS = libluks_la-af.lo libluks_la-pbkdf.lo \
-	libluks_la-keymanage.lo libluks_la-keyencryption.lo \
-	libluks_la-hexprint.lo libluks_la-random.lo
-libluks_la_OBJECTS = $(am_libluks_la_OBJECTS)
-libluks_la_LINK = $(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) \
-	$(LIBTOOLFLAGS) --mode=link $(CCLD) $(libluks_la_CFLAGS) \
+libluks1_la_LIBADD =
+am_libluks1_la_OBJECTS = libluks1_la-af.lo libluks1_la-pbkdf.lo \
+	libluks1_la-keymanage.lo libluks1_la-keyencryption.lo
+libluks1_la_OBJECTS = $(am_libluks1_la_OBJECTS)
+libluks1_la_LINK = $(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) \
+	$(LIBTOOLFLAGS) --mode=link $(CCLD) $(libluks1_la_CFLAGS) \
 	$(CFLAGS) $(AM_LDFLAGS) $(LDFLAGS) -o $@
 DEFAULT_INCLUDES = -I.@am__isrc@ -I$(top_builddir)
 depcomp = $(SHELL) $(top_srcdir)/depcomp
@@ -73,8 +72,8 @@ CCLD = $(CC)
 LINK = $(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) \
 	--mode=link $(CCLD) $(AM_CFLAGS) $(CFLAGS) $(AM_LDFLAGS) \
 	$(LDFLAGS) -o $@
-SOURCES = $(libluks_la_SOURCES)
-DIST_SOURCES = $(libluks_la_SOURCES)
+SOURCES = $(libluks1_la_SOURCES)
+DIST_SOURCES = $(libluks1_la_SOURCES)
 ETAGS = etags
 CTAGS = ctags
 DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
@@ -95,6 +94,8 @@ DEFS = @DEFS@
 DEPDIR = @DEPDIR@
 DEVMAPPER_CFLAGS = @DEVMAPPER_CFLAGS@
 DEVMAPPER_LIBS = @DEVMAPPER_LIBS@
+DEVMAPPER_STATIC_CFLAGS = @DEVMAPPER_STATIC_CFLAGS@
+DEVMAPPER_STATIC_LIBS = @DEVMAPPER_STATIC_LIBS@
 DSYMUTIL = @DSYMUTIL@
 DUMPBIN = @DUMPBIN@
 ECHO_C = @ECHO_C@
@@ -120,6 +121,7 @@ LIBCRYPTSETUP_VERSION_INFO = @LIBCRYPTSETUP_VERSION_INFO@
 LIBGCRYPT_CFLAGS = @LIBGCRYPT_CFLAGS@
 LIBGCRYPT_CONFIG = @LIBGCRYPT_CONFIG@
 LIBGCRYPT_LIBS = @LIBGCRYPT_LIBS@
+LIBGCRYPT_STATIC_LIBS = @LIBGCRYPT_STATIC_LIBS@
 LIBICONV = @LIBICONV@
 LIBINTL = @LIBINTL@
 LIBOBJS = @LIBOBJS@
@@ -156,7 +158,6 @@ POPT_LIBS = @POPT_LIBS@
 POSUB = @POSUB@
 RANLIB = @RANLIB@
 SED = @SED@
-SELINUX_STATIC_LIBS = @SELINUX_STATIC_LIBS@
 SET_MAKE = @SET_MAKE@
 SHELL = @SHELL@
 STRIP = @STRIP@
@@ -218,17 +219,14 @@ top_build_prefix = @top_build_prefix@
 top_builddir = @top_builddir@
 top_srcdir = @top_srcdir@
 moduledir = $(libdir)/cryptsetup
-noinst_LTLIBRARIES = libluks.la
-libluks_la_CFLAGS = -Wall @LIBGCRYPT_CFLAGS@
-libluks_la_SOURCES = \
+noinst_LTLIBRARIES = libluks1.la
+libluks1_la_CFLAGS = -Wall @LIBGCRYPT_CFLAGS@
+libluks1_la_SOURCES = \
 	af.c \
 	pbkdf.c \
 	keymanage.c \
 	keyencryption.c \
-	hexprint.c \
-	random.c \
 	pbkdf.h \
-	random.h \
 	af.h \
 	luks.h
 
@@ -250,9 +248,9 @@ $(srcdir)/Makefile.in:  $(srcdir)/Makefile.am  $(am__configure_deps)
 	      exit 1;; \
 	  esac; \
 	done; \
-	echo ' cd $(top_srcdir) && $(AUTOMAKE) --gnu luks/Makefile'; \
+	echo ' cd $(top_srcdir) && $(AUTOMAKE) --gnu lib/luks1/Makefile'; \
 	$(am__cd) $(top_srcdir) && \
-	  $(AUTOMAKE) --gnu luks/Makefile
+	  $(AUTOMAKE) --gnu lib/luks1/Makefile
 .PRECIOUS: Makefile
 Makefile: $(srcdir)/Makefile.in $(top_builddir)/config.status
 	@case '$?' in \
@@ -280,8 +278,8 @@ clean-noinstLTLIBRARIES:
 	  echo "rm -f \"$${dir}/so_locations\""; \
 	  rm -f "$${dir}/so_locations"; \
 	done
-libluks.la: $(libluks_la_OBJECTS) $(libluks_la_DEPENDENCIES) 
-	$(libluks_la_LINK)  $(libluks_la_OBJECTS) $(libluks_la_LIBADD) $(LIBS)
+libluks1.la: $(libluks1_la_OBJECTS) $(libluks1_la_DEPENDENCIES) 
+	$(libluks1_la_LINK)  $(libluks1_la_OBJECTS) $(libluks1_la_LIBADD) $(LIBS)
 
 mostlyclean-compile:
 	-rm -f *.$(OBJEXT)
@@ -289,12 +287,10 @@ mostlyclean-compile:
 distclean-compile:
 	-rm -f *.tab.c
 
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libluks_la-af.Plo@am__quote@
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libluks_la-hexprint.Plo@am__quote@
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libluks_la-keyencryption.Plo@am__quote@
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libluks_la-keymanage.Plo@am__quote@
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libluks_la-pbkdf.Plo@am__quote@
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libluks_la-random.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libluks1_la-af.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libluks1_la-keyencryption.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libluks1_la-keymanage.Plo@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libluks1_la-pbkdf.Plo@am__quote@
 
 .c.o:
 @am__fastdepCC_TRUE@	$(COMPILE) -MT $@ -MD -MP -MF $(DEPDIR)/$*.Tpo -c -o $@ $<
@@ -317,47 +313,33 @@ distclean-compile:
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(LTCOMPILE) -c -o $@ $<
 
-libluks_la-af.lo: af.c
-@am__fastdepCC_TRUE@	$(LIBTOOL)  --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libluks_la_CFLAGS) $(CFLAGS) -MT libluks_la-af.lo -MD -MP -MF $(DEPDIR)/libluks_la-af.Tpo -c -o libluks_la-af.lo `test -f 'af.c' || echo '$(srcdir)/'`af.c
-@am__fastdepCC_TRUE@	$(am__mv) $(DEPDIR)/libluks_la-af.Tpo $(DEPDIR)/libluks_la-af.Plo
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	source='af.c' object='libluks_la-af.lo' libtool=yes @AMDEPBACKSLASH@
+libluks1_la-af.lo: af.c
+@am__fastdepCC_TRUE@	$(LIBTOOL)  --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libluks1_la_CFLAGS) $(CFLAGS) -MT libluks1_la-af.lo -MD -MP -MF $(DEPDIR)/libluks1_la-af.Tpo -c -o libluks1_la-af.lo `test -f 'af.c' || echo '$(srcdir)/'`af.c
+@am__fastdepCC_TRUE@	$(am__mv) $(DEPDIR)/libluks1_la-af.Tpo $(DEPDIR)/libluks1_la-af.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	source='af.c' object='libluks1_la-af.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(LIBTOOL)  --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libluks_la_CFLAGS) $(CFLAGS) -c -o libluks_la-af.lo `test -f 'af.c' || echo '$(srcdir)/'`af.c
+@am__fastdepCC_FALSE@	$(LIBTOOL)  --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libluks1_la_CFLAGS) $(CFLAGS) -c -o libluks1_la-af.lo `test -f 'af.c' || echo '$(srcdir)/'`af.c
 
-libluks_la-pbkdf.lo: pbkdf.c
-@am__fastdepCC_TRUE@	$(LIBTOOL)  --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libluks_la_CFLAGS) $(CFLAGS) -MT libluks_la-pbkdf.lo -MD -MP -MF $(DEPDIR)/libluks_la-pbkdf.Tpo -c -o libluks_la-pbkdf.lo `test -f 'pbkdf.c' || echo '$(srcdir)/'`pbkdf.c
-@am__fastdepCC_TRUE@	$(am__mv) $(DEPDIR)/libluks_la-pbkdf.Tpo $(DEPDIR)/libluks_la-pbkdf.Plo
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	source='pbkdf.c' object='libluks_la-pbkdf.lo' libtool=yes @AMDEPBACKSLASH@
+libluks1_la-pbkdf.lo: pbkdf.c
+@am__fastdepCC_TRUE@	$(LIBTOOL)  --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libluks1_la_CFLAGS) $(CFLAGS) -MT libluks1_la-pbkdf.lo -MD -MP -MF $(DEPDIR)/libluks1_la-pbkdf.Tpo -c -o libluks1_la-pbkdf.lo `test -f 'pbkdf.c' || echo '$(srcdir)/'`pbkdf.c
+@am__fastdepCC_TRUE@	$(am__mv) $(DEPDIR)/libluks1_la-pbkdf.Tpo $(DEPDIR)/libluks1_la-pbkdf.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	source='pbkdf.c' object='libluks1_la-pbkdf.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(LIBTOOL)  --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libluks_la_CFLAGS) $(CFLAGS) -c -o libluks_la-pbkdf.lo `test -f 'pbkdf.c' || echo '$(srcdir)/'`pbkdf.c
+@am__fastdepCC_FALSE@	$(LIBTOOL)  --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libluks1_la_CFLAGS) $(CFLAGS) -c -o libluks1_la-pbkdf.lo `test -f 'pbkdf.c' || echo '$(srcdir)/'`pbkdf.c
 
-libluks_la-keymanage.lo: keymanage.c
-@am__fastdepCC_TRUE@	$(LIBTOOL)  --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libluks_la_CFLAGS) $(CFLAGS) -MT libluks_la-keymanage.lo -MD -MP -MF $(DEPDIR)/libluks_la-keymanage.Tpo -c -o libluks_la-keymanage.lo `test -f 'keymanage.c' || echo '$(srcdir)/'`keymanage.c
-@am__fastdepCC_TRUE@	$(am__mv) $(DEPDIR)/libluks_la-keymanage.Tpo $(DEPDIR)/libluks_la-keymanage.Plo
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	source='keymanage.c' object='libluks_la-keymanage.lo' libtool=yes @AMDEPBACKSLASH@
+libluks1_la-keymanage.lo: keymanage.c
+@am__fastdepCC_TRUE@	$(LIBTOOL)  --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libluks1_la_CFLAGS) $(CFLAGS) -MT libluks1_la-keymanage.lo -MD -MP -MF $(DEPDIR)/libluks1_la-keymanage.Tpo -c -o libluks1_la-keymanage.lo `test -f 'keymanage.c' || echo '$(srcdir)/'`keymanage.c
+@am__fastdepCC_TRUE@	$(am__mv) $(DEPDIR)/libluks1_la-keymanage.Tpo $(DEPDIR)/libluks1_la-keymanage.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	source='keymanage.c' object='libluks1_la-keymanage.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(LIBTOOL)  --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libluks_la_CFLAGS) $(CFLAGS) -c -o libluks_la-keymanage.lo `test -f 'keymanage.c' || echo '$(srcdir)/'`keymanage.c
+@am__fastdepCC_FALSE@	$(LIBTOOL)  --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libluks1_la_CFLAGS) $(CFLAGS) -c -o libluks1_la-keymanage.lo `test -f 'keymanage.c' || echo '$(srcdir)/'`keymanage.c
 
-libluks_la-keyencryption.lo: keyencryption.c
-@am__fastdepCC_TRUE@	$(LIBTOOL)  --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libluks_la_CFLAGS) $(CFLAGS) -MT libluks_la-keyencryption.lo -MD -MP -MF $(DEPDIR)/libluks_la-keyencryption.Tpo -c -o libluks_la-keyencryption.lo `test -f 'keyencryption.c' || echo '$(srcdir)/'`keyencryption.c
-@am__fastdepCC_TRUE@	$(am__mv) $(DEPDIR)/libluks_la-keyencryption.Tpo $(DEPDIR)/libluks_la-keyencryption.Plo
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	source='keyencryption.c' object='libluks_la-keyencryption.lo' libtool=yes @AMDEPBACKSLASH@
+libluks1_la-keyencryption.lo: keyencryption.c
+@am__fastdepCC_TRUE@	$(LIBTOOL)  --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libluks1_la_CFLAGS) $(CFLAGS) -MT libluks1_la-keyencryption.lo -MD -MP -MF $(DEPDIR)/libluks1_la-keyencryption.Tpo -c -o libluks1_la-keyencryption.lo `test -f 'keyencryption.c' || echo '$(srcdir)/'`keyencryption.c
+@am__fastdepCC_TRUE@	$(am__mv) $(DEPDIR)/libluks1_la-keyencryption.Tpo $(DEPDIR)/libluks1_la-keyencryption.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	source='keyencryption.c' object='libluks1_la-keyencryption.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(LIBTOOL)  --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libluks_la_CFLAGS) $(CFLAGS) -c -o libluks_la-keyencryption.lo `test -f 'keyencryption.c' || echo '$(srcdir)/'`keyencryption.c
-
-libluks_la-hexprint.lo: hexprint.c
-@am__fastdepCC_TRUE@	$(LIBTOOL)  --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libluks_la_CFLAGS) $(CFLAGS) -MT libluks_la-hexprint.lo -MD -MP -MF $(DEPDIR)/libluks_la-hexprint.Tpo -c -o libluks_la-hexprint.lo `test -f 'hexprint.c' || echo '$(srcdir)/'`hexprint.c
-@am__fastdepCC_TRUE@	$(am__mv) $(DEPDIR)/libluks_la-hexprint.Tpo $(DEPDIR)/libluks_la-hexprint.Plo
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	source='hexprint.c' object='libluks_la-hexprint.lo' libtool=yes @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(LIBTOOL)  --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libluks_la_CFLAGS) $(CFLAGS) -c -o libluks_la-hexprint.lo `test -f 'hexprint.c' || echo '$(srcdir)/'`hexprint.c
-
-libluks_la-random.lo: random.c
-@am__fastdepCC_TRUE@	$(LIBTOOL)  --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libluks_la_CFLAGS) $(CFLAGS) -MT libluks_la-random.lo -MD -MP -MF $(DEPDIR)/libluks_la-random.Tpo -c -o libluks_la-random.lo `test -f 'random.c' || echo '$(srcdir)/'`random.c
-@am__fastdepCC_TRUE@	$(am__mv) $(DEPDIR)/libluks_la-random.Tpo $(DEPDIR)/libluks_la-random.Plo
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	source='random.c' object='libluks_la-random.lo' libtool=yes @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(LIBTOOL)  --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libluks_la_CFLAGS) $(CFLAGS) -c -o libluks_la-random.lo `test -f 'random.c' || echo '$(srcdir)/'`random.c
+@am__fastdepCC_FALSE@	$(LIBTOOL)  --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libluks1_la_CFLAGS) $(CFLAGS) -c -o libluks1_la-keyencryption.lo `test -f 'keyencryption.c' || echo '$(srcdir)/'`keyencryption.c
 
 mostlyclean-libtool:
 	-rm -f *.lo

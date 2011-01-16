@@ -42,10 +42,10 @@ configure-stamp:
 	autoreconf --force --install
 	CFLAGS="$(CFLAGS)" ./configure $(confflags) \
 		--prefix=/usr \
+		--libdir=/lib \
 		--sbindir=/sbin \
 		--mandir=/usr/share/man \
 		--enable-shared
-		#--enable-static
 	find -xtype f > manifest.new
 	diff manifest manifest.new | grep '>' | cut -b3- > config.mess
 	touch $@
@@ -61,27 +61,9 @@ build-stamp: configure-stamp
 	pod2man --section=8 --center="Administrative commands" --release="" debian/scripts/luksformat \
 		debian/luksformat.8
 	$(MAKE)
-	# cannot depend on libraries in /usr !
-	# We instead statically link the relevant code into the cryptsetup executable
-	gcc lib/.libs/*.o src/*.o luks/.libs/*.o -o src/cryptsetup.static \
-		-lpopt -ldevmapper -luuid /usr/lib/libgcrypt.a /usr/lib/libgpg-error.a
 	gcc -Wall -pedantic -std=c99 debian/askpass.c -o debian/askpass
 	gcc -Wall -pedantic -std=c99 debian/passdev.c -o debian/scripts/passdev
 	touch $@
-
-clean:
-	dh_testdir
-	dh_testroot
-	if test -f Makefile; then $(MAKE) clean; fi
-	if test -f config.mess; then rm -f `cat config.mess`; fi
-	rm -f debian/luksformat.8
-	rm -f debian/doc/*.[0-9] debian/doc/variables.xml
-	rm -f debian/scripts/passdev
-	rm -f debian/askpass
-	rm -f config.mess
-	rm -rf autom4te.cache 
-	rm -f src/cryptsetup.static
-	dh_clean configure-stamp build-stamp install-stamp
 
 install: install-stamp
 install-stamp: build-stamp
@@ -89,27 +71,29 @@ install-stamp: build-stamp
 	dh_testroot
 	dh_clean
 	dh_installdirs
-	mkdir -p $(CURDIR)/debian/cryptsetup-udeb/
+	mkdir -p $(CURDIR)/debian/cryptsetup-udeb
+	mkdir -p $(CURDIR)/debian/libcryptsetup1-udeb
 	$(MAKE) DESTDIR=$(CURDIR)/debian/cryptsetup install
-	cp src/cryptsetup.static $(CURDIR)/debian/cryptsetup/sbin/cryptsetup
 
 	# Copy library files to library packages
-	#cp -a $(CURDIR)/debian/cryptsetup/usr/lib/libcryptsetup.la \
+	cp -a $(CURDIR)/debian/cryptsetup/lib/libcryptsetup.so.* \
+		$(CURDIR)/debian/libcryptsetup1/lib/
+	#cp -a $(CURDIR)/debian/cryptsetup/lib/libcryptsetup.la \
 	#	$(CURDIR)/debian/libcryptsetup-dev/usr/lib/
-	#cp -a $(CURDIR)/debian/cryptsetup/usr/lib/libcryptsetup.a \
+	#cp -a $(CURDIR)/debian/cryptsetup/lib/libcryptsetup.a \
 	#	$(CURDIR)/debian/libcryptsetup-dev/usr/lib/
-	cp -a $(CURDIR)/debian/cryptsetup/usr/lib/libcryptsetup.so \
-		$(CURDIR)/debian/libcryptsetup-dev/usr/lib/
-	cp -a $(CURDIR)/debian/cryptsetup/usr/lib/pkgconfig/libcryptsetup.pc \
+	cp -a $(CURDIR)/debian/cryptsetup/lib/pkgconfig/libcryptsetup.pc \
 		$(CURDIR)/debian/libcryptsetup-dev/usr/lib/pkgconfig/
 	cp -a $(CURDIR)/debian/cryptsetup/usr/include/libcryptsetup.h \
 		$(CURDIR)/debian/libcryptsetup-dev/usr/include/
-	cp -a $(CURDIR)/debian/cryptsetup/usr/lib/libcryptsetup.so.1* \
-		$(CURDIR)/debian/libcryptsetup1/usr/lib/
+	#cp -a $(CURDIR)/debian/cryptsetup/lib/libcryptsetup.so \
+	#	$(CURDIR)/debian/libcryptsetup-dev/usr/lib/
+	dh_link -plibcryptsetup-dev lib/libcryptsetup.so.1 usr/lib/libcryptsetup.so
 
 	# Remove libraries from cryptsetup package, they're shiped in seperate library packags
+	rm -rf $(CURDIR)/debian/cryptsetup/lib/libcryptsetup*
+	rm -rf $(CURDIR)/debian/cryptsetup/lib/pkgconfig
 	rm -rf $(CURDIR)/debian/cryptsetup/usr/include
-	rm -rf $(CURDIR)/debian/cryptsetup/usr/lib
 
 	install -m 0644 debian/cryptdisks.functions $(CURDIR)/debian/cryptsetup/lib/cryptsetup/
 	install -m 0755 debian/checks/* $(CURDIR)/debian/cryptsetup/lib/cryptsetup/checks/
@@ -139,9 +123,13 @@ install-stamp: build-stamp
 		$(CURDIR)/debian/cryptsetup/usr/share/initramfs-tools/scripts/local-top/cryptroot
 	install -m 0644 debian/initramfs/cryptroot-conf \
 		$(CURDIR)/debian/cryptsetup/usr/share/initramfs-tools/conf-hooks.d/cryptsetup
-
 	install -m 0755 debian/cryptsetup.reportbug-script \
 		$(CURDIR)/debian/cryptsetup/usr/share/bug/cryptsetup
+ifeq ($(shell dpkg-vendor --is Ubuntu && echo yes),yes)
+	mkdir -p $(CURDIR)/debian/cryptsetup/usr/share/apport/package-hooks
+	install -m 0644 debian/cryptsetup.apport \
+		$(CURDIR)/debian/cryptsetup/usr/share/apport/package-hooks/cryptsetup.py
+endif
 	touch $@
 
 binary-indep: build install
@@ -159,13 +147,15 @@ binary-arch: build install
 	# Copy relevant parts to cryptsetup-udeb package
 	cp -a $(CURDIR)/debian/cryptsetup/etc $(CURDIR)/debian/cryptsetup-udeb/
 	cp -a $(CURDIR)/debian/cryptsetup/lib $(CURDIR)/debian/cryptsetup-udeb/
-	mkdir $(CURDIR)/debian/cryptsetup-udeb/sbin/
+	mkdir $(CURDIR)/debian/cryptsetup-udeb/sbin
 	cp -a $(CURDIR)/debian/cryptsetup/sbin/cryptsetup $(CURDIR)/debian/cryptsetup-udeb/sbin/
+	# Copy relevant parts to libcryptsetup1-udeb package
+	cp -a $(CURDIR)/debian/libcryptsetup1/lib $(CURDIR)/debian/libcryptsetup1-udeb/
 	dh_lintian -a
 	dh_compress -a
 	dh_fixperms -a
 	dh_strip -a
-	dh_makeshlibs -a
+	dh_makeshlibs -a -V --add-udeb=libcryptsetup1-udeb
 	dh_shlibdeps -a
 	dh_gencontrol -a
 	dh_installdeb -a
@@ -173,4 +163,21 @@ binary-arch: build install
 	dh_builddeb -a
 
 binary: binary-indep binary-arch
-.PHONY: configure build clean install binary-indep binary-arch binary
+
+clean:
+	dh_testdir
+	dh_testroot
+	# clean up the source directory
+	if test -f Makefile; then $(MAKE) distclean; fi
+	rm -f autom4te.cache
+	rm -f manifest manifest.new
+	rm -f debian/luksformat.8
+	rm -f debian/doc/*.[0-9] debian/doc/variables.xml
+	rm -f debian/scripts/passdev
+	rm -f debian/askpass
+	# clean up leftovers which where forgotten
+	if test -f config.mess; then rm -f `cat config.mess`; fi
+	rm -f config.mess
+	dh_clean configure-stamp build-stamp install-stamp
+
+.PHONY: configure build install binary-indep binary-arch binary clean

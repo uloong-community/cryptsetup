@@ -1,3 +1,41 @@
+cryptsetup (2:1.2.0-1) experimental; urgency=low
+
+  * new major upstream release (closes: #603804)
+    - adds text version of FAQ
+    - adds new options --use-random and --use-urandom for MK generation
+    - fixes luksRemoveKey to not ask for remaining keyslot passphrase
+    - no longer supports luksDelKey command (replaced by luksKillSlot)
+    - no longer supports reload command, dmsetup reload should be used instead
+    - adds support to change the UUID later (with --uuid cmd option)
+    - adds --dump-master-key option for luksDump command
+    - no luksOpen, luksFormat and create for open devices (closes: #600208)
+    - remove debian/patches/01_manpage.patch, incorporated upstream
+    - and many more changes, see upstream changelog for further information
+    - update debian/libcryptsetup1.symbols 
+  * invoke update-initramfs at cryptsetup removal in order to not leave behind
+    a broken initramfs. thanks to ubuntu for the hint.
+  * link dynamically against libgcrypt11 and libgpg-error0 now that the
+    libraries have been moved to /lib. add versioned depends for libcryptsetup1
+    on (libgcrypt >= 1.4.6-2) and libgpg-error0 (>= 1.10-0.1).
+  * debian/initramfs/cryptroot-script: prereq 'cryptroot-prepare' added in
+    order to support cryptroot to depend on custom initramfs scripts. thanks
+    to Marc Haber for the suggestion. (closes: #601311)
+  * debian/cryptdisks.functions:
+    + fix check for ownership and permissions of $key to work with slighly
+      different output of 'ls -l' with selinux enabled. (closes: #600522)
+    + fix $TRIES implementation to support TRIES=0 again. (closes: #602501)
+  * change 'echo -e' to 'printf' in debian/initramfs/cryptroot-script. thanks
+    to checkbashisms script devscripts for spotting that bashism.
+  * add a libcryptsetup1-udeb library package for debian-installer in order to
+    satisfy cryptsetup-udeb dependencies with dynamically linked binary.
+    Version the build-depends on libgcrypt11-dev to (>= 1.4.6-3), to satisfy
+    udeb library dependencies.
+  * change 'XC-Package-Type: udeb' to 'Package-Type: udeb' in debian/control
+  * add debian/cryptsetup.apport from Ubuntu, install only for dist=Ubuntu.
+    build-depends on dpkg-dev (>= 1.15.1) is required for this to work.
+
+ -- Jonas Meurer <mejo@debian.org>  Sun, 16 Jan 2011 01:01:03 +0100
+
 cryptsetup (2:1.1.3-4) unstable; urgency=high
 
   * bump standards-version to 3.9.1, no changes required
