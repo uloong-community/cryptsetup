@@ -1,3 +1,33 @@
+cryptsetup (2:1.2.0-2) unstable; urgency=low
+
+  * upload to unstable.
+  * fixes a ftbfs due to updated libgpg-error and libgcrypt11 build-
+    dependencies. (closes: #614530)
+  * install cryptkeyctl initramfs hook, needed for keyctl keyscript in
+    initramfs, thanks to Maik Zumstrull (closes: #610750)
+  * use 'egrep -c' instead of wc in cryptdisks_st* scripts, wc might not be
+    available as it's located at /usr/bin. Thanks to Mario 'BitKoenig' Holbe
+    for bugreport and patch. (closes: #611747)
+  * add debian/patches/01_luksAddKey_return_code.patch, fixes the luksAddKey
+    return code when the master key is used. (closes: #610366)
+  * fix luksformat script to invoke usage() with --help. (closes: #612947)
+  * add a paragraph about known upgrade issues to the crypttab manpage. this
+    paragraph strongly suggests to configure cipher, hash and keysize for
+    plain dm-crypt devices. (closes: #612452)
+  * fix examples in crypttab manpage, cipher, hash and keysize should be
+    configured for plain dm-crypt devices.
+  * luksformat: invoke udevadm settle between mkfs.vfat and luksClose, to
+    prevent possible race conditions. This is a workaround. (closes: #601886)
+  * update lintian-overrides for new lintian from experimental.
+  * fix spelling mistake in README.Debian thanks to lintian.
+  * update short and long description for udebs to mention udeb and
+    debian-installer. This satisfies lintian.
+  * fix get_resume_device() in initramfs cryptroot hook script to add source
+    device for decrypt_derived keyscript in case it's not the root device.
+    Thanks to Robert Lange and mahashakti89 for bugreport. (closes: #592430)
+
+ -- Jonas Meurer <mejo@debian.org>  Mon, 07 Mar 2011 23:52:13 +0100
+
 cryptsetup (2:1.2.0-1) experimental; urgency=low
 
   * new major upstream release (closes: #603804)
