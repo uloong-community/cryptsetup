@@ -28,6 +28,7 @@ parse_opts () {
 	# Strip comments - https://bugs.launchpad.net/bugs/185380
 	opts=$(echo -n $1 | sed 's/ *#.*//')
 	PARAMS=""
+	PLAINPARAMS=""
 	CHECK=""
 	CHECKARGS=""
 	PRECHECK=""
@@ -56,11 +57,11 @@ parse_opts () {
 				log_warning_msg "$dst: no value for cipher option, skipping"
 				return 1
 			fi
-			PARAMS="$PARAMS -c $VALUE"
+			PLAINPARAMS="$PLAINPARAMS -c $VALUE"
 			;;
 		size)
 			if [ -z "$VALUE" ] || echo "$VALUE" | grep -q "^[[:digit:]]\+$" && [ "$VALUE" -gt 0 ]; then
-				PARAMS="$PARAMS -s $VALUE"
+				PLAINPARAMS="$PLAINPARAMS -s $VALUE"
 			else
 				log_warning_msg "$dst: option size used with an incorrect argument, skipping"
 				return 1
@@ -71,21 +72,21 @@ parse_opts () {
 				log_warning_msg "$dst: no value for hash option, skipping"
 				return 1
 			fi
-			PARAMS="$PARAMS -h $VALUE"
+			PLAINPARAMS="$PLAINPARAMS -h $VALUE"
 			;;
 		offset)
 			if [ -z "$VALUE" ]; then
 				log_warning_msg "$dst: no value for offset option, skipping"
 				return 1
 			fi
-			PARAMS="$PARAMS -o $VALUE"
+			PLAINPARAMS="$PLAINPARAMS -o $VALUE"
 			;;
 		skip)
 			if [ -z "$VALUE" ]; then
 				log_warning_msg "$dst: no value for skip option, skipping"
 				return 1
 			fi
-			PARAMS="$PARAMS -p $VALUE"
+			PLAINPARAMS="$PLAINPARAMS -p $VALUE"
 			;;
 		verify)
 			PARAMS="$PARAMS -y"
@@ -163,13 +164,14 @@ parse_opts () {
 			if [ -n "$KEYSCRIPT" ]; then
 				log_warning_msg "$dst: multiple key decryption options are not allowed together, skipping"
 				return 1
+			elif [ -z "$VALUE" ]; then
+				log_warning_msg "$dst: no value for keyscript option, skipping"
+				return 1
+			#elif type "$VALUE" >/dev/null 2>&1; then
 			elif [ -x "$VALUE" ]; then
 				KEYSCRIPT="$VALUE"
 			elif [ -x "/lib/cryptsetup/scripts/$VALUE" ]; then
 				KEYSCRIPT="/lib/cryptsetup/scripts/$VALUE"
-			elif [ -z "$VALUE" ]; then
-				log_warning_msg "$dst: no value for keyscript option, skipping"
-				return 1
 			else
 				log_warning_msg "script $VALUE is not an executable script, skipping"
 				return 1
@@ -194,33 +196,45 @@ lo_setup () {
 		return 0
 	fi
 
-	if [ ! -x /sbin/losetup ]; then
-		return 1
-	fi
+	kernel="$(uname -r)"
+	case "$kernel" in
+		2.[012345].*|2.6.[0-9]|2.6.[0-9][!0-9]*|2.6.[0-2][0-9]|2.6.[0-2][0-9][!0-9]*|2.6.3[0-4]|2.6.3[0-4][!0-9]*)
+		  if [ ! -x /sbin/losetup ]; then
+			return 1
+		  fi
 
-	if ! grep -q "[[:space:]]loop$" /proc/devices; then
-		modprobe -qb loop > /dev/null 2>&1 || return 1
-	fi
+		  if ! grep -q "[[:space:]]loop$" /proc/devices; then
+			modprobe -qb loop > /dev/null 2>&1 || return 1
+		  fi
 
-	loopdev=$(losetup -f 2> /dev/null) || return 1
+		  loopdev=$(losetup -f 2> /dev/null) || return 1
 
-	losetup "$loopdev" "$src" || return 1
-	src="$loopdev"
+		  losetup "$loopdev" "$src" || return 1
+		  src="$loopdev"
+		;;
+	esac
+
 	return 0
 }
 
 rm_lo_setup () {
-	if [ "x${src%/dev/loop[0-9]}" = "x" ]; then
-		src="$(losetup $src | sed -e 's/^.*(\(.*\))$/\1/g' || true)"
-	fi
+	kernel="$(uname -r)"
+	case "$kernel" in
+		2.[012345].*|2.6.[0-9]|2.6.[0-9][!0-9]*|2.6.[0-2][0-9]|2.6.[0-2][0-9][!0-9]*|2.6.3[0-4]|2.6.3[0-4][!0-9]*)
+		  if [ "x${src%/dev/loop[0-9]}" = "x" ]; then
+			src="$(losetup $src | sed -e 's/^.*(\(.*\))$/\1/g' || true)"
+		  fi
 
-	if [ ! -f "$src" ]; then
-		return 0
-	fi
+		  if [ ! -f "$src" ]; then
+			return 0
+		  fi
 
-	if [ -n "$loopdev" ]; then
-		losetup -d "$loopdev" || return 1
-	fi
+		  if [ -n "$loopdev" ]; then
+			losetup -d "$loopdev" || return 1
+		  fi
+		;;
+	esac
+
 	return 0
 }
 
@@ -384,9 +398,9 @@ do_noluks () {
 
 	while [ "$tried" -lt "$TRIES" ]; do
 		if [ -n "$KEYSCRIPT" ]; then
-			$KEYSCRIPT "$keyscriptarg" | cryptsetup $PARAMS create "${dst}_unformatted" "$src"
+			$KEYSCRIPT "$keyscriptarg" | cryptsetup $PLAINPARAMS $PARAMS create "${dst}_unformatted" "$src"
 		else
-			cryptsetup $PARAMS create "${dst}_unformatted" "$src"
+			cryptsetup $PLAINPARAMS $PARAMS create "${dst}_unformatted" "$src"
 		fi
 
 		if [ -z "$CHECK" ] || "$CHECK" "/dev/mapper/${dst}_unformatted" $CHECKARGS; then

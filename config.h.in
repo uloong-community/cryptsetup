@@ -3,6 +3,15 @@
 /* Define if building universal (internal helper macro) */
 #undef AC_APPLE_UNIVERSAL_BUILD
 
+/* maximum keyfile size (in kilobytes) */
+#undef DEFAULT_KEYFILE_SIZE_MAXKB
+
+/* cipher for loop-AES mode */
+#undef DEFAULT_LOOPAES_CIPHER
+
+/* key length in bits for loop-AES mode */
+#undef DEFAULT_LOOPAES_KEYBITS
+
 /* cipher for LUKS1 */
 #undef DEFAULT_LUKS1_CIPHER
 
@@ -14,6 +23,9 @@
 
 /* cipher mode for LUKS1 */
 #undef DEFAULT_LUKS1_MODE
+
+/* maximum keyfile size (in kilobytes) */
+#undef DEFAULT_PASSPHRASE_SIZE_MAX
 
 /* cipher for plain mode */
 #undef DEFAULT_PLAIN_CIPHER
@@ -48,6 +60,10 @@
 /* Define if the GNU dcgettext() function is already present or preinstalled.
    */
 #undef HAVE_DCGETTEXT
+
+/* Define to 1 if you have the declaration of `dm_task_secure_data', and to 0
+   if you don't. */
+#undef HAVE_DECL_DM_TASK_SECURE_DATA
 
 /* Define to 1 if you have the declaration of
    `DM_UDEV_DISABLE_DISK_RULES_FLAG', and to 0 if you don't. */
@@ -89,6 +105,9 @@
 
 /* Define to 1 if you have the `uuid' library (-luuid). */
 #undef HAVE_LIBUUID
+
+/* Define to 1 if you have the <linux/if_alg.h> header file. */
+#undef HAVE_LINUX_IF_ALG_H
 
 /* Define to 1 if you have the <locale.h> header file. */
 #undef HAVE_LOCALE_H
