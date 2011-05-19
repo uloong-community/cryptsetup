@@ -1,3 +1,18 @@
+cryptsetup (2:1.3.0-3) unstable; urgency=low
+
+  * drop the loopback magick from cryptdisks scripts. Mario 'Bitkoenig' Holbe
+    pointed out, that auto-destruction support was added to the loopback driver
+    with kernel 2.6.25. Given, that even lenny has a more recent kernel,
+    support for kernels < 2.6.25 is not required any more. (closes: #626458)
+  * add debconf question 'prerm/active-mappings' with priority high to prerm
+    maintainer script. will warn about active dm-crypt mappings before the
+    package is removed/purged. (closes: #626641)
+  * add lintian-override for 'cryptsetup: no-debconf-config', as the debconf
+    question in prerm doesn't require a debconf config script.
+  * add debian/patches/03_create_fix_keyfile.patch. (closes: #626738)
+
+ -- Jonas Meurer <mejo@debian.org>  Thu, 19 May 2011 20:50:08 +0200
+
 cryptsetup (2:1.3.0-2) unstable; urgency=low
 
   * fix changelog of 2:1.3.0-1 release, thanks to Thorsten Glaser for the hint
