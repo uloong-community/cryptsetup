@@ -1,3 +1,11 @@
+cryptsetup (2:1.1.3-4ubuntu3) precise; urgency=low
+
+  [ Pali Rohar ]
+  * debian/cryptdisks.functions: Suppress "Starting init crypto disks" message
+    in "init" phase, to avoid writing over fsck progress text.
+
+ -- Martin Pitt <martin.pitt@ubuntu.com>  Wed, 26 Oct 2011 09:16:15 +0200
+
 cryptsetup (2:1.1.3-4ubuntu2) oneiric; urgency=low
 
   * debian/cryptroot-hook: Quiet warnings from find on arches that
