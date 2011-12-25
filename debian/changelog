@@ -1,3 +1,19 @@
+cryptsetup (2:1.3.0-3.1) unstable; urgency=low
+
+  * Non-maintainer upload.
+  * Fix pending l10n issues. Debconf translations:
+    - French (Julien Patriarca).  Closes: #633105
+    - Vietnamese (Hung Tran).  Closes: #641719
+    - Portuguese (Miguel Figueiredo).  Closes: #641839
+    - Russian (Yuri Kozlov).  Closes: #641947
+    - Swedish (Martin Bagge / brother).  Closes: #642470,#640056
+    - Czech (Michal Simunek).  Closes: #642540
+    - Dutch; (Jeroen Schot).  Closes: #643633
+    - Spanish; (Camaleón).  Closes: #643962
+    - Danish (Joe Hansen).  Closes: #644853
+
+ -- Christian Perrier <bubulle@debian.org>  Sun, 25 Dec 2011 19:00:24 +0100
+
 cryptsetup (2:1.3.0-3) unstable; urgency=low
 
   * drop the loopback magick from cryptdisks scripts. Mario 'Bitkoenig' Holbe
