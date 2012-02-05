@@ -4,20 +4,22 @@
 # and should not be executed directly.
 
 PATH="/usr/sbin:/usr/bin:/sbin:/bin"
-TABFILE="/etc/crypttab"
+TABFILE=${TABFILE-"/etc/crypttab"}
 CRYPTDISKS_ENABLE="Yes"
 
 #set -x
 
-# Sanity checks
+# Sanity check #1
 [ -x /sbin/cryptsetup ] || exit 0
-[ -f "$TABFILE"       ] || exit 0
 
 . /lib/lsb/init-functions
 
 if [ -r /etc/default/cryptdisks ]; then
 	. /etc/default/cryptdisks
 fi
+
+# Sanity check #2
+[ -f "$TABFILE" ] || exit 0
 
 MOUNT="$CRYPTDISKS_MOUNT"
 
@@ -129,6 +131,9 @@ parse_opts () {
 				log_warning_msg "$dst: option tries used with an incorrect argument - forced to $TRIES"
 			fi
 			;;
+		discard)
+			PARAMS="$PARAMS --allow-discards"
+			;;
 		swap)
 			MAKESWAP="yes"
 			SWCHECK="/lib/cryptsetup/checks/un_blkid"
@@ -167,11 +172,12 @@ parse_opts () {
 			elif [ -z "$VALUE" ]; then
 				log_warning_msg "$dst: no value for keyscript option, skipping"
 				return 1
-			#elif type "$VALUE" >/dev/null 2>&1; then
 			elif [ -x "$VALUE" ]; then
 				KEYSCRIPT="$VALUE"
 			elif [ -x "/lib/cryptsetup/scripts/$VALUE" ]; then
 				KEYSCRIPT="/lib/cryptsetup/scripts/$VALUE"
+			elif type "$VALUE" >/dev/null 2>&1; then
+				KEYSCRIPT="$VALUE"
 			else
 				log_warning_msg "script $VALUE is not an executable script, skipping"
 				return 1

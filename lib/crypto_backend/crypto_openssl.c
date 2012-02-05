@@ -14,7 +14,7 @@
  *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  *
  * In addition, as a special exception, the copyright holders give
  * permission to link the code of portions of this program with the
@@ -98,7 +98,7 @@ int crypt_hash_init(struct crypt_hash **ctx, const char *name)
 	return 0;
 }
 
-int crypt_hash_restart(struct crypt_hash *ctx)
+static int crypt_hash_restart(struct crypt_hash *ctx)
 {
 	if (EVP_DigestInit(&ctx->md, ctx->hash_id) != 1)
 		return -EINVAL;
@@ -119,7 +119,7 @@ int crypt_hash_final(struct crypt_hash *ctx, char *buffer, size_t length)
 	unsigned char tmp[EVP_MAX_MD_SIZE];
 	unsigned int tmp_len = 0;
 
-	if (length > ctx->hash_len)
+	if (length > (size_t)ctx->hash_len)
 		return -EINVAL;
 
 	if (EVP_DigestFinal_ex(&ctx->md, tmp, &tmp_len) != 1)
@@ -129,6 +129,9 @@ int crypt_hash_final(struct crypt_hash *ctx, char *buffer, size_t length)
 	memset(tmp, 0, sizeof(tmp));
 
 	if (tmp_len < length)
+		return -EINVAL;
+
+	if (crypt_hash_restart(ctx))
 		return -EINVAL;
 
 	return 0;
@@ -171,10 +174,9 @@ int crypt_hmac_init(struct crypt_hmac **ctx, const char *name,
 	return 0;
 }
 
-int crypt_hmac_restart(struct crypt_hmac *ctx)
+static void crypt_hmac_restart(struct crypt_hmac *ctx)
 {
 	HMAC_Init_ex(&ctx->md, NULL, 0, ctx->hash_id, NULL);
-	return 0;
 }
 
 int crypt_hmac_write(struct crypt_hmac *ctx, const char *buffer, size_t length)
@@ -188,7 +190,7 @@ int crypt_hmac_final(struct crypt_hmac *ctx, char *buffer, size_t length)
 	unsigned char tmp[EVP_MAX_MD_SIZE];
 	unsigned int tmp_len = 0;
 
-	if (length > ctx->hash_len)
+	if (length > (size_t)ctx->hash_len)
 		return -EINVAL;
 
 	HMAC_Final(&ctx->md, tmp, &tmp_len);
@@ -198,6 +200,8 @@ int crypt_hmac_final(struct crypt_hmac *ctx, char *buffer, size_t length)
 
 	if (tmp_len < length)
 		return -EINVAL;
+
+	crypt_hmac_restart(ctx);
 
 	return 0;
 }

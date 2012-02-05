@@ -14,7 +14,7 @@
  *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
 #include <string.h>
@@ -30,6 +30,8 @@
 /* FIXME: remove later */
 #ifndef AF_ALG
 #define AF_ALG 38
+#endif
+#ifndef SOL_ALG
 #define SOL_ALG 279
 #endif
 
@@ -174,17 +176,12 @@ int crypt_hash_init(struct crypt_hash **ctx, const char *name)
 	return 0;
 }
 
-int crypt_hash_restart(struct crypt_hash *ctx)
-{
-	return 0;
-}
-
 int crypt_hash_write(struct crypt_hash *ctx, const char *buffer, size_t length)
 {
 	ssize_t r;
 
 	r = send(ctx->opfd, buffer, length, MSG_MORE);
-	if (r < 0 || r < length)
+	if (r < 0 || (size_t)r < length)
 		return -EIO;
 
 	return 0;
@@ -194,7 +191,7 @@ int crypt_hash_final(struct crypt_hash *ctx, char *buffer, size_t length)
 {
 	ssize_t r;
 
-	if (length > ctx->hash_len)
+	if (length > (size_t)ctx->hash_len)
 		return -EINVAL;
 
 	r = read(ctx->opfd, buffer, length);
@@ -259,17 +256,12 @@ int crypt_hmac_init(struct crypt_hmac **ctx, const char *name,
 	return 0;
 }
 
-int crypt_hmac_restart(struct crypt_hmac *ctx)
-{
-	return 0;
-}
-
 int crypt_hmac_write(struct crypt_hmac *ctx, const char *buffer, size_t length)
 {
 	ssize_t r;
 
 	r = send(ctx->opfd, buffer, length, MSG_MORE);
-	if (r < 0 || r < length)
+	if (r < 0 || (size_t)r < length)
 		return -EIO;
 
 	return 0;
@@ -279,7 +271,7 @@ int crypt_hmac_final(struct crypt_hmac *ctx, char *buffer, size_t length)
 {
 	ssize_t r;
 
-	if (length > ctx->hash_len)
+	if (length > (size_t)ctx->hash_len)
 		return -EINVAL;
 
 	r = read(ctx->opfd, buffer, length);
