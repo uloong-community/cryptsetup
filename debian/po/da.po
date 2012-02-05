@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cryptsetup\n"
 "Report-Msgid-Bugs-To: cryptsetup@packages.debian.org\n"
-"POT-Creation-Date: 2011-05-17 14:46+0200\n"
-"PO-Revision-Date: 2011-12-25 17:30+01:00\n"
+"POT-Creation-Date: 2011-09-15 12:30+0200\n"
+"PO-Revision-Date: 2011-10-09 17:30+01:00\n"
 "Last-Translator: Joe Hansen <joedalton2@yahoo.dk>\n"
 "Language-Team: Danish <debian-l10n-danish@lists.debian.org>\n"
 "Language: da\n"
@@ -25,30 +25,29 @@ msgstr "Fortsæt med fjernelsen af cryptsetup?"
 #. Type: boolean
 #. Description
 #: ../cryptsetup.templates:1001
-msgid "You have unlocked dm-crypt devices: ${cryptmap}"
-msgstr "Du har frigjort dm-crypt-enheder: ${cryptmap}"
+msgid "This system has unlocked dm-crypt devices: ${cryptmap}"
+msgstr "Dette system har frigjort dm-crypt-enheder: ${cryptmap}"
 
 #. Type: boolean
 #. Description
 #: ../cryptsetup.templates:1001
 msgid ""
-"If you used to manage these devices with cryptsetup, you might be unable to "
-"lock the devices after the package removal. There are other tools for "
-"managing dm-crypt devices though. In any case, system shutdown/reboot will "
-"lock the devices."
+"If these devices are managed with cryptsetup, you might be unable to lock "
+"the devices after the package removal, though other tools can be used for "
+"managing dm-crypt devices. Any system shutdown or reboot will lock the "
+"devices."
 msgstr ""
-"Hvis du plejede at håndtere disse enheder med cryptsetup, vil du måske ikke "
-"kunne låse enhederne efter pakkefjernelsen. Der er dog andre værktøjer, der "
-"kan bruges til at håndtere dm-crypt-enheder. Uanset hvad så vil "
-"systemnedlukning/genstart låse enhederne."
+"Hvis disse enheder håndteres med cryptsetup, vil du måske ikke kunne låse "
+"enhederne efter pakkefjernelsen, dog kan andre værktøjer bruges til at "
+"håndtere dm-crypt-enheder. Alle systemnedlukninger eller genstarter vil låse "
+"enhederne."
 
 #. Type: boolean
 #. Description
 #: ../cryptsetup.templates:1001
 msgid ""
-"In case you want to lock the dm-crypt devices before package removal, say no "
-"here, and continue with removal after all dm-crypt devices have been locked."
+"Do not choose this option if you want to lock the dm-crypt devices before "
+"package removal."
 msgstr ""
-"I tilfælde af, at du ønsker at låse dm-crypt-enhederne før pakkefjernelse, "
-"så sig nej (no) her og fortsæt med fjernelsen efter at alle dm-crypt-enheder "
-"er blevet låst."
+"Vælg ikke denne indstilling hvis du ønsker at låse dm-crypt-enhederne før "
+"pakkefjernelse."

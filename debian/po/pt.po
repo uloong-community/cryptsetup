@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cryptsetup\n"
 "Report-Msgid-Bugs-To: cryptsetup@packages.debian.org\n"
-"POT-Creation-Date: 2011-05-17 14:46+0200\n"
+"POT-Creation-Date: 2011-09-15 12:30+0200\n"
 "PO-Revision-Date: 2011-09-16 18:48+0100\n"
 "Last-Translator: Miguel Figueiredo <elmig@debianpt.org>\n"
 "Language-Team: Portuguese <traduz@debianpt.org>\n"
@@ -25,42 +25,30 @@ msgstr "Continuar com a remoção do cryptsetup?"
 #. Type: boolean
 #. Description
 #: ../cryptsetup.templates:1001
-#, fuzzy
-#| msgid "This system has unlocked dm-crypt devices: ${cryptmap}"
-msgid "You have unlocked dm-crypt devices: ${cryptmap}"
+msgid "This system has unlocked dm-crypt devices: ${cryptmap}"
 msgstr "Este sistema tem dispositivos dm-crypt desbloqueados: ${cryptmap}"
 
 #. Type: boolean
 #. Description
 #: ../cryptsetup.templates:1001
-#, fuzzy
-#| msgid ""
-#| "If these devices are managed with cryptsetup, you might be unable to lock "
-#| "the devices after the package removal, though other tools can be used for "
-#| "managing dm-crypt devices. Any system shutdown or reboot will lock the "
-#| "devices."
 msgid ""
-"If you used to manage these devices with cryptsetup, you might be unable to "
-"lock the devices after the package removal. There are other tools for "
-"managing dm-crypt devices though. In any case, system shutdown/reboot will "
-"lock the devices."
+"If these devices are managed with cryptsetup, you might be unable to lock "
+"the devices after the package removal, though other tools can be used for "
+"managing dm-crypt devices. Any system shutdown or reboot will lock the "
+"devices."
 msgstr ""
 "Se estes dispositivos forem geridos com o cryptsetup, poderá não ser capaz "
-"de bloquear os dispositivos após a remoção do pacote, apesar de poderem ser "
-"utilizadas outras ferramentas para gerir os dispositivos dm-crypt. Desligar "
-"ou reiniciar o sistema irá bloquear os dispositivos."
+"de bloquear os dispositivos após a remoção do pacote, apesar de poderem "
+"ser utilizadas outras ferramentas para gerir os dispositivos dm-crypt. "
+"Desligar ou reiniciar o sistema irá bloquear os dispositivos."
 
 #. Type: boolean
 #. Description
 #: ../cryptsetup.templates:1001
 msgid ""
-"In case you want to lock the dm-crypt devices before package removal, say no "
-"here, and continue with removal after all dm-crypt devices have been locked."
+"Do not choose this option if you want to lock the dm-crypt devices before "
+"package removal."
 msgstr ""
+"Não escolha esta opção se deseja bloquear os dispositivos dm-crypt antes "
+"da remoção do pacote."
 
-#~ msgid ""
-#~ "Do not choose this option if you want to lock the dm-crypt devices before "
-#~ "package removal."
-#~ msgstr ""
-#~ "Não escolha esta opção se deseja bloquear os dispositivos dm-crypt antes "
-#~ "da remoção do pacote."

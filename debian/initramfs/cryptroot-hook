@@ -77,6 +77,9 @@ get_resume_devices() {
 	devices=""
 	count=0
 	for device in $candidates; do
+		# Remove quotes around device candidate
+		device=$(echo $device | sed -e 's/^"\(.*\)"[[:space:]]*$/\1/' -e "s/^'\(.*\)'[[:space:]]*$/\1/")
+
 		# Weed out clever defaults
 		if [ "$device" = "<path_to_resume_device_file>" ]; then
 			continue
@@ -144,16 +147,14 @@ get_lvm_deps() {
 		return 1
 	fi
 
-	if ! deps=$(dmsetup deps "$node" 2> /dev/null | sed 's/[^:]*: *//;s/[ (]//g;s/)/ /g'); then
+	if ! deps=$(vgs --noheadings -o pv_name $(echo "$node" | cut -d '-' -f1) 2>/dev/null); then
 		echo "cryptsetup: WARNING: failed to find deps for $node" >&2
 		return 1
 	fi
 
 	# We should now have a list of major,minor pairs, e.g. "3,2 3,3"
 	for dep in $deps; do
-		maj=$(echo ${dep%,*} | sed -e "s/^[ \t]*//g")
-		min=$(echo ${dep#*,} | sed -e "s/[ \t]*$//g")
-		depnode=$(dmsetup ls | sed -n "s/\\([^ ]*\\) *($maj, $min)/\\1/p" | sed -e "s/[ \t]*$//")
+		depnode=$(dmsetup info -c --noheadings -o name "$dep")
 		if [ -z "$depnode" ]; then
 			continue
 		fi
@@ -185,7 +186,7 @@ get_device_opts() {
 	rootopts=$( echo $opt | cut -d " " -f4- )
 
 	if [ -z "$opt" ] || [ -z "$source" ] || [ -z "$key" ] || [ -z "$rootopts" ]; then
-		echo "cryptsetup: WARNING: invalid line in /etc/crypttab - $opt" >&2
+		echo "cryptsetup: WARNING: invalid line in /etc/crypttab for $target - $opt" >&2
 		return 1
 	fi
 
@@ -246,6 +247,9 @@ get_device_opts() {
 				OPTIONS="$OPTIONS,$opt"
 				;;
 			rootdev)
+				OPTIONS="$OPTIONS,$opt"
+				;;
+			discard)
 				OPTIONS="$OPTIONS,$opt"
 				;;
 			luks)
@@ -407,6 +411,10 @@ add_device() {
 				copy_exec "/lib/cryptsetup/scripts/$KEYSCRIPT" /lib/cryptsetup/scripts >&2
 			elif [ -e "$KEYSCRIPT" ]; then
 				copy_exec "$KEYSCRIPT" /lib/cryptsetup/scripts >&2
+			elif KSTYPE="$(type "$KEYSCRIPT" 2>&1)"; then
+				if [ -x "${KSTYPE#"$KEYSCRIPT" is }" ]; then
+					copy_exec "${KSTYPE#"$KEYSCRIPT" is }" /lib/cryptsetup/scripts >&2
+				fi
 			else
 				echo "cryptsetup: WARNING: failed to find keyscript $KEYSCRIPT" >&2
 				continue
@@ -534,6 +542,11 @@ if [ "$MODULES" != "dep" ] || [ "$setup" = "yes" ]; then
 	copy_exec /sbin/cryptsetup
 	copy_exec /sbin/dmsetup
 	copy_exec /lib/cryptsetup/askpass
+
+	# We need sed. Either via busybox or as standalone binary.
+	if [ "$BUSYBOX" = "n" ] || [ ! -e ${BUSYBOXDIR}/busybox ]; then
+		copy_exec /bin/sed
+	fi
 fi
 
 exit 0

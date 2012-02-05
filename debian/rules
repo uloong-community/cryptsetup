@@ -20,13 +20,11 @@ else
   confflags += --build $(DEB_BUILD_GNU_TYPE) --host $(DEB_HOST_GNU_TYPE)
 endif
 
-CFLAGS = -Wall -g
+# Export dpkg build flags
+DEB_CFLAGS_MAINT_APPEND = -Wall
+DPKG_EXPORT_BUILDFLAGS  = 1
+-include /usr/share/dpkg/buildflags.mk
 
-ifneq (,$(findstring noopt,$(DEB_BUILD_OPTIONS)))
-	CFLAGS += -O0
-else
-	CFLAGS += -O2
-endif
 ifeq (,$(findstring nostrip,$(DEB_BUILD_OPTIONS)))
 	INSTALL_PROGRAM += -s
 endif
@@ -40,7 +38,7 @@ configure-stamp:
 	dh_testdir
 	find -xtype f ! -name manifest > manifest
 	autoreconf --force --install
-	CFLAGS="$(CFLAGS)" ./configure $(confflags) \
+	./configure $(confflags)  \
 		--prefix=/usr \
 		--libdir=/lib \
 		--sbindir=/sbin \
@@ -50,8 +48,11 @@ configure-stamp:
 	diff manifest manifest.new | grep '>' | cut -b3- > config.mess
 	touch $@
 
-build: build-stamp
 build-stamp: configure-stamp
+	touch $@
+
+
+build-indep: build-stamp
 	dh_testdir
 	# generate manpages
 	sed 's/VERSION/$(DEB_VERSION)/;s/DATE/$(DEB_DATE)/' \
@@ -63,12 +64,16 @@ build-stamp: configure-stamp
 		debian/luksformat.8
 	# generate gettext po files (for luksformat)
 	$(MAKE) -C debian/scripts/po all luksformat.pot
+
+build-arch: build-stamp
+	dh_testdir
 	# build upstream cryptsetup
 	$(MAKE)
 	# build askpass and passdev keyscripts
 	gcc -Wall -pedantic -std=c99 debian/askpass.c -o debian/askpass
 	gcc -Wall -pedantic -std=c99 debian/passdev.c -o debian/scripts/passdev
-	touch $@
+
+build: build-indep build-arch
 
 install: install-stamp
 install-stamp: build-stamp
@@ -77,12 +82,12 @@ install-stamp: build-stamp
 	dh_clean
 	dh_installdirs
 	mkdir -p $(CURDIR)/debian/cryptsetup-udeb
-	mkdir -p $(CURDIR)/debian/libcryptsetup1-udeb
+	mkdir -p $(CURDIR)/debian/libcryptsetup4-udeb
 	$(MAKE) DESTDIR=$(CURDIR)/debian/cryptsetup install
 
 	# Copy library files to library packages
 	cp -a $(CURDIR)/debian/cryptsetup/lib/libcryptsetup.so.* \
-		$(CURDIR)/debian/libcryptsetup1/lib/
+		$(CURDIR)/debian/libcryptsetup4/lib/
 	#cp -a $(CURDIR)/debian/cryptsetup/lib/libcryptsetup.la \
 	#	$(CURDIR)/debian/libcryptsetup-dev/usr/lib/
 	#cp -a $(CURDIR)/debian/cryptsetup/lib/libcryptsetup.a \
@@ -158,13 +163,13 @@ binary-arch: build install
 	cp -a $(CURDIR)/debian/cryptsetup/lib $(CURDIR)/debian/cryptsetup-udeb/
 	mkdir $(CURDIR)/debian/cryptsetup-udeb/sbin
 	cp -a $(CURDIR)/debian/cryptsetup/sbin/cryptsetup $(CURDIR)/debian/cryptsetup-udeb/sbin/
-	# Copy relevant parts to libcryptsetup1-udeb package
-	cp -a $(CURDIR)/debian/libcryptsetup1/lib $(CURDIR)/debian/libcryptsetup1-udeb/
+	# Copy relevant parts to libcryptsetup4-udeb package
+	cp -a $(CURDIR)/debian/libcryptsetup4/lib $(CURDIR)/debian/libcryptsetup4-udeb/
 	dh_lintian -a
 	dh_compress -a
 	dh_fixperms -a
 	dh_strip -a
-	dh_makeshlibs -a -V --add-udeb=libcryptsetup1-udeb
+	dh_makeshlibs -a -V --add-udeb=libcryptsetup4-udeb
 	dh_shlibdeps -a
 	dh_gencontrol -a
 	dh_installdeb -a
@@ -192,4 +197,4 @@ clean:
 	# update debconf po files
 	debconf-updatepo
 
-.PHONY: configure build install binary-indep binary-arch binary clean
+.PHONY: configure build-indep build-arch build install binary-indep binary-arch binary clean
