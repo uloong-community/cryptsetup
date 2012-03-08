@@ -592,16 +592,66 @@ handle_crypttab_line_stop () {
 	return 0
 }
 
+crypttab_start_one_disk () {
+    local dst src key opts result
+    local ret=0
+
+    egrep -v "^[[:space:]]*(#|$)" "$TABFILE" | while read dst src key opts; do
+    	if [ "xUUID=$ID_FS_UUID" = "x$src" ]; then
+        	src="/dev/disk/by-uuid/${src#UUID=}"
+        elif [ "xLABEL=$ID_FS_LABEL_ENC" = "x$src" ]; then
+        	src="/dev/disk/by-label/${src#LABEL=}"
+        elif [ "x$1" != "x$src" ]; then
+	    found=
+	    for link in $DEVLINKS; do
+		if [ "x$link" = "x$src" ]; then
+		    found=1
+		    break
+		fi
+	    done
+	    if [ -z "$found" ]; then
+		continue
+	    fi
+        fi
+        modprobe -qb dm-mod || true
+        modprobe -qb dm-crypt || true
+        dmsetup mknodes > /dev/null 2>&1 || true
+        # FIXME: no locking
+        mount_fs
+        handle_crypttab_line_start "$dst" "$src" "$key" "$opts" || ret=$?
+        umount_fs
+    done
+    return $ret
+}
+
 do_start () {
 	local dst src key opts result
 
 	modprobe -qb dm-mod || true
 	modprobe -qb dm-crypt || true
 	dmsetup mknodes > /dev/null 2>&1 || true
-	log_action_begin_msg "Starting $INITSTATE crypto disks"
+	if [ "$INITSTATE" != "init" ]; then
+        	log_action_begin_msg "Starting $INITSTATE crypto disks"
+	fi
 	mount_fs
 
 	egrep -v "^[[:space:]]*(#|$)" "$TABFILE" | while read dst src key opts; do
+        	dev_match="$src"
+	        if [ "${dev_match#UUID=}" != "$dev_match" ]; then
+        		dev_match="$(readlink -f /dev/disk/by-uuid/${dev_match#UUID=})"
+		elif [ "${dev_match#LABEL=}" != "$dev_match" ]; then
+            		dev_match="$(readlink -f /dev/disk/by-label/${dev_match#LABEL=})"
+        	fi
+	        # if there's already a udev-triggered job running for this
+        	# device, wait for it to finish, then re-process to confirm
+	        # that it's started successfully.  In the general case this
+        	# will just be a no-op, but we don't want to defer to the
+	        # other job entirely because this is the fallback for fixing
+        	# up any ordering-dependent decrypting.
+	        while status cryptdisks-udev DEVNAME="$dev_match" 2>&1 | grep -q 'start'
+        	do
+	            sleep 1
+        	done
 		handle_crypttab_line_start "$dst" "$src" "$key" "$opts" <&3 || log_action_end_msg $?
 	done 3<&1
 	umount_fs
