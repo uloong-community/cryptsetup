@@ -457,14 +457,14 @@ add_crypto_modules() {
 	#
 	#   d) /lib/modules/$VERSION/kernel/drivers/crypto/$specific-$mod.ko
 
-	for file in $(find "$MODULESDIR/kernel/arch/" -name "$mod-*.ko"); do
+	for file in $(find "$MODULESDIR/kernel/arch/" -name "$mod-*.ko" 2>/dev/null); do
 		altmod="${file##*/}"
 		altmod="${altmod%.ko}"
 		manual_add_modules "$altmod"
 		found="yes"
 	done
 
-	for file in $(find "$MODULESDIR/kernel/crypto/" -name "${mod}_generic.ko"); do
+	for file in $(find "$MODULESDIR/kernel/crypto/" -name "${mod}_generic.ko" 2>/dev/null); do
 		altmod="${file##*/}"
 		altmod="${altmod%.ko}"
 		manual_add_modules "$altmod"
@@ -473,7 +473,7 @@ add_crypto_modules() {
 	done
 
 	if [ -z "$genericfound" ]; then
-		for file in $(find "$MODULESDIR/kernel/crypto/" -name "${mod}.ko"); do
+		for file in $(find "$MODULESDIR/kernel/crypto/" -name "${mod}.ko" 2>/dev/null); do
 			altmod="${file##*/}"
 			altmod="${altmod%.ko}"
 			manual_add_modules "$altmod"
@@ -514,7 +514,7 @@ for dev in $rootdev $resumedevs; do
 	setup="yes"
 
 	if [ "$MODULES" = "most" ]; then
-		archcrypto="$(find "$MODULESDIR/kernel/arch" -type d -name "crypto")"
+		archcrypto="$(find "$MODULESDIR/kernel/arch" -type d -name "crypto" 2>/dev/null)"
 		if [ -n "$archcrypto" ]; then
 			copy_modules_dir "${archcrypto##*${MODULESDIR}/}"
 		fi

@@ -8,7 +8,7 @@
 # X-Start-Before:    lvm2
 # X-Stop-After:      lvm2
 # X-Interactive:     true
-# Default-Start:     S
+# Default-Start:
 # Default-Stop:      0 6
 # Short-Description: Setup early encrypted block devices.
 # Description:
@@ -33,7 +33,6 @@ esac
 
 case "$1" in
 start)
-	do_start
 	;;
 stop)
 	do_stop
