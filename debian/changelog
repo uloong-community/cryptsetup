@@ -1,3 +1,36 @@
+cryptsetup (2:1.4.1-3) unstable; urgency=low
+
+  [ Jonas Meurer ]
+  * finally add back support for configuration of custom rootfs-devices through
+    the boot parameter 'root' to initramfs cryptroot script. Thanks a lot to
+    August Martin for the bugreport as well as continuously debugging and
+    providing patches. (closes: #546610)
+  * use blkid instead of fstype to detect the content of devices in initramfs
+    cryptroot script. Unfortunately fstype doesn't recognize md-raid devices,
+    which leads to errors with encrypted devices on top of software raid.
+  * check whether $NEWROOT already exists before actually invoking cryptsetup
+    in initramfs cryptroot script. (closes: #653241)
+  * fix conditions for prechecks at do_noluks() in cryptdisks.functions. Should
+    prevent data loss with encrypted swap in most cases. (closes: #652497)
+  * change default value for tmpfs and examples from ext2 to ext4.
+  * minor code cleanup.
+  * update debconf translations:
+    - russian, thanks to Yuri Kozlov. (closes: #661303)
+    - spanish, thanks to Camaleón. (closes: #661316)
+
+  [ Jean-Louis Dupond ]
+  * fix watch file.
+  * always add aesni module to initramfs if we have hardware aes support.
+    (closes: #639832).
+  * debian/copyright: fix lintain warning.
+  * add upstart scripts for ubuntu.
+  * silent warnings on kernels without kernel/{arch,crypto}.
+  * add crypttab_start_one_disk in function script to handle udev startup
+    in ubuntu.
+  * bump standards-version to 3.9.3, no changes needed.
+
+ -- Jonas Meurer <mejo@debian.org>  Wed, 11 Apr 2012 23:55:35 +0200
+
 cryptsetup (2:1.4.1-2) unstable; urgency=low
 
   * acknowledge NMU. Thanks to Michael Biebl. (closes: #659182)
