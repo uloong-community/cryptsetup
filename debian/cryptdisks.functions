@@ -430,7 +430,10 @@ do_tmp () {
 # Rename the device from its temp name to its final name, which will
 # trigger mountall
 finalize_device () {
-	dmsetup rename "${dst}_unformatted" "$dst"
+	if [ -x /sbin/udevadm ]; then
+        	udevadm settle
+    	fi
+    	dmsetup rename "${dst}_unformatted" "$dst"
 }
 
 # Removes a mapping
@@ -599,7 +602,16 @@ crypttab_start_one_disk () {
 		elif [ "xLABEL=$ID_FS_LABEL_ENC" = "x$src" ]; then
 			src="/dev/disk/by-label/${src#LABEL=}"
 		elif [ "x$1" != "x$src" ]; then
-			continue
+			found=
+			for link in $DEVLINKS; do
+				if [ "x$link" = "x$src" ]; then
+					found=1
+					break
+				fi
+			done
+			if [ -z "$found" ]; then
+				continue
+			fi
 		fi
 		modprobe -qb dm-mod || true
 		modprobe -qb dm-crypt || true
@@ -624,6 +636,22 @@ do_start () {
 	mount_fs
 
 	egrep -v "^[[:space:]]*(#|$)" "$TABFILE" | while read dst src key opts; do
+		dev_match="$src"
+		if [ "${dev_match#UUID=}" != "$dev_match" ]; then
+			dev_match="$(readlink -f /dev/disk/by-uuid/${dev_match#UUID=})"
+		elif [ "${dev_match#LABEL=}" != "$dev_match" ]; then
+			dev_match="$(readlink -f /dev/disk/by-label/${dev_match#LABEL=})"
+		fi
+		# if there's already a udev-triggered job running for this
+		# device, wait for it to finish, then re-process to confirm
+		# that it's started successfully.  In the general case this
+		# will just be a no-op, but we don't want to defer to the
+		# other job entirely because this is the fallback for fixing
+		# up any ordering-dependent decrypting.
+		while status cryptdisks-udev DEVNAME="$dev_match" 2>&1 | grep -q 'start'
+		do
+			sleep 1
+		done
 		handle_crypttab_line_start "$dst" "$src" "$key" "$opts" <&3 || log_action_end_msg $?
 	done 3<&1
 	umount_fs

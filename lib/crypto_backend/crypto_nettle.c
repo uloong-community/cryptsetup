@@ -1,7 +1,7 @@
 /*
  * Nettle crypto backend implementation
  *
- * Copyright (C) 2011 Red Hat, Inc. All rights reserved.
+ * Copyright (C) 2011-2012 Red Hat, Inc. All rights reserved.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -23,6 +23,8 @@
 #include <nettle/sha.h>
 #include <nettle/hmac.h>
 #include "crypto_backend.h"
+
+static char *version = "Nettle";
 
 typedef void (*init_func) (void *);
 typedef void (*update_func) (void *, unsigned, const uint8_t *);
@@ -135,8 +137,12 @@ static struct hash_alg *_get_alg(const char *name)
 
 int crypt_backend_init(struct crypt_device *ctx)
 {
-	log_dbg("Initialising Nettle crypto backend.");
 	return 0;
+}
+
+const char *crypt_backend_version(void)
+{
+	return version;
 }
 
 /* HASH */
@@ -261,4 +267,10 @@ int crypt_hmac_destroy(struct crypt_hmac *ctx)
 	free(ctx->key);
 	free(ctx);
 	return 0;
+}
+
+/* RNG - N/A */
+int crypt_backend_rng(char *buffer, size_t length, int quality, int fips)
+{
+	return -EINVAL;
 }

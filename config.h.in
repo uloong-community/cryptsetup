@@ -42,9 +42,15 @@
 /* default RNG type for key generator */
 #undef DEFAULT_RNG
 
+/* Enable FIPS mode restrictions */
+#undef ENABLE_FIPS
+
 /* Define to 1 if translation of program messages to the user's native
    language is requested. */
 #undef ENABLE_NLS
+
+/* Requested gcrypt version */
+#undef GCRYPT_REQ_VERSION
 
 /* Define to 1 if you have the MacOS X function CFLocaleCopyCurrent in the
    CoreFoundation framework. */
@@ -61,6 +67,10 @@
    */
 #undef HAVE_DCGETTEXT
 
+/* Define to 1 if you have the declaration of `dm_task_retry_remove', and to 0
+   if you don't. */
+#undef HAVE_DECL_DM_TASK_RETRY_REMOVE
+
 /* Define to 1 if you have the declaration of `dm_task_secure_data', and to 0
    if you don't. */
 #undef HAVE_DECL_DM_TASK_SECURE_DATA
@@ -68,6 +78,10 @@
 /* Define to 1 if you have the declaration of
    `DM_UDEV_DISABLE_DISK_RULES_FLAG', and to 0 if you don't. */
 #undef HAVE_DECL_DM_UDEV_DISABLE_DISK_RULES_FLAG
+
+/* Define to 1 if you have the declaration of `NSS_GetVersion', and to 0 if
+   you don't. */
+#undef HAVE_DECL_NSS_GETVERSION
 
 /* Define to 1 if you have the <dirent.h> header file, and it defines `DIR'.
    */
@@ -90,6 +104,9 @@
 
 /* Define to 1 if you have the `devmapper' library (-ldevmapper). */
 #undef HAVE_LIBDEVMAPPER
+
+/* Define to 1 if you have the `fipscheck' library (-lfipscheck). */
+#undef HAVE_LIBFIPSCHECK
 
 /* Define to 1 if you have the `gcrypt' library (-lgcrypt). */
 #undef HAVE_LIBGCRYPT
@@ -237,6 +254,11 @@
 # ifndef WORDS_BIGENDIAN
 #  undef WORDS_BIGENDIAN
 # endif
+#endif
+
+/* Enable large inode numbers on Mac OS X 10.5.  */
+#ifndef _DARWIN_USE_64_BIT_INODE
+# define _DARWIN_USE_64_BIT_INODE 1
 #endif
 
 /* Number of bits in a file offset, on hosts where this is settable. */

@@ -1,3 +1,33 @@
+cryptsetup (2:1.4.3-1) unstable; urgency=low
+
+  [ Jonas Meurer ]
+  * mention limitations for keyscripts in crypttab(5) manpage: keyscripts
+    must not depend on binaries/files which are part of the to-be-unlocked
+    device. (closes: #665494)
+  * bump versioned build-dependency on debhelper now that we install
+    upstart initscripts in debian as well.
+  * change versioned breaks/replaces for cryptsetup-bin on cryptsetup to
+    1.4.3-1~, fixing upgrades in debian.
+
+  [ Jean-Louis Dupond ]
+  * New upstream version. (closes: #670071)
+    - Fix keyslot removal (closes: #672299)
+    - Add -r to cryptsetup.8 (closes: #674027)
+  * Split up package in cryptsetup and cryptsetup-bin.
+  * I'm now co-maintainer (closes: #600777).
+  * Start cryptdisks-enable upstart job on 'or container', to let us
+    simplify the udevtrigger job.
+  * debian/cryptdisks.functions: handle the case where crypttab contains a
+    name for the source device that is not the kernel's preferred name for
+    it (as is the case for LVs). (Thanks Steve Langasek)
+  * debian/cryptdisks.functions: fix a race condition in some cases by
+    adding and udevadm settle before rename.
+  * debian/cryptdisks.functions: add UUID & LABEL support to do_start.
+  * debian/copyright: really fix lintian warning.
+  * debian/rules: also include upstart files in debian.
+
+ -- Jonas Meurer <mejo@debian.org>  Fri, 08 Jun 2012 13:42:51 +0200
+
 cryptsetup (2:1.4.1-3) unstable; urgency=low
 
   [ Jonas Meurer ]

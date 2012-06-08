@@ -3,7 +3,7 @@
  *
  * Copyright (C) 2004, Christophe Saout <christophe@saout.de>
  * Copyright (C) 2004-2007, Clemens Fruhwirth <clemens@endorphin.org>
- * Copyright (C) 2009-2011, Red Hat, Inc. All rights reserved.
+ * Copyright (C) 2009-2012, Red Hat, Inc. All rights reserved.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -414,17 +414,6 @@ int device_check_and_adjust(struct crypt_device *cd,
 			device, *offset, *size, real_size);
 		log_err(cd, _("Device %s is too small.\n"), device);
 		return -EINVAL;
-	}
-
-	if (device_check == DEV_SHARED) {
-		log_dbg("Checking crypt segments for device %s.", device);
-		r = crypt_sysfs_check_crypt_segment(device, *offset, *size);
-		if (r < 0) {
-			log_err(cd, _("Cannot use device %s (crypt segments "
-				    "overlaps or in use by another device).\n"),
-				    device);
-			return r;
-		}
 	}
 
 	if (real_readonly)
