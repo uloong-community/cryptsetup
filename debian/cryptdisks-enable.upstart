@@ -20,18 +20,16 @@ start on stopped udevtrigger or container
 task
 
 script
-	if [ -r /lib/cryptsetup/cryptdisks.functions ]; then
-		. /lib/cryptsetup/cryptdisks.functions
-	else
-		exit 0
-	fi
+    [ -r /lib/cryptsetup/cryptdisks.functions ] || { stop; exit 0; }
 
-	case "$CRYPTDISKS_ENABLE" in
-	[Nn]*)
-		exit 1
-		;;
-	esac
+    . /lib/cryptsetup/cryptdisks.functions
 
-	INITSTATE="init"
-	do_start
+    case "$CRYPTDISKS_ENABLE" in
+    [Nn]*)
+        exit 1
+        ;;
+    esac
+
+    INITSTATE="init"
+    do_start
 end script
