@@ -1,3 +1,10 @@
+cryptsetup (2:1.4.3-4) unstable; urgency=medium
+
+  * change recommends for busybox to busybox | busybox-static. Thanks to
+    Armin Haas for the bugreport. (closes: #692151)
+
+ -- Jonas Meurer <mejo@debian.org>  Wed, 07 Nov 2012 16:12:25 +0100
+
 cryptsetup (2:1.4.3-3) unstable; urgency=medium
 
   * add recommends for 'kbd, console-setup' to cryptsetup package. Both are
