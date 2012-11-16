@@ -1,3 +1,10 @@
+cryptsetup (2:1.4.3-4ubuntu2) raring; urgency=low
+
+  * Invert the "busybox | busybox-static" Recommends, as the latter
+    is the one we ship in main as part of the ubuntu-standard task.
+
+ -- Adam Conrad <adconrad@ubuntu.com>  Fri, 16 Nov 2012 01:14:35 -0700
+
 cryptsetup (2:1.4.3-4ubuntu1) raring; urgency=low
 
   * Merge from debian unstable, remaining changes:
