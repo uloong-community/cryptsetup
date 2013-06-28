@@ -1,3 +1,44 @@
+cryptsetup (2:1.6.4-1) unstable; urgency=low
+
+  * new upstream version 1.6.4.
+    - minor fixes in cryptsetup manpage. (closes: #725131)
+    - by default verify new passphrase in luksChangeKey and luksAddKey
+      commands (closes: #728302)
+    - cryptsetup releases are released on kernel.org since 1.6.4. Change
+      debian/watch accordingly.
+  * use compiled defaults for cypher, keysize and hash in luksformat script
+  * improvements to docs (thanks to Christoph Anton Mitterer):
+    - small improvement to explanation for CRYPTTAB_TRIED environment variable
+      in crypttab manpage
+    - update cipher, size and hash settings in examples (closes: #714331)
+    - replace '/dev/hdX' devices with '/dev/sdX' in examples
+    - full path to keyscripts in /lib/cryptsetup/scripts not needed in examples
+  * update init and initramfs scripts to use new open syntax (closes: #714395)
+  * add scripts/local-block/cryptroot in order to support event based block
+    device handling. Thanks to Goswin von Brederlow (closes: #678692)
+  * add support for TCRYPT device handling to cryptdisks init and cryptroot
+    initramfs scripts. (closes: #722509)
+  * improve passphrase prompt in cryptroot initramfs script. Thanks to Joachim
+    Breitner. (closes: #728080)
+  * add support for detached luks header to cryptdisks init script. Thanks to
+    Ximin Luo. (closes: #716652)
+  * enhance docs about remote unlocking feature. Thanks to Karl O. Pinc.
+    (closes: #715487, #714952)
+  * update README.keyctl docs: since linux kernel 2.6.38, dm-crypt is not
+    single-threaded any longer. (closes: #714806)
+  * don't sleep between retries in cryptroot initramfs script. (closes: #715525)
+  * add multi-arch support. Thanks to Shawn Landden. (closes: #696008, #732099)
+  * suggest keyutils. Thanks to Nikolaus Rath. (closes: #734133, #735496)
+  * fix initramfs/cryptroot-hook to support more than one lvm source devices.
+    Thanks to Jens Reinsberger for the patch. (closes: #659688, #737686)
+  * bump standards-version to 3.9.5, no changes needed.
+  * override lintian false positives for init scripts:
+    - init.d-script-does-not-implement-optional-option status
+    - init.d-script-does-not-source-init-functions
+   
+
+ -- Jonas Meurer <mejo@debian.org>  Fri, 28 Jun 2013 12:14:55 +0200
+
 cryptsetup (2:1.6.1-1) unstable; urgency=low
 
   [ Milan Broz ]

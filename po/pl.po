@@ -1,37 +1,37 @@
 # Polish translation for cryptsetup.
 # Copyright (C) 2010 Free Software Foundation, Inc.
 # This file is put in the public domain.
-# Jakub Bogusz <qboosh@pld-linux.org>, 2010-2013.
+# Jakub Bogusz <qboosh@pld-linux.org>, 2010-2014.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: cryptsetup 1.6.1\n"
+"Project-Id-Version: cryptsetup 1.6.4\n"
 "Report-Msgid-Bugs-To: dm-crypt@saout.de\n"
-"POT-Creation-Date: 2013-03-23 21:54+0100\n"
-"PO-Revision-Date: 2013-03-24 21:28+0100\n"
+"POT-Creation-Date: 2014-02-27 14:42+0100\n"
+"PO-Revision-Date: 2014-02-20 22:52+0100\n"
 "Last-Translator: Jakub Bogusz <qboosh@pld-linux.org>\n"
 "Language-Team: Polish <translation-team-pl@lists.sourceforge.net>\n"
 "Language: pl\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=ISO-8859-2\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2;\n"
 
-#: lib/libdevmapper.c:232
+#: lib/libdevmapper.c:260
 msgid "Cannot initialize device-mapper, running as non-root user.\n"
 msgstr ""
-"Nie moøna zainicjowaÊ device-mappera w czasie dzia≥ania jako nie-root.\n"
+"Nie mo≈ºna zainicjowaƒá device-mappera w czasie dzia≈Çania jako nie-root.\n"
 
-#: lib/libdevmapper.c:235
+#: lib/libdevmapper.c:263
 msgid "Cannot initialize device-mapper. Is dm_mod kernel module loaded?\n"
 msgstr ""
-"Nie moøna zainicjowaÊ device-mappera. Czy modu≥ j±dra dm_mod jest wczytany?\n"
+"Nie mo≈ºna zainicjowaƒá device-mappera. Czy modu≈Ç jƒÖdra dm_mod jest wczytany?\n"
 
-#: lib/libdevmapper.c:523
+#: lib/libdevmapper.c:551
 #, c-format
 msgid "DM-UUID for device %s was truncated.\n"
-msgstr "DM-UUID dla urz±dzenia %s zosta≥ skrÛcony.\n"
+msgstr "DM-UUID dla urzƒÖdzenia %s zosta≈Ç skr√≥cony.\n"
 
 #: lib/random.c:76
 msgid ""
@@ -39,9 +39,9 @@ msgid ""
 "Please move mouse or type some text in another window to gather some random "
 "events.\n"
 msgstr ""
-"Entropia w systemie wyczerpa≥a siÍ w trakcie generowania klucza wolumenu.\n"
-"ProszÍ poruszaÊ mysz± albo wpisaÊ trochÍ tekstu w innym oknie w celu "
-"zebrania zdarzeÒ losowych.\n"
+"Entropia w systemie wyczerpa≈Ça siƒô w trakcie generowania klucza wolumenu.\n"
+"Proszƒô poruszaƒá myszƒÖ albo wpisaƒá trochƒô tekstu w innym oknie w celu "
+"zebrania zdarze≈Ñ losowych.\n"
 
 #: lib/random.c:80
 #, c-format
@@ -50,316 +50,319 @@ msgstr "Generowanie klucza (gotowe %d%%).\n"
 
 #: lib/random.c:169
 msgid "Fatal error during RNG initialisation.\n"
-msgstr "B≥±d krytyczny w trakcie inicjalizacji RNG.\n"
+msgstr "B≈ÇƒÖd krytyczny w trakcie inicjalizacji RNG.\n"
 
 #: lib/random.c:206
 msgid "Unknown RNG quality requested.\n"
-msgstr "Nieznane ø±danie jako∂ci RNG.\n"
+msgstr "Nieznane ≈ºƒÖdanie jako≈õci RNG.\n"
 
 #: lib/random.c:211
 #, c-format
 msgid "Error %d reading from RNG: %s\n"
-msgstr "B≥±d %d podczas odczytu z RNG: %s\n"
+msgstr "B≈ÇƒÖd %d podczas odczytu z RNG: %s\n"
 
-#: lib/setup.c:190
+#: lib/setup.c:188
 msgid "Cannot initialize crypto RNG backend.\n"
-msgstr "Nie moøna zainicjowaÊ backendu kryptograficznego RNG.\n"
+msgstr "Nie mo≈ºna zainicjowaƒá backendu kryptograficznego RNG.\n"
 
-#: lib/setup.c:196
+#: lib/setup.c:194
 msgid "Cannot initialize crypto backend.\n"
-msgstr "Nie moøna zainicjowaÊ backendu kryptograficznego.\n"
+msgstr "Nie mo≈ºna zainicjowaƒá backendu kryptograficznego.\n"
 
-#: lib/setup.c:219 lib/setup.c:1110 lib/verity/verity.c:123
+#: lib/setup.c:217 lib/setup.c:1129 lib/verity/verity.c:123
 #, c-format
 msgid "Hash algorithm %s not supported.\n"
-msgstr "Algorytm skrÛtu %s nie jest obs≥ugiwany.\n"
+msgstr "Algorytm skr√≥tu %s nie jest obs≈Çugiwany.\n"
 
-#: lib/setup.c:222 lib/loopaes/loopaes.c:90
+#: lib/setup.c:220 lib/loopaes/loopaes.c:90
 #, c-format
 msgid "Key processing error (using hash %s).\n"
-msgstr "B≥±d przetwarzania klucza (uøyto algorytmu skrÛtu %s).\n"
+msgstr "B≈ÇƒÖd przetwarzania klucza (u≈ºyto algorytmu skr√≥tu %s).\n"
 
-#: lib/setup.c:268
+#: lib/setup.c:265
+msgid "Cannot determine device type. Incompatible activation of device?\n"
+msgstr ""
+"Nie mo≈ºna okre≈õliƒá rodzaju urzƒÖdzenia. Niezgodny spos√≥b aktywacji "
+"urzƒÖdzenia?\n"
+
+#: lib/setup.c:269
+msgid "This operation is supported only for LUKS device.\n"
+msgstr "Ta operacja jest obs≈Çugiwana tylko na urzƒÖdzeniach LUKS.\n"
+
+#: lib/setup.c:283
 msgid "All key slots full.\n"
-msgstr "Wszyskie miejsca na klucze s± pe≥ne.\n"
+msgstr "Wszyskie miejsca na klucze sƒÖ pe≈Çne.\n"
 
-#: lib/setup.c:275
+#: lib/setup.c:290
 #, c-format
 msgid "Key slot %d is invalid, please select between 0 and %d.\n"
-msgstr "Numer klucza %d jest b≥Ídny, proszÍ wybraÊ warto∂Ê miÍdzy 0 a %d.\n"
+msgstr "Numer klucza %d jest b≈Çƒôdny, proszƒô wybraƒá warto≈õƒá miƒôdzy 0 a %d.\n"
 
-#: lib/setup.c:281
+#: lib/setup.c:296
 #, c-format
 msgid "Key slot %d is full, please select another one.\n"
-msgstr "Miejsce na klucz %d jest pe≥ne, proszÍ wybraÊ inne.\n"
+msgstr "Miejsce na klucz %d jest pe≈Çne, proszƒô wybraƒá inne.\n"
 
-#: lib/setup.c:390
+#: lib/setup.c:405
 #, c-format
 msgid "Enter passphrase for %s: "
-msgstr "Has≥o dla %s: "
+msgstr "Has≈Ço dla %s: "
 
-#: lib/setup.c:571
+#: lib/setup.c:586
 #, c-format
 msgid "Header detected but device %s is too small.\n"
-msgstr "Wykryto nag≥Ûwek, ale urz±dzenie %s jest zbyt ma≥e.\n"
+msgstr "Wykryto nag≈Ç√≥wek, ale urzƒÖdzenie %s jest zbyt ma≈Çe.\n"
 
-#: lib/setup.c:587 lib/setup.c:1337
+#: lib/setup.c:602 lib/setup.c:1356
 msgid "This operation is not supported for this device type.\n"
-msgstr "Ta operacja nie jest obs≥ugiwana dla tego rodzaju urz±dzenia.\n"
+msgstr "Ta operacja nie jest obs≈Çugiwana dla tego rodzaju urzƒÖdzenia.\n"
 
-#: lib/setup.c:825 lib/setup.c:1298 lib/setup.c:2173
+#: lib/setup.c:844 lib/setup.c:1317 lib/setup.c:2183
 #, c-format
 msgid "Device %s is not active.\n"
-msgstr "Urz±dzenie %s nie jest aktywne.\n"
+msgstr "UrzƒÖdzenie %s nie jest aktywne.\n"
 
-#: lib/setup.c:842
+#: lib/setup.c:861
 #, c-format
 msgid "Underlying device for crypt device %s disappeared.\n"
-msgstr "UrzÍdzenie stoj±ce za urz±dzeniem szyfrowanym %s znik≥o.\n"
+msgstr "Urzƒôdzenie stojƒÖce za urzƒÖdzeniem szyfrowanym %s znik≈Ço.\n"
 
-#: lib/setup.c:907
+#: lib/setup.c:926
 msgid "Invalid plain crypt parameters.\n"
-msgstr "B≥Ídne parametry szyfru plain.\n"
+msgstr "B≈Çƒôdne parametry szyfru plain.\n"
 
-#: lib/setup.c:912 lib/setup.c:1037
+#: lib/setup.c:931 lib/setup.c:1056
 msgid "Invalid key size.\n"
-msgstr "B≥Ídny rozmiar klucza.\n"
+msgstr "B≈Çƒôdny rozmiar klucza.\n"
 
-#: lib/setup.c:917 lib/setup.c:1042
+#: lib/setup.c:936 lib/setup.c:1061
 msgid "UUID is not supported for this crypt type.\n"
-msgstr "UUID nie jest obs≥ugiwany dla tego rodzaju szyfrowania.\n"
+msgstr "UUID nie jest obs≈Çugiwany dla tego rodzaju szyfrowania.\n"
 
-#: lib/setup.c:959
+#: lib/setup.c:978
 msgid "Can't format LUKS without device.\n"
-msgstr "Nie moøna sformatowaÊ LUKS-a bez urz±dzenia.\n"
+msgstr "Nie mo≈ºna sformatowaƒá LUKS-a bez urzƒÖdzenia.\n"
 
-#: lib/setup.c:1007
+#: lib/setup.c:1026
 #, c-format
 msgid "Cannot format device %s which is still in use.\n"
-msgstr "Nie moøna sformatowaÊ urz±dzenia %s, ktÛre jest nadal w uøyciu.\n"
+msgstr "Nie mo≈ºna sformatowaƒá urzƒÖdzenia %s, kt√≥re jest nadal w u≈ºyciu.\n"
 
-#: lib/setup.c:1010
+#: lib/setup.c:1029
 #, c-format
 msgid "Cannot format device %s, permission denied.\n"
-msgstr "Nie moøna sformatowaÊ urz±dzenia %s, brak uprawnieÒ.\n"
+msgstr "Nie mo≈ºna sformatowaƒá urzƒÖdzenia %s, brak uprawnie≈Ñ.\n"
 
-#: lib/setup.c:1014
+#: lib/setup.c:1033
 #, c-format
 msgid "Cannot wipe header on device %s.\n"
-msgstr "Nie moøna wyczy∂ciÊ nag≥Ûwka na urz±dzeniu %s.\n"
+msgstr "Nie mo≈ºna wyczy≈õciƒá nag≈Ç√≥wka na urzƒÖdzeniu %s.\n"
 
-#: lib/setup.c:1032
+#: lib/setup.c:1051
 msgid "Can't format LOOPAES without device.\n"
-msgstr "Nie moøna sformatowaÊ urz±dzenia LUKSAES bez urz±dzenia.\n"
+msgstr "Nie mo≈ºna sformatowaƒá urzƒÖdzenia LUKSAES bez urzƒÖdzenia.\n"
 
-#: lib/setup.c:1070
+#: lib/setup.c:1089
 msgid "Can't format VERITY without device.\n"
-msgstr "Nie moøna sformatowaÊ VERITY bez urz±dzenia.\n"
+msgstr "Nie mo≈ºna sformatowaƒá VERITY bez urzƒÖdzenia.\n"
 
-#: lib/setup.c:1078 lib/verity/verity.c:106
+#: lib/setup.c:1097 lib/verity/verity.c:106
 #, c-format
 msgid "Unsupported VERITY hash type %d.\n"
-msgstr "Nieobs≥ugiwany typ hasza VERITY %d.\n"
+msgstr "Nieobs≈Çugiwany typ hasza VERITY %d.\n"
 
-#: lib/setup.c:1084 lib/verity/verity.c:114
+#: lib/setup.c:1103 lib/verity/verity.c:114
 msgid "Unsupported VERITY block size.\n"
-msgstr "Nieobs≥ugiwany rozmiar bloku VERITY.\n"
+msgstr "Nieobs≈Çugiwany rozmiar bloku VERITY.\n"
 
-#: lib/setup.c:1089 lib/verity/verity.c:76
+#: lib/setup.c:1108 lib/verity/verity.c:76
 msgid "Unsupported VERITY hash offset.\n"
-msgstr "Nieobs≥ugiwany offset hasza VERITY.\n"
+msgstr "Nieobs≈Çugiwany offset hasza VERITY.\n"
 
-#: lib/setup.c:1201
+#: lib/setup.c:1220
 #, c-format
 msgid "Unknown crypt device type %s requested.\n"
-msgstr "Nieznany typ ø±danego urz±dzenia szyfruj±cego %s.\n"
+msgstr "Nieznany typ ≈ºƒÖdanego urzƒÖdzenia szyfrujƒÖcego %s.\n"
 
-#: lib/setup.c:1352
+#: lib/setup.c:1371
 msgid "Do you really want to change UUID of device?"
-msgstr "Czy na pewno zmieniÊ UUID urz±dzenia?"
+msgstr "Czy na pewno zmieniƒá UUID urzƒÖdzenia?"
 
-#: lib/setup.c:1440 lib/setup.c:1485 lib/setup.c:1534 lib/setup.c:1600
-#: lib/setup.c:1673 lib/setup.c:1737 lib/setup.c:1818 lib/setup.c:1864
-#: lib/setup.c:2238 lib/setup.c:2532
-msgid "This operation is supported only for LUKS device.\n"
-msgstr "Ta operacja jest obs≥ugiwana tylko na urz±dzeniach LUKS.\n"
-
-#: lib/setup.c:1447
+#: lib/setup.c:1464
 #, c-format
 msgid "Volume %s is not active.\n"
 msgstr "Wolumen %s nie jest aktywny.\n"
 
-#: lib/setup.c:1458
+#: lib/setup.c:1475
 #, c-format
 msgid "Volume %s is already suspended.\n"
-msgstr "Wolumen %s juø zosta≥ wstrzymany.\n"
+msgstr "Wolumen %s ju≈º zosta≈Ç wstrzymany.\n"
 
-#: lib/setup.c:1465
+#: lib/setup.c:1482
 #, c-format
 msgid "Suspend is not supported for device %s.\n"
-msgstr "Wstrzymywanie nie jest obs≥ugiwane dla urz±dzenia %s.\n"
+msgstr "Wstrzymywanie nie jest obs≈Çugiwane dla urzƒÖdzenia %s.\n"
 
-#: lib/setup.c:1467
+#: lib/setup.c:1484
 #, c-format
 msgid "Error during suspending device %s.\n"
-msgstr "B≥±d podczas wstrzymywania urz±dzenia %s.\n"
+msgstr "B≈ÇƒÖd podczas wstrzymywania urzƒÖdzenia %s.\n"
 
-#: lib/setup.c:1495 lib/setup.c:1544
+#: lib/setup.c:1510 lib/setup.c:1557
 #, c-format
 msgid "Volume %s is not suspended.\n"
 msgstr "Wolumen %s nie jest wstrzymany.\n"
 
-#: lib/setup.c:1509
+#: lib/setup.c:1524
 #, c-format
 msgid "Resume is not supported for device %s.\n"
-msgstr "Wznawianie nie jest obs≥ugiwane dla urz±dzenia %s.\n"
+msgstr "Wznawianie nie jest obs≈Çugiwane dla urzƒÖdzenia %s.\n"
 
-#: lib/setup.c:1511 lib/setup.c:1565
+#: lib/setup.c:1526 lib/setup.c:1578
 #, c-format
 msgid "Error during resuming device %s.\n"
-msgstr "B≥±d podczas wznawiania urz±dzenia %s.\n"
+msgstr "B≈ÇƒÖd podczas wznawiania urzƒÖdzenia %s.\n"
 
-#: lib/setup.c:1551 lib/setup.c:1989 lib/setup.c:2003 src/cryptsetup.c:151
-#: src/cryptsetup.c:229 src/cryptsetup.c:316 src/cryptsetup.c:660
-#: src/cryptsetup.c:1070
+#: lib/setup.c:1564 lib/setup.c:1999 lib/setup.c:2013 src/cryptsetup.c:152
+#: src/cryptsetup.c:218 src/cryptsetup.c:696 src/cryptsetup.c:1112
 msgid "Enter passphrase: "
-msgstr "Has≥o: "
+msgstr "Has≈Ço: "
 
-#: lib/setup.c:1614 lib/setup.c:1751
+#: lib/setup.c:1626 lib/setup.c:1762
 msgid "Cannot add key slot, all slots disabled and no volume key provided.\n"
 msgstr ""
-"Nie moøna dodaÊ klucza, wszystkie miejsca na klucze wy≥±czone i nie podano "
+"Nie mo≈ºna dodaƒá klucza, wszystkie miejsca na klucze wy≈ÇƒÖczone i nie podano "
 "klucza wolumenu.\n"
 
-#: lib/setup.c:1623 lib/setup.c:1757 lib/setup.c:1761
+#: lib/setup.c:1635 lib/setup.c:1768 lib/setup.c:1772
 msgid "Enter any passphrase: "
-msgstr "Dowolne has≥o: "
+msgstr "Dowolne has≈Ço: "
 
-#: lib/setup.c:1640 lib/setup.c:1774 lib/setup.c:1778 lib/setup.c:1841
-#: src/cryptsetup.c:942
+#: lib/setup.c:1652 lib/setup.c:1785 lib/setup.c:1789 lib/setup.c:1851
+#: src/cryptsetup.c:978
 msgid "Enter new passphrase for key slot: "
-msgstr "Nowe has≥o dla klucza: "
+msgstr "Nowe has≈Ço dla klucza: "
 
-#: lib/setup.c:1705
+#: lib/setup.c:1717
 #, c-format
 msgid "Key slot %d changed.\n"
 msgstr "Klucz numer %d zmieniony.\n"
 
-#: lib/setup.c:1708
+#: lib/setup.c:1720
 #, c-format
 msgid "Replaced with key slot %d.\n"
-msgstr "Zast±piono kluczem numer %d.\n"
+msgstr "ZastƒÖpiono kluczem numer %d.\n"
 
-#: lib/setup.c:1713
+#: lib/setup.c:1725
 msgid "Failed to swap new key slot.\n"
-msgstr "Nie uda≥o siÍ podstawiÊ nowego klucza.\n"
+msgstr "Nie uda≈Ço siƒô podstawiƒá nowego klucza.\n"
 
-#: lib/setup.c:1832 lib/setup.c:2093 lib/setup.c:2106 lib/setup.c:2249
+#: lib/setup.c:1842 lib/setup.c:2103 lib/setup.c:2116 lib/setup.c:2258
 msgid "Volume key does not match the volume.\n"
 msgstr "Klucz wolumenu nie pasuje do wolumenu.\n"
 
-#: lib/setup.c:1870
+#: lib/setup.c:1880
 #, c-format
 msgid "Key slot %d is invalid.\n"
-msgstr "Numer klucza %d jest nieprawid≥owy.\n"
+msgstr "Numer klucza %d jest nieprawid≈Çowy.\n"
 
-#: lib/setup.c:1875
+#: lib/setup.c:1885
 #, c-format
 msgid "Key slot %d is not used.\n"
-msgstr "Klucz %d nie jest uøywany.\n"
+msgstr "Klucz %d nie jest u≈ºywany.\n"
 
-#: lib/setup.c:1905 lib/setup.c:1977 lib/setup.c:2069
+#: lib/setup.c:1915 lib/setup.c:1987 lib/setup.c:2079
 #, c-format
 msgid "Device %s already exists.\n"
-msgstr "Urz±dzenie %s juø istnieje.\n"
+msgstr "UrzƒÖdzenie %s ju≈º istnieje.\n"
 
-#: lib/setup.c:2080
+#: lib/setup.c:2090
 msgid "Incorrect volume key specified for plain device.\n"
-msgstr "Podano niew≥a∂ciwy klucz wolumenu dla zwyk≥ego urz±dzenia.\n"
+msgstr "Podano niew≈Ça≈õciwy klucz wolumenu dla zwyk≈Çego urzƒÖdzenia.\n"
 
-#: lib/setup.c:2113
+#: lib/setup.c:2123
 msgid "Incorrect root hash specified for verity device.\n"
-msgstr "Podano niew≥a∂ciwy hasz g≥Ûwny dla urz±dzenia VERITY.\n"
+msgstr "Podano niew≈Ça≈õciwy hasz g≈Ç√≥wny dla urzƒÖdzenia VERITY.\n"
 
-#: lib/setup.c:2136
+#: lib/setup.c:2146
 msgid "Device type is not properly initialised.\n"
-msgstr "Typ urz±dzenia nie zosta≥ w≥a∂ciwie zainicjalizowany.\n"
+msgstr "Typ urzƒÖdzenia nie zosta≈Ç w≈Ça≈õciwie zainicjalizowany.\n"
 
-#: lib/setup.c:2168
+#: lib/setup.c:2178
 #, c-format
 msgid "Device %s is still in use.\n"
-msgstr "Urz±dzenie %s jest nadal w uøyciu.\n"
+msgstr "UrzƒÖdzenie %s jest nadal w u≈ºyciu.\n"
 
-#: lib/setup.c:2177
+#: lib/setup.c:2187
 #, c-format
 msgid "Invalid device %s.\n"
-msgstr "B≥Ídne urz±dzenie %s.\n"
+msgstr "B≈Çƒôdne urzƒÖdzenie %s.\n"
 
-#: lib/setup.c:2198
+#: lib/setup.c:2208
 msgid "Function not available in FIPS mode.\n"
-msgstr "Funkcja nie jest dostÍpna w trybie FIPS.\n"
+msgstr "Funkcja nie jest dostƒôpna w trybie FIPS.\n"
 
-#: lib/setup.c:2204
+#: lib/setup.c:2214
 msgid "Volume key buffer too small.\n"
-msgstr "Bufor klucza wolumenu zbyt ma≥y.\n"
+msgstr "Bufor klucza wolumenu zbyt ma≈Çy.\n"
 
-#: lib/setup.c:2212
+#: lib/setup.c:2222
 msgid "Cannot retrieve volume key for plain device.\n"
-msgstr "Nie moøna odtworzyÊ klucza wolumenu dla zwyk≥ego urz±dzenia.\n"
+msgstr "Nie mo≈ºna odtworzyƒá klucza wolumenu dla zwyk≈Çego urzƒÖdzenia.\n"
 
-#: lib/setup.c:2219
+#: lib/setup.c:2229
 #, c-format
 msgid "This operation is not supported for %s crypt device.\n"
-msgstr "Ta operacja nie jest obs≥ugiwana dla urz±dzenia szyfruj±cego %s.\n"
+msgstr "Ta operacja nie jest obs≈Çugiwana dla urzƒÖdzenia szyfrujƒÖcego %s.\n"
 
-#: lib/setup.c:2416
+#: lib/setup.c:2425
 msgid "Dump operation is not supported for this device type.\n"
-msgstr "Operacja zrzutu nie jest obs≥ugiwana dla tego rodzaju urz±dzenia.\n"
+msgstr "Operacja zrzutu nie jest obs≈Çugiwana dla tego rodzaju urzƒÖdzenia.\n"
 
 #: lib/utils.c:244
 msgid "Cannot get process priority.\n"
-msgstr "Nie moøna odczytaÊ priorytetu procesu.\n"
+msgstr "Nie mo≈ºna odczytaƒá priorytetu procesu.\n"
 
 #: lib/utils.c:258
 msgid "Cannot unlock memory.\n"
-msgstr "Nie moøna odblokowaÊ pamiÍci.\n"
+msgstr "Nie mo≈ºna odblokowaƒá pamiƒôci.\n"
 
 #: lib/utils_crypt.c:227 lib/utils_crypt.c:240 lib/utils_crypt.c:387
 #: lib/utils_crypt.c:402
 msgid "Out of memory while reading passphrase.\n"
-msgstr "Brak pamiÍci podczas odczytu has≥a.\n"
+msgstr "Brak pamiƒôci podczas odczytu has≈Ça.\n"
 
 #: lib/utils_crypt.c:232 lib/utils_crypt.c:247
 msgid "Error reading passphrase from terminal.\n"
-msgstr "B≥±d podczas odczytu has≥a z terminala.\n"
+msgstr "B≈ÇƒÖd podczas odczytu has≈Ça z terminala.\n"
 
 #: lib/utils_crypt.c:245
 msgid "Verify passphrase: "
-msgstr "Weryfikacja has≥a: "
+msgstr "Weryfikacja has≈Ça: "
 
 #: lib/utils_crypt.c:252
 msgid "Passphrases do not match.\n"
-msgstr "Has≥a nie zgadzaj± siÍ.\n"
+msgstr "Has≈Ça nie zgadzajƒÖ siƒô.\n"
 
 #: lib/utils_crypt.c:336
 msgid "Cannot use offset with terminal input.\n"
-msgstr "Nie moøna uøyÊ offsetu, je∂li wej∂ciem jest terminal.\n"
+msgstr "Nie mo≈ºna u≈ºyƒá offsetu, je≈õli wej≈õciem jest terminal.\n"
 
-#: lib/utils_crypt.c:355 lib/tcrypt/tcrypt.c:443
+#: lib/utils_crypt.c:355 lib/tcrypt/tcrypt.c:453
 msgid "Failed to open key file.\n"
-msgstr "Nie uda≥o siÍ otworzyÊ pliku klucza.\n"
+msgstr "Nie uda≈Ço siƒô otworzyƒá pliku klucza.\n"
 
 #: lib/utils_crypt.c:364
 msgid "Failed to stat key file.\n"
-msgstr "Nie uda≥o siÍ wykonaÊ stat na pliku klucza.\n"
+msgstr "Nie uda≈Ço siƒô wykonaƒá stat na pliku klucza.\n"
 
 #: lib/utils_crypt.c:372 lib/utils_crypt.c:393
 msgid "Cannot seek to requested keyfile offset.\n"
-msgstr "Nie moøna przemie∂ciÊ siÍ do ø±danego po≥oøenia pliku klucza.\n"
+msgstr "Nie mo≈ºna przemie≈õciƒá siƒô do ≈ºƒÖdanego po≈Ço≈ºenia pliku klucza.\n"
 
 #: lib/utils_crypt.c:410
 msgid "Error reading passphrase.\n"
-msgstr "B≥±d podczas odczytu has≥a.\n"
+msgstr "B≈ÇƒÖd podczas odczytu has≈Ça.\n"
 
 #: lib/utils_crypt.c:428
 msgid "Maximum keyfile size exceeded.\n"
@@ -367,63 +370,59 @@ msgstr "Przekroczono maksymalny rozmiar pliku klucza.\n"
 
 #: lib/utils_crypt.c:433
 msgid "Cannot read requested amount of data.\n"
-msgstr "Nie moøna odczytaÊ ø±danej ilo∂ci danych.\n"
+msgstr "Nie mo≈ºna odczytaƒá ≈ºƒÖdanej ilo≈õci danych.\n"
 
-#: lib/utils_fips.c:47
+#: lib/utils_fips.c:44
 msgid "FIPS checksum verification failed.\n"
-msgstr "Weryfikacja sumy kontrolnej FIPS nie powiod≥a siÍ.\n"
-
-#: lib/utils_fips.c:51
-msgid "Running in FIPS mode.\n"
-msgstr "Dzia≥anie w trybie FIPS.\n"
+msgstr "Weryfikacja sumy kontrolnej FIPS nie powiod≈Ça siƒô.\n"
 
 #: lib/utils_device.c:52 lib/luks1/keyencryption.c:82
 #, c-format
 msgid "Device %s doesn't exist or access denied.\n"
-msgstr "Urz±dzenie %s nie istnieje lub dostÍp jest zabroniony.\n"
+msgstr "UrzƒÖdzenie %s nie istnieje lub dostƒôp jest zabroniony.\n"
 
 #: lib/utils_device.c:346
 msgid "Cannot use a loopback device, running as non-root user.\n"
-msgstr "Nie moøna uøyÊ urz±dzenia loopback w czasie dzia≥ania jako nie-root.\n"
+msgstr "Nie mo≈ºna u≈ºyƒá urzƒÖdzenia loopback w czasie dzia≈Çania jako nie-root.\n"
 
 #: lib/utils_device.c:349
 msgid "Cannot find a free loopback device.\n"
-msgstr "Nie znaleziono wolnego urz±dzenia loopback.\n"
+msgstr "Nie znaleziono wolnego urzƒÖdzenia loopback.\n"
 
 #: lib/utils_device.c:356
 msgid ""
 "Attaching loopback device failed (loop device with autoclear flag is "
 "required).\n"
 msgstr ""
-"Nie uda≥o siÍ pod≥±czyÊ urz±dzenia loopback (wymagane urz±dzenie loop z "
-"flag± autoclear).\n"
+"Nie uda≈Ço siƒô pod≈ÇƒÖczyƒá urzƒÖdzenia loopback (wymagane urzƒÖdzenie loop z "
+"flagƒÖ autoclear).\n"
 
 #: lib/utils_device.c:396
 #, c-format
 msgid "Cannot use device %s which is in use (already mapped or mounted).\n"
 msgstr ""
-"Nie moøna uøyÊ urz±dzenia %s, ktÛre jest w uøyciu (juø podmapowane lub "
+"Nie mo≈ºna u≈ºyƒá urzƒÖdzenia %s, kt√≥re jest w u≈ºyciu (ju≈º podmapowane lub "
 "zamontowane).\n"
 
 #: lib/utils_device.c:400
 #, c-format
 msgid "Cannot get info about device %s.\n"
-msgstr "Nie moøna uzyskaÊ informacji o urz±dzeniu %s.\n"
+msgstr "Nie mo≈ºna uzyskaƒá informacji o urzƒÖdzeniu %s.\n"
 
 #: lib/utils_device.c:406
 #, c-format
 msgid "Requested offset is beyond real size of device %s.\n"
-msgstr "Ø±dany offset jest poza rzeczywistym rozmiarem urz±dzenia %s.\n"
+msgstr "≈ªƒÖdany offset jest poza rzeczywistym rozmiarem urzƒÖdzenia %s.\n"
 
 #: lib/utils_device.c:414
 #, c-format
 msgid "Device %s has zero size.\n"
-msgstr "Urz±dzenie %s ma zerowy rozmiar.\n"
+msgstr "UrzƒÖdzenie %s ma zerowy rozmiar.\n"
 
-#: lib/utils_device.c:425 lib/luks1/keymanage.c:89
+#: lib/utils_device.c:425 lib/luks1/keymanage.c:90
 #, c-format
 msgid "Device %s is too small.\n"
-msgstr "Urz±dzenie %s jest zbyt ma≥e.\n"
+msgstr "UrzƒÖdzenie %s jest zbyt ma≈Çe.\n"
 
 #: lib/luks1/keyencryption.c:31
 #, c-format
@@ -431,237 +430,246 @@ msgid ""
 "Failed to setup dm-crypt key mapping for device %s.\n"
 "Check that kernel supports %s cipher (check syslog for more info).\n"
 msgstr ""
-"Nie uda≥o siÍ ustawiÊ odwzorowania klucza dm-crypt dla urz±dzenia %s.\n"
-"ProszÍ sprawdziÊ, czy j±dro obs≥uguje szyfr %s (wiÍcej informacji w "
+"Nie uda≈Ço siƒô ustawiƒá odwzorowania klucza dm-crypt dla urzƒÖdzenia %s.\n"
+"Proszƒô sprawdziƒá, czy jƒÖdro obs≈Çuguje szyfr %s (wiƒôcej informacji w "
 "syslogu).\n"
 
 #: lib/luks1/keyencryption.c:36
 msgid "Key size in XTS mode must be 256 or 512 bits.\n"
-msgstr "Rozmiar klucza w trybie XTS musi wynosiÊ 256 lub 512 bitÛw.\n"
+msgstr "Rozmiar klucza w trybie XTS musi wynosiƒá 256 lub 512 bit√≥w.\n"
 
-#: lib/luks1/keyencryption.c:88 lib/luks1/keymanage.c:290
-#: lib/luks1/keymanage.c:559 lib/luks1/keymanage.c:971
+#: lib/luks1/keyencryption.c:88 lib/luks1/keymanage.c:296
+#: lib/luks1/keymanage.c:565 lib/luks1/keymanage.c:1010
 #, c-format
 msgid "Cannot write to device %s, permission denied.\n"
-msgstr "Nie moøna zapisaÊ na urz±dzenie %s, brak uprawnieÒ.\n"
+msgstr "Nie mo≈ºna zapisaƒá na urzƒÖdzenie %s, brak uprawnie≈Ñ.\n"
 
 #: lib/luks1/keyencryption.c:103
 msgid "Failed to open temporary keystore device.\n"
 msgstr ""
-"Nie uda≥o siÍ otworzyÊ urz±dzenia do tymczasowego przechowywania kluczy.\n"
+"Nie uda≈Ço siƒô otworzyƒá urzƒÖdzenia do tymczasowego przechowywania kluczy.\n"
 
 #: lib/luks1/keyencryption.c:110
 msgid "Failed to access temporary keystore device.\n"
 msgstr ""
-"Nie uda≥o siÍ uzyskaÊ dostÍpu do urz±dzenia do tymczasowego przechowywania "
+"Nie uda≈Ço siƒô uzyskaƒá dostƒôpu do urzƒÖdzenia do tymczasowego przechowywania "
 "kluczy.\n"
 
-#: lib/luks1/keymanage.c:175 lib/luks1/keymanage.c:412
-#: src/cryptsetup_reencrypt.c:978
+#: lib/luks1/keymanage.c:181 lib/luks1/keymanage.c:418
+#: src/cryptsetup_reencrypt.c:1019
 #, c-format
 msgid "Device %s is not a valid LUKS device.\n"
-msgstr "Urz±dzenie %s nie jest prawid≥owym urz±dzeniem LUKS.\n"
+msgstr "UrzƒÖdzenie %s nie jest prawid≈Çowym urzƒÖdzeniem LUKS.\n"
 
-#: lib/luks1/keymanage.c:193
+#: lib/luks1/keymanage.c:199
 #, c-format
 msgid "Requested header backup file %s already exists.\n"
-msgstr "Ø±dany plik kopii zapasowej nag≥Ûwka %s juø istnieje.\n"
+msgstr "≈ªƒÖdany plik kopii zapasowej nag≈Ç√≥wka %s ju≈º istnieje.\n"
 
-#: lib/luks1/keymanage.c:195
+#: lib/luks1/keymanage.c:201
 #, c-format
 msgid "Cannot create header backup file %s.\n"
-msgstr "Nie moøna utworzyÊ pliku kopii zapasowej nag≥Ûwka %s.\n"
+msgstr "Nie mo≈ºna utworzyƒá pliku kopii zapasowej nag≈Ç√≥wka %s.\n"
 
-#: lib/luks1/keymanage.c:200
+#: lib/luks1/keymanage.c:206
 #, c-format
 msgid "Cannot write header backup file %s.\n"
-msgstr "Nie moøna zapisaÊ pliku kopii zapasowej nag≥Ûwka %s.\n"
+msgstr "Nie mo≈ºna zapisaƒá pliku kopii zapasowej nag≈Ç√≥wka %s.\n"
 
-#: lib/luks1/keymanage.c:233
+#: lib/luks1/keymanage.c:239
 msgid "Backup file doesn't contain valid LUKS header.\n"
-msgstr "Plik kopii zapasowej nie zawiera prawid≥owego nag≥Ûwka LUKS.\n"
+msgstr "Plik kopii zapasowej nie zawiera prawid≈Çowego nag≈Ç√≥wka LUKS.\n"
 
-#: lib/luks1/keymanage.c:246 lib/luks1/keymanage.c:483
+#: lib/luks1/keymanage.c:252 lib/luks1/keymanage.c:489
 #, c-format
 msgid "Cannot open header backup file %s.\n"
-msgstr "Nie moøna otworzyÊ pliku kopii zapasowej nag≥Ûwka %s.\n"
+msgstr "Nie mo≈ºna otworzyƒá pliku kopii zapasowej nag≈Ç√≥wka %s.\n"
 
-#: lib/luks1/keymanage.c:252
+#: lib/luks1/keymanage.c:258
 #, c-format
 msgid "Cannot read header backup file %s.\n"
-msgstr "Nie moøna odczytaÊ pliku kopii zapasowej nag≥Ûwka %s.\n"
+msgstr "Nie mo≈ºna odczytaƒá pliku kopii zapasowej nag≈Ç√≥wka %s.\n"
 
-#: lib/luks1/keymanage.c:263
+#: lib/luks1/keymanage.c:269
 msgid "Data offset or key size differs on device and backup, restore failed.\n"
 msgstr ""
-"Offset danych lub rozmiar klucza rÛøni± siÍ miÍdzy urz±dzeniem a kopi± "
-"zapasow±; przywrÛcenie nie powiod≥o siÍ.\n"
+"Offset danych lub rozmiar klucza r√≥≈ºniƒÖ siƒô miƒôdzy urzƒÖdzeniem a kopiƒÖ "
+"zapasowƒÖ; przywr√≥cenie nie powiod≈Ço siƒô.\n"
 
-#: lib/luks1/keymanage.c:271
+#: lib/luks1/keymanage.c:277
 #, c-format
 msgid "Device %s %s%s"
-msgstr "Urz±dzenie %s %s%s"
+msgstr "UrzƒÖdzenie %s %s%s"
 
-#: lib/luks1/keymanage.c:272
+#: lib/luks1/keymanage.c:278
 msgid ""
 "does not contain LUKS header. Replacing header can destroy data on that "
 "device."
 msgstr ""
-"nie zawiera nag≥Ûwka LUKS. Nadpisanie nag≥Ûwka moøe zniszczyÊ dane na tym "
-"urz±dzeniu."
+"nie zawiera nag≈Ç√≥wka LUKS. Nadpisanie nag≈Ç√≥wka mo≈ºe zniszczyƒá dane na tym "
+"urzƒÖdzeniu."
 
-#: lib/luks1/keymanage.c:273
+#: lib/luks1/keymanage.c:279
 msgid ""
 "already contains LUKS header. Replacing header will destroy existing "
 "keyslots."
 msgstr ""
-"juø zawiera nag≥Ûwek LUKS. Nadpisanie nag≥Ûwka zniszczy istniej±ce klucze."
+"ju≈º zawiera nag≈Ç√≥wek LUKS. Nadpisanie nag≈Ç√≥wka zniszczy istniejƒÖce klucze."
 
-#: lib/luks1/keymanage.c:274
+#: lib/luks1/keymanage.c:280
 msgid ""
 "\n"
 "WARNING: real device header has different UUID than backup!"
 msgstr ""
 "\n"
-"UWAGA: nag≥Ûwek prawdziwego urz±dzenia ma inny UUID niø kopia zapasowa!"
+"UWAGA: nag≈Ç√≥wek prawdziwego urzƒÖdzenia ma inny UUID ni≈º kopia zapasowa!"
 
-#: lib/luks1/keymanage.c:293 lib/luks1/keymanage.c:522
-#: lib/luks1/keymanage.c:562 lib/tcrypt/tcrypt.c:581 lib/verity/verity.c:82
-#: lib/verity/verity.c:179 lib/verity/verity_hash.c:294
-#: lib/verity/verity_hash.c:305 lib/verity/verity_hash.c:325
+#: lib/luks1/keymanage.c:299 lib/luks1/keymanage.c:528
+#: lib/luks1/keymanage.c:568 lib/tcrypt/tcrypt.c:608 lib/verity/verity.c:82
+#: lib/verity/verity.c:179 lib/verity/verity_hash.c:292
+#: lib/verity/verity_hash.c:303 lib/verity/verity_hash.c:323
 #, c-format
 msgid "Cannot open device %s.\n"
-msgstr "Nie moøna otworzyÊ urz±dzenia %s.\n"
+msgstr "Nie mo≈ºna otworzyƒá urzƒÖdzenia %s.\n"
 
-#: lib/luks1/keymanage.c:323
+#: lib/luks1/keymanage.c:329
 msgid "Non standard key size, manual repair required.\n"
-msgstr "Niestandardowy rozmiar klucza, wymagana rÍczna naprawa.\n"
-
-#: lib/luks1/keymanage.c:328
-msgid "Non standard keyslots alignment, manual repair required.\n"
-msgstr "Niestandardowe wyrÛwnanie kluczy, wymagana rÍczna naprawa.\n"
+msgstr "Niestandardowy rozmiar klucza, wymagana rƒôczna naprawa.\n"
 
 #: lib/luks1/keymanage.c:334
+msgid "Non standard keyslots alignment, manual repair required.\n"
+msgstr "Niestandardowe wyr√≥wnanie kluczy, wymagana rƒôczna naprawa.\n"
+
+#: lib/luks1/keymanage.c:340
 msgid "Repairing keyslots.\n"
 msgstr "Naprawianie kluczy.\n"
 
-#: lib/luks1/keymanage.c:345
+#: lib/luks1/keymanage.c:351
 msgid "Repair failed."
-msgstr "Naprawa nie powiod≥a siÍ."
+msgstr "Naprawa nie powiod≈Ça siƒô."
 
-#: lib/luks1/keymanage.c:357
+#: lib/luks1/keymanage.c:363
 #, c-format
 msgid "Keyslot %i: offset repaired (%u -> %u).\n"
 msgstr "Klucz %i: naprawiono offset (%u -> %u).\n"
 
-#: lib/luks1/keymanage.c:365
+#: lib/luks1/keymanage.c:371
 #, c-format
 msgid "Keyslot %i: stripes repaired (%u -> %u).\n"
 msgstr "Klucz %i: naprawiono pasy (%u -> %u).\n"
 
-#: lib/luks1/keymanage.c:374
+#: lib/luks1/keymanage.c:380
 #, c-format
 msgid "Keyslot %i: bogus partition signature.\n"
-msgstr "Klucz %i: b≥Ídna sygnatura partycji.\n"
+msgstr "Klucz %i: b≈Çƒôdna sygnatura partycji.\n"
 
-#: lib/luks1/keymanage.c:379
+#: lib/luks1/keymanage.c:385
 #, c-format
 msgid "Keyslot %i: salt wiped.\n"
 msgstr "Klucz %i: zarodek wyczyszczony.\n"
 
-#: lib/luks1/keymanage.c:390
+#: lib/luks1/keymanage.c:396
 msgid "Writing LUKS header to disk.\n"
-msgstr "Zapis nag≥Ûwka LUKS na dysk.\n"
+msgstr "Zapis nag≈Ç√≥wka LUKS na dysk.\n"
 
-#: lib/luks1/keymanage.c:415
+#: lib/luks1/keymanage.c:421
 #, c-format
 msgid "Unsupported LUKS version %d.\n"
-msgstr "Nieobs≥ugiwana wersja LUKS %d.\n"
+msgstr "Nieobs≈Çugiwana wersja LUKS %d.\n"
 
-#: lib/luks1/keymanage.c:421 lib/luks1/keymanage.c:619
+#: lib/luks1/keymanage.c:427 lib/luks1/keymanage.c:654
 #, c-format
 msgid "Requested LUKS hash %s is not supported.\n"
-msgstr "Ø±dany skrÛt LUKS %s nie jest obs≥ugiwany.\n"
+msgstr "≈ªƒÖdany skr√≥t LUKS %s nie jest obs≈Çugiwany.\n"
 
-#: lib/luks1/keymanage.c:436
+#: lib/luks1/keymanage.c:442
 #, c-format
 msgid "LUKS keyslot %u is invalid.\n"
-msgstr "Numer klucza LUKS %u jest nieprawid≥owy.\n"
+msgstr "Numer klucza LUKS %u jest nieprawid≈Çowy.\n"
 
-#: lib/luks1/keymanage.c:450 src/cryptsetup.c:596
+#: lib/luks1/keymanage.c:456 src/cryptsetup.c:632
 msgid "No known problems detected for LUKS header.\n"
-msgstr "W nag≥Ûwku LUKS nie wykryto øadnych znanych problemÛw.\n"
+msgstr "W nag≈Ç√≥wku LUKS nie wykryto ≈ºadnych znanych problem√≥w.\n"
 
-#: lib/luks1/keymanage.c:583
+#: lib/luks1/keymanage.c:589
 #, c-format
 msgid "Error during update of LUKS header on device %s.\n"
-msgstr "B≥±d podczas uaktualniania nag≥Ûwka LUKS na urz±dzeniu %s.\n"
+msgstr "B≈ÇƒÖd podczas uaktualniania nag≈Ç√≥wka LUKS na urzƒÖdzeniu %s.\n"
 
-#: lib/luks1/keymanage.c:590
+#: lib/luks1/keymanage.c:596
 #, c-format
 msgid "Error re-reading LUKS header after update on device %s.\n"
 msgstr ""
-"B≥Íd podczas ponownego odczytu nag≥Ûwka LUKS po uaktualnieniu na urz±dzeniu "
+"B≈Çƒôd podczas ponownego odczytu nag≈Ç√≥wka LUKS po uaktualnieniu na urzƒÖdzeniu "
 "%s.\n"
 
-#: lib/luks1/keymanage.c:624 lib/luks1/keymanage.c:711
-msgid "Wrong LUKS UUID format provided.\n"
-msgstr "Podano z≥y format LUKS UUID.\n"
+#: lib/luks1/keymanage.c:647
+#, c-format
+msgid ""
+"Data offset for detached LUKS header must be either 0 or higher than header "
+"size (%d sectors).\n"
+msgstr ""
+"Offset danych dla osobnego nag≈Ç√≥wka LUKS musi wynosiƒá 0 lub wiƒôcej ni≈º "
+"rozmiar nag≈Ç√≥wka (sektor√≥w: %d).\n"
 
-#: lib/luks1/keymanage.c:649
+#: lib/luks1/keymanage.c:659 lib/luks1/keymanage.c:750
+msgid "Wrong LUKS UUID format provided.\n"
+msgstr "Podano z≈Çy format LUKS UUID.\n"
+
+#: lib/luks1/keymanage.c:688
 msgid "Cannot create LUKS header: reading random salt failed.\n"
 msgstr ""
-"Nie moøna utworzyÊ nag≥Ûwka LUKS: odczyt losowego zarodka nie powiÛd≥ siÍ.\n"
+"Nie mo≈ºna utworzyƒá nag≈Ç√≥wka LUKS: odczyt losowego zarodka nie powi√≥d≈Ç siƒô.\n"
 
-#: lib/luks1/keymanage.c:656 lib/luks1/keymanage.c:752
+#: lib/luks1/keymanage.c:695 lib/luks1/keymanage.c:791
 #, c-format
 msgid "Not compatible PBKDF2 options (using hash algorithm %s).\n"
-msgstr "Niekompatybilne opcje PBKDF2 (przy uøyciu algorytmu skrÛtu %s).\n"
+msgstr "Niekompatybilne opcje PBKDF2 (przy u≈ºyciu algorytmu skr√≥tu %s).\n"
 
-#: lib/luks1/keymanage.c:671
+#: lib/luks1/keymanage.c:710
 #, c-format
 msgid "Cannot create LUKS header: header digest failed (using hash %s).\n"
 msgstr ""
-"Nie moøna utworzyÊ nag≥Ûwka LUKS: uzyskanie skrÛtu nag≥Ûwka nie powiod≥o siÍ "
-"(przy uøyciu algorytmu %s).\n"
+"Nie mo≈ºna utworzyƒá nag≈Ç√≥wka LUKS: uzyskanie skr√≥tu nag≈Ç√≥wka nie powiod≈Ço siƒô "
+"(przy u≈ºyciu algorytmu %s).\n"
 
-#: lib/luks1/keymanage.c:736
+#: lib/luks1/keymanage.c:775
 #, c-format
 msgid "Key slot %d active, purge first.\n"
-msgstr "Klucz numer %d jest aktywny, naleøy go najpierw wyczy∂ciÊ.\n"
+msgstr "Klucz numer %d jest aktywny, nale≈ºy go najpierw wyczy≈õciƒá.\n"
 
-#: lib/luks1/keymanage.c:742
+#: lib/luks1/keymanage.c:781
 #, c-format
 msgid "Key slot %d material includes too few stripes. Header manipulation?\n"
-msgstr "Klucz %d zawiera zbyt ma≥o pasÛw. Zmieniony nag≥Ûwek?\n"
+msgstr "Klucz %d zawiera zbyt ma≈Ço pas√≥w. Zmieniony nag≈Ç√≥wek?\n"
 
-#: lib/luks1/keymanage.c:904
+#: lib/luks1/keymanage.c:943
 #, c-format
 msgid "Key slot %d unlocked.\n"
 msgstr "Klucz numer %d odblokowany.\n"
 
-#: lib/luks1/keymanage.c:939 src/cryptsetup.c:796
-#: src/cryptsetup_reencrypt.c:882 src/cryptsetup_reencrypt.c:916
+#: lib/luks1/keymanage.c:978 src/cryptsetup.c:832
+#: src/cryptsetup_reencrypt.c:910 src/cryptsetup_reencrypt.c:947
 msgid "No key available with this passphrase.\n"
-msgstr "Dla tego has≥a nie ma dostÍpnego klucza.\n"
+msgstr "Dla tego has≈Ça nie ma dostƒôpnego klucza.\n"
 
-#: lib/luks1/keymanage.c:957
+#: lib/luks1/keymanage.c:996
 #, c-format
 msgid "Key slot %d is invalid, please select keyslot between 0 and %d.\n"
-msgstr "Numer klucza %d jest b≥Ídny, proszÍ wybraÊ numer od 0 do %d.\n"
+msgstr "Numer klucza %d jest b≈Çƒôdny, proszƒô wybraƒá numer od 0 do %d.\n"
 
-#: lib/luks1/keymanage.c:975
+#: lib/luks1/keymanage.c:1014
 #, c-format
 msgid "Cannot wipe device %s.\n"
-msgstr "Nie moøna wyczy∂ciÊ urz±dzenia %s.\n"
+msgstr "Nie mo≈ºna wyczy≈õciƒá urzƒÖdzenia %s.\n"
 
 #: lib/loopaes/loopaes.c:146
 msgid "Detected not yet supported GPG encrypted keyfile.\n"
-msgstr "Wykryto jeszcze nie obs≥ugiwany plik klucza szyfrowany GPG.\n"
+msgstr "Wykryto jeszcze nie obs≈Çugiwany plik klucza szyfrowany GPG.\n"
 
 #: lib/loopaes/loopaes.c:147
 msgid "Please use gpg --decrypt <KEYFILE> | cryptsetup --keyfile=- ...\n"
-msgstr "ProszÍ uøyÊ gpg --decrypt <PLIK-KLUCZA> | cryptsetup --keyfile=- ...\n"
+msgstr "Proszƒô u≈ºyƒá gpg --decrypt <PLIK-KLUCZA> | cryptsetup --keyfile=- ...\n"
 
 #: lib/loopaes/loopaes.c:168 lib/loopaes/loopaes.c:188
 msgid "Incompatible loop-AES keyfile detected.\n"
@@ -669,82 +677,87 @@ msgstr "Wykryto niekompatybilny plik klucza loop-AES.\n"
 
 #: lib/loopaes/loopaes.c:244
 msgid "Kernel doesn't support loop-AES compatible mapping.\n"
-msgstr "J±dro nie obs≥uguje odwzorowaÒ zgodnych z loop-AES.\n"
+msgstr "JƒÖdro nie obs≈Çuguje odwzorowa≈Ñ zgodnych z loop-AES.\n"
 
-#: lib/tcrypt/tcrypt.c:451
+#: lib/tcrypt/tcrypt.c:461
 #, c-format
 msgid "Error reading keyfile %s.\n"
-msgstr "B≥±d odczytu pliku klucza %s.\n"
+msgstr "B≈ÇƒÖd odczytu pliku klucza %s.\n"
 
-#: lib/tcrypt/tcrypt.c:489
+#: lib/tcrypt/tcrypt.c:499
 #, c-format
 msgid "Maximum TCRYPT passphrase length (%d) exceeded.\n"
-msgstr "Przekroczono maksymaln± d≥ugo∂Ê has≥a TCRYPT (%d).\n"
+msgstr "Przekroczono maksymalnƒÖ d≈Çugo≈õƒá has≈Ça TCRYPT (%d).\n"
 
-#: lib/tcrypt/tcrypt.c:518
+#: lib/tcrypt/tcrypt.c:528
 #, c-format
 msgid "PBKDF2 hash algorithm %s not available, skipping.\n"
-msgstr "Algorytm skrÛtu PBKDF2 %s nie jest dostÍpny, pominiÍto.\n"
+msgstr "Algorytm skr√≥tu PBKDF2 %s nie jest dostƒôpny, pominiƒôto.\n"
 
-#: lib/tcrypt/tcrypt.c:536 src/cryptsetup.c:549
+#: lib/tcrypt/tcrypt.c:546 src/cryptsetup.c:585
 msgid "Required kernel crypto interface not available.\n"
-msgstr "Wymagany interfejs kryptograficzny j±dra nie jest dostÍpny.\n"
+msgstr "Wymagany interfejs kryptograficzny jƒÖdra nie jest dostƒôpny.\n"
 
-#: lib/tcrypt/tcrypt.c:538 src/cryptsetup.c:551
+#: lib/tcrypt/tcrypt.c:548 src/cryptsetup.c:587
 msgid "Ensure you have algif_skcipher kernel module loaded.\n"
-msgstr "ProszÍ upewniÊ siÍ, øe modu≥ j±dra algif_skcipher zosta≥ za≥adowany.\n"
+msgstr "Proszƒô upewniƒá siƒô, ≈ºe modu≈Ç jƒÖdra algif_skcipher zosta≈Ç za≈Çadowany.\n"
 
-#: lib/tcrypt/tcrypt.c:660
+#: lib/tcrypt/tcrypt.c:691
 #, c-format
 msgid "Activation is not supported for %d sector size.\n"
-msgstr "Aktywacja nie jest obs≥ugiwana dla rozmiaru sektora %d.\n"
+msgstr "Aktywacja nie jest obs≈Çugiwana dla rozmiaru sektora %d.\n"
 
-#: lib/tcrypt/tcrypt.c:666
+#: lib/tcrypt/tcrypt.c:697
 msgid "Kernel doesn't support activation for this TCRYPT legacy mode.\n"
-msgstr "J±dro nie obs≥uguje aktywacji dla tego starego trybu TCRYPT.\n"
+msgstr "JƒÖdro nie obs≈Çuguje aktywacji dla tego starego trybu TCRYPT.\n"
 
-#: lib/tcrypt/tcrypt.c:726
-msgid "Kernel doesn't support plain64 IV.\n"
-msgstr "J±dro nie obs≥uguje IV plain64.\n"
+#: lib/tcrypt/tcrypt.c:728
+#, c-format
+msgid "Activating TCRYPT system encryption for partition %s.\n"
+msgstr "W≈ÇƒÖczanie szyfrowania systemu TCRYPT dla partycji %s.\n"
 
-#: lib/tcrypt/tcrypt.c:930
+#: lib/tcrypt/tcrypt.c:790
+msgid "Kernel doesn't support TCRYPT compatible mapping.\n"
+msgstr "JƒÖdro nie obs≈Çuguje odwzorowa≈Ñ zgodnych z TCRYPT.\n"
+
+#: lib/tcrypt/tcrypt.c:1004
 msgid "This function is not supported without TCRYPT header load."
-msgstr "Ta funkcja nie jest obs≥ugiwana bez za≥adowanego nag≥Ûwka TCRYPT."
+msgstr "Ta funkcja nie jest obs≈Çugiwana bez za≈Çadowanego nag≈Ç√≥wka TCRYPT."
 
 #: lib/verity/verity.c:70 lib/verity/verity.c:172
 msgid "Verity device doesn't use on-disk header.\n"
-msgstr "Urz±dzenie VERITY nie uøywa nag≥Ûwka na dysku.\n"
+msgstr "UrzƒÖdzenie VERITY nie u≈ºywa nag≈Ç√≥wka na dysku.\n"
 
 #: lib/verity/verity.c:94
 #, c-format
 msgid "Device %s is not a valid VERITY device.\n"
-msgstr "Urz±dzenie %s nie jest prawid≥owym urz±dzeniem VERITY.\n"
+msgstr "UrzƒÖdzenie %s nie jest prawid≈Çowym urzƒÖdzeniem VERITY.\n"
 
 #: lib/verity/verity.c:101
 #, c-format
 msgid "Unsupported VERITY version %d.\n"
-msgstr "Nieobs≥ugiwana wersja VERITY %d.\n"
+msgstr "Nieobs≈Çugiwana wersja VERITY %d.\n"
 
 #: lib/verity/verity.c:131
 msgid "VERITY header corrupted.\n"
-msgstr "Uszkodzony nag≥Ûwek VERITY.\n"
+msgstr "Uszkodzony nag≈Ç√≥wek VERITY.\n"
 
 #: lib/verity/verity.c:166
 msgid "Wrong VERITY UUID format provided.\n"
-msgstr "Podano z≥y format UUID-a VERITY.\n"
+msgstr "Podano z≈Çy format UUID-a VERITY.\n"
 
 #: lib/verity/verity.c:196
 #, c-format
 msgid "Error during update of verity header on device %s.\n"
-msgstr "B≥±d podczas uaktualniania nag≥Ûwka VERITY na urz±dzeniu %s.\n"
+msgstr "B≈ÇƒÖd podczas uaktualniania nag≈Ç√≥wka VERITY na urzƒÖdzeniu %s.\n"
 
 #: lib/verity/verity.c:276
 msgid "Kernel doesn't support dm-verity mapping.\n"
-msgstr "J±dro nie obs≥uguje odwzorowaÒ dm-verity.\n"
+msgstr "JƒÖdro nie obs≈Çuguje odwzorowa≈Ñ dm-verity.\n"
 
 #: lib/verity/verity.c:287
 msgid "Verity device detected corruption after activation.\n"
-msgstr "Urz±dzenie VERITY wykry≥o uszkodzenie po uaktywnieniu.\n"
+msgstr "UrzƒÖdzenie VERITY wykry≈Ço uszkodzenie po uaktywnieniu.\n"
 
 #: lib/verity/verity_hash.c:59
 #, c-format
@@ -752,54 +765,54 @@ msgid "Spare area is not zeroed at position %<PRIu64>.\n"
 msgstr "Nie wyzerowane miejsce zapasowe na pozycji %<PRIu64>.\n"
 
 #: lib/verity/verity_hash.c:121 lib/verity/verity_hash.c:249
-#: lib/verity/verity_hash.c:279 lib/verity/verity_hash.c:286
+#: lib/verity/verity_hash.c:277 lib/verity/verity_hash.c:284
 msgid "Device offset overflow.\n"
-msgstr "Przepe≥nienie offsetu urz±dzenia.\n"
+msgstr "Przepe≈Çnienie offsetu urzƒÖdzenia.\n"
 
 #: lib/verity/verity_hash.c:161
 #, c-format
 msgid "Verification failed at position %<PRIu64>.\n"
-msgstr "Weryfikacja nie powiod≥a siÍ na pozycji %<PRIu64>.\n"
+msgstr "Weryfikacja nie powiod≈Ça siƒô na pozycji %<PRIu64>.\n"
 
 #: lib/verity/verity_hash.c:235
 msgid "Invalid size parameters for verity device.\n"
-msgstr "B≥Ídne parametry rozmiaru dla urz±dzenia VERITY.\n"
+msgstr "B≈Çƒôdne parametry rozmiaru dla urzƒÖdzenia VERITY.\n"
 
-#: lib/verity/verity_hash.c:267
+#: lib/verity/verity_hash.c:266
 msgid "Too many tree levels for verity volume.\n"
-msgstr "Za duøo poziomÛw drzewa dla wolumenu VERITY.\n"
+msgstr "Za du≈ºo poziom√≥w drzewa dla wolumenu VERITY.\n"
 
-#: lib/verity/verity_hash.c:356
+#: lib/verity/verity_hash.c:354
 msgid "Verification of data area failed.\n"
-msgstr "Weryfikacja obszaru danych nie powiod≥a siÍ.\n"
+msgstr "Weryfikacja obszaru danych nie powiod≈Ça siƒô.\n"
 
-#: lib/verity/verity_hash.c:361
+#: lib/verity/verity_hash.c:359
 msgid "Verification of root hash failed.\n"
-msgstr "Weryfikacja g≥Ûwnego hasza nie powiod≥a siÍ.\n"
+msgstr "Weryfikacja g≈Ç√≥wnego hasza nie powiod≈Ça siƒô.\n"
+
+#: lib/verity/verity_hash.c:365
+msgid "Input/output error while creating hash area.\n"
+msgstr "B≈ÇƒÖd wej≈õcia/wyj≈õcia podczas tworzenia obszaru haszy.\n"
 
 #: lib/verity/verity_hash.c:367
-msgid "Input/output error while creating hash area.\n"
-msgstr "B≥±d wej∂cia/wyj∂cia podczas tworzenia obszaru haszy.\n"
-
-#: lib/verity/verity_hash.c:369
 msgid "Creation of hash area failed.\n"
-msgstr "Tworzenie obszaru haszy nie powiod≥o siÍ.\n"
+msgstr "Tworzenie obszaru haszy nie powiod≈Ço siƒô.\n"
 
-#: lib/verity/verity_hash.c:416
+#: lib/verity/verity_hash.c:414
 #, c-format
 msgid ""
 "WARNING: Kernel cannot activate device if data block size exceeds page size "
 "(%u).\n"
 msgstr ""
-"UWAGA: J±dro nie moøe uaktywniÊ urz±dzenia, je∂li rozmiar bloku danych "
+"UWAGA: JƒÖdro nie mo≈ºe uaktywniƒá urzƒÖdzenia, je≈õli rozmiar bloku danych "
 "przekracza rozmiar strony (%u).\n"
 
-#: src/cryptsetup.c:79
+#: src/cryptsetup.c:80
 msgid "Can't do passphrase verification on non-tty inputs.\n"
 msgstr ""
-"Nie moøna wykonaÊ weryfikacji has≥a, je∂li wej∂ciem nie jest terminal.\n"
+"Nie mo≈ºna wykonaƒá weryfikacji has≈Ça, je≈õli wej≈õciem nie jest terminal.\n"
 
-#: src/cryptsetup.c:110
+#: src/cryptsetup.c:111
 msgid ""
 "Ignoring keyfile offset and size options, keyfile read size is always the "
 "same as encryption key size.\n"
@@ -807,237 +820,262 @@ msgstr ""
 "Zignorowano opcje offsetu i rozmiaru pliku klucza, czytany rozmiar jest "
 "zawsze taki sam, jak rozmiar klucza szyfrowania.\n"
 
-#: src/cryptsetup.c:116 src/cryptsetup.c:495 src/cryptsetup.c:639
-#: src/cryptsetup_reencrypt.c:485 src/cryptsetup_reencrypt.c:520
+#: src/cryptsetup.c:117 src/cryptsetup.c:531 src/cryptsetup.c:675
+#: src/cryptsetup_reencrypt.c:496 src/cryptsetup_reencrypt.c:547
 msgid "No known cipher specification pattern detected.\n"
-msgstr "Nie wykryto znanego wzorca okre∂laj±cego szyfr.\n"
+msgstr "Nie wykryto znanego wzorca okre≈õlajƒÖcego szyfr.\n"
 
-#: src/cryptsetup.c:183
+#: src/cryptsetup.c:184
 msgid "Option --key-file is required.\n"
 msgstr "Wymagana jest opcja --key-file.\n"
 
-#: src/cryptsetup.c:254 src/cryptsetup.c:340
+#: src/cryptsetup.c:237
 msgid "No device header detected with this passphrase.\n"
-msgstr "Nie wykryto nag≥Ûwka urz±dzenia z tym has≥em.\n"
+msgstr "Nie wykryto nag≈Ç√≥wka urzƒÖdzenia z tym has≈Çem.\n"
 
-#: src/cryptsetup.c:269 src/cryptsetup.c:1059
+#: src/cryptsetup.c:300 src/cryptsetup.c:1101
 msgid ""
 "Header dump with volume key is sensitive information\n"
 "which allows access to encrypted partition without passphrase.\n"
 "This dump should be always stored encrypted on safe place."
 msgstr ""
-"Zrzut nag≥Ûwka z kluczem wolumenu jest informacj± wraøliw±,\n"
-"pozwalaj±c± na dostÍp do zaszyfrowanej partycji bez has≥a.\n"
-"Zrzut ten powinien byÊ zawsze zapisywany w postaci zaszyfrowanej\n"
+"Zrzut nag≈Ç√≥wka z kluczem wolumenu jest informacjƒÖ wra≈ºliwƒÖ,\n"
+"pozwalajƒÖcƒÖ na dostƒôp do zaszyfrowanej partycji bez has≈Ça.\n"
+"Zrzut ten powinien byƒá zawsze zapisywany w postaci zaszyfrowanej\n"
 "w bezpiecznym miejscu."
 
-#: src/cryptsetup.c:489
-msgid "# Tests are approximate using memory only (no storage IO).\n"
-msgstr "# Testy s± przybliøone tylko z uøyciem pamiÍci (bez we/wy na dysk).\n"
+#: src/cryptsetup.c:484
+msgid "Result of benchmark is not reliable.\n"
+msgstr "Wynik testu wydajno≈õci nie jest wiarygodny.\n"
 
-#: src/cryptsetup.c:511 src/cryptsetup.c:533
+#: src/cryptsetup.c:525
+msgid "# Tests are approximate using memory only (no storage IO).\n"
+msgstr "# Testy sƒÖ przybli≈ºone tylko z u≈ºyciem pamiƒôci (bez we/wy na dysk).\n"
+
+#: src/cryptsetup.c:547 src/cryptsetup.c:569
 msgid "#  Algorithm | Key |  Encryption |  Decryption\n"
 msgstr "#  Algorytm | Klucz | Szyfrowanie | Odszyfrowywanie\n"
 
-#: src/cryptsetup.c:515
+#: src/cryptsetup.c:551
 #, c-format
 msgid "Cipher %s is not available.\n"
-msgstr "Szyfr %s nie jest dostÍpny.\n"
+msgstr "Szyfr %s nie jest dostƒôpny.\n"
 
-#: src/cryptsetup.c:542
+#: src/cryptsetup.c:578
 msgid "N/A"
 msgstr "N/D"
 
-#: src/cryptsetup.c:567
+#: src/cryptsetup.c:603
 #, c-format
 msgid "Cannot read keyfile %s.\n"
-msgstr "Nie moøna odczytaÊ pliku klucza %s.\n"
+msgstr "Nie mo≈ºna odczytaƒá pliku klucza %s.\n"
 
-#: src/cryptsetup.c:571
+#: src/cryptsetup.c:607
 #, c-format
 msgid "Cannot read %d bytes from keyfile %s.\n"
-msgstr "Nie moøna odczytaÊ %d bajtÛw z pliku klucza %s.\n"
+msgstr "Nie mo≈ºna odczytaƒá %d bajt√≥w z pliku klucza %s.\n"
 
-#: src/cryptsetup.c:600
+#: src/cryptsetup.c:636
 msgid "Really try to repair LUKS device header?"
-msgstr "NaprawdÍ prÛbowaÊ naprawiÊ nag≥Ûwek urz±dzenia LUKS?"
+msgstr "Naprawdƒô pr√≥bowaƒá naprawiƒá nag≈Ç√≥wek urzƒÖdzenia LUKS?"
 
-#: src/cryptsetup.c:625
+#: src/cryptsetup.c:661
 #, c-format
 msgid "This will overwrite data on %s irrevocably."
-msgstr "To nieodwo≥alnie nadpisze dane na %s."
+msgstr "To nieodwo≈Çalnie nadpisze dane na %s."
 
-#: src/cryptsetup.c:627
+#: src/cryptsetup.c:663
 msgid "memory allocation error in action_luksFormat"
-msgstr "b≥±d przydzielania pamiÍci w action_luksFormat"
+msgstr "b≈ÇƒÖd przydzielania pamiƒôci w action_luksFormat"
 
-#: src/cryptsetup.c:645
+#: src/cryptsetup.c:681
 #, c-format
 msgid "Cannot use %s as on-disk header.\n"
-msgstr "Nie moøna uøyÊ %s jako nag≥Ûwka na dysku.\n"
+msgstr "Nie mo≈ºna u≈ºyƒá %s jako nag≈Ç√≥wka na dysku.\n"
 
-#: src/cryptsetup.c:718
+#: src/cryptsetup.c:754
 msgid "Reduced data offset is allowed only for detached LUKS header.\n"
 msgstr ""
-"Offset zmniejszonych danych jest dozwolony tylko dla osobnego nag≥Ûwka "
+"Offset zmniejszonych danych jest dozwolony tylko dla osobnego nag≈Ç√≥wka "
 "LUKS.\n"
 
-#: src/cryptsetup.c:819 src/cryptsetup.c:875
+#: src/cryptsetup.c:855 src/cryptsetup.c:911
 #, c-format
 msgid "Key slot %d selected for deletion.\n"
-msgstr "klucz %d wybrany do usuniÍcia.\n"
+msgstr "klucz %d wybrany do usuniƒôcia.\n"
 
-#: src/cryptsetup.c:822
+#: src/cryptsetup.c:858
 #, c-format
 msgid "Key %d not active. Can't wipe.\n"
-msgstr "Klucz %d nie jest aktywny. Nie moøna wyczy∂ciÊ.\n"
+msgstr "Klucz %d nie jest aktywny. Nie mo≈ºna wyczy≈õciƒá.\n"
 
-#: src/cryptsetup.c:830 src/cryptsetup.c:878
+#: src/cryptsetup.c:866 src/cryptsetup.c:914
 msgid ""
 "This is the last keyslot. Device will become unusable after purging this key."
 msgstr ""
-"To jest ostatni klucz. Urz±dzenie stanie siÍ bezuøyteczne po usuniÍciu tego "
+"To jest ostatni klucz. UrzƒÖdzenie stanie siƒô bezu≈ºyteczne po usuniƒôciu tego "
 "klucza."
 
-#: src/cryptsetup.c:831
+#: src/cryptsetup.c:867
 msgid "Enter any remaining passphrase: "
-msgstr "Dowolne pozosta≥e has≥o: "
+msgstr "Dowolne pozosta≈Çe has≈Ço: "
 
-#: src/cryptsetup.c:859
+#: src/cryptsetup.c:895
 msgid "Enter passphrase to be deleted: "
-msgstr "Has≥o do usuniÍcia: "
+msgstr "Has≈Ço do usuniƒôcia: "
 
-#: src/cryptsetup.c:928 src/cryptsetup_reencrypt.c:948
+#: src/cryptsetup.c:964 src/cryptsetup_reencrypt.c:985
+#, c-format
 msgid "Enter any existing passphrase: "
-msgstr "Dowolne istniej±ce has≥o: "
+msgstr "Dowolne istniejƒÖce has≈Ço: "
 
-#: src/cryptsetup.c:977
+#: src/cryptsetup.c:1013
 msgid "Enter passphrase to be changed: "
-msgstr "Has≥o, ktÛre ma byÊ zmienione: "
+msgstr "Has≈Ço, kt√≥re ma byƒá zmienione: "
 
-#: src/cryptsetup.c:991 src/cryptsetup_reencrypt.c:934
+#: src/cryptsetup.c:1027 src/cryptsetup_reencrypt.c:970
 msgid "Enter new passphrase: "
-msgstr "Nowe has≥o: "
+msgstr "Nowe has≈Ço: "
 
-#: src/cryptsetup.c:1165 src/cryptsetup.c:1186
+#: src/cryptsetup.c:1051
+msgid "Only one device argument for isLuks operation is supported.\n"
+msgstr ""
+"Dla operacji isLuks obs≈Çugiwany jest tylko jeden argument bƒôdƒÖcy "
+"urzƒÖdzeniem.\n"
+
+#: src/cryptsetup.c:1207 src/cryptsetup.c:1228
 msgid "Option --header-backup-file is required.\n"
 msgstr "Wymagana jest opcja --header-backup-file.\n"
 
-#: src/cryptsetup.c:1223
+#: src/cryptsetup.c:1265
 #, c-format
 msgid "Unrecognized metadata device type %s.\n"
-msgstr "Nie rozpoznany typ urz±dzenia metadanych %s.\n"
+msgstr "Nie rozpoznany typ urzƒÖdzenia metadanych %s.\n"
 
-#: src/cryptsetup.c:1226
+#: src/cryptsetup.c:1268
 msgid "Command requires device and mapped name as arguments.\n"
-msgstr "Polecenie wymaga urz±dzenia i nazwy odwzorowywanej jako argumentÛw.\n"
+msgstr "Polecenie wymaga urzƒÖdzenia i nazwy odwzorowywanej jako argument√≥w.\n"
 
-#: src/cryptsetup.c:1238
+#: src/cryptsetup.c:1287
+#, c-format
+msgid ""
+"This operation will erase all keyslots on device %s.\n"
+"Device will become unusable after this operation."
+msgstr ""
+"Ta operacja usuniƒô wszystkie klucze na urzƒÖdzeniu %s.\n"
+"UrzƒÖdzenie po tej operacji stanie siƒô bezu≈ºyteczne."
+
+#: src/cryptsetup.c:1321
 msgid "<device> [--type <type>] [<name>]"
-msgstr "<uz±dzenie> [--type <typ>] [<nazwa>]"
+msgstr "<uzƒÖdzenie> [--type <typ>] [<nazwa>]"
 
-#: src/cryptsetup.c:1238
+#: src/cryptsetup.c:1321
 msgid "open device as mapping <name>"
-msgstr "otwarcie urz±dzenia jako odwzorowania <nazwa>"
+msgstr "otwarcie urzƒÖdzenia jako odwzorowania <nazwa>"
 
-#: src/cryptsetup.c:1239 src/cryptsetup.c:1240 src/cryptsetup.c:1241
-#: src/cryptsetup.c:1242 src/veritysetup.c:310 src/veritysetup.c:311
+#: src/cryptsetup.c:1322 src/cryptsetup.c:1323 src/cryptsetup.c:1324
+#: src/cryptsetup.c:1325 src/veritysetup.c:311 src/veritysetup.c:312
 msgid "<name>"
 msgstr "<nazwa>"
 
-#: src/cryptsetup.c:1239
+#: src/cryptsetup.c:1322
 msgid "close device (remove mapping)"
-msgstr "zamkniÍcie urz±dzenia (usuniÍcie odwzorowania)"
+msgstr "zamkniƒôcie urzƒÖdzenia (usuniƒôcie odwzorowania)"
 
-#: src/cryptsetup.c:1240
+#: src/cryptsetup.c:1323
 msgid "resize active device"
-msgstr "zmiana rozmiaru aktywnego urz±dzenia"
+msgstr "zmiana rozmiaru aktywnego urzƒÖdzenia"
 
-#: src/cryptsetup.c:1241
+#: src/cryptsetup.c:1324
 msgid "show device status"
-msgstr "pokazanie stanu urz±dzenia"
+msgstr "pokazanie stanu urzƒÖdzenia"
 
-#: src/cryptsetup.c:1242
+#: src/cryptsetup.c:1325
 msgid "benchmark cipher"
-msgstr "test szybko∂ci szyfru"
+msgstr "test szybko≈õci szyfru"
 
-#: src/cryptsetup.c:1243 src/cryptsetup.c:1249 src/cryptsetup.c:1250
-#: src/cryptsetup.c:1251 src/cryptsetup.c:1252 src/cryptsetup.c:1253
-#: src/cryptsetup.c:1254 src/cryptsetup.c:1255 src/cryptsetup.c:1256
+#: src/cryptsetup.c:1326 src/cryptsetup.c:1327 src/cryptsetup.c:1333
+#: src/cryptsetup.c:1334 src/cryptsetup.c:1335 src/cryptsetup.c:1336
+#: src/cryptsetup.c:1337 src/cryptsetup.c:1338 src/cryptsetup.c:1339
+#: src/cryptsetup.c:1340
 msgid "<device>"
-msgstr "<urz±dzenie>"
+msgstr "<urzƒÖdzenie>"
 
-#: src/cryptsetup.c:1243
+#: src/cryptsetup.c:1326
 msgid "try to repair on-disk metadata"
-msgstr "prÛba naprawy metadanych na dysku"
+msgstr "pr√≥ba naprawy metadanych na dysku"
 
-#: src/cryptsetup.c:1244 src/cryptsetup.c:1245
+#: src/cryptsetup.c:1327
+msgid "erase all keyslots (remove encryption key)"
+msgstr "usuniƒôcie wszystkich kluczy (usuniƒôcie klucza szyfrujƒÖcego)"
+
+#: src/cryptsetup.c:1328 src/cryptsetup.c:1329
 msgid "<device> [<new key file>]"
-msgstr "<urz±dzenie> [<nowy plik klucza>]"
+msgstr "<urzƒÖdzenie> [<nowy plik klucza>]"
 
-#: src/cryptsetup.c:1244
+#: src/cryptsetup.c:1328
 msgid "formats a LUKS device"
-msgstr "sformatowanie urz±dzenia LUKS"
+msgstr "sformatowanie urzƒÖdzenia LUKS"
 
-#: src/cryptsetup.c:1245
+#: src/cryptsetup.c:1329
 msgid "add key to LUKS device"
-msgstr "dodanie klucza do urz±dzenia LUKS"
+msgstr "dodanie klucza do urzƒÖdzenia LUKS"
 
-#: src/cryptsetup.c:1246 src/cryptsetup.c:1247
+#: src/cryptsetup.c:1330 src/cryptsetup.c:1331
 msgid "<device> [<key file>]"
-msgstr "<urz±dzenie> [<plik klucza>]"
+msgstr "<urzƒÖdzenie> [<plik klucza>]"
 
-#: src/cryptsetup.c:1246
+#: src/cryptsetup.c:1330
 msgid "removes supplied key or key file from LUKS device"
-msgstr "usuniÍcie podanego klucza lub pliku klucza z urz±dzenia LUKS"
+msgstr "usuniƒôcie podanego klucza lub pliku klucza z urzƒÖdzenia LUKS"
 
-#: src/cryptsetup.c:1247
+#: src/cryptsetup.c:1331
 msgid "changes supplied key or key file of LUKS device"
-msgstr "zmiana podanego klucza lub pliku klucza urz±dzenia LUKS"
+msgstr "zmiana podanego klucza lub pliku klucza urzƒÖdzenia LUKS"
 
-#: src/cryptsetup.c:1248
+#: src/cryptsetup.c:1332
 msgid "<device> <key slot>"
-msgstr "<urz±dzenie> <numer klucza>"
+msgstr "<urzƒÖdzenie> <numer klucza>"
 
-#: src/cryptsetup.c:1248
+#: src/cryptsetup.c:1332
 msgid "wipes key with number <key slot> from LUKS device"
-msgstr "wyczyszczenie klucza o numerze <numer klucza> z urz±dzenia LUKS"
+msgstr "wyczyszczenie klucza o numerze <numer klucza> z urzƒÖdzenia LUKS"
 
-#: src/cryptsetup.c:1249
+#: src/cryptsetup.c:1333
 msgid "print UUID of LUKS device"
-msgstr "wypisanie UUID-a urz±dzenia LUKS"
+msgstr "wypisanie UUID-a urzƒÖdzenia LUKS"
 
-#: src/cryptsetup.c:1250
+#: src/cryptsetup.c:1334
 msgid "tests <device> for LUKS partition header"
-msgstr "sprawdzenie <urz±dzenia> pod k±tem nag≥Ûwka partycji LUKS"
+msgstr "sprawdzenie <urzƒÖdzenia> pod kƒÖtem nag≈Ç√≥wka partycji LUKS"
 
-#: src/cryptsetup.c:1251
+#: src/cryptsetup.c:1335
 msgid "dump LUKS partition information"
 msgstr "zrzut informacji o partycji LUKS"
 
-#: src/cryptsetup.c:1252
+#: src/cryptsetup.c:1336
 msgid "dump TCRYPT device information"
-msgstr "zrzut informacji o urz±dzeniu TCRYPT"
+msgstr "zrzut informacji o urzƒÖdzeniu TCRYPT"
 
-#: src/cryptsetup.c:1253
+#: src/cryptsetup.c:1337
 msgid "Suspend LUKS device and wipe key (all IOs are frozen)."
 msgstr ""
-"Wstrzymanie urz±dzenia LUKS i wyczyszczenie klucza (zamraøa wszystkie "
+"Wstrzymanie urzƒÖdzenia LUKS i wyczyszczenie klucza (zamra≈ºa wszystkie "
 "operacje we/wy)."
 
-#: src/cryptsetup.c:1254
+#: src/cryptsetup.c:1338
 msgid "Resume suspended LUKS device."
-msgstr "Wznowienie zatrzymanego urz±dzenia LUKS."
+msgstr "Wznowienie zatrzymanego urzƒÖdzenia LUKS."
 
-#: src/cryptsetup.c:1255
+#: src/cryptsetup.c:1339
 msgid "Backup LUKS device header and keyslots"
-msgstr "Kopia zapasowa nag≥Ûwka i kluczy urz±dzenia LUKS"
+msgstr "Kopia zapasowa nag≈Ç√≥wka i kluczy urzƒÖdzenia LUKS"
 
-#: src/cryptsetup.c:1256
+#: src/cryptsetup.c:1340
 msgid "Restore LUKS device header and keyslots"
-msgstr "Odtworzenie nag≥Ûwka i kluczy urz±dzenia LUKS z kopii zapasowej"
+msgstr "Odtworzenie nag≈Ç√≥wka i kluczy urzƒÖdzenia LUKS z kopii zapasowej"
 
-#: src/cryptsetup.c:1273 src/veritysetup.c:327
+#: src/cryptsetup.c:1357 src/veritysetup.c:328
 msgid ""
 "\n"
 "<action> is one of:\n"
@@ -1045,7 +1083,7 @@ msgstr ""
 "\n"
 "<akcja> to jedno z:\n"
 
-#: src/cryptsetup.c:1279
+#: src/cryptsetup.c:1363
 msgid ""
 "\n"
 "You can also use old <action> syntax aliases:\n"
@@ -1053,11 +1091,11 @@ msgid ""
 "\tclose: remove (plainClose), luksClose, loopaesClose, tcryptClose\n"
 msgstr ""
 "\n"
-"Moøna takøe uøywaÊ starych aliasÛw sk≥adni <akcja>:\n"
+"Mo≈ºna tak≈ºe u≈ºywaƒá starych alias√≥w sk≈Çadni <akcja>:\n"
 "\topen: create (plainOpen), luksOpen, loopaesOpen, tcryptOpen\n"
 "\tclose: remove (plainClose), luksClose, loopaesClose, tcryptClose\n"
 
-#: src/cryptsetup.c:1283
+#: src/cryptsetup.c:1367
 #, c-format
 msgid ""
 "\n"
@@ -1067,12 +1105,12 @@ msgid ""
 "<key file> optional key file for the new key for luksAddKey action\n"
 msgstr ""
 "\n"
-"<nazwa> to urz±dzenie do utworzenia wewn±trz %s\n"
-"<urz±dzenie> to zaszyfrowane urz±dzenie\n"
+"<nazwa> to urzƒÖdzenie do utworzenia wewnƒÖtrz %s\n"
+"<urzƒÖdzenie> to zaszyfrowane urzƒÖdzenie\n"
 "<numer klucza> to numer klucza LUKS do zmiany\n"
 "<plik klucza> to opcjonalny plik nowego klucza dla akcji luksAddKey\n"
 
-#: src/cryptsetup.c:1290
+#: src/cryptsetup.c:1374
 #, c-format
 msgid ""
 "\n"
@@ -1082,12 +1120,12 @@ msgid ""
 "Default PBKDF2 iteration time for LUKS: %d (ms)\n"
 msgstr ""
 "\n"
-"Domy∂lne wkompilowane parametry kluczy i hase≥:\n"
-"\tMaksymalny rozmiar pliku klucza: %dkB, maksymalna d≥ugo∂Ê has≥a "
-"interaktywnego %d (znakÛw)\n"
-"Domy∂lny czas iteracji PBKDF2 dla LUKS: %d (ms)\n"
+"Domy≈õlne wkompilowane parametry kluczy i hase≈Ç:\n"
+"\tMaksymalny rozmiar pliku klucza: %dkB, maksymalna d≈Çugo≈õƒá has≈Ça "
+"interaktywnego %d (znak√≥w)\n"
+"Domy≈õlny czas iteracji PBKDF2 dla LUKS: %d (ms)\n"
 
-#: src/cryptsetup.c:1297
+#: src/cryptsetup.c:1381
 #, c-format
 msgid ""
 "\n"
@@ -1097,346 +1135,358 @@ msgid ""
 "\tLUKS1: %s, Key: %d bits, LUKS header hashing: %s, RNG: %s\n"
 msgstr ""
 "\n"
-"Domy∂lne wkompilowane parametry szyfrowania urz±dzeÒ:\n"
-"\tloop-AES: %s, bitÛw klucza: %d\n"
-"\tplain: %s, bitÛw klucza: %d, skrÛt has≥a: %s\n"
-"\tLUKS1: %s, bitÛw klucza: %d, skrÛt nag≥Ûwka LUKS: %s, RNG: %s\n"
+"Domy≈õlne wkompilowane parametry szyfrowania urzƒÖdze≈Ñ:\n"
+"\tloop-AES: %s, bit√≥w klucza: %d\n"
+"\tplain: %s, bit√≥w klucza: %d, skr√≥t has≈Ça: %s\n"
+"\tLUKS1: %s, bit√≥w klucza: %d, skr√≥t nag≈Ç√≥wka LUKS: %s, RNG: %s\n"
 
-#: src/cryptsetup.c:1314 src/veritysetup.c:459
+#: src/cryptsetup.c:1398 src/veritysetup.c:460
 #, c-format
 msgid "%s: requires %s as arguments"
-msgstr "%s: wymaga %s jako argumentÛw"
+msgstr "%s: wymaga %s jako argument√≥w"
 
-#: src/cryptsetup.c:1347 src/veritysetup.c:367 src/cryptsetup_reencrypt.c:1099
+#: src/cryptsetup.c:1431 src/veritysetup.c:368 src/cryptsetup_reencrypt.c:1144
 msgid "Show this help message"
-msgstr "Wy∂wietlenie tego opisu"
+msgstr "Wy≈õwietlenie tego opisu"
 
-#: src/cryptsetup.c:1348 src/veritysetup.c:368 src/cryptsetup_reencrypt.c:1100
+#: src/cryptsetup.c:1432 src/veritysetup.c:369 src/cryptsetup_reencrypt.c:1145
 msgid "Display brief usage"
-msgstr "Wy∂wietlenie krÛtkiej informacji o sk≥adni"
+msgstr "Wy≈õwietlenie kr√≥tkiej informacji o sk≈Çadni"
 
-#: src/cryptsetup.c:1352 src/veritysetup.c:372 src/cryptsetup_reencrypt.c:1104
+#: src/cryptsetup.c:1436 src/veritysetup.c:373 src/cryptsetup_reencrypt.c:1149
 msgid "Help options:"
 msgstr "Opcje pomocnicze:"
 
-#: src/cryptsetup.c:1353 src/veritysetup.c:373 src/cryptsetup_reencrypt.c:1105
+#: src/cryptsetup.c:1437 src/veritysetup.c:374 src/cryptsetup_reencrypt.c:1150
 msgid "Print package version"
 msgstr "Wypisanie wersji pakietu"
 
-#: src/cryptsetup.c:1354 src/veritysetup.c:374 src/cryptsetup_reencrypt.c:1106
+#: src/cryptsetup.c:1438 src/veritysetup.c:375 src/cryptsetup_reencrypt.c:1151
 msgid "Shows more detailed error messages"
-msgstr "Wy∂wietlanie bardziej szczegÛ≥owych komunikatÛw b≥ÍdÛw"
+msgstr "Wy≈õwietlanie bardziej szczeg√≥≈Çowych komunikat√≥w b≈Çƒôd√≥w"
 
-#: src/cryptsetup.c:1355 src/veritysetup.c:375 src/cryptsetup_reencrypt.c:1107
+#: src/cryptsetup.c:1439 src/veritysetup.c:376 src/cryptsetup_reencrypt.c:1152
 msgid "Show debug messages"
-msgstr "Wy∂wietlanie informacji diagnostycznych"
+msgstr "Wy≈õwietlanie informacji diagnostycznych"
 
-#: src/cryptsetup.c:1356 src/cryptsetup_reencrypt.c:1109
+#: src/cryptsetup.c:1440 src/cryptsetup_reencrypt.c:1154
 msgid "The cipher used to encrypt the disk (see /proc/crypto)"
-msgstr "Szyfr uøywany do zaszyfrowania dysku (p. /proc/crypto)"
+msgstr "Szyfr u≈ºywany do zaszyfrowania dysku (p. /proc/crypto)"
 
-#: src/cryptsetup.c:1357 src/cryptsetup_reencrypt.c:1111
+#: src/cryptsetup.c:1441 src/cryptsetup_reencrypt.c:1156
 msgid "The hash used to create the encryption key from the passphrase"
-msgstr "SkrÛt uøywany do utworzenia klucza szyfruj±cego z has≥a"
+msgstr "Skr√≥t u≈ºywany do utworzenia klucza szyfrujƒÖcego z has≈Ça"
 
-#: src/cryptsetup.c:1358
+#: src/cryptsetup.c:1442
 msgid "Verifies the passphrase by asking for it twice"
-msgstr "Sprawdzenie poprawno∂ci has≥a poprzez dwukrotne pytanie"
+msgstr "Sprawdzenie poprawno≈õci has≈Ça poprzez dwukrotne pytanie"
 
-#: src/cryptsetup.c:1359 src/cryptsetup_reencrypt.c:1112
+#: src/cryptsetup.c:1443 src/cryptsetup_reencrypt.c:1158
 msgid "Read the key from a file."
 msgstr "Odczyt klucza z pliku."
 
-#: src/cryptsetup.c:1360
+#: src/cryptsetup.c:1444
 msgid "Read the volume (master) key from file."
-msgstr "Odczyt klucza wolumenu (klucza g≥Ûwnego) z pliku."
+msgstr "Odczyt klucza wolumenu (klucza g≈Ç√≥wnego) z pliku."
 
-#: src/cryptsetup.c:1361
+#: src/cryptsetup.c:1445
 msgid "Dump volume (master) key instead of keyslots info."
-msgstr "Zrzut (g≥Ûwnego) klucza wolumenu zamiast informacji o kluczach."
+msgstr "Zrzut (g≈Ç√≥wnego) klucza wolumenu zamiast informacji o kluczach."
 
-#: src/cryptsetup.c:1362 src/cryptsetup_reencrypt.c:1110
+#: src/cryptsetup.c:1446 src/cryptsetup_reencrypt.c:1155
 msgid "The size of the encryption key"
-msgstr "Rozmiar klucza szyfruj±cego"
+msgstr "Rozmiar klucza szyfrujƒÖcego"
 
-#: src/cryptsetup.c:1362 src/cryptsetup_reencrypt.c:1110
+#: src/cryptsetup.c:1446 src/cryptsetup_reencrypt.c:1155
 msgid "BITS"
-msgstr "BIT”W"
+msgstr "BIT√ìW"
 
-#: src/cryptsetup.c:1363 src/cryptsetup_reencrypt.c:1123
+#: src/cryptsetup.c:1447 src/cryptsetup_reencrypt.c:1169
 msgid "Limits the read from keyfile"
 msgstr "Ograniczenie odczytu z pliku klucza"
 
-#: src/cryptsetup.c:1363 src/cryptsetup.c:1364 src/cryptsetup.c:1365
-#: src/cryptsetup.c:1366 src/veritysetup.c:378 src/veritysetup.c:379
-#: src/veritysetup.c:381 src/cryptsetup_reencrypt.c:1122
-#: src/cryptsetup_reencrypt.c:1123 src/cryptsetup_reencrypt.c:1124
-#: src/cryptsetup_reencrypt.c:1125
+#: src/cryptsetup.c:1447 src/cryptsetup.c:1448 src/cryptsetup.c:1449
+#: src/cryptsetup.c:1450 src/veritysetup.c:379 src/veritysetup.c:380
+#: src/veritysetup.c:382 src/cryptsetup_reencrypt.c:1168
+#: src/cryptsetup_reencrypt.c:1169 src/cryptsetup_reencrypt.c:1170
+#: src/cryptsetup_reencrypt.c:1171
 msgid "bytes"
 msgstr "bajty"
 
-#: src/cryptsetup.c:1364 src/cryptsetup_reencrypt.c:1122
+#: src/cryptsetup.c:1448 src/cryptsetup_reencrypt.c:1168
 msgid "Number of bytes to skip in keyfile"
-msgstr "Liczba bajtÛw do pominiÍcia w pliku klucza"
+msgstr "Liczba bajt√≥w do pominiƒôcia w pliku klucza"
 
-#: src/cryptsetup.c:1365
+#: src/cryptsetup.c:1449
 msgid "Limits the read from newly added keyfile"
 msgstr "Ograniczenie odczytu z nowo dodanego pliku klucza"
 
-#: src/cryptsetup.c:1366
+#: src/cryptsetup.c:1450
 msgid "Number of bytes to skip in newly added keyfile"
-msgstr "Liczba bajtÛw do pominiÍcia w nowo dodanym kluczu"
+msgstr "Liczba bajt√≥w do pominiƒôcia w nowo dodanym kluczu"
 
-#: src/cryptsetup.c:1367
+#: src/cryptsetup.c:1451
 msgid "Slot number for new key (default is first free)"
-msgstr "Numer dla nowego klucza (domy∂lny: pierwszy wolny)"
+msgstr "Numer dla nowego klucza (domy≈õlny: pierwszy wolny)"
 
-#: src/cryptsetup.c:1368
+#: src/cryptsetup.c:1452
 msgid "The size of the device"
-msgstr "Rozmiar urz±dzenia"
+msgstr "Rozmiar urzƒÖdzenia"
 
-#: src/cryptsetup.c:1368 src/cryptsetup.c:1369 src/cryptsetup.c:1370
-#: src/cryptsetup.c:1376
+#: src/cryptsetup.c:1452 src/cryptsetup.c:1453 src/cryptsetup.c:1454
+#: src/cryptsetup.c:1460
 msgid "SECTORS"
-msgstr "SEKTOR”W"
+msgstr "SEKTOR√ìW"
 
-#: src/cryptsetup.c:1369
+#: src/cryptsetup.c:1453
 msgid "The start offset in the backend device"
-msgstr "Offset pocz±tku na urz±dzeniu przechowuj±cym"
+msgstr "Offset poczƒÖtku na urzƒÖdzeniu przechowujƒÖcym"
 
-#: src/cryptsetup.c:1370
+#: src/cryptsetup.c:1454
 msgid "How many sectors of the encrypted data to skip at the beginning"
-msgstr "Liczba sektorÛw zaszyfrowanych danych do pominiÍcia"
+msgstr "Liczba sektor√≥w zaszyfrowanych danych do pominiƒôcia"
 
-#: src/cryptsetup.c:1371
+#: src/cryptsetup.c:1455
 msgid "Create a readonly mapping"
 msgstr "Utworzenie odwzorowania tylko do odczytu"
 
-#: src/cryptsetup.c:1372 src/cryptsetup_reencrypt.c:1113
+#: src/cryptsetup.c:1456 src/cryptsetup_reencrypt.c:1159
 msgid "PBKDF2 iteration time for LUKS (in ms)"
 msgstr "Czas iteracji PBKDF2 dla LUKS (w milisekundach)"
 
-#: src/cryptsetup.c:1372 src/cryptsetup_reencrypt.c:1113
+#: src/cryptsetup.c:1456 src/cryptsetup_reencrypt.c:1159
 msgid "msecs"
 msgstr "ms"
 
-#: src/cryptsetup.c:1373 src/cryptsetup_reencrypt.c:1114
+#: src/cryptsetup.c:1457 src/cryptsetup_reencrypt.c:1160
 msgid "Do not ask for confirmation"
-msgstr "Bez pytaÒ o potwierdzenie"
+msgstr "Bez pyta≈Ñ o potwierdzenie"
 
-#: src/cryptsetup.c:1374
+#: src/cryptsetup.c:1458
 msgid "Timeout for interactive passphrase prompt (in seconds)"
-msgstr "Limit czasu przy interaktywnym pytaniu o has≥o (w sekundach)"
+msgstr "Limit czasu przy interaktywnym pytaniu o has≈Ço (w sekundach)"
 
-#: src/cryptsetup.c:1374
+#: src/cryptsetup.c:1458
 msgid "secs"
 msgstr "s"
 
-#: src/cryptsetup.c:1375 src/cryptsetup_reencrypt.c:1115
+#: src/cryptsetup.c:1459 src/cryptsetup_reencrypt.c:1161
 msgid "How often the input of the passphrase can be retried"
-msgstr "Jak czÍsto moøna powtarzaÊ prÛby wprowadzenia has≥a"
+msgstr "Jak czƒôsto mo≈ºna powtarzaƒá pr√≥by wprowadzenia has≈Ça"
 
-#: src/cryptsetup.c:1376
+#: src/cryptsetup.c:1460
 msgid "Align payload at <n> sector boundaries - for luksFormat"
-msgstr "WyrÛwnanie danych do granicy <n> sektorÛw - dla luksFormat"
+msgstr "Wyr√≥wnanie danych do granicy <n> sektor√≥w - dla luksFormat"
 
-#: src/cryptsetup.c:1377
+#: src/cryptsetup.c:1461
 msgid "File with LUKS header and keyslots backup."
-msgstr "Plik z kopi± zapasow± nag≥Ûwka LUKS i kluczy."
+msgstr "Plik z kopiƒÖ zapasowƒÖ nag≈Ç√≥wka LUKS i kluczy."
 
-#: src/cryptsetup.c:1378 src/cryptsetup_reencrypt.c:1116
+#: src/cryptsetup.c:1462 src/cryptsetup_reencrypt.c:1162
 msgid "Use /dev/random for generating volume key."
-msgstr "Uøycie /dev/random do wygenerowania klucza wolumenu."
+msgstr "U≈ºycie /dev/random do wygenerowania klucza wolumenu."
 
-#: src/cryptsetup.c:1379 src/cryptsetup_reencrypt.c:1117
+#: src/cryptsetup.c:1463 src/cryptsetup_reencrypt.c:1163
 msgid "Use /dev/urandom for generating volume key."
-msgstr "Uøycie /dev/urandom do wygenerowania klucza wolumenu."
+msgstr "U≈ºycie /dev/urandom do wygenerowania klucza wolumenu."
 
-#: src/cryptsetup.c:1380
+#: src/cryptsetup.c:1464
 msgid "Share device with another non-overlapping crypt segment."
 msgstr ""
-"WspÛ≥dzielenie urz±dzenia z innym, nie zachodz±cym segmentem szyfrowanym."
+"Wsp√≥≈Çdzielenie urzƒÖdzenia z innym, nie zachodzƒÖcym segmentem szyfrowanym."
 
-#: src/cryptsetup.c:1381 src/veritysetup.c:384
+#: src/cryptsetup.c:1465 src/veritysetup.c:385
 msgid "UUID for device to use."
-msgstr "UUID dla urz±dzenia, ktÛre ma byÊ uøyte."
+msgstr "UUID dla urzƒÖdzenia, kt√≥re ma byƒá u≈ºyte."
 
-#: src/cryptsetup.c:1382
+#: src/cryptsetup.c:1466
 msgid "Allow discards (aka TRIM) requests for device."
-msgstr "Zezwolenie na ø±dania porzucenia (TRIM) dla urz±dzenia."
+msgstr "Zezwolenie na ≈ºƒÖdania porzucenia (TRIM) dla urzƒÖdzenia."
 
-#: src/cryptsetup.c:1383
+#: src/cryptsetup.c:1467
 msgid "Device or file with separated LUKS header."
-msgstr "Urz±dzenie lub plik z osobnym nag≥Ûwkiem LUKS."
+msgstr "UrzƒÖdzenie lub plik z osobnym nag≈Ç√≥wkiem LUKS."
 
-#: src/cryptsetup.c:1384
+#: src/cryptsetup.c:1468
 msgid "Do not activate device, just check passphrase."
-msgstr "Sprawdzenie has≥a bez uaktywniania urz±dzenia."
+msgstr "Sprawdzenie has≈Ça bez uaktywniania urzƒÖdzenia."
 
-#: src/cryptsetup.c:1385
+#: src/cryptsetup.c:1469
 msgid "Use hidden header (hidden TCRYPT device)."
-msgstr "Uøycie nag≥Ûwka ukrytego (ukrytego urz±dzenia TCRYPT)."
+msgstr "U≈ºycie nag≈Ç√≥wka ukrytego (ukrytego urzƒÖdzenia TCRYPT)."
 
-#: src/cryptsetup.c:1386
+#: src/cryptsetup.c:1470
 msgid "Device is system TCRYPT drive (with bootloader)."
-msgstr "Urz±dzenie jest napÍdem systemowym TCRYPT (z bootloaderem)."
+msgstr "UrzƒÖdzenie jest napƒôdem systemowym TCRYPT (z bootloaderem)."
 
-#: src/cryptsetup.c:1387
+#: src/cryptsetup.c:1471
+msgid "Use backup (secondary) TCRYPT header."
+msgstr "U≈ºycie zapasowego (drugiego) nag≈Ç√≥wka TCRYPT."
+
+#: src/cryptsetup.c:1472
 msgid "Type of device metadata: luks, plain, loopaes, tcrypt."
-msgstr "Typ metadanych urz±dzenia: luks, plain, loopaes, tcrypt."
+msgstr "Typ metadanych urzƒÖdzenia: luks, plain, loopaes, tcrypt."
 
-#: src/cryptsetup.c:1388
+#: src/cryptsetup.c:1473
 msgid "Disable password quality check (if enabled)."
-msgstr "Wy≥±czenie sprawdzania jako∂ci has≥a (je∂li w≥±czone)."
+msgstr "Wy≈ÇƒÖczenie sprawdzania jako≈õci has≈Ça (je≈õli w≈ÇƒÖczone)."
 
-#: src/cryptsetup.c:1406 src/veritysetup.c:401
+#: src/cryptsetup.c:1488
+msgid "Running in FIPS mode.\n"
+msgstr "Dzia≈Çanie w trybie FIPS.\n"
+
+#: src/cryptsetup.c:1492 src/veritysetup.c:402
 msgid "[OPTION...] <action> <action-specific>"
 msgstr "[OPCJA...] <akcja> <parametry-akcji>"
 
-#: src/cryptsetup.c:1452 src/veritysetup.c:438
+#: src/cryptsetup.c:1538 src/veritysetup.c:439
 msgid "Argument <action> missing."
 msgstr "Brak argumentu <akcja>."
 
-#: src/cryptsetup.c:1500 src/veritysetup.c:444
+#: src/cryptsetup.c:1589 src/veritysetup.c:445
 msgid "Unknown action."
 msgstr "Nieznana akcja."
 
-#: src/cryptsetup.c:1510
+#: src/cryptsetup.c:1599
 msgid "Option --shared is allowed only for open of plain device.\n"
 msgstr ""
-"Opcja --shared jest dozwolona tylko dla operacji otwarcia zwyk≥ego "
-"urz±dzenia.\n"
+"Opcja --shared jest dozwolona tylko dla operacji otwarcia zwyk≈Çego "
+"urzƒÖdzenia.\n"
 
-#: src/cryptsetup.c:1515
+#: src/cryptsetup.c:1604
 msgid "Option --allow-discards is allowed only for open operation.\n"
 msgstr "Opcja --allow-discards jest dozwolona tylko dla operacji otwarcia.\n"
 
-#: src/cryptsetup.c:1523
+#: src/cryptsetup.c:1612
 msgid ""
 "Option --key-size is allowed only for luksFormat, open and benchmark.\n"
 "To limit read from keyfile use --keyfile-size=(bytes)."
 msgstr ""
 "Opcja --key-size jest dopuszczalna tylko dla operacji luksFormat, open\n"
 "i benchmark.\n"
-"Aby ograniczyÊ odczyt z pliku klucza, naleøy uøyÊ --keyfile-size=(bajty)."
+"Aby ograniczyƒá odczyt z pliku klucza, nale≈ºy u≈ºyƒá --keyfile-size=(bajty)."
 
-#: src/cryptsetup.c:1530
+#: src/cryptsetup.c:1619
 msgid ""
 "Option --test-passphrase is allowed only for open of LUKS and TCRYPT "
 "devices.\n"
 msgstr ""
-"Opcja --test-passphrase jest dozwolona tylko przy otwieraniu urz±dzeÒ LUKS i "
+"Opcja --test-passphrase jest dozwolona tylko przy otwieraniu urzƒÖdze≈Ñ LUKS i "
 "TRCYPT.\n"
 
-#: src/cryptsetup.c:1535 src/cryptsetup_reencrypt.c:1185
+#: src/cryptsetup.c:1624 src/cryptsetup_reencrypt.c:1231
 msgid "Key size must be a multiple of 8 bits"
-msgstr "Rozmiar klucza musi byÊ wielokrotno∂ci± 8 bitÛw"
+msgstr "Rozmiar klucza musi byƒá wielokrotno≈õciƒÖ 8 bit√≥w"
 
-#: src/cryptsetup.c:1542 src/cryptsetup_reencrypt.c:1190
+#: src/cryptsetup.c:1631 src/cryptsetup_reencrypt.c:1236
 msgid "Key slot is invalid."
-msgstr "Numer klucza jest nieprawid≥owy."
+msgstr "Numer klucza jest nieprawid≈Çowy."
 
-#: src/cryptsetup.c:1549
+#: src/cryptsetup.c:1638
 msgid "Option --key-file takes precedence over specified key file argument.\n"
 msgstr "Opcja --key-file ma priorytet nad podanym argumentem pliku klucza.\n"
 
-#: src/cryptsetup.c:1557 src/veritysetup.c:466 src/cryptsetup_reencrypt.c:1174
+#: src/cryptsetup.c:1646 src/veritysetup.c:467 src/cryptsetup_reencrypt.c:1220
 msgid "Negative number for option not permitted."
 msgstr "Liczba ujemna nie jest dozwolona dla tej opcji."
 
-#: src/cryptsetup.c:1561 src/cryptsetup_reencrypt.c:1168
-#: src/cryptsetup_reencrypt.c:1194
+#: src/cryptsetup.c:1650 src/cryptsetup_reencrypt.c:1214
+#: src/cryptsetup_reencrypt.c:1240
 msgid "Only one of --use-[u]random options is allowed."
 msgstr "Dozwolona jest tylko jedna z opcji --use-[u]random."
 
-#: src/cryptsetup.c:1565
+#: src/cryptsetup.c:1654
 msgid "Option --use-[u]random is allowed only for luksFormat."
 msgstr "Opcja --use-[u]random jest dozwolona tylko dla operacji luksFormat."
 
-#: src/cryptsetup.c:1569
+#: src/cryptsetup.c:1658
 msgid "Option --uuid is allowed only for luksFormat and luksUUID."
 msgstr "Opcja --uuid jest dozwolona tylko dla operacji luksFormat i luksUUID."
 
-#: src/cryptsetup.c:1573
+#: src/cryptsetup.c:1662
 msgid "Option --align-payload is allowed only for luksFormat."
 msgstr "Opcja --align-payload jest dozwolona tylko dla operacji luksFormat."
 
-#: src/cryptsetup.c:1579
+#: src/cryptsetup.c:1668
 msgid ""
 "Option --skip is supported only for open of plain and loopaes devices.\n"
 msgstr ""
-"Opcja --skip jest obs≥ugiwana tylko przy otwieraniu urz±dzeÒ plain i "
+"Opcja --skip jest obs≈Çugiwana tylko przy otwieraniu urzƒÖdze≈Ñ plain i "
 "loopaes.\n"
 
-#: src/cryptsetup.c:1585
+#: src/cryptsetup.c:1674
 msgid ""
 "Option --offset is supported only for open of plain and loopaes devices.\n"
 msgstr ""
-"Opcja --offset jest obs≥ugiwana tylko przy otwieraniu urz±dzeÒ plain i "
+"Opcja --offset jest obs≈Çugiwana tylko przy otwieraniu urzƒÖdze≈Ñ plain i "
 "loopaes.\n"
 
-#: src/cryptsetup.c:1591
+#: src/cryptsetup.c:1680
 msgid ""
-"Option --tcrypt-hidden or --tcrypt-system is supported only for TCRYPT "
-"device.\n"
+"Option --tcrypt-hidden, --tcrypt-system or --tcrypt-backup is supported only "
+"for TCRYPT device.\n"
 msgstr ""
-"Opcje --tcrypt-hidden i --tcrypt-system s± obs≥ugiwane tylko dla urz±dzeÒ "
-"TCRYPT.\n"
+"Opcje --tcrypt-hidden, --tcrypt-system i --tcrypt-backup sƒÖ obs≈Çugiwane "
+"tylko dla urzƒÖdze≈Ñ TCRYPT.\n"
 
-#: src/veritysetup.c:57
+#: src/cryptsetup.c:1685
+msgid "Option --tcrypt-hidden cannot be combined with --allow-discards.\n"
+msgstr "Opcji --tcrypt-hidden nie mo≈ºna ≈ÇƒÖczyƒá z --allow-discards.\n"
+
+#: src/veritysetup.c:58
 msgid "Invalid salt string specified.\n"
-msgstr "Podano b≥Ídny ≥aÒcuch zarodka.\n"
+msgstr "Podano b≈Çƒôdny ≈Ça≈Ñcuch zarodka.\n"
 
-#: src/veritysetup.c:87
+#: src/veritysetup.c:88
 #, c-format
 msgid "Cannot create hash image %s for writing.\n"
-msgstr "Nie moøna utworzyÊ obrazu hasza %s do zapisu.\n"
+msgstr "Nie mo≈ºna utworzyƒá obrazu hasza %s do zapisu.\n"
 
-#: src/veritysetup.c:147
+#: src/veritysetup.c:148
 msgid "Invalid root hash string specified.\n"
-msgstr "Podano b≥Ídny ≥aÒcuch g≥Ûwnego hasza.\n"
+msgstr "Podano b≈Çƒôdny ≈Ça≈Ñcuch g≈Ç√≥wnego hasza.\n"
 
-#: src/veritysetup.c:307
+#: src/veritysetup.c:308
 msgid "<data_device> <hash_device>"
-msgstr "<urz±dzenie_danych> <urz±dzenie_haszy>"
+msgstr "<urzƒÖdzenie_danych> <urzƒÖdzenie_haszy>"
 
-#: src/veritysetup.c:307
+#: src/veritysetup.c:308
 msgid "format device"
-msgstr "sformatowanie urz±dzenia"
+msgstr "sformatowanie urzƒÖdzenia"
 
-#: src/veritysetup.c:308
+#: src/veritysetup.c:309
 msgid "<data_device> <hash_device> <root_hash>"
-msgstr "<urz±dzenie_danych> <urz±dzenie_haszy> <g≥Ûwny_hasz>"
+msgstr "<urzƒÖdzenie_danych> <urzƒÖdzenie_haszy> <g≈Ç√≥wny_hasz>"
 
-#: src/veritysetup.c:308
+#: src/veritysetup.c:309
 msgid "verify device"
-msgstr "weryfikacja urz±dzenia"
-
-#: src/veritysetup.c:309
-msgid "<name> <data_device> <hash_device> <root_hash>"
-msgstr "<nazwa> <urz±dzenie_danych> <urz±dzenie_haszy> <g≥Ûwny_hasz>"
-
-#: src/veritysetup.c:309
-msgid "create active device"
-msgstr "utworzenie aktywnego urz±dzenia"
+msgstr "weryfikacja urzƒÖdzenia"
 
 #: src/veritysetup.c:310
-msgid "remove (deactivate) device"
-msgstr "usuniÍcie (deaktywacja) urz±dzenia"
+msgid "<name> <data_device> <hash_device> <root_hash>"
+msgstr "<nazwa> <urzƒÖdzenie_danych> <urzƒÖdzenie_haszy> <g≈Ç√≥wny_hasz>"
+
+#: src/veritysetup.c:310
+msgid "create active device"
+msgstr "utworzenie aktywnego urzƒÖdzenia"
 
 #: src/veritysetup.c:311
+msgid "remove (deactivate) device"
+msgstr "usuniƒôcie (deaktywacja) urzƒÖdzenia"
+
+#: src/veritysetup.c:312
 msgid "show active device status"
-msgstr "pokazanie stanu aktywnego urz±dzenia"
+msgstr "pokazanie stanu aktywnego urzƒÖdzenia"
 
-#: src/veritysetup.c:312
+#: src/veritysetup.c:313
 msgid "<hash_device>"
-msgstr "<urz±dzenie_haszy>"
+msgstr "<urzƒÖdzenie_haszy>"
 
-#: src/veritysetup.c:312
+#: src/veritysetup.c:313
 msgid "show on-disk information"
-msgstr "wy∂wietlenie informacji z dysku"
+msgstr "wy≈õwietlenie informacji z dysku"
 
-#: src/veritysetup.c:331
+#: src/veritysetup.c:332
 #, c-format
 msgid ""
 "\n"
@@ -1446,12 +1496,12 @@ msgid ""
 "<root_hash> hash of the root node on <hash_device>\n"
 msgstr ""
 "\n"
-"<nazwa> to urz±dzenie do utworzenia pod %s\n"
-"<urz±dzenie_danych> to urz±dzenie z danymi\n"
-"<urz±dzenie_haszy> to urz±dzenie zawieraj±ce dane weryfikacyjne\n"
-"<g≥Ûwny_hasz> to hasz g≥Ûwnego wÍz≥a na <urz±dzeniu_haszy>\n"
+"<nazwa> to urzƒÖdzenie do utworzenia pod %s\n"
+"<urzƒÖdzenie_danych> to urzƒÖdzenie z danymi\n"
+"<urzƒÖdzenie_haszy> to urzƒÖdzenie zawierajƒÖce dane weryfikacyjne\n"
+"<g≈Ç√≥wny_hasz> to hasz g≈Ç√≥wnego wƒôz≈Ça na <urzƒÖdzeniu_haszy>\n"
 
-#: src/veritysetup.c:338
+#: src/veritysetup.c:339
 #, c-format
 msgid ""
 "\n"
@@ -1460,298 +1510,306 @@ msgid ""
 "Hash format: %u\n"
 msgstr ""
 "\n"
-"Domy∂lnie wkompilowane parametry dm-verity:\n"
-"\tHasz: %s, blok danych (bajtÛw): %u, blok haszy (bajtÛw): %u, rozmiar "
+"Domy≈õlnie wkompilowane parametry dm-verity:\n"
+"\tHasz: %s, blok danych (bajt√≥w): %u, blok haszy (bajt√≥w): %u, rozmiar "
 "zarodka: %u, format haszy: %u\n"
 
-#: src/veritysetup.c:376
-msgid "Do not use verity superblock"
-msgstr "Nieuøywanie superbloku VERITY"
-
 #: src/veritysetup.c:377
+msgid "Do not use verity superblock"
+msgstr "Nieu≈ºywanie superbloku VERITY"
+
+#: src/veritysetup.c:378
 msgid "Format type (1 - normal, 0 - original Chrome OS)"
 msgstr "Typ formatu (1 - normalny, 0 - oryginalny Chrome OS)"
 
-#: src/veritysetup.c:377
+#: src/veritysetup.c:378
 msgid "number"
 msgstr "liczba"
 
-#: src/veritysetup.c:378
-msgid "Block size on the data device"
-msgstr "Rozmiar bloku na urz±dzeniu z danymi"
-
 #: src/veritysetup.c:379
+msgid "Block size on the data device"
+msgstr "Rozmiar bloku na urzƒÖdzeniu z danymi"
+
+#: src/veritysetup.c:380
 msgid "Block size on the hash device"
-msgstr "Rozmiar bloku na urz±dzeniu z haszami"
+msgstr "Rozmiar bloku na urzƒÖdzeniu z haszami"
 
-#: src/veritysetup.c:380
+#: src/veritysetup.c:381
 msgid "The number of blocks in the data file"
-msgstr "Liczba blokÛw w pliku danych"
+msgstr "Liczba blok√≥w w pliku danych"
 
-#: src/veritysetup.c:380
+#: src/veritysetup.c:381
 msgid "blocks"
 msgstr "bloki"
 
-#: src/veritysetup.c:381
+#: src/veritysetup.c:382
 msgid "Starting offset on the hash device"
-msgstr "Offset pocz±tku na urz±dzeniu z haszami"
-
-#: src/veritysetup.c:382
-msgid "Hash algorithm"
-msgstr "Algorytm skrÛtu"
-
-#: src/veritysetup.c:382
-msgid "string"
-msgstr "≥aÒcuch"
+msgstr "Offset poczƒÖtku na urzƒÖdzeniu z haszami"
 
 #: src/veritysetup.c:383
+msgid "Hash algorithm"
+msgstr "Algorytm skr√≥tu"
+
+#: src/veritysetup.c:383
+msgid "string"
+msgstr "≈Ça≈Ñcuch"
+
+#: src/veritysetup.c:384
 msgid "Salt"
 msgstr "Zarodek"
 
-#: src/veritysetup.c:383
+#: src/veritysetup.c:384
 msgid "hex string"
-msgstr "£aÒcuch szesnastkowy"
+msgstr "≈Åa≈Ñcuch szesnastkowy"
 
-#: src/cryptsetup_reencrypt.c:136
+#: src/cryptsetup_reencrypt.c:144
 #, c-format
 msgid "Cannot exclusively open %s, device in use.\n"
-msgstr "Nie moøna otworzyÊ %s w trybie wy≥±cznym, urz±dzenie jest w uøyciu.\n"
+msgstr "Nie mo≈ºna otworzyƒá %s w trybie wy≈ÇƒÖcznym, urzƒÖdzenie jest w u≈ºyciu.\n"
 
-#: src/cryptsetup_reencrypt.c:140
+#: src/cryptsetup_reencrypt.c:148
 #, c-format
 msgid "Cannot open device %s\n"
-msgstr "Nie moøna otworzyÊ urz±dzenia %s\n"
+msgstr "Nie mo≈ºna otworzyƒá urzƒÖdzenia %s\n"
 
-#: src/cryptsetup_reencrypt.c:150 src/cryptsetup_reencrypt.c:367
-#: src/cryptsetup_reencrypt.c:786
+#: src/cryptsetup_reencrypt.c:158 src/cryptsetup_reencrypt.c:375
+#: src/cryptsetup_reencrypt.c:813
 msgid "Allocation of aligned memory failed.\n"
-msgstr "Przydzielenie wyrÛwnanego obszaru pamiÍci nie powiod≥o siÍ.\n"
+msgstr "Przydzielenie wyr√≥wnanego obszaru pamiƒôci nie powiod≈Ço siƒô.\n"
 
-#: src/cryptsetup_reencrypt.c:157
+#: src/cryptsetup_reencrypt.c:165
 #, c-format
 msgid "Cannot read device %s.\n"
-msgstr "Nie moøna odczytaÊ urz±dzenia %s.\n"
+msgstr "Nie mo≈ºna odczytaƒá urzƒÖdzenia %s.\n"
 
-#: src/cryptsetup_reencrypt.c:168
+#: src/cryptsetup_reencrypt.c:176
 #, c-format
 msgid "Marking LUKS device %s unusable.\n"
-msgstr "Oznaczanie urz±dzenia LUKS %s jako bezuøytecznego.\n"
+msgstr "Oznaczanie urzƒÖdzenia LUKS %s jako bezu≈ºytecznego.\n"
 
-#: src/cryptsetup_reencrypt.c:173
+#: src/cryptsetup_reencrypt.c:181
 #, c-format
 msgid "Marking LUKS device %s usable.\n"
-msgstr "Oznaczenie urz±dzenia LUKS %s jako uøytecznego.\n"
+msgstr "Oznaczenie urzƒÖdzenia LUKS %s jako u≈ºytecznego.\n"
 
-#: src/cryptsetup_reencrypt.c:189
+#: src/cryptsetup_reencrypt.c:197
 #, c-format
 msgid "Cannot write device %s.\n"
-msgstr "Nie moøna zapisaÊ na urz±dzenie %s.\n"
+msgstr "Nie mo≈ºna zapisaƒá na urzƒÖdzenie %s.\n"
 
-#: src/cryptsetup_reencrypt.c:270
+#: src/cryptsetup_reencrypt.c:278
 msgid "Cannot write reencryption log file.\n"
-msgstr "Nie moøna zapisaÊ pliku logu ponownego szyfrowania.\n"
+msgstr "Nie mo≈ºna zapisaƒá pliku logu ponownego szyfrowania.\n"
 
-#: src/cryptsetup_reencrypt.c:319
+#: src/cryptsetup_reencrypt.c:327
 msgid "Cannot read reencryption log file.\n"
-msgstr "Nie moøna odczytaÊ pliku logu ponownego szyfrowania.\n"
+msgstr "Nie mo≈ºna odczytaƒá pliku logu ponownego szyfrowania.\n"
 
-#: src/cryptsetup_reencrypt.c:358
+#: src/cryptsetup_reencrypt.c:366
 #, c-format
 msgid "Log file %s exists, resuming reencryption.\n"
 msgstr "Plik logu %s istnieje, wznowienie ponownego szyfrowania.\n"
 
-#: src/cryptsetup_reencrypt.c:393
+#: src/cryptsetup_reencrypt.c:401
 msgid "Activating temporary device using old LUKS header.\n"
-msgstr "Aktywacja urz±dzenia tymczasowego przy uøyciu starego nag≥Ûwka LUKS.\n"
+msgstr "Aktywacja urzƒÖdzenia tymczasowego przy u≈ºyciu starego nag≈Ç√≥wka LUKS.\n"
 
-#: src/cryptsetup_reencrypt.c:404
+#: src/cryptsetup_reencrypt.c:412
 msgid "Activating temporary device using new LUKS header.\n"
-msgstr "Aktywacja urz±dzenia tymczasowego przy uøyciu nowego nag≥Ûwka LUKS.\n"
+msgstr "Aktywacja urzƒÖdzenia tymczasowego przy u≈ºyciu nowego nag≈Ç√≥wka LUKS.\n"
 
-#: src/cryptsetup_reencrypt.c:414
+#: src/cryptsetup_reencrypt.c:422
 msgid "Activation of temporary devices failed.\n"
-msgstr "Aktywacja urz±dzeÒ tymczasowych nie powiod≥a siÍ.\n"
+msgstr "Aktywacja urzƒÖdze≈Ñ tymczasowych nie powiod≈Ça siƒô.\n"
 
-#: src/cryptsetup_reencrypt.c:439
+#: src/cryptsetup_reencrypt.c:448
 #, c-format
 msgid "New LUKS header for device %s created.\n"
-msgstr "Utworzono nowy nag≥Ûwek LUKS dla urz±dzenia %s.\n"
+msgstr "Utworzono nowy nag≈Ç√≥wek LUKS dla urzƒÖdzenia %s.\n"
 
-#: src/cryptsetup_reencrypt.c:447
+#: src/cryptsetup_reencrypt.c:456
 #, c-format
 msgid "Activated keyslot %i.\n"
 msgstr "Uaktywniono klucz %i.\n"
 
-#: src/cryptsetup_reencrypt.c:471
+#: src/cryptsetup_reencrypt.c:482
 #, c-format
 msgid "LUKS header backup of device %s created.\n"
-msgstr "Utworzono kopiÍ zapasow± nag≥Ûwka LUKS urz±dzenia %s.\n"
+msgstr "Utworzono kopiƒô zapasowƒÖ nag≈Ç√≥wka LUKS urzƒÖdzenia %s.\n"
 
-#: src/cryptsetup_reencrypt.c:499
+#: src/cryptsetup_reencrypt.c:526
 msgid "Creation of LUKS backup headers failed.\n"
-msgstr "Tworzenie kopii zapasowych nag≥ÛwkÛw LUKS nie powiod≥o siÍ.\n"
+msgstr "Tworzenie kopii zapasowych nag≈Ç√≥wk√≥w LUKS nie powiod≈Ço siƒô.\n"
 
-#: src/cryptsetup_reencrypt.c:594
+#: src/cryptsetup_reencrypt.c:621
 #, c-format
 msgid "Cannot restore LUKS header on device %s.\n"
-msgstr "Nie moøna odtworzyÊ nag≥Ûwka LUKS na urz±dzeniu %s.\n"
+msgstr "Nie mo≈ºna odtworzyƒá nag≈Ç√≥wka LUKS na urzƒÖdzeniu %s.\n"
 
-#: src/cryptsetup_reencrypt.c:596
+#: src/cryptsetup_reencrypt.c:623
 #, c-format
 msgid "LUKS header on device %s restored.\n"
-msgstr "Odtworzono nag≥Ûwek LUKS na urz±dzeniu %s.\n"
+msgstr "Odtworzono nag≈Ç√≥wek LUKS na urzƒÖdzeniu %s.\n"
 
-#: src/cryptsetup_reencrypt.c:629
+#: src/cryptsetup_reencrypt.c:656
 #, c-format
 msgid ""
 "Progress: %5.1f%%, ETA %02llu:%02llu, %4llu MiB written, speed %5.1f MiB/s%s"
 msgstr ""
-"PostÍp: %5.1f%%, ETA %02llu:%02llu, zapisano %4llu MiB, szybko∂Ê %5.1f MiB/s"
+"Postƒôp: %5.1f%%, ETA %02llu:%02llu, zapisano %4llu MiB, szybko≈õƒá %5.1f MiB/s"
 "%s"
 
-#: src/cryptsetup_reencrypt.c:645 src/cryptsetup_reencrypt.c:721
+#: src/cryptsetup_reencrypt.c:672 src/cryptsetup_reencrypt.c:748
 msgid "Cannot seek to device offset.\n"
-msgstr "Nie moøna przemie∂ciÊ siÍ we w≥a∂ciwe po≥oøenie urz±dzenia.\n"
+msgstr "Nie mo≈ºna przemie≈õciƒá siƒô we w≈Ça≈õciwe po≈Ço≈ºenie urzƒÖdzenia.\n"
 
-#: src/cryptsetup_reencrypt.c:767 src/cryptsetup_reencrypt.c:773
+#: src/cryptsetup_reencrypt.c:794 src/cryptsetup_reencrypt.c:800
 msgid "Cannot open temporary LUKS header file.\n"
-msgstr "Nie moøna otworzyÊ pliku tymczasowego nag≥Ûwka LUKS.\n"
+msgstr "Nie mo≈ºna otworzyƒá pliku tymczasowego nag≈Ç√≥wka LUKS.\n"
 
-#: src/cryptsetup_reencrypt.c:779
+#: src/cryptsetup_reencrypt.c:806
 msgid "Cannot get device size.\n"
-msgstr "Nie moøna pobraÊ rozmiaru urz±dzenia.\n"
+msgstr "Nie mo≈ºna pobraƒá rozmiaru urzƒÖdzenia.\n"
 
-#: src/cryptsetup_reencrypt.c:803
+#: src/cryptsetup_reencrypt.c:830
 msgid "Interrupted by a signal.\n"
-msgstr "Przerwano sygna≥em.\n"
+msgstr "Przerwano sygna≈Çem.\n"
 
-#: src/cryptsetup_reencrypt.c:805
+#: src/cryptsetup_reencrypt.c:832
 msgid "IO error during reencryption.\n"
-msgstr "B≥±d we/wy podczas ponownego szyfrowania.\n"
+msgstr "B≈ÇƒÖd we/wy podczas ponownego szyfrowania.\n"
 
-#: src/cryptsetup_reencrypt.c:906
+#: src/cryptsetup_reencrypt.c:939
 msgid ""
 "Key file can be used only with --key-slot or with exactly one key slot "
 "active.\n"
 msgstr ""
-"Rozmiaru klucza moøna uøyÊ tylko z --key-slot albo przy dok≥adnie jednym "
+"Rozmiaru klucza mo≈ºna u≈ºyƒá tylko z --key-slot albo przy dok≈Çadnie jednym "
 "aktywnym kluczu.\n"
 
-#: src/cryptsetup_reencrypt.c:955
+#: src/cryptsetup_reencrypt.c:983 src/cryptsetup_reencrypt.c:996
 #, c-format
 msgid "Enter passphrase for key slot %u: "
-msgstr "Has≥o dla klucza %u: "
+msgstr "Has≈Ço dla klucza %u: "
 
-#: src/cryptsetup_reencrypt.c:1004
+#: src/cryptsetup_reencrypt.c:1045
 msgid "Cannot open reencryption log file.\n"
-msgstr "Nie moøna otworzyÊ pliku logu ponownego szyfrowania.\n"
+msgstr "Nie mo≈ºna otworzyƒá pliku logu ponownego szyfrowania.\n"
 
-#: src/cryptsetup_reencrypt.c:1108
+#: src/cryptsetup_reencrypt.c:1153
 msgid "Reencryption block size"
 msgstr "Rozmiar bloku ponownego szyfrowania"
 
-#: src/cryptsetup_reencrypt.c:1108
+#: src/cryptsetup_reencrypt.c:1153
 msgid "MiB"
 msgstr "MiB"
 
-#: src/cryptsetup_reencrypt.c:1118
+#: src/cryptsetup_reencrypt.c:1157
+msgid "Do not change key, no data area reencryption."
+msgstr "Bez zmiany klucza i ponownego szyfrowania obszaru danych."
+
+#: src/cryptsetup_reencrypt.c:1164
 msgid "Use direct-io when accesing devices."
-msgstr "Uøycie bezpo∂redniego we/wy przy dostÍpie do urz±dzeÒ."
+msgstr "U≈ºycie bezpo≈õredniego we/wy przy dostƒôpie do urzƒÖdze≈Ñ."
 
-#: src/cryptsetup_reencrypt.c:1119
+#: src/cryptsetup_reencrypt.c:1165
 msgid "Use fsync after each block."
-msgstr "Uøycie fsync po kaødym bloku."
+msgstr "U≈ºycie fsync po ka≈ºdym bloku."
 
-#: src/cryptsetup_reencrypt.c:1120
+#: src/cryptsetup_reencrypt.c:1166
 msgid "Update log file after every block."
-msgstr "Uaktualnianie pliku logu po kaødym bloku."
+msgstr "Uaktualnianie pliku logu po ka≈ºdym bloku."
 
-#: src/cryptsetup_reencrypt.c:1121
+#: src/cryptsetup_reencrypt.c:1167
 msgid "Use only this slot (others will be disabled)."
-msgstr "Uøycie tylko tego slotu (wy≥±czenie pozosta≥ych)."
+msgstr "U≈ºycie tylko tego slotu (wy≈ÇƒÖczenie pozosta≈Çych)."
 
-#: src/cryptsetup_reencrypt.c:1124
+#: src/cryptsetup_reencrypt.c:1170
 msgid "Reduce data device size (move data offset). DANGEROUS!"
 msgstr ""
-"Ograniczenie rozmiaru urz±dzenia danych (przesuniÍcie po≥oøenia danych). "
+"Ograniczenie rozmiaru urzƒÖdzenia danych (przesuniƒôcie po≈Ço≈ºenia danych). "
 "NIEBEZPIECZNE!"
 
-#: src/cryptsetup_reencrypt.c:1125
+#: src/cryptsetup_reencrypt.c:1171
 msgid "Use only specified device size (ignore rest of device). DANGEROUS!"
 msgstr ""
-"Uøycie tylko okre∂lonego rozmiaru urz±dzenia (zignorowanie pozosta≥ej "
-"czÍ∂ci). NIEBEZPIECZNE!"
+"U≈ºycie tylko okre≈õlonego rozmiaru urzƒÖdzenia (zignorowanie pozosta≈Çej "
+"czƒô≈õci). NIEBEZPIECZNE!"
 
-#: src/cryptsetup_reencrypt.c:1126
+#: src/cryptsetup_reencrypt.c:1172
 msgid "Create new header on not encrypted device."
-msgstr "Utworzenie nowego nag≥Ûwka na nieszyfrowanym urz±dzeniu."
+msgstr "Utworzenie nowego nag≈Ç√≥wka na nieszyfrowanym urzƒÖdzeniu."
 
-#: src/cryptsetup_reencrypt.c:1142
+#: src/cryptsetup_reencrypt.c:1188
 msgid "[OPTION...] <device>"
-msgstr "[OPCJA...] <urz±dzenie>"
+msgstr "[OPCJA...] <urzƒÖdzenie>"
 
-#: src/cryptsetup_reencrypt.c:1156
+#: src/cryptsetup_reencrypt.c:1202
 msgid ""
 "WARNING: this is experimental code, it can completely break your data.\n"
-msgstr "UWAGA: ten kod jest eksperymentalny, moøe ca≥kowicie uszkodziÊ dane.\n"
+msgstr "UWAGA: ten kod jest eksperymentalny, mo≈ºe ca≈Çkowicie uszkodziƒá dane.\n"
 
-#: src/cryptsetup_reencrypt.c:1157
+#: src/cryptsetup_reencrypt.c:1203
 #, c-format
 msgid "Reencryption will change: volume key%s%s%s%s.\n"
 msgstr "Ponowne szyfrowanie zmieni: klucz wolumenu%s%s%s%s.\n"
 
-#: src/cryptsetup_reencrypt.c:1158
+#: src/cryptsetup_reencrypt.c:1204
 msgid ", set hash to "
 msgstr ", hasz na "
 
-#: src/cryptsetup_reencrypt.c:1159
+#: src/cryptsetup_reencrypt.c:1205
 msgid ", set cipher to "
 msgstr ", szyfr na"
 
-#: src/cryptsetup_reencrypt.c:1164
+#: src/cryptsetup_reencrypt.c:1210
 msgid "Argument required."
 msgstr "Wymagany argument."
 
-#: src/cryptsetup_reencrypt.c:1180
+#: src/cryptsetup_reencrypt.c:1226
 msgid ""
 "Only values between 1 MiB and 64 MiB allowed for reencryption block size."
 msgstr ""
-"Jako rozmiar bloku ponownego szyfrowania dozwolone s± jedynie warto∂ci od 1 "
+"Jako rozmiar bloku ponownego szyfrowania dozwolone sƒÖ jedynie warto≈õci od 1 "
 "MiB do 64 MiB."
 
-#: src/cryptsetup_reencrypt.c:1199 src/cryptsetup_reencrypt.c:1204
+#: src/cryptsetup_reencrypt.c:1245 src/cryptsetup_reencrypt.c:1250
 msgid "Invalid device size specification."
-msgstr "B≥Ídne okre∂lenie rozmiaru urz±dzenia."
+msgstr "B≈Çƒôdne okre≈õlenie rozmiaru urzƒÖdzenia."
 
-#: src/cryptsetup_reencrypt.c:1207
+#: src/cryptsetup_reencrypt.c:1253
 msgid "Maximum device reduce size is 64 MiB."
-msgstr "Maksymalna warto∂Ê ograniczenia rozmiaru urz±dzenia to 64MiB."
+msgstr "Maksymalna warto≈õƒá ograniczenia rozmiaru urzƒÖdzenia to 64MiB."
 
-#: src/cryptsetup_reencrypt.c:1210
+#: src/cryptsetup_reencrypt.c:1256
 msgid "Reduce size must be multiple of 512 bytes sector."
-msgstr "Rozmiar ograniczenia musi byÊ wielokrotno∂ci± 512-bajtowego sektora."
+msgstr "Rozmiar ograniczenia musi byƒá wielokrotno≈õciƒÖ 512-bajtowego sektora."
 
-#: src/cryptsetup_reencrypt.c:1214
+#: src/cryptsetup_reencrypt.c:1260
 msgid "Option --new must be used together with --reduce-device-size."
-msgstr "Opcja --new musi byÊ uøyta wraz z --reduce_device_size."
+msgstr "Opcja --new musi byƒá u≈ºyta wraz z --reduce_device_size."
+
+#: src/cryptsetup_reencrypt.c:1264
+msgid "Option --keep-key can be used only with --hash or --iter-time."
+msgstr "Opcja --keep-key mo≈ºe byƒá u≈ºyta tylko z --hash lub --iter-time."
 
 #: src/utils_tools.c:150
 msgid "Error reading response from terminal.\n"
-msgstr "B≥±d podczas odczytu odpowiedzi z terminala.\n"
+msgstr "B≈ÇƒÖd podczas odczytu odpowiedzi z terminala.\n"
 
 #: src/utils_tools.c:172
 msgid "Command successful.\n"
-msgstr "Polecenie siÍ powiod≥o.\n"
+msgstr "Polecenie siƒô powiod≈Ço.\n"
 
 #: src/utils_tools.c:186
 #, c-format
 msgid "Command failed with code %i"
-msgstr "Polecenie nie powiod≥o siÍ z kodem %i"
+msgstr "Polecenie nie powiod≈Ço siƒô z kodem %i"
 
 #: src/utils_password.c:42
 #, c-format
 msgid "Cannot check password quality: %s\n"
-msgstr "Nie moøna sprawdziÊ jako∂ci has≥a: %s\n"
+msgstr "Nie mo≈ºna sprawdziƒá jako≈õci has≈Ça: %s\n"
 
 #: src/utils_password.c:50
 #, c-format
@@ -1759,5 +1817,5 @@ msgid ""
 "Password quality check failed:\n"
 " %s\n"
 msgstr ""
-"Sprawdzenie jako∂ci has≥a nie powiod≥o siÍ:\n"
+"Sprawdzenie jako≈õci has≈Ça nie powiod≈Ço siƒô:\n"
 " %s\n"
