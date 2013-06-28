@@ -40,6 +40,8 @@ Description: disk encryption support - command line tools
  devices (such as /home or swap partitions), using the Linux kernel
  device mapper target dm-crypt. It features integrated Linux Unified Key
  Setup (LUKS) support.
+ .
+ This package provides cryptsetup, cryptsetup-reencrypt and luksformat.
 
 Package: libcryptsetup4
 Section: libs

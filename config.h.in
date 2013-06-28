@@ -1,9 +1,9 @@
-/* config.h.in.  Generated from configure.in by autoheader.  */
+/* config.h.in.  Generated from configure.ac by autoheader.  */
 
 /* Define if building universal (internal helper macro) */
 #undef AC_APPLE_UNIVERSAL_BUILD
 
-/* maximum keyfile size (in kilobytes) */
+/* maximum keyfile size (in KiB) */
 #undef DEFAULT_KEYFILE_SIZE_MAXKB
 
 /* cipher for loop-AES mode */
@@ -18,13 +18,16 @@
 /* hash function for LUKS1 header */
 #undef DEFAULT_LUKS1_HASH
 
+/* PBKDF2 iteration time for LUKS1 (in ms) */
+#undef DEFAULT_LUKS1_ITER_TIME
+
 /* key length in bits for LUKS1 */
 #undef DEFAULT_LUKS1_KEYBITS
 
 /* cipher mode for LUKS1 */
 #undef DEFAULT_LUKS1_MODE
 
-/* maximum keyfile size (in kilobytes) */
+/* maximum keyfile size (in characters) */
 #undef DEFAULT_PASSPHRASE_SIZE_MAX
 
 /* cipher for plain mode */
@@ -42,12 +45,30 @@
 /* default RNG type for key generator */
 #undef DEFAULT_RNG
 
+/* data block size for verity mode */
+#undef DEFAULT_VERITY_DATA_BLOCK
+
+/* hash function for verity mode */
+#undef DEFAULT_VERITY_HASH
+
+/* hash block size for verity mode */
+#undef DEFAULT_VERITY_HASH_BLOCK
+
+/* salt size for verity mode */
+#undef DEFAULT_VERITY_SALT_SIZE
+
+/* Enable using of kernel userspace crypto */
+#undef ENABLE_AF_ALG
+
 /* Enable FIPS mode restrictions */
 #undef ENABLE_FIPS
 
 /* Define to 1 if translation of program messages to the user's native
    language is requested. */
 #undef ENABLE_NLS
+
+/* Enable password quality checking */
+#undef ENABLE_PWQUALITY
 
 /* Requested gcrypt version */
 #undef GCRYPT_REQ_VERSION
@@ -185,6 +206,9 @@
 /* Define to 1 if you have the <uuid/uuid.h> header file. */
 #undef HAVE_UUID_UUID_H
 
+/* library file name for FIPS selfcheck */
+#undef LIBCRYPTSETUP_VERSION_FIPS
+
 /* Define to the sub-directory in which libtool stores uninstalled libraries.
    */
 #undef LT_OBJDIR
@@ -215,6 +239,9 @@
 
 /* Define to 1 if you have the ANSI C header files. */
 #undef STDC_HEADERS
+
+/* Use internal PBKDF2 */
+#undef USE_INTERNAL_PBKDF2
 
 /* Enable extensions on AIX 3, Interix.  */
 #ifndef _ALL_SOURCE
