@@ -53,8 +53,8 @@ parse_opts () {
 	for opt in $opts; do
 		PARAM=$(echo "$opt" | sed 's/=.*//')
 		VALUE=$(echo "$opt" | sed '/=/!d;s/^.*=//')
-		
-		case "$PARAM" in 
+
+		case "$PARAM" in
 		readonly)
 			PARAMS="$PARAMS -r"
 			;;
@@ -451,9 +451,9 @@ do_noluks () {
 	while [ "$tried" -lt "$TRIES" ]; do
 		export CRYPTTAB_TRIED="$tried"
 		if [ -n "$KEYSCRIPT" ]; then
-			$KEYSCRIPT "$keyscriptarg" | cryptsetup $PLAINPARAMS $PARAMS open --type plain "${dst}_unformatted" "$src"
+			$KEYSCRIPT "$keyscriptarg" | cryptsetup $PLAINPARAMS $PARAMS open --type plain "$src" "${dst}_unformatted"
 		else
-			cryptsetup $PLAINPARAMS $PARAMS open --type plain "${dst}_unformatted" "$src"
+			cryptsetup $PLAINPARAMS $PARAMS open --type plain "$src" "${dst}_unformatted"
 		fi
 
 		if [ -z "$CHECK" ] || "$CHECK" "/dev/mapper/${dst}_unformatted" $CHECKARGS; then
@@ -686,7 +686,7 @@ handle_crypttab_line_stop () {
 		device_msg "$dst" "error"
 		return 1
 	fi
-	
+
 	do_close || return $?
 
 	device_msg "$dst" "stopping"
