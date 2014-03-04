@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cryptsetup 1.1.0-rc4\n"
 "Report-Msgid-Bugs-To: dm-crypt@saout.de\n"
-"POT-Creation-Date: 2014-02-27 14:42+0100\n"
+"POT-Creation-Date: 2014-08-10 16:19+0200\n"
 "PO-Revision-Date: 2010-01-27 07:30+0700\n"
 "Last-Translator: Arif E. Nugroho <arif_endro@yahoo.com>\n"
 "Language-Team: Indonesian <translation-team-id@lists.sourceforge.net>\n"
@@ -16,20 +16,20 @@ msgstr ""
 "Content-Type: text/plain; charset=ISO-8859-1\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: lib/libdevmapper.c:260
+#: lib/libdevmapper.c:247
 #, fuzzy
 msgid "Cannot initialize device-mapper, running as non-root user.\n"
 msgstr ""
 "Tidak dapat menginisialisasi pemeta-perangkat. Apakah kernel modul dm_mod "
 "telah dimuat?\n"
 
-#: lib/libdevmapper.c:263
+#: lib/libdevmapper.c:250
 msgid "Cannot initialize device-mapper. Is dm_mod kernel module loaded?\n"
 msgstr ""
 "Tidak dapat menginisialisasi pemeta-perangkat. Apakah kernel modul dm_mod "
 "telah dimuat?\n"
 
-#: lib/libdevmapper.c:551
+#: lib/libdevmapper.c:535
 #, c-format
 msgid "DM-UUID for device %s was truncated.\n"
 msgstr "DM-UUID untuk perangkat %s telah terpotong.\n"
@@ -60,267 +60,267 @@ msgstr "Tipe perangkat sandi %s yang diminta tidak diketahui.\n"
 msgid "Error %d reading from RNG: %s\n"
 msgstr "Kesalahan dalam pembacaan kata sandi.\n"
 
-#: lib/setup.c:188
+#: lib/setup.c:200
 #, fuzzy
 msgid "Cannot initialize crypto RNG backend.\n"
 msgstr "Tidak dapat menginisialisasi backend crypto.\n"
 
-#: lib/setup.c:194
+#: lib/setup.c:206
 msgid "Cannot initialize crypto backend.\n"
 msgstr "Tidak dapat menginisialisasi backend crypto.\n"
 
-#: lib/setup.c:217 lib/setup.c:1129 lib/verity/verity.c:123
+#: lib/setup.c:236 lib/setup.c:1162 lib/verity/verity.c:123
 #, fuzzy, c-format
 msgid "Hash algorithm %s not supported.\n"
 msgstr "Hash %s LUKS yang diminta tidak didukung.\n"
 
-#: lib/setup.c:220 lib/loopaes/loopaes.c:90
+#: lib/setup.c:239 lib/loopaes/loopaes.c:90
 #, fuzzy, c-format
 msgid "Key processing error (using hash %s).\n"
 msgstr "Terjadi kesalahan dalam pengolahan kunci.\n"
 
-#: lib/setup.c:265
+#: lib/setup.c:284
 msgid "Cannot determine device type. Incompatible activation of device?\n"
 msgstr ""
 
-#: lib/setup.c:269
+#: lib/setup.c:288
 msgid "This operation is supported only for LUKS device.\n"
 msgstr "Operasi ini hanya didukunga untuk perangkat LUKS.\n"
 
-#: lib/setup.c:283
+#: lib/setup.c:320
 msgid "All key slots full.\n"
 msgstr "Semua slot kunci telah penuh.\n"
 
-#: lib/setup.c:290
+#: lib/setup.c:327
 #, c-format
 msgid "Key slot %d is invalid, please select between 0 and %d.\n"
 msgstr "Slot kunci %d tidak valid, mohon pilih diantara 0 dan %d.\n"
 
-#: lib/setup.c:296
+#: lib/setup.c:333
 #, c-format
 msgid "Key slot %d is full, please select another one.\n"
 msgstr "Slot kunci %d penuh, mohon pilih yang lain.\n"
 
-#: lib/setup.c:405
+#: lib/setup.c:442
 #, c-format
 msgid "Enter passphrase for %s: "
 msgstr "Masukan kata sandi untuk %s: "
 
-#: lib/setup.c:586
+#: lib/setup.c:623
 #, fuzzy, c-format
 msgid "Header detected but device %s is too small.\n"
 msgstr "Header LUKS terdeteksi tetapi perangkat %s terlalu kecil.\n"
 
-#: lib/setup.c:602 lib/setup.c:1356
+#: lib/setup.c:639 lib/setup.c:1390
 #, fuzzy
 msgid "This operation is not supported for this device type.\n"
 msgstr "Operasi ini tidak didukung untuk perangkat crypt %s.\n"
 
-#: lib/setup.c:844 lib/setup.c:1317 lib/setup.c:2183
+#: lib/setup.c:878 lib/setup.c:1351 lib/setup.c:2227
 #, c-format
 msgid "Device %s is not active.\n"
 msgstr "Perangkat %s tidak aktif.\n"
 
-#: lib/setup.c:861
+#: lib/setup.c:895
 #, c-format
 msgid "Underlying device for crypt device %s disappeared.\n"
 msgstr ""
 
-#: lib/setup.c:926
+#: lib/setup.c:964
 msgid "Invalid plain crypt parameters.\n"
 msgstr "Parameter crypt tidak valid.\n"
 
-#: lib/setup.c:931 lib/setup.c:1056
+#: lib/setup.c:969 lib/setup.c:1089
 msgid "Invalid key size.\n"
 msgstr "Ukuran kunci tidak valid.\n"
 
-#: lib/setup.c:936 lib/setup.c:1061
+#: lib/setup.c:974 lib/setup.c:1094
 #, fuzzy
 msgid "UUID is not supported for this crypt type.\n"
 msgstr "Operasi ini tidak didukung untuk perangkat crypt %s.\n"
 
-#: lib/setup.c:978
+#: lib/setup.c:1016
 msgid "Can't format LUKS without device.\n"
 msgstr "Tidak dapat memformat LUKS tanpat perangkat.\n"
 
-#: lib/setup.c:1026
+#: lib/setup.c:1059
 #, fuzzy, c-format
 msgid "Cannot format device %s which is still in use.\n"
 msgstr "Tidak dapat membuka perangkat %s untuk akses %s%s.\n"
 
-#: lib/setup.c:1029
+#: lib/setup.c:1062
 #, fuzzy, c-format
 msgid "Cannot format device %s, permission denied.\n"
 msgstr "Tidak dapat membaca perangkat %s.\n"
 
-#: lib/setup.c:1033
+#: lib/setup.c:1066
 #, fuzzy, c-format
 msgid "Cannot wipe header on device %s.\n"
 msgstr "Tidak dapat menghapus kepala di perangkat %s.\n"
 
-#: lib/setup.c:1051
+#: lib/setup.c:1084
 #, fuzzy
 msgid "Can't format LOOPAES without device.\n"
 msgstr "Tidak dapat memformat LUKS tanpat perangkat.\n"
 
-#: lib/setup.c:1089
+#: lib/setup.c:1122
 #, fuzzy
 msgid "Can't format VERITY without device.\n"
 msgstr "Tidak dapat memformat LUKS tanpat perangkat.\n"
 
-#: lib/setup.c:1097 lib/verity/verity.c:106
+#: lib/setup.c:1130 lib/verity/verity.c:106
 #, fuzzy, c-format
 msgid "Unsupported VERITY hash type %d.\n"
 msgstr "versi LUKS %d tidak didukung.\n"
 
-#: lib/setup.c:1103 lib/verity/verity.c:114
+#: lib/setup.c:1136 lib/verity/verity.c:114
 msgid "Unsupported VERITY block size.\n"
 msgstr ""
 
-#: lib/setup.c:1108 lib/verity/verity.c:76
+#: lib/setup.c:1141 lib/verity/verity.c:76
 msgid "Unsupported VERITY hash offset.\n"
 msgstr ""
 
-#: lib/setup.c:1220
+#: lib/setup.c:1255
 #, c-format
 msgid "Unknown crypt device type %s requested.\n"
 msgstr "Tipe perangkat sandi %s yang diminta tidak diketahui.\n"
 
-#: lib/setup.c:1371
+#: lib/setup.c:1405
 msgid "Do you really want to change UUID of device?"
 msgstr ""
 
-#: lib/setup.c:1464
+#: lib/setup.c:1508
 #, c-format
 msgid "Volume %s is not active.\n"
 msgstr "Volume %s tidak aktif.\n"
 
-#: lib/setup.c:1475
+#: lib/setup.c:1519
 #, c-format
 msgid "Volume %s is already suspended.\n"
 msgstr "Volume %s telah disuspend.\n"
 
-#: lib/setup.c:1482
+#: lib/setup.c:1526
 #, fuzzy, c-format
 msgid "Suspend is not supported for device %s.\n"
 msgstr "Operasi ini tidak didukung untuk perangkat crypt %s.\n"
 
-#: lib/setup.c:1484
+#: lib/setup.c:1528
 #, fuzzy, c-format
 msgid "Error during suspending device %s.\n"
 msgstr "Error selama memperbarui header LUKS di perangkat %s.\n"
 
-#: lib/setup.c:1510 lib/setup.c:1557
+#: lib/setup.c:1554 lib/setup.c:1601
 #, c-format
 msgid "Volume %s is not suspended.\n"
 msgstr "Volume %s tidak disuspend.\n"
 
-#: lib/setup.c:1524
+#: lib/setup.c:1568
 #, fuzzy, c-format
 msgid "Resume is not supported for device %s.\n"
 msgstr "Operasi ini tidak didukung untuk perangkat crypt %s.\n"
 
-#: lib/setup.c:1526 lib/setup.c:1578
+#: lib/setup.c:1570 lib/setup.c:1622
 #, fuzzy, c-format
 msgid "Error during resuming device %s.\n"
 msgstr "Error selama memperbarui header LUKS di perangkat %s.\n"
 
-#: lib/setup.c:1564 lib/setup.c:1999 lib/setup.c:2013 src/cryptsetup.c:152
-#: src/cryptsetup.c:218 src/cryptsetup.c:696 src/cryptsetup.c:1112
+#: lib/setup.c:1608 lib/setup.c:2043 lib/setup.c:2057 src/cryptsetup.c:152
+#: src/cryptsetup.c:218 src/cryptsetup.c:699 src/cryptsetup.c:1115
 msgid "Enter passphrase: "
 msgstr "Masukan kata sandi: "
 
-#: lib/setup.c:1626 lib/setup.c:1762
+#: lib/setup.c:1670 lib/setup.c:1806
 msgid "Cannot add key slot, all slots disabled and no volume key provided.\n"
 msgstr ""
 "Tidak dapat menambahkan slot kunci, seluruh slot tidak aktif dan tidak ada "
 "volume kunci yang disediakan.\n"
 
-#: lib/setup.c:1635 lib/setup.c:1768 lib/setup.c:1772
+#: lib/setup.c:1679 lib/setup.c:1812 lib/setup.c:1816
 msgid "Enter any passphrase: "
 msgstr "Masukan kata sandi: "
 
-#: lib/setup.c:1652 lib/setup.c:1785 lib/setup.c:1789 lib/setup.c:1851
-#: src/cryptsetup.c:978
+#: lib/setup.c:1696 lib/setup.c:1829 lib/setup.c:1833 lib/setup.c:1895
+#: src/cryptsetup.c:981
 msgid "Enter new passphrase for key slot: "
 msgstr "Masukan kasa sandi baru untuk slot kunci: "
 
-#: lib/setup.c:1717
+#: lib/setup.c:1761
 #, fuzzy, c-format
 msgid "Key slot %d changed.\n"
 msgstr "Slot kunci %d tidak terkunci.\n"
 
-#: lib/setup.c:1720
+#: lib/setup.c:1764
 #, c-format
 msgid "Replaced with key slot %d.\n"
 msgstr ""
 
-#: lib/setup.c:1725
+#: lib/setup.c:1769
 #, fuzzy
 msgid "Failed to swap new key slot.\n"
 msgstr "Gagal memperoleh data statistik berkas kunci %s.\n"
 
-#: lib/setup.c:1842 lib/setup.c:2103 lib/setup.c:2116 lib/setup.c:2258
+#: lib/setup.c:1886 lib/setup.c:2147 lib/setup.c:2160 lib/setup.c:2302
 msgid "Volume key does not match the volume.\n"
 msgstr "Kunci volume tidak cocok dengan volume.\n"
 
-#: lib/setup.c:1880
+#: lib/setup.c:1924
 #, c-format
 msgid "Key slot %d is invalid.\n"
 msgstr "Slot kunci %d tidak valid.\n"
 
-#: lib/setup.c:1885
+#: lib/setup.c:1929
 #, c-format
 msgid "Key slot %d is not used.\n"
 msgstr "Slot kunci %d tidak digunakan.\n"
 
-#: lib/setup.c:1915 lib/setup.c:1987 lib/setup.c:2079
+#: lib/setup.c:1959 lib/setup.c:2031 lib/setup.c:2123
 #, c-format
 msgid "Device %s already exists.\n"
 msgstr "Perangkat %s telah ada.\n"
 
-#: lib/setup.c:2090
+#: lib/setup.c:2134
 #, fuzzy
 msgid "Incorrect volume key specified for plain device.\n"
 msgstr "Tidak dapat mendapatkan kunci volume untuk perangkat.\n"
 
-#: lib/setup.c:2123
+#: lib/setup.c:2167
 msgid "Incorrect root hash specified for verity device.\n"
 msgstr ""
 
-#: lib/setup.c:2146
+#: lib/setup.c:2190
 #, fuzzy
 msgid "Device type is not properly initialised.\n"
 msgstr "Perangkat %s tidak aktif.\n"
 
-#: lib/setup.c:2178
+#: lib/setup.c:2222
 #, fuzzy, c-format
 msgid "Device %s is still in use.\n"
 msgstr "Perangkat %s sibuk.\n"
 
-#: lib/setup.c:2187
+#: lib/setup.c:2231
 #, c-format
 msgid "Invalid device %s.\n"
 msgstr "Perangkat %s tidak valid.\n"
 
-#: lib/setup.c:2208
+#: lib/setup.c:2252
 msgid "Function not available in FIPS mode.\n"
 msgstr ""
 
-#: lib/setup.c:2214
+#: lib/setup.c:2258
 msgid "Volume key buffer too small.\n"
 msgstr "Penyangga kunci volume terlalu kecil.\n"
 
-#: lib/setup.c:2222
+#: lib/setup.c:2266
 msgid "Cannot retrieve volume key for plain device.\n"
 msgstr "Tidak dapat mendapatkan kunci volume untuk perangkat.\n"
 
-#: lib/setup.c:2229
+#: lib/setup.c:2273
 #, c-format
 msgid "This operation is not supported for %s crypt device.\n"
 msgstr "Operasi ini tidak didukung untuk perangkat crypt %s.\n"
 
-#: lib/setup.c:2425
+#: lib/setup.c:2469
 #, fuzzy
 msgid "Dump operation is not supported for this device type.\n"
 msgstr "Operasi ini tidak didukung untuk perangkat crypt %s.\n"
@@ -334,50 +334,50 @@ msgstr "Tidak dapat mendapatkan prioritas proses.\n"
 msgid "Cannot unlock memory.\n"
 msgstr "Tidak dapat membuka kunci memori."
 
-#: lib/utils_crypt.c:227 lib/utils_crypt.c:240 lib/utils_crypt.c:387
-#: lib/utils_crypt.c:402
+#: lib/utils_crypt.c:229 lib/utils_crypt.c:242 lib/utils_crypt.c:389
+#: lib/utils_crypt.c:404
 msgid "Out of memory while reading passphrase.\n"
 msgstr "Kehabisan memori ketika membaca kata sandi.\n"
 
-#: lib/utils_crypt.c:232 lib/utils_crypt.c:247
+#: lib/utils_crypt.c:234 lib/utils_crypt.c:249
 msgid "Error reading passphrase from terminal.\n"
 msgstr "Kesalahan dalam pembacaan kata sandi dari terminal.\n"
 
-#: lib/utils_crypt.c:245
+#: lib/utils_crypt.c:247
 msgid "Verify passphrase: "
 msgstr "Memverifikasi kata sandi: "
 
-#: lib/utils_crypt.c:252
+#: lib/utils_crypt.c:254
 msgid "Passphrases do not match.\n"
 msgstr "Kata sandi tidak cocok.\n"
 
-#: lib/utils_crypt.c:336
+#: lib/utils_crypt.c:338
 msgid "Cannot use offset with terminal input.\n"
 msgstr ""
 
-#: lib/utils_crypt.c:355 lib/tcrypt/tcrypt.c:453
+#: lib/utils_crypt.c:357 lib/tcrypt/tcrypt.c:453
 #, fuzzy
 msgid "Failed to open key file.\n"
 msgstr "Gagal membuka berkas kunci %s.\n"
 
-#: lib/utils_crypt.c:364
+#: lib/utils_crypt.c:366
 #, fuzzy
 msgid "Failed to stat key file.\n"
 msgstr "Gagal memperoleh data statistik berkas kunci %s.\n"
 
-#: lib/utils_crypt.c:372 lib/utils_crypt.c:393
+#: lib/utils_crypt.c:374 lib/utils_crypt.c:395
 msgid "Cannot seek to requested keyfile offset.\n"
 msgstr ""
 
-#: lib/utils_crypt.c:410
+#: lib/utils_crypt.c:412
 msgid "Error reading passphrase.\n"
 msgstr "Kesalahan dalam pembacaan kata sandi.\n"
 
-#: lib/utils_crypt.c:428
+#: lib/utils_crypt.c:430
 msgid "Maximum keyfile size exceeded.\n"
 msgstr ""
 
-#: lib/utils_crypt.c:433
+#: lib/utils_crypt.c:435
 #, fuzzy
 msgid "Cannot read requested amount of data.\n"
 msgstr "Tidak dapat membaca berkas cadangan header %s.\n"
@@ -386,52 +386,52 @@ msgstr "Tidak dapat membaca berkas cadangan header %s.\n"
 msgid "FIPS checksum verification failed.\n"
 msgstr ""
 
-#: lib/utils_device.c:52 lib/luks1/keyencryption.c:82
+#: lib/utils_device.c:52 lib/luks1/keyencryption.c:90
 #, c-format
 msgid "Device %s doesn't exist or access denied.\n"
 msgstr "Perangkat %s tidak ada atau akses ditolak.\n"
 
-#: lib/utils_device.c:346
+#: lib/utils_device.c:352
 msgid "Cannot use a loopback device, running as non-root user.\n"
 msgstr ""
 
-#: lib/utils_device.c:349
+#: lib/utils_device.c:355
 #, fuzzy
 msgid "Cannot find a free loopback device.\n"
 msgstr "Tidak dapat membaca perangkat %s.\n"
 
-#: lib/utils_device.c:356
+#: lib/utils_device.c:362
 msgid ""
 "Attaching loopback device failed (loop device with autoclear flag is "
 "required).\n"
 msgstr ""
 
-#: lib/utils_device.c:396
+#: lib/utils_device.c:402
 #, c-format
 msgid "Cannot use device %s which is in use (already mapped or mounted).\n"
 msgstr ""
 
-#: lib/utils_device.c:400
+#: lib/utils_device.c:406
 #, c-format
 msgid "Cannot get info about device %s.\n"
 msgstr "Tidak dapat mendapatkan informasi mengenai perangkat %s.\n"
 
-#: lib/utils_device.c:406
+#: lib/utils_device.c:412
 #, c-format
 msgid "Requested offset is beyond real size of device %s.\n"
 msgstr ""
 
-#: lib/utils_device.c:414
+#: lib/utils_device.c:420
 #, c-format
 msgid "Device %s has zero size.\n"
 msgstr "Perangkat %s memiliki ukuran nol.\n"
 
-#: lib/utils_device.c:425 lib/luks1/keymanage.c:90
+#: lib/utils_device.c:431
 #, c-format
 msgid "Device %s is too small.\n"
 msgstr "Perangkat %s terlalu kecil.\n"
 
-#: lib/luks1/keyencryption.c:31
+#: lib/luks1/keyencryption.c:37
 #, fuzzy, c-format
 msgid ""
 "Failed to setup dm-crypt key mapping for device %s.\n"
@@ -442,42 +442,56 @@ msgstr ""
 "lebih lanjut).\n"
 "%s"
 
-#: lib/luks1/keyencryption.c:36
+#: lib/luks1/keyencryption.c:42
 #, fuzzy
 msgid "Key size in XTS mode must be 256 or 512 bits.\n"
 msgstr "Kunci harus kelipatan dari 8 bit"
 
-#: lib/luks1/keyencryption.c:88 lib/luks1/keymanage.c:296
+#: lib/luks1/keyencryption.c:96 lib/luks1/keymanage.c:296
 #: lib/luks1/keymanage.c:565 lib/luks1/keymanage.c:1010
 #, fuzzy, c-format
 msgid "Cannot write to device %s, permission denied.\n"
 msgstr "Tidak dapat menghapus perangkat %s.\n"
 
-#: lib/luks1/keyencryption.c:103
+#: lib/luks1/keyencryption.c:111
 msgid "Failed to open temporary keystore device.\n"
 msgstr "Gagal untuk membuka perangkat penyimpan kunci sementara.\n"
 
-#: lib/luks1/keyencryption.c:110
+#: lib/luks1/keyencryption.c:118
 msgid "Failed to access temporary keystore device.\n"
 msgstr "Gagal untuk mengakses perangkat penyimpan kunci sementara.\n"
 
-#: lib/luks1/keymanage.c:181 lib/luks1/keymanage.c:418
+#: lib/luks1/keyencryption.c:191
+#, fuzzy
+msgid "IO error while encrypting keyslot.\n"
+msgstr "Besar dari kunci enkripsi"
+
+#: lib/luks1/keyencryption.c:256
+msgid "IO error while decrypting keyslot.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:90
+#, c-format
+msgid "Device %s is too small. (LUKS requires at least %<PRIu64> bytes.)\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:180 lib/luks1/keymanage.c:418
 #: src/cryptsetup_reencrypt.c:1019
 #, fuzzy, c-format
 msgid "Device %s is not a valid LUKS device.\n"
 msgstr "Perangkat %s bukan perangkat LUKS.\n"
 
-#: lib/luks1/keymanage.c:199
+#: lib/luks1/keymanage.c:198
 #, fuzzy, c-format
 msgid "Requested header backup file %s already exists.\n"
 msgstr "Berkas %s yang diminta telah ada.\n"
 
-#: lib/luks1/keymanage.c:201
+#: lib/luks1/keymanage.c:200
 #, fuzzy, c-format
 msgid "Cannot create header backup file %s.\n"
 msgstr "Tidak dapat membaca berkas cadangan header %s.\n"
 
-#: lib/luks1/keymanage.c:206
+#: lib/luks1/keymanage.c:205
 #, c-format
 msgid "Cannot write header backup file %s.\n"
 msgstr "Tidak dapat menulis berkas cadangan header %s.\n"
@@ -596,7 +610,7 @@ msgstr "Hash %s LUKS yang diminta tidak didukung.\n"
 msgid "LUKS keyslot %u is invalid.\n"
 msgstr "Slot kunci %d tidak valid.\n"
 
-#: lib/luks1/keymanage.c:456 src/cryptsetup.c:632
+#: lib/luks1/keymanage.c:456 src/cryptsetup.c:635
 msgid "No known problems detected for LUKS header.\n"
 msgstr ""
 
@@ -654,7 +668,7 @@ msgstr ""
 msgid "Key slot %d unlocked.\n"
 msgstr "Slot kunci %d tidak terkunci.\n"
 
-#: lib/luks1/keymanage.c:978 src/cryptsetup.c:832
+#: lib/luks1/keymanage.c:978 src/cryptsetup.c:835
 #: src/cryptsetup_reencrypt.c:910 src/cryptsetup_reencrypt.c:947
 msgid "No key available with this passphrase.\n"
 msgstr "Tidak ada kunci tersedia dengan kata sandi ini.\n"
@@ -700,11 +714,11 @@ msgstr ""
 msgid "PBKDF2 hash algorithm %s not available, skipping.\n"
 msgstr ""
 
-#: lib/tcrypt/tcrypt.c:546 src/cryptsetup.c:585
+#: lib/tcrypt/tcrypt.c:546 src/cryptsetup.c:588
 msgid "Required kernel crypto interface not available.\n"
 msgstr ""
 
-#: lib/tcrypt/tcrypt.c:548 src/cryptsetup.c:587
+#: lib/tcrypt/tcrypt.c:548 src/cryptsetup.c:590
 msgid "Ensure you have algif_skcipher kernel module loaded.\n"
 msgstr ""
 
@@ -732,7 +746,8 @@ msgid "This function is not supported without TCRYPT header load."
 msgstr "Operasi ini tidak didukung untuk perangkat crypt %s.\n"
 
 #: lib/verity/verity.c:70 lib/verity/verity.c:172
-msgid "Verity device doesn't use on-disk header.\n"
+#, c-format
+msgid "Verity device %s doesn't use on-disk header.\n"
 msgstr ""
 
 #: lib/verity/verity.c:94
@@ -750,8 +765,8 @@ msgid "VERITY header corrupted.\n"
 msgstr ""
 
 #: lib/verity/verity.c:166
-#, fuzzy
-msgid "Wrong VERITY UUID format provided.\n"
+#, fuzzy, c-format
+msgid "Wrong VERITY UUID format provided on device %s.\n"
 msgstr "Format UUID yang disediakan berbeda, membuat yang baru.\n"
 
 #: lib/verity/verity.c:196
@@ -824,7 +839,7 @@ msgid ""
 "same as encryption key size.\n"
 msgstr ""
 
-#: src/cryptsetup.c:117 src/cryptsetup.c:531 src/cryptsetup.c:675
+#: src/cryptsetup.c:117 src/cryptsetup.c:531 src/cryptsetup.c:678
 #: src/cryptsetup_reencrypt.c:496 src/cryptsetup_reencrypt.c:547
 msgid "No known cipher specification pattern detected.\n"
 msgstr "Tidak ada pola spesifikasi cipher yang dikenal terdeteksi.\n"
@@ -839,7 +854,7 @@ msgstr "Pilihan --header-backup-file dibutuhkan.\n"
 msgid "No device header detected with this passphrase.\n"
 msgstr "Tidak ada kunci tersedia dengan kata sandi ini.\n"
 
-#: src/cryptsetup.c:300 src/cryptsetup.c:1101
+#: src/cryptsetup.c:300 src/cryptsetup.c:1104
 msgid ""
 "Header dump with volume key is sensitive information\n"
 "which allows access to encrypted partition without passphrase.\n"
@@ -854,112 +869,112 @@ msgstr ""
 msgid "# Tests are approximate using memory only (no storage IO).\n"
 msgstr ""
 
-#: src/cryptsetup.c:547 src/cryptsetup.c:569
+#: src/cryptsetup.c:550 src/cryptsetup.c:572
 msgid "#  Algorithm | Key |  Encryption |  Decryption\n"
 msgstr ""
 
-#: src/cryptsetup.c:551
+#: src/cryptsetup.c:554
 #, fuzzy, c-format
 msgid "Cipher %s is not available.\n"
 msgstr "Perangkat %s tidak aktif.\n"
 
-#: src/cryptsetup.c:578
+#: src/cryptsetup.c:581
 msgid "N/A"
 msgstr ""
 
-#: src/cryptsetup.c:603
+#: src/cryptsetup.c:606
 #, fuzzy, c-format
 msgid "Cannot read keyfile %s.\n"
 msgstr "Tidak dapat membaca perangkat %s.\n"
 
-#: src/cryptsetup.c:607
+#: src/cryptsetup.c:610
 #, fuzzy, c-format
 msgid "Cannot read %d bytes from keyfile %s.\n"
 msgstr "Tidak dapat membaca %d bytes dari berkas kunci %s.\n"
 
-#: src/cryptsetup.c:636
+#: src/cryptsetup.c:639
 #, fuzzy
 msgid "Really try to repair LUKS device header?"
 msgstr "Kembalikan header perangkat LUKS dan slot kunci"
 
-#: src/cryptsetup.c:661
+#: src/cryptsetup.c:664
 #, c-format
 msgid "This will overwrite data on %s irrevocably."
 msgstr "Ini akan memaksa menulis data di %s secara permanen."
 
-#: src/cryptsetup.c:663
+#: src/cryptsetup.c:666
 msgid "memory allocation error in action_luksFormat"
 msgstr "alokasi memori error dalam action_luksFormat"
 
-#: src/cryptsetup.c:681
+#: src/cryptsetup.c:684
 #, c-format
 msgid "Cannot use %s as on-disk header.\n"
 msgstr ""
 
-#: src/cryptsetup.c:754
+#: src/cryptsetup.c:757
 msgid "Reduced data offset is allowed only for detached LUKS header.\n"
 msgstr ""
 
-#: src/cryptsetup.c:855 src/cryptsetup.c:911
+#: src/cryptsetup.c:858 src/cryptsetup.c:914
 #, fuzzy, c-format
 msgid "Key slot %d selected for deletion.\n"
 msgstr "slot kunci %d terpilih untuk penghapusan.\n"
 
-#: src/cryptsetup.c:858
+#: src/cryptsetup.c:861
 #, c-format
 msgid "Key %d not active. Can't wipe.\n"
 msgstr "Kunci %d tidak aktif. Tidak dapat menghapus.\n"
 
-#: src/cryptsetup.c:866 src/cryptsetup.c:914
+#: src/cryptsetup.c:869 src/cryptsetup.c:917
 msgid ""
 "This is the last keyslot. Device will become unusable after purging this key."
 msgstr ""
 "Ini adalah slot kunci terakhir. Perangkat mungkin akan menjadi tidak stabil "
 "setelah menghapus kunci ini."
 
-#: src/cryptsetup.c:867
+#: src/cryptsetup.c:870
 #, fuzzy
 msgid "Enter any remaining passphrase: "
 msgstr "Masukan kata sandi LUKS yang tersisa: "
 
-#: src/cryptsetup.c:895
+#: src/cryptsetup.c:898
 #, fuzzy
 msgid "Enter passphrase to be deleted: "
 msgstr "Masukan kata sandi LUKS yang akan dihapus: "
 
-#: src/cryptsetup.c:964 src/cryptsetup_reencrypt.c:985
+#: src/cryptsetup.c:967 src/cryptsetup_reencrypt.c:985
 #, fuzzy, c-format
 msgid "Enter any existing passphrase: "
 msgstr "Masukan kata sandi: "
 
-#: src/cryptsetup.c:1013
+#: src/cryptsetup.c:1016
 #, fuzzy
 msgid "Enter passphrase to be changed: "
 msgstr "Masukan kata sandi LUKS yang akan dihapus: "
 
-#: src/cryptsetup.c:1027 src/cryptsetup_reencrypt.c:970
+#: src/cryptsetup.c:1030 src/cryptsetup_reencrypt.c:970
 #, fuzzy
 msgid "Enter new passphrase: "
 msgstr "Masukan kata sandi: "
 
-#: src/cryptsetup.c:1051
+#: src/cryptsetup.c:1054
 msgid "Only one device argument for isLuks operation is supported.\n"
 msgstr ""
 
-#: src/cryptsetup.c:1207 src/cryptsetup.c:1228
+#: src/cryptsetup.c:1210 src/cryptsetup.c:1231
 msgid "Option --header-backup-file is required.\n"
 msgstr "Pilihan --header-backup-file dibutuhkan.\n"
 
-#: src/cryptsetup.c:1265
+#: src/cryptsetup.c:1268
 #, c-format
 msgid "Unrecognized metadata device type %s.\n"
 msgstr ""
 
-#: src/cryptsetup.c:1268
+#: src/cryptsetup.c:1271
 msgid "Command requires device and mapped name as arguments.\n"
 msgstr ""
 
-#: src/cryptsetup.c:1287
+#: src/cryptsetup.c:1290
 #, fuzzy, c-format
 msgid ""
 "This operation will erase all keyslots on device %s.\n"
@@ -968,120 +983,120 @@ msgstr ""
 "Ini adalah slot kunci terakhir. Perangkat mungkin akan menjadi tidak stabil "
 "setelah menghapus kunci ini."
 
-#: src/cryptsetup.c:1321
+#: src/cryptsetup.c:1324
 #, fuzzy
 msgid "<device> [--type <type>] [<name>]"
 msgstr "<perangkat> <nama>"
 
-#: src/cryptsetup.c:1321
+#: src/cryptsetup.c:1324
 #, fuzzy
 msgid "open device as mapping <name>"
 msgstr "buka perangkat LUKS sebagai pemetaan <nama>"
 
-#: src/cryptsetup.c:1322 src/cryptsetup.c:1323 src/cryptsetup.c:1324
-#: src/cryptsetup.c:1325 src/veritysetup.c:311 src/veritysetup.c:312
+#: src/cryptsetup.c:1325 src/cryptsetup.c:1326 src/cryptsetup.c:1327
+#: src/cryptsetup.c:1328 src/veritysetup.c:311 src/veritysetup.c:312
 msgid "<name>"
 msgstr "<nama>"
 
-#: src/cryptsetup.c:1322
+#: src/cryptsetup.c:1325
 msgid "close device (remove mapping)"
 msgstr ""
 
-#: src/cryptsetup.c:1323
+#: src/cryptsetup.c:1326
 msgid "resize active device"
 msgstr "ubah ukuran perangkat aktif"
 
-#: src/cryptsetup.c:1324
+#: src/cryptsetup.c:1327
 msgid "show device status"
 msgstr "tampilkan status perangkat"
 
-#: src/cryptsetup.c:1325
+#: src/cryptsetup.c:1328
 msgid "benchmark cipher"
 msgstr ""
 
-#: src/cryptsetup.c:1326 src/cryptsetup.c:1327 src/cryptsetup.c:1333
-#: src/cryptsetup.c:1334 src/cryptsetup.c:1335 src/cryptsetup.c:1336
+#: src/cryptsetup.c:1329 src/cryptsetup.c:1330 src/cryptsetup.c:1336
 #: src/cryptsetup.c:1337 src/cryptsetup.c:1338 src/cryptsetup.c:1339
-#: src/cryptsetup.c:1340
+#: src/cryptsetup.c:1340 src/cryptsetup.c:1341 src/cryptsetup.c:1342
+#: src/cryptsetup.c:1343
 msgid "<device>"
 msgstr "<perangkat>"
 
-#: src/cryptsetup.c:1326
+#: src/cryptsetup.c:1329
 msgid "try to repair on-disk metadata"
 msgstr ""
 
-#: src/cryptsetup.c:1327
+#: src/cryptsetup.c:1330
 #, fuzzy
 msgid "erase all keyslots (remove encryption key)"
 msgstr "Besar dari kunci enkripsi"
 
-#: src/cryptsetup.c:1328 src/cryptsetup.c:1329
+#: src/cryptsetup.c:1331 src/cryptsetup.c:1332
 msgid "<device> [<new key file>]"
 msgstr "<perangkat> [<berkas kunci baru>]"
 
-#: src/cryptsetup.c:1328
+#: src/cryptsetup.c:1331
 msgid "formats a LUKS device"
 msgstr "format sebuah perangkat LUKS"
 
-#: src/cryptsetup.c:1329
+#: src/cryptsetup.c:1332
 msgid "add key to LUKS device"
 msgstr "tambahkan kunci ke perangkat LUKS"
 
-#: src/cryptsetup.c:1330 src/cryptsetup.c:1331
+#: src/cryptsetup.c:1333 src/cryptsetup.c:1334
 msgid "<device> [<key file>]"
 msgstr "<perangkat> [<berkas kunci>]"
 
-#: src/cryptsetup.c:1330
+#: src/cryptsetup.c:1333
 msgid "removes supplied key or key file from LUKS device"
 msgstr "hapus kunci yang diberikan atau berkas kunci dari perangkat LUKS"
 
-#: src/cryptsetup.c:1331
+#: src/cryptsetup.c:1334
 #, fuzzy
 msgid "changes supplied key or key file of LUKS device"
 msgstr "hapus kunci yang diberikan atau berkas kunci dari perangkat LUKS"
 
-#: src/cryptsetup.c:1332
+#: src/cryptsetup.c:1335
 msgid "<device> <key slot>"
 msgstr "<perangkat> <slot kunci>"
 
-#: src/cryptsetup.c:1332
+#: src/cryptsetup.c:1335
 msgid "wipes key with number <key slot> from LUKS device"
 msgstr "hapus kunci dengan nomor <slot kunci> dari perangkat LUKS"
 
-#: src/cryptsetup.c:1333
+#: src/cryptsetup.c:1336
 msgid "print UUID of LUKS device"
 msgstr "tampilkan UUID dari perangkat LUKS"
 
-#: src/cryptsetup.c:1334
+#: src/cryptsetup.c:1337
 msgid "tests <device> for LUKS partition header"
 msgstr "periksa <perangkat> untuk header partisi LUKS"
 
-#: src/cryptsetup.c:1335
+#: src/cryptsetup.c:1338
 msgid "dump LUKS partition information"
 msgstr "dump informasi  partisi LUKS"
 
-#: src/cryptsetup.c:1336
+#: src/cryptsetup.c:1339
 #, fuzzy
 msgid "dump TCRYPT device information"
 msgstr "dump informasi  partisi LUKS"
 
-#: src/cryptsetup.c:1337
+#: src/cryptsetup.c:1340
 msgid "Suspend LUKS device and wipe key (all IOs are frozen)."
 msgstr "Hentikan perangkat LUKS dan hapus kunci (semua IO dihentikan)."
 
-#: src/cryptsetup.c:1338
+#: src/cryptsetup.c:1341
 msgid "Resume suspended LUKS device."
 msgstr "Lanjutkan perangkat LUKS yang dihentikan."
 
-#: src/cryptsetup.c:1339
+#: src/cryptsetup.c:1342
 msgid "Backup LUKS device header and keyslots"
 msgstr "Buat cadangan header perangkat LUKS dan slot kunci"
 
-#: src/cryptsetup.c:1340
+#: src/cryptsetup.c:1343
 msgid "Restore LUKS device header and keyslots"
 msgstr "Kembalikan header perangkat LUKS dan slot kunci"
 
-#: src/cryptsetup.c:1357 src/veritysetup.c:328
+#: src/cryptsetup.c:1360 src/veritysetup.c:328
 msgid ""
 "\n"
 "<action> is one of:\n"
@@ -1089,7 +1104,7 @@ msgstr ""
 "\n"
 "<aksi> adalah salah satu dari:\n"
 
-#: src/cryptsetup.c:1363
+#: src/cryptsetup.c:1366
 msgid ""
 "\n"
 "You can also use old <action> syntax aliases:\n"
@@ -1097,7 +1112,7 @@ msgid ""
 "\tclose: remove (plainClose), luksClose, loopaesClose, tcryptClose\n"
 msgstr ""
 
-#: src/cryptsetup.c:1367
+#: src/cryptsetup.c:1370
 #, c-format
 msgid ""
 "\n"
@@ -1113,7 +1128,7 @@ msgstr ""
 "<berkas kunci> adalah berkas kunci opsional untuk kunci baru untuk aksi "
 "luksAddKey\n"
 
-#: src/cryptsetup.c:1374
+#: src/cryptsetup.c:1377
 #, c-format
 msgid ""
 "\n"
@@ -1123,7 +1138,7 @@ msgid ""
 "Default PBKDF2 iteration time for LUKS: %d (ms)\n"
 msgstr ""
 
-#: src/cryptsetup.c:1381
+#: src/cryptsetup.c:1384
 #, fuzzy, c-format
 msgid ""
 "\n"
@@ -1137,200 +1152,196 @@ msgstr ""
 "\tterbuka: %s, Kunci: %d bits, Hash kata sandi : %s\n"
 "\tLUKS1  : %s, Kunci: %d bits, Hash kepala LUKS: %s\n"
 
-#: src/cryptsetup.c:1398 src/veritysetup.c:460
+#: src/cryptsetup.c:1401 src/veritysetup.c:460
 #, c-format
 msgid "%s: requires %s as arguments"
 msgstr "%s: membutuhkan %s sebagai argumen"
 
-#: src/cryptsetup.c:1431 src/veritysetup.c:368 src/cryptsetup_reencrypt.c:1144
+#: src/cryptsetup.c:1434 src/veritysetup.c:368 src/cryptsetup_reencrypt.c:1144
 msgid "Show this help message"
 msgstr "Tampilkan pesan bantuan ini"
 
-#: src/cryptsetup.c:1432 src/veritysetup.c:369 src/cryptsetup_reencrypt.c:1145
+#: src/cryptsetup.c:1435 src/veritysetup.c:369 src/cryptsetup_reencrypt.c:1145
 msgid "Display brief usage"
 msgstr "Tampilkan penggunaan singkat"
 
-#: src/cryptsetup.c:1436 src/veritysetup.c:373 src/cryptsetup_reencrypt.c:1149
+#: src/cryptsetup.c:1439 src/veritysetup.c:373 src/cryptsetup_reencrypt.c:1149
 msgid "Help options:"
 msgstr "Pilihan bantuan:"
 
-#: src/cryptsetup.c:1437 src/veritysetup.c:374 src/cryptsetup_reencrypt.c:1150
+#: src/cryptsetup.c:1440 src/veritysetup.c:374 src/cryptsetup_reencrypt.c:1150
 msgid "Print package version"
 msgstr "Tampilkan versi paket"
 
-#: src/cryptsetup.c:1438 src/veritysetup.c:375 src/cryptsetup_reencrypt.c:1151
+#: src/cryptsetup.c:1441 src/veritysetup.c:375 src/cryptsetup_reencrypt.c:1151
 msgid "Shows more detailed error messages"
 msgstr "Tampilkan pesan kesalahan secara lebih detail"
 
-#: src/cryptsetup.c:1439 src/veritysetup.c:376 src/cryptsetup_reencrypt.c:1152
+#: src/cryptsetup.c:1442 src/veritysetup.c:376 src/cryptsetup_reencrypt.c:1152
 msgid "Show debug messages"
 msgstr "Tampilkan pesan penelusuran"
 
-#: src/cryptsetup.c:1440 src/cryptsetup_reencrypt.c:1154
+#: src/cryptsetup.c:1443 src/cryptsetup_reencrypt.c:1154
 msgid "The cipher used to encrypt the disk (see /proc/crypto)"
 msgstr "Cipher yang digunakan untuk mengenkripsi ke disk (lihat /proc/crypto)"
 
-#: src/cryptsetup.c:1441 src/cryptsetup_reencrypt.c:1156
+#: src/cryptsetup.c:1444 src/cryptsetup_reencrypt.c:1156
 msgid "The hash used to create the encryption key from the passphrase"
 msgstr "Hash yang digunakan untuk membuat kunci enkripsi dari kata sandi"
 
-#: src/cryptsetup.c:1442
+#: src/cryptsetup.c:1445
 msgid "Verifies the passphrase by asking for it twice"
 msgstr "Verifikasi kata sandi dengan menanyakan itu dua kali"
 
-#: src/cryptsetup.c:1443 src/cryptsetup_reencrypt.c:1158
+#: src/cryptsetup.c:1446 src/cryptsetup_reencrypt.c:1158
 #, fuzzy
 msgid "Read the key from a file."
 msgstr "Baca volume (master) kunci dari berkas."
 
-#: src/cryptsetup.c:1444
+#: src/cryptsetup.c:1447
 msgid "Read the volume (master) key from file."
 msgstr "Baca volume (master) kunci dari berkas."
 
-#: src/cryptsetup.c:1445
+#: src/cryptsetup.c:1448
 msgid "Dump volume (master) key instead of keyslots info."
 msgstr ""
 
-#: src/cryptsetup.c:1446 src/cryptsetup_reencrypt.c:1155
+#: src/cryptsetup.c:1449 src/cryptsetup_reencrypt.c:1155
 msgid "The size of the encryption key"
 msgstr "Besar dari kunci enkripsi"
 
-#: src/cryptsetup.c:1446 src/cryptsetup_reencrypt.c:1155
+#: src/cryptsetup.c:1449 src/cryptsetup_reencrypt.c:1155
 msgid "BITS"
 msgstr "BITS"
 
-#: src/cryptsetup.c:1447 src/cryptsetup_reencrypt.c:1169
+#: src/cryptsetup.c:1450 src/cryptsetup_reencrypt.c:1169
 msgid "Limits the read from keyfile"
 msgstr ""
 
-#: src/cryptsetup.c:1447 src/cryptsetup.c:1448 src/cryptsetup.c:1449
-#: src/cryptsetup.c:1450 src/veritysetup.c:379 src/veritysetup.c:380
+#: src/cryptsetup.c:1450 src/cryptsetup.c:1451 src/cryptsetup.c:1452
+#: src/cryptsetup.c:1453 src/veritysetup.c:379 src/veritysetup.c:380
 #: src/veritysetup.c:382 src/cryptsetup_reencrypt.c:1168
 #: src/cryptsetup_reencrypt.c:1169 src/cryptsetup_reencrypt.c:1170
 #: src/cryptsetup_reencrypt.c:1171
 msgid "bytes"
 msgstr ""
 
-#: src/cryptsetup.c:1448 src/cryptsetup_reencrypt.c:1168
+#: src/cryptsetup.c:1451 src/cryptsetup_reencrypt.c:1168
 msgid "Number of bytes to skip in keyfile"
 msgstr ""
 
-#: src/cryptsetup.c:1449
+#: src/cryptsetup.c:1452
 msgid "Limits the read from newly added keyfile"
 msgstr ""
 
-#: src/cryptsetup.c:1450
+#: src/cryptsetup.c:1453
 msgid "Number of bytes to skip in newly added keyfile"
 msgstr ""
 
-#: src/cryptsetup.c:1451
+#: src/cryptsetup.c:1454
 msgid "Slot number for new key (default is first free)"
 msgstr "Nomor slot untuk kunci baru (baku adalah yang kosong pertama)"
 
-#: src/cryptsetup.c:1452
+#: src/cryptsetup.c:1455
 msgid "The size of the device"
 msgstr "Besar dari perangkat"
 
-#: src/cryptsetup.c:1452 src/cryptsetup.c:1453 src/cryptsetup.c:1454
-#: src/cryptsetup.c:1460
+#: src/cryptsetup.c:1455 src/cryptsetup.c:1456 src/cryptsetup.c:1457
+#: src/cryptsetup.c:1463
 msgid "SECTORS"
 msgstr "SEKTOR"
 
-#: src/cryptsetup.c:1453
+#: src/cryptsetup.c:1456
 msgid "The start offset in the backend device"
 msgstr "Awal ofset dalam perangkat backend"
 
-#: src/cryptsetup.c:1454
+#: src/cryptsetup.c:1457
 msgid "How many sectors of the encrypted data to skip at the beginning"
 msgstr "Berapa banyak sektor dari data terenkripsi yang dilewatkan di awal"
 
-#: src/cryptsetup.c:1455
+#: src/cryptsetup.c:1458
 msgid "Create a readonly mapping"
 msgstr "Buat pemetaan baca-saja"
 
-#: src/cryptsetup.c:1456 src/cryptsetup_reencrypt.c:1159
+#: src/cryptsetup.c:1459 src/cryptsetup_reencrypt.c:1159
 msgid "PBKDF2 iteration time for LUKS (in ms)"
 msgstr "waktu iterasi PBKDF2 untuk LUKS (dalam mdet)"
 
-#: src/cryptsetup.c:1456 src/cryptsetup_reencrypt.c:1159
+#: src/cryptsetup.c:1459 src/cryptsetup_reencrypt.c:1159
 msgid "msecs"
 msgstr "mdetik"
 
-#: src/cryptsetup.c:1457 src/cryptsetup_reencrypt.c:1160
+#: src/cryptsetup.c:1460 src/cryptsetup_reencrypt.c:1160
 msgid "Do not ask for confirmation"
 msgstr "Jangan tanya untuk konfirmasi"
 
-#: src/cryptsetup.c:1458
+#: src/cryptsetup.c:1461
 msgid "Timeout for interactive passphrase prompt (in seconds)"
 msgstr "Waktu habis untuk pertanyaan interaktif kata sandi (dalam detik)"
 
-#: src/cryptsetup.c:1458
+#: src/cryptsetup.c:1461
 msgid "secs"
 msgstr "detik"
 
-#: src/cryptsetup.c:1459 src/cryptsetup_reencrypt.c:1161
+#: src/cryptsetup.c:1462 src/cryptsetup_reencrypt.c:1161
 msgid "How often the input of the passphrase can be retried"
 msgstr "Seberapa sering masukan dari kata sandi dapat dicoba"
 
-#: src/cryptsetup.c:1460
+#: src/cryptsetup.c:1463
 msgid "Align payload at <n> sector boundaries - for luksFormat"
 msgstr "Sesuaikan muatan di batas sektor <n> - untuk luksFormat"
 
-#: src/cryptsetup.c:1461
+#: src/cryptsetup.c:1464
 msgid "File with LUKS header and keyslots backup."
 msgstr "Berkas dengan header LUKS dan cadangan slot kunci."
 
-#: src/cryptsetup.c:1462 src/cryptsetup_reencrypt.c:1162
+#: src/cryptsetup.c:1465 src/cryptsetup_reencrypt.c:1162
 msgid "Use /dev/random for generating volume key."
 msgstr ""
 
-#: src/cryptsetup.c:1463 src/cryptsetup_reencrypt.c:1163
+#: src/cryptsetup.c:1466 src/cryptsetup_reencrypt.c:1163
 msgid "Use /dev/urandom for generating volume key."
 msgstr ""
 
-#: src/cryptsetup.c:1464
+#: src/cryptsetup.c:1467
 msgid "Share device with another non-overlapping crypt segment."
 msgstr ""
 
-#: src/cryptsetup.c:1465 src/veritysetup.c:385
+#: src/cryptsetup.c:1468 src/veritysetup.c:385
 #, fuzzy
 msgid "UUID for device to use."
 msgstr "DM-UUID untuk perangkat %s telah terpotong.\n"
 
-#: src/cryptsetup.c:1466
+#: src/cryptsetup.c:1469
 msgid "Allow discards (aka TRIM) requests for device."
 msgstr ""
 
-#: src/cryptsetup.c:1467
+#: src/cryptsetup.c:1470
 msgid "Device or file with separated LUKS header."
 msgstr ""
 
-#: src/cryptsetup.c:1468
+#: src/cryptsetup.c:1471
 msgid "Do not activate device, just check passphrase."
 msgstr ""
 
-#: src/cryptsetup.c:1469
+#: src/cryptsetup.c:1472
 msgid "Use hidden header (hidden TCRYPT device)."
 msgstr ""
 
-#: src/cryptsetup.c:1470
+#: src/cryptsetup.c:1473
 msgid "Device is system TCRYPT drive (with bootloader)."
 msgstr ""
 
-#: src/cryptsetup.c:1471
+#: src/cryptsetup.c:1474
 msgid "Use backup (secondary) TCRYPT header."
 msgstr ""
 
-#: src/cryptsetup.c:1472
+#: src/cryptsetup.c:1475
 msgid "Type of device metadata: luks, plain, loopaes, tcrypt."
 msgstr ""
 
-#: src/cryptsetup.c:1473
+#: src/cryptsetup.c:1476
 msgid "Disable password quality check (if enabled)."
-msgstr ""
-
-#: src/cryptsetup.c:1488
-msgid "Running in FIPS mode.\n"
 msgstr ""
 
 #: src/cryptsetup.c:1492 src/veritysetup.c:402
@@ -1338,87 +1349,91 @@ msgstr ""
 msgid "[OPTION...] <action> <action-specific>"
 msgstr "[PILIHAN...] <aksi> <aksi-spesifik>]"
 
-#: src/cryptsetup.c:1538 src/veritysetup.c:439
+#: src/cryptsetup.c:1533
+msgid "Running in FIPS mode.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1542 src/veritysetup.c:439
 msgid "Argument <action> missing."
 msgstr "Argumen <aksi> hilang."
 
-#: src/cryptsetup.c:1589 src/veritysetup.c:445
+#: src/cryptsetup.c:1593 src/veritysetup.c:445
 msgid "Unknown action."
 msgstr "Aksi tidak diketahui."
 
-#: src/cryptsetup.c:1599
+#: src/cryptsetup.c:1603
 msgid "Option --shared is allowed only for open of plain device.\n"
 msgstr ""
 
-#: src/cryptsetup.c:1604
+#: src/cryptsetup.c:1608
 msgid "Option --allow-discards is allowed only for open operation.\n"
 msgstr ""
 
-#: src/cryptsetup.c:1612
+#: src/cryptsetup.c:1616
 msgid ""
 "Option --key-size is allowed only for luksFormat, open and benchmark.\n"
 "To limit read from keyfile use --keyfile-size=(bytes)."
 msgstr ""
 
-#: src/cryptsetup.c:1619
+#: src/cryptsetup.c:1623
 msgid ""
 "Option --test-passphrase is allowed only for open of LUKS and TCRYPT "
 "devices.\n"
 msgstr ""
 
-#: src/cryptsetup.c:1624 src/cryptsetup_reencrypt.c:1231
+#: src/cryptsetup.c:1628 src/cryptsetup_reencrypt.c:1231
 msgid "Key size must be a multiple of 8 bits"
 msgstr "Kunci harus kelipatan dari 8 bit"
 
-#: src/cryptsetup.c:1631 src/cryptsetup_reencrypt.c:1236
+#: src/cryptsetup.c:1635 src/cryptsetup_reencrypt.c:1236
 #, fuzzy
 msgid "Key slot is invalid."
 msgstr "Slot kunci %d tidak valid.\n"
 
-#: src/cryptsetup.c:1638
+#: src/cryptsetup.c:1642
 msgid "Option --key-file takes precedence over specified key file argument.\n"
 msgstr ""
 
-#: src/cryptsetup.c:1646 src/veritysetup.c:467 src/cryptsetup_reencrypt.c:1220
+#: src/cryptsetup.c:1650 src/veritysetup.c:467 src/cryptsetup_reencrypt.c:1220
 msgid "Negative number for option not permitted."
 msgstr ""
 
-#: src/cryptsetup.c:1650 src/cryptsetup_reencrypt.c:1214
+#: src/cryptsetup.c:1654 src/cryptsetup_reencrypt.c:1214
 #: src/cryptsetup_reencrypt.c:1240
 msgid "Only one of --use-[u]random options is allowed."
 msgstr ""
 
-#: src/cryptsetup.c:1654
+#: src/cryptsetup.c:1658
 msgid "Option --use-[u]random is allowed only for luksFormat."
 msgstr ""
 
-#: src/cryptsetup.c:1658
+#: src/cryptsetup.c:1662
 msgid "Option --uuid is allowed only for luksFormat and luksUUID."
 msgstr ""
 
-#: src/cryptsetup.c:1662
+#: src/cryptsetup.c:1666
 msgid "Option --align-payload is allowed only for luksFormat."
 msgstr ""
 
-#: src/cryptsetup.c:1668
+#: src/cryptsetup.c:1672
 #, fuzzy
 msgid ""
 "Option --skip is supported only for open of plain and loopaes devices.\n"
 msgstr "Operasi ini hanya didukunga untuk perangkat LUKS.\n"
 
-#: src/cryptsetup.c:1674
+#: src/cryptsetup.c:1678
 #, fuzzy
 msgid ""
 "Option --offset is supported only for open of plain and loopaes devices.\n"
 msgstr "Operasi ini hanya didukunga untuk perangkat LUKS.\n"
 
-#: src/cryptsetup.c:1680
+#: src/cryptsetup.c:1684
 msgid ""
 "Option --tcrypt-hidden, --tcrypt-system or --tcrypt-backup is supported only "
 "for TCRYPT device.\n"
 msgstr ""
 
-#: src/cryptsetup.c:1685
+#: src/cryptsetup.c:1689
 msgid "Option --tcrypt-hidden cannot be combined with --allow-discards.\n"
 msgstr ""
 
@@ -1701,7 +1716,7 @@ msgid "Do not change key, no data area reencryption."
 msgstr ""
 
 #: src/cryptsetup_reencrypt.c:1164
-msgid "Use direct-io when accesing devices."
+msgid "Use direct-io when accessing devices."
 msgstr ""
 
 #: src/cryptsetup_reencrypt.c:1165
