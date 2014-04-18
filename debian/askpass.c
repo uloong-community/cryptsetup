@@ -477,6 +477,7 @@ main(int argc, char **argv, char **envp)
 		disable_method(NULL);
 		exit(EXIT_FAILURE);
 	}
+	disable_method(NULL);
 	exit(EXIT_SUCCESS);
 }
 
