@@ -1,3 +1,11 @@
+cryptsetup (2:1.6.6-3) unstable; urgency=medium
+
+  * debian/initramfs/cryptroot-script: fix environment variable $CRYPTTAB_TRIED
+    to hold the number of actual tries instead of the number of maximum tries.
+    Thanks to Luc Maisonobe for debugging and the patch. (closes: #758788)
+
+ -- Jonas Meurer <mejo@debian.org>  Tue, 07 Oct 2014 19:51:36 +0200
+
 cryptsetup (2:1.6.6-2) unstable; urgency=medium
 
   * rename 'luksheader' option in crypttab to 'header', as it may be used for
