@@ -1,3 +1,9 @@
+cryptsetup (2:1.6.1-1ubuntu6) vivid; urgency=medium
+
+  * No-change rebuild for the libgcrypt20 transition.
+
+ -- Adam Conrad <adconrad@ubuntu.com>  Fri, 27 Mar 2015 06:16:08 -0600
+
 cryptsetup (2:1.6.1-1ubuntu5) vivid; urgency=medium
 
   * ./debian/scripts/luksformat: Drop luksFormat -s and --ciper options. They
