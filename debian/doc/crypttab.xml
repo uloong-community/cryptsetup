@@ -181,6 +181,13 @@
    </varlistentry>
 
    <varlistentry>
+    <term><emphasis>veracrypt</emphasis></term>
+    <listitem>
+     <simpara>Use VeraCrypt extension to TCRYPT device. Only useful in conjunction with <emphasis>tcrypt</emphasis> option (ignored for non-TCRYPT devices).</simpara>
+    </listitem>
+   </varlistentry>
+
+   <varlistentry>
     <term><emphasis>swap</emphasis></term>
     <listitem>
      <simpara>

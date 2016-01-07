@@ -11,7 +11,7 @@ use with an initramfs-image.
 If you plan to perform a completely new installation of Debian onto a
 machine and to do so using an encrypted root partition, you might want
 to consider using a version of Debian Installer with partman-crypto
-(see http://wiki.debian.org/DebianInstaller/PartmanCrypto).
+(see https://wiki.debian.org/DebianInstaller/PartmanCrypto).
 
 The installation will then take care of all the details and perform the
 necessary configuration for you, meaning that you should not have to
@@ -117,7 +117,7 @@ stored in the initramfs image, you can use the "cryptopts" boot argument
 (this *only* works for the root partition).
 
 The format of cryptopts is:
-cryptopts=<opt1>=<value1>,<opt2>=<value2>...
+  cryptopts=<opt1>=<value1>,<opt2>=<value2>...
 
 Beside the "hash", "size", "cipher" and "lvm" options that correspond to the
 same options in the fourth field of /etc/crypttab, the options "target",
@@ -220,7 +220,30 @@ limitation:
 3. update-initramfs -u
 4. reboot
 
-[1] http://bugs.debian.org/671037
+[1] https://bugs.debian.org/671037
+
+12. Storing keyfiles directly in the initrd
+-------------------------------------------
+Normally devices using a keyfile are ignored (with a loud warning), and
+the key file itself is not included in the initrd, because the initramfs
+image typically lives on an unencrypted /boot partition. However in
+some cases it is desirable to include the key file in the initrd; for
+instance recent versions of GRUB support booting from encrypted block
+devices, allowing an encrypted /boot partition.
+
+Among the key files used in the crypttab(5), those matching the
+environment variable $KEYFILE_PATTERN (interpreted as a shell pattern)
+will be included in the initramfs image. For instance if /etc/crypttab
+contains two key files /etc/keys/{root,swap}.key, you can add the
+following to initramfs.conf to add them to the initrd.
+
+  KEYFILE_PATTERN="/etc/keys/*.key"
+  export KEYFILE_PATTERN
+  UMASK=0077
+
+(If the initramfs image is to contain private key material, you'll want
+to create it with a restrictive umask.)
 
  -- David Härdeman <david@hardeman.nu>
  -- Jonas Meurer <mejo@debian.org>  Thu, 01 Nov 2012 13:44:31 +0100
+ -- Guilhem Moulin <guilhem@guilhem.org>  Wed, 09 Dec 2015 04:53:41 +0100

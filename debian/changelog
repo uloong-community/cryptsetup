@@ -1,3 +1,68 @@
+cryptsetup (2:1.7.0-1) unstable; urgency=medium
+
+  [ Jonas Meurer ]
+  * new upstream release 1.7.0. Highlights include:
+    - cryptsetup TCRYPT mode now supports VeraCrypt devices (in 1.6.7)
+    - fix activation using (UNSECURE) ECB mode (in 1.6.7) (closes: #784129)
+    - properly support stdin "-" handling for luksAddKey for both new and old
+      keyfile parameters. (in 1.6.8)
+    - default hash function is now SHA256 (used in key derivation function
+      and anti-forensic splitter) (in 1.7.0)
+  * debian/cryptsetup.functions, debian/initramfs/cryptroot.{hook,script}: add
+    support for veracrypt option to cryptdisks initscript and cryptroot
+    initramfs script. (closes: #806290)
+  * debian/cryptdisks.functions: don't use '--key-file=-' with the tcrypt
+    extension. This fixes the tcrypt implementation in the initscript and
+    provides a workaround for upstream issue #269.
+  * debian/cryptsetup.bug-script: do not send potentially private information
+    without prior user confirmation in reportbug script. (Closes: #783298)
+  * debian/cryptsetup.apport: do not send potentially private information
+    without prior user confirmation in apport hook.
+  * debian/control, debian/NEWS: fix links to cryptsetup homepage/FAQ. Homepage
+    (and FAQ) moved from code.google.com to gitlab.com. (closes: #781674)
+  * debian/*: update hyperlinks to use https instead of http where appropriate.
+  * debian/rules, debian/post{inst,rm}: don't install cryptdisks_st{art,op}
+    symlinks to /usr/sbin if everything-in-usr directories scheme is used.
+    Thanks to Marco d'Itri for the patch. (closes: #767921)
+  * debian/scripts/luksformat: search for mkfs binaries in /usr/sbin, /usr/bin,
+    /sbin and /bin (default order in $PATH). This fixes luksformat for btrfs
+    filesystems. (closes: #805353)
+  * debian/dirs, debian/rules: install cryptdisks bash-completion script into
+    /usr/share/bash-completion/completions.
+  * debian/cryptdisks.functions: iterate over remaining open crypttab devices
+    in do_stop() in order to close dependent devices and don't freeze the
+    shutdown process. Thanks to Avatar for the patch. (closes: #792552)
+  * debian/rules: set V=1 in order to make build logs usable for blhc.
+  * debian/rules: set DEB_VERSION and DEB_DATE in a way to make cryptsetup
+    build reproducible. Thanks to Dhole and Valentin Lorentz for patches.
+    (closes: #780864, #794106)
+  * debian/cryptdisks.functions: bring the passphrase prompt in line with the
+    one from initramfs script in order to make the user experience more
+    consistent. (closes: #772943)
+  * debian/initramfs/cryptroot-script: move sanity checks of $cryptkeyscript
+    and potential expansion to '/lib/cryptsetup/askpass' to the beginning of
+    setup_mapping().
+
+  [ Guilhem Moulin ]
+  * debian/README.{Debian,remote}: remove dropbear-specific configuration and
+    point to dropbear-initramfs instead. Since version 2015.70-1, dropbear
+    ships dropbear-specific initramfs configuration and documentation in an
+    own binary package dropbear-initramfs. (closes: #801471)
+  * debian/initramfs/cryptroot-{hook,script}: add support for 'keyslot' option
+    to cryptroot initramfs script. (closes: #801479)
+  * debian/README.initramfs, debian/initramfs/cryptroot-hook: add support for
+    storing keyfiles directly in the initrd. (closes: #786578)
+  * debian/initramfs/cryptroot-hook: display a warning for invalid source
+    devices. (closes: #720515, #781955, #784435)
+  * debian/askpass.c: add plymouth support to the askpass helper command.
+  * debian/cryptdisks.functions, debian/initramfs/cryptroot-script: remove
+    special treatment of plymouth installations now that askpass supports
+    plymouth natively.
+  * debian/initramfs/cryptroot-unlock(-hook): add initramfs hook and script
+    to remotely unlock cryptroot devices. (closes: #782024, #697156)
+
+ -- Jonas Meurer <mejo@debian.org>  Thu, 07 Jan 2016 02:22:33 +0100
+
 cryptsetup (2:1.6.6-5) unstable; urgency=high
 
   * debian/cryptdisks.functions: fix the precheck for ubuntu+upstart
