@@ -1,23 +1,27 @@
-Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Contact: Milan Broz <mbroz@redhat.com>
-Source: http://code.google.com/p/cryptsetup
+Source: https://gitlab.com/cryptsetup/cryptsetup
 
 Files: *
 Copyright: © 2004      Christophe Saout <christophe@saout.de>
            © 2004-2008 Clemens Fruhwirth <clemens@endorphin.org>
            © 2008-2010 Red Hat, Inc.
-           © 2008-2013 Milan Broz <gmazyland@gmail.com>
+           © 2008-2015 Milan Broz <gmazyland@gmail.com>
 License: GPL-2+
 
 Files: debian/*
 Copyright: © 2004-2005 Wesley W. Terpstra <terpstra@debian.org>
            © 2005-2006 Michael Gebetsroither <michael.geb@gmx.at>
            © 2006-2008 David Härdeman <david@hardeman.nu>
-           © 2005-2013 Jonas Meurer <jonas@freesources.org>
+           © 2005-2015 Jonas Meurer <jonas@freesources.org>
 License: GPL-2+
 
 Files: debian/askpass.c debian/passdev.c
 Copyright: © 2008 David Härdeman <david@hardeman.nu>
+License: GPL-2+
+
+Files: debian/initramfs/cryptroot-unlock
+Copyright: © 2015 Guilhem Moulin <guilhem@guilhem.org>
 License: GPL-2+
 
 Files: debian/README.openct
@@ -26,10 +30,6 @@ License: GPL-2+
 
 Files: debian/README.opensc
 Copyright: © 2008 Benjamin Kiessling <benjaminkiessling@bttec.org>
-License: GPL-2+
-
-Files: debian/README.remote
-Copyright: © 2009 <debian@x.ray.net>
 License: GPL-2+
 
 Files: debian/scripts/cryptdisks_start

@@ -67,11 +67,11 @@
    language is requested. */
 #undef ENABLE_NLS
 
-/* Enable password quality checking */
-#undef ENABLE_PWQUALITY
+/* Enable password quality checking using passwdqc library */
+#undef ENABLE_PASSWDQC
 
-/* file checked to determine if running in FIPS mode */
-#undef FIPS_MODULE_FILE
+/* Enable password quality checking using pwquality library */
+#undef ENABLE_PWQUALITY
 
 /* Requested gcrypt version */
 #undef GCRYPT_REQ_VERSION
@@ -113,6 +113,10 @@
    you don't. */
 #undef HAVE_DECL_NSS_GETVERSION
 
+/* Define to 1 if you have the declaration of `strerror_r', and to 0 if you
+   don't. */
+#undef HAVE_DECL_STRERROR_R
+
 /* Define to 1 if you have the <dirent.h> header file, and it defines `DIR'.
    */
 #undef HAVE_DIRENT_H
@@ -140,9 +144,6 @@
 
 /* Define to 1 if you have the `devmapper' library (-ldevmapper). */
 #undef HAVE_LIBDEVMAPPER
-
-/* Define to 1 if you have the `fipscheck' library (-lfipscheck). */
-#undef HAVE_LIBFIPSCHECK
 
 /* Define to 1 if you have the `gcrypt' library (-lgcrypt). */
 #undef HAVE_LIBGCRYPT
@@ -189,6 +190,9 @@
 /* Define to 1 if you have the <stdlib.h> header file. */
 #undef HAVE_STDLIB_H
 
+/* Define to 1 if you have the `strerror_r' function. */
+#undef HAVE_STRERROR_R
+
 /* Define to 1 if you have the <strings.h> header file. */
 #undef HAVE_STRINGS_H
 
@@ -221,9 +225,6 @@
 /* Define to 1 if you have the <uuid/uuid.h> header file. */
 #undef HAVE_UUID_UUID_H
 
-/* library file name for FIPS selfcheck */
-#undef LIBCRYPTSETUP_VERSION_FIPS
-
 /* Define to the sub-directory in which libtool stores uninstalled libraries.
    */
 #undef LT_OBJDIR
@@ -249,8 +250,14 @@
 /* Define to the version of this package. */
 #undef PACKAGE_VERSION
 
+/* passwdqc library config file */
+#undef PASSWDQC_CONFIG_FILE
+
 /* Define to 1 if you have the ANSI C header files. */
 #undef STDC_HEADERS
+
+/* Define to 1 if strerror_r returns char *. */
+#undef STRERROR_R_CHAR_P
 
 /* Use internal PBKDF2 */
 #undef USE_INTERNAL_PBKDF2
