@@ -1,3 +1,12 @@
+cryptsetup (2:1.7.0-2) unstable; urgency=medium
+
+  [ Guilhem Moulin ]
+  * Fix cryptsetup shutdown procedure on sysvinit, broken since 2:1.7.0-1 for
+    systems without active crypttab entry at the time fo the shutdown.
+    (Closes: #792552, #810380)
+
+ -- Jonas Meurer <mejo@debian.org>  Sun, 10 Jan 2016 18:45:20 +0100
+
 cryptsetup (2:1.7.0-1) unstable; urgency=medium
 
   [ Jonas Meurer ]
