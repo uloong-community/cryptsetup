@@ -6,10 +6,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: cryptsetup 1.6.8\n"
+"Project-Id-Version: cryptsetup 1.7.0\n"
 "Report-Msgid-Bugs-To: dm-crypt@saout.de\n"
 "POT-Creation-Date: 2015-10-29 13:27+0100\n"
-"PO-Revision-Date: 2015-08-27 20:08+0300\n"
+"PO-Revision-Date: 2015-11-08 12:48+0200\n"
 "Last-Translator: Jorma Karvonen <karvonen.jorma@gmail.com>\n"
 "Language-Team: Finnish <translation-team-fi@lists.sourceforge.net>\n"
 "Language: fi\n"
@@ -24,9 +24,7 @@ msgstr "Laitekuvaimen alustus epäonnistui, suoritetaan ei-root-käyttäjänä.\
 
 #: lib/libdevmapper.c:256
 msgid "Cannot initialize device-mapper. Is dm_mod kernel module loaded?\n"
-msgstr ""
-"Laitekuvaimen alustus epäonnistui. Onko dm_mod-käyttöjärjestelmäydinmoduuli "
-"ladattu?\n"
+msgstr "Laitekuvaimen alustus epäonnistui. Onko dm_mod-käyttöjärjestelmäydinmoduuli ladattu?\n"
 
 #: lib/libdevmapper.c:551
 #, c-format
@@ -41,12 +39,10 @@ msgstr "Pyydetyt dmcrypt-suorituskykyvalitsimet eivät ole tuettuja.\n"
 #: lib/random.c:76
 msgid ""
 "System is out of entropy while generating volume key.\n"
-"Please move mouse or type some text in another window to gather some random "
-"events.\n"
+"Please move mouse or type some text in another window to gather some random events.\n"
 msgstr ""
 "Järjestelmässä ei ole satunnaisuutta taltioavainta tuotettaessa.\n"
-"Siirrä hiirtä tai kirjoita jotain tekstiä toiseen ikkunaan joidenkin "
-"satunnaistapahtumien keräämiseksi.\n"
+"Siirrä hiirtä tai kirjoita jotain tekstiä toiseen ikkunaan joidenkin satunnaistapahtumien keräämiseksi.\n"
 
 #: lib/random.c:80
 #, c-format
@@ -90,9 +86,7 @@ msgstr "Avainkäsittelyvirhe (käytetään tiivistealgoritmia %s).\n"
 
 #: lib/setup.c:285
 msgid "Cannot determine device type. Incompatible activation of device?\n"
-msgstr ""
-"Laitetyypin määritteleminen epäonnistui. Laitteen yhteensopimaton "
-"aktivointi?\n"
+msgstr "Laitetyypin määritteleminen epäonnistui. Laitteen yhteensopimaton aktivointi?\n"
 
 #: lib/setup.c:289 lib/setup.c:1546
 msgid "This operation is supported only for LUKS device.\n"
@@ -160,8 +154,7 @@ msgstr "Laitteen %s pohjustus epäonnistui, koska se on yhä käytössä.\n"
 #: lib/setup.c:1093
 #, c-format
 msgid "Cannot format device %s, permission denied.\n"
-msgstr ""
-"Laitteen %s pohjustus epäonnistui, koska pääsy laitteeseen on kielletty.\n"
+msgstr "Laitteen %s pohjustus epäonnistui, koska pääsy laitteeseen on kielletty.\n"
 
 #: lib/setup.c:1097
 #, c-format
@@ -245,9 +238,7 @@ msgstr "Kirjoita salasanalause: "
 #  Volume key tarkoittaa yleensä äänenvoimakkuussäädintä, ei välttämättä tässä.
 #: lib/setup.c:1716 lib/setup.c:1852
 msgid "Cannot add key slot, all slots disabled and no volume key provided.\n"
-msgstr ""
-"Avainvälin lisäys epäonnistui, kaikki välit on otettu pois käytöstä ja "
-"yhtään taltioavainta ei ole tarjottu.\n"
+msgstr "Avainvälin lisäys epäonnistui, kaikki välit on otettu pois käytöstä ja yhtään taltioavainta ei ole tarjottu.\n"
 
 #: lib/setup.c:1725 lib/setup.c:1858 lib/setup.c:1862
 msgid "Enter any passphrase: "
@@ -401,19 +392,13 @@ msgid "Cannot find a free loopback device.\n"
 msgstr "Vapaan silmukkalaiteen löytäminen epäonnistui.\n"
 
 #: lib/utils_device.c:440
-msgid ""
-"Attaching loopback device failed (loop device with autoclear flag is "
-"required).\n"
-msgstr ""
-"Silmukkalaitteeseen liittyminen epäonnistui (vaaditaan silmukkalaite "
-"autoclear-lipulla).\n"
+msgid "Attaching loopback device failed (loop device with autoclear flag is required).\n"
+msgstr "Silmukkalaitteeseen liittyminen epäonnistui (vaaditaan silmukkalaite autoclear-lipulla).\n"
 
 #: lib/utils_device.c:484
 #, c-format
 msgid "Cannot use device %s which is in use (already mapped or mounted).\n"
-msgstr ""
-"Laitteen %s käyttö epäonnistui, koska se on jo käytössä (jo kuvattu tai "
-"liitetty).\n"
+msgstr "Laitteen %s käyttö epäonnistui, koska se on jo käytössä (jo kuvattu tai liitetty).\n"
 
 #: lib/utils_device.c:488
 #, c-format
@@ -442,8 +427,7 @@ msgid ""
 "Check that kernel supports %s cipher (check syslog for more info).\n"
 msgstr ""
 "Dm-crypt -avainkuvausasetus laitteelle %s epäonnistui.\n"
-"Tarkista, että käyttöjärjestelmäydin tukee %s-salakirjoitusmenetelmää "
-"(lisätietoja tarkistamalla syslog).\n"
+"Tarkista, että käyttöjärjestelmäydin tukee %s-salakirjoitusmenetelmää (lisätietoja tarkistamalla syslog).\n"
 
 #: lib/luks1/keyencryption.c:42
 msgid "Key size in XTS mode must be 256 or 512 bits.\n"
@@ -513,9 +497,7 @@ msgstr "Otsakevarmuuskopiotiedoston %s lukeminen epäonnistui.\n"
 
 #: lib/luks1/keymanage.c:269
 msgid "Data offset or key size differs on device and backup, restore failed.\n"
-msgstr ""
-"Tietosiirrososoite tai avainkoko eroaa laitteessa ja varmuuskopiossa, "
-"palautus epäonnistui.\n"
+msgstr "Tietosiirrososoite tai avainkoko eroaa laitteessa ja varmuuskopiossa, palautus epäonnistui.\n"
 
 #: lib/luks1/keymanage.c:277
 #, c-format
@@ -523,20 +505,12 @@ msgid "Device %s %s%s"
 msgstr "Laite %s %s%s"
 
 #: lib/luks1/keymanage.c:278
-msgid ""
-"does not contain LUKS header. Replacing header can destroy data on that "
-"device."
-msgstr ""
-"ei sisällä LUKS-otsaketta. Otsakkeen korvaaminen voi tuhota tietoja tuossa "
-"laitteessa."
+msgid "does not contain LUKS header. Replacing header can destroy data on that device."
+msgstr "ei sisällä LUKS-otsaketta. Otsakkeen korvaaminen voi tuhota tietoja tuossa laitteessa."
 
 #: lib/luks1/keymanage.c:279
-msgid ""
-"already contains LUKS header. Replacing header will destroy existing "
-"keyslots."
-msgstr ""
-"sisältää jo LUKS-otsakkeen. Otsakkeen korvaaminen tuhoaa olemassaolevat "
-"avainvälit."
+msgid "already contains LUKS header. Replacing header will destroy existing keyslots."
+msgstr "sisältää jo LUKS-otsakkeen. Otsakkeen korvaaminen tuhoaa olemassaolevat avainvälit."
 
 #: lib/luks1/keymanage.c:280
 msgid ""
@@ -544,8 +518,7 @@ msgid ""
 "WARNING: real device header has different UUID than backup!"
 msgstr ""
 "\n"
-"VAROITUS: oikealla laiteotsakkeella on eri UUID-tunniste kuin "
-"varmuuskopiolla!"
+"VAROITUS: oikealla laiteotsakkeella on eri UUID-tunniste kuin varmuuskopiolla!"
 
 #: lib/luks1/keymanage.c:299 lib/luks1/keymanage.c:535
 #: lib/luks1/keymanage.c:575 lib/tcrypt/tcrypt.c:624 lib/verity/verity.c:82
@@ -622,18 +595,12 @@ msgstr "Virhe LUKS-otsakkeen päivityksen aikana laitteessa %s.\n"
 #: lib/luks1/keymanage.c:603
 #, c-format
 msgid "Error re-reading LUKS header after update on device %s.\n"
-msgstr ""
-"Virhe luettaessa uudelleen LUKS-otsaketta päivityksen jälkeen laitteessa "
-"%s.\n"
+msgstr "Virhe luettaessa uudelleen LUKS-otsaketta päivityksen jälkeen laitteessa %s.\n"
 
 #: lib/luks1/keymanage.c:654
 #, c-format
-msgid ""
-"Data offset for detached LUKS header must be either 0 or higher than header "
-"size (%d sectors).\n"
-msgstr ""
-"Tietosiirrososoitteen irrotetulle LUKS-otsakkeelle on oltava joko 0 tai "
-"suurempi kuin otsakekoko (%d sektoria).\n"
+msgid "Data offset for detached LUKS header must be either 0 or higher than header size (%d sectors).\n"
+msgstr "Tietosiirrososoitteen irrotetulle LUKS-otsakkeelle on oltava joko 0 tai suurempi kuin otsakekoko (%d sektoria).\n"
 
 #: lib/luks1/keymanage.c:666 lib/luks1/keymanage.c:757
 msgid "Wrong LUKS UUID format provided.\n"
@@ -641,23 +608,17 @@ msgstr "Väärä LUKS UUID-muoto tarjottu.\n"
 
 #: lib/luks1/keymanage.c:695
 msgid "Cannot create LUKS header: reading random salt failed.\n"
-msgstr ""
-"LUKS-otsakkeen luominen epäonnistui: satunnaisarvosiemenen lukeminen "
-"epäonnistui.\n"
+msgstr "LUKS-otsakkeen luominen epäonnistui: satunnaisarvosiemenen lukeminen epäonnistui.\n"
 
 #: lib/luks1/keymanage.c:702 lib/luks1/keymanage.c:798
 #, c-format
 msgid "Not compatible PBKDF2 options (using hash algorithm %s).\n"
-msgstr ""
-"Ei ole yhteensopiva PBKDF2-valitsimien kanssa (käytetään tiivitstealgoritmia "
-"%s).\n"
+msgstr "Ei ole yhteensopiva PBKDF2-valitsimien kanssa (käytetään tiivitstealgoritmia %s).\n"
 
 #: lib/luks1/keymanage.c:717
 #, c-format
 msgid "Cannot create LUKS header: header digest failed (using hash %s).\n"
-msgstr ""
-"LUKS-otsakkeen luominen epäonnistui: otsaketiiviste epäonnistui (käytettäen "
-"tiivistettä %s).\n"
+msgstr "LUKS-otsakkeen luominen epäonnistui: otsaketiiviste epäonnistui (käytettäen tiivistettä %s).\n"
 
 #: lib/luks1/keymanage.c:782
 #, c-format
@@ -667,9 +628,7 @@ msgstr "Avainväli %d aktiivinen, puhdista ensimmäinen.\n"
 #: lib/luks1/keymanage.c:788
 #, c-format
 msgid "Key slot %d material includes too few stripes. Header manipulation?\n"
-msgstr ""
-"Avainvälin %d materiaali sisältää liian vähän raitoja. Otsaketta on "
-"käsitelty?\n"
+msgstr "Avainvälin %d materiaali sisältää liian vähän raitoja. Otsaketta on käsitelty?\n"
 
 #: lib/luks1/keymanage.c:955
 #, c-format
@@ -728,8 +687,7 @@ msgstr "Pyydetty ydinsalauskäyttöliittymä ei ole käytettävissä.\n"
 
 #: lib/tcrypt/tcrypt.c:563 src/cryptsetup.c:619
 msgid "Ensure you have algif_skcipher kernel module loaded.\n"
-msgstr ""
-"Varmista, että algif_skcipher-käyttöjärjestelmäydinmoduuli on ladattu.\n"
+msgstr "Varmista, että algif_skcipher-käyttöjärjestelmäydinmoduuli on ladattu.\n"
 
 #: lib/tcrypt/tcrypt.c:707
 #, c-format
@@ -738,8 +696,7 @@ msgstr "Aktivointia ei tueta sektorikoolle %d.\n"
 
 #: lib/tcrypt/tcrypt.c:713
 msgid "Kernel doesn't support activation for this TCRYPT legacy mode.\n"
-msgstr ""
-"Käyttöjärjestelmäydin ei tue aktivointia tälle TCRYPT-perinnetilassa.\n"
+msgstr "Käyttöjärjestelmäydin ei tue aktivointia tälle TCRYPT-perinnetilassa.\n"
 
 #: lib/tcrypt/tcrypt.c:744
 #, c-format
@@ -832,12 +789,8 @@ msgstr "Tiivistealueen luominen epäonnistui.\n"
 
 #: lib/verity/verity_hash.c:414
 #, c-format
-msgid ""
-"WARNING: Kernel cannot activate device if data block size exceeds page size "
-"(%u).\n"
-msgstr ""
-"VAROITUS: Käyttöjärjestelmäydin ei voi aktivoida laitetta, jos lohkokoko "
-"ylittää sivukoon (%u).\n"
+msgid "WARNING: Kernel cannot activate device if data block size exceeds page size (%u).\n"
+msgstr "VAROITUS: Käyttöjärjestelmäydin ei voi aktivoida laitetta, jos lohkokoko ylittää sivukoon (%u).\n"
 
 #: src/cryptsetup.c:91
 msgid "Can't do passphrase verification on non-tty inputs.\n"
@@ -849,20 +802,12 @@ msgid "No known cipher specification pattern detected.\n"
 msgstr "Havaittu tuntematon salakirjoitusmenetelmämäärittelymalli.\n"
 
 #: src/cryptsetup.c:140
-msgid ""
-"WARNING: The --hash parameter is being ignored in plain mode with keyfile "
-"specified.\n"
-msgstr ""
-"VAROITUS: Parametri --hash ohitetaan tavallisessa tilassa kun avaintiedosto "
-"on määritelty.\n"
+msgid "WARNING: The --hash parameter is being ignored in plain mode with keyfile specified.\n"
+msgstr "VAROITUS: Parametri --hash ohitetaan tavallisessa tilassa kun avaintiedosto on määritelty.\n"
 
 #: src/cryptsetup.c:148
-msgid ""
-"WARNING: The --keyfile-size option is being ignored, the read size is the "
-"same as the encryption key size.\n"
-msgstr ""
-"VAROITUS: Valitsin --keyfile-size ohitetaan , lukukoko on sama kuin "
-"salausavaimen koko.\n"
+msgid "WARNING: The --keyfile-size option is being ignored, the read size is the same as the encryption key size.\n"
+msgstr "VAROITUS: Valitsin --keyfile-size ohitetaan , lukukoko on sama kuin salausavaimen koko.\n"
 
 #: src/cryptsetup.c:214
 msgid "Option --key-file is required.\n"
@@ -933,8 +878,7 @@ msgstr "Kohteen %s käyttö paikallisena levyotsakkeena epäonnistui.\n"
 
 #: src/cryptsetup.c:784
 msgid "Reduced data offset is allowed only for detached LUKS header.\n"
-msgstr ""
-"Pienennetty tietosiirrososoite sallitaan vain irrotetulle LUKS-otsakkeelle.\n"
+msgstr "Pienennetty tietosiirrososoite sallitaan vain irrotetulle LUKS-otsakkeelle.\n"
 
 #: src/cryptsetup.c:881 src/cryptsetup.c:937
 #, c-format
@@ -947,11 +891,8 @@ msgid "Key %d not active. Can't wipe.\n"
 msgstr "Avain %d ei ole käytössä. Ei voida pyyhkiä pois.\n"
 
 #: src/cryptsetup.c:892 src/cryptsetup.c:940
-msgid ""
-"This is the last keyslot. Device will become unusable after purging this key."
-msgstr ""
-"Tämä on viimeinen avainväli. Laite tulee käyttökelvottomaksi tämän avaimen "
-"poistamisen jälkeen."
+msgid "This is the last keyslot. Device will become unusable after purging this key."
+msgstr "Tämä on viimeinen avainväli. Laite tulee käyttökelvottomaksi tämän avaimen poistamisen jälkeen."
 
 #: src/cryptsetup.c:893
 msgid "Enter any remaining passphrase: "
@@ -1094,9 +1035,7 @@ msgstr "vedosta TCRYPT-laitetiedot"
 
 #: src/cryptsetup.c:1387
 msgid "Suspend LUKS device and wipe key (all IOs are frozen)."
-msgstr ""
-"Keskeytä LUKS-laite ja pyyhi pois avain (kaikki siirräntäliitännät "
-"jäädytetään)."
+msgstr "Keskeytä LUKS-laite ja pyyhi pois avain (kaikki siirräntäliitännät jäädytetään)."
 
 #: src/cryptsetup.c:1388
 msgid "Resume suspended LUKS device."
@@ -1143,16 +1082,14 @@ msgstr ""
 "<nimi> on laite, joka luodaan kohteen %s alaisena\n"
 "<laite> on salaussuojattu laite\n"
 "<avainväli> on LUKS-avainväli muokattavaksi\n"
-"<avaintiedosto> valinnainen avaintiedosto uudelle avaimelle luksAddKey-"
-"toimintoa varten\n"
+"<avaintiedosto> valinnainen avaintiedosto uudelle avaimelle luksAddKey-toimintoa varten\n"
 
 #: src/cryptsetup.c:1424
 #, c-format
 msgid ""
 "\n"
 "Default compiled-in key and passphrase parameters:\n"
-"\tMaximum keyfile size: %dkB, Maximum interactive passphrase length %d "
-"(characters)\n"
+"\tMaximum keyfile size: %dkB, Maximum interactive passphrase length %d (characters)\n"
 "Default PBKDF2 iteration time for LUKS: %d (ms)\n"
 msgstr ""
 "\n"
@@ -1207,13 +1144,11 @@ msgstr "Näytä vianjäljityssanomat"
 
 #: src/cryptsetup.c:1490 src/cryptsetup_reencrypt.c:1284
 msgid "The cipher used to encrypt the disk (see /proc/crypto)"
-msgstr ""
-"Salakirjoitusmenetelmä, jota käytetään salaamaan levy (katso /proc/crypto)"
+msgstr "Salakirjoitusmenetelmä, jota käytetään salaamaan levy (katso /proc/crypto)"
 
 #: src/cryptsetup.c:1491 src/cryptsetup_reencrypt.c:1286
 msgid "The hash used to create the encryption key from the passphrase"
-msgstr ""
-"Tiivisteavain, jota käytetään salausavaimen luomiseen salasanalauseesta"
+msgstr "Tiivisteavain, jota käytetään salausavaimen luomiseen salasanalauseesta"
 
 #: src/cryptsetup.c:1492
 msgid "Verifies the passphrase by asking for it twice"
@@ -1314,9 +1249,7 @@ msgstr "Kuinka usein salasanasyötettä voidaan yrittää uudelleen"
 
 #: src/cryptsetup.c:1510
 msgid "Align payload at <n> sector boundaries - for luksFormat"
-msgstr ""
-"Tasaa tietosisältö osoitteessa <n> sektorirajoihin - kohdetta luksFormat "
-"varten"
+msgstr "Tasaa tietosisältö osoitteessa <n> sektorirajoihin - kohdetta luksFormat varten"
 
 #: src/cryptsetup.c:1511
 msgid "File with LUKS header and keyslots backup."
@@ -1380,8 +1313,7 @@ msgstr "Käytä dm-crypt same_cpu_crypt-suorituskyky-yhteensopivuusvalitsinta."
 
 #: src/cryptsetup.c:1526
 msgid "Use dm-crypt submit_from_crypt_cpus performance compatibility option."
-msgstr ""
-"Käytä dm-crypt submit_from_crypt_cpus-suorituskyky-yhteensopivuusvalitsinta."
+msgstr "Käytä dm-crypt submit_from_crypt_cpus-suorituskyky-yhteensopivuusvalitsinta."
 
 #: src/cryptsetup.c:1542 src/veritysetup.c:402
 msgid "[OPTION...] <action> <action-specific>"
@@ -1409,16 +1341,11 @@ msgid ""
 "To limit read from keyfile use --keyfile-size=(bytes)."
 msgstr ""
 "Valitsin --key-size sallitaan vain muodoille luksFormat, open ja benchmark.\n"
-"Käytä avaintiedostosta lukemisen rajoittamiseksi valitsinta --keyfile-"
-"size=(tavua)."
+"Käytä avaintiedostosta lukemisen rajoittamiseksi valitsinta --keyfile-size=(tavua)."
 
 #: src/cryptsetup.c:1672
-msgid ""
-"Option --test-passphrase is allowed only for open of LUKS and TCRYPT "
-"devices.\n"
-msgstr ""
-"Valitsin --test-passphrase sallitaan vain LUKS- ja TCRYPT-laitteiden "
-"avaamiseen.\n"
+msgid "Option --test-passphrase is allowed only for open of LUKS and TCRYPT devices.\n"
+msgstr "Valitsin --test-passphrase sallitaan vain LUKS- ja TCRYPT-laitteiden avaamiseen.\n"
 
 #: src/cryptsetup.c:1677 src/cryptsetup_reencrypt.c:1360
 msgid "Key size must be a multiple of 8 bits"
@@ -1430,9 +1357,7 @@ msgstr "Avainväli on virheellinen."
 
 #: src/cryptsetup.c:1691
 msgid "Option --key-file takes precedence over specified key file argument.\n"
-msgstr ""
-"Valitsin --key-file on ensisijainen määritellylle "
-"avaintiedostoargumentille.\n"
+msgstr "Valitsin --key-file on ensisijainen määritellylle avaintiedostoargumentille.\n"
 
 #: src/cryptsetup.c:1699 src/veritysetup.c:467 src/cryptsetup_reencrypt.c:1349
 msgid "Negative number for option not permitted."
@@ -1449,37 +1374,27 @@ msgstr "Valitsin --use-[u]random sallitaan vain luksFormat-muodolle."
 
 #: src/cryptsetup.c:1711
 msgid "Option --uuid is allowed only for luksFormat and luksUUID."
-msgstr ""
-"Valitsin --uuid sallitaan vain luksFormat-muodolle ja luksUUID-muodolle."
+msgstr "Valitsin --uuid sallitaan vain luksFormat-muodolle ja luksUUID-muodolle."
 
 #: src/cryptsetup.c:1715
 msgid "Option --align-payload is allowed only for luksFormat."
 msgstr "Valitsin --align-payload sallitaan vain luksFormat-muodolle."
 
 #: src/cryptsetup.c:1721
-msgid ""
-"Option --skip is supported only for open of plain and loopaes devices.\n"
-msgstr ""
-"Valitsinta --skip tuetaan vain plain- ja loopaes-laitteiden avaamiseen.\n"
+msgid "Option --skip is supported only for open of plain and loopaes devices.\n"
+msgstr "Valitsinta --skip tuetaan vain plain- ja loopaes-laitteiden avaamiseen.\n"
 
 #: src/cryptsetup.c:1727
-msgid ""
-"Option --offset is supported only for open of plain and loopaes devices.\n"
-msgstr ""
-"Valitsinta --offset tuetaan vain plain- ja loopaes-laitteiden avaamiseen.\n"
+msgid "Option --offset is supported only for open of plain and loopaes devices.\n"
+msgstr "Valitsinta --offset tuetaan vain plain- ja loopaes-laitteiden avaamiseen.\n"
 
 #: src/cryptsetup.c:1733
-msgid ""
-"Option --tcrypt-hidden, --tcrypt-system or --tcrypt-backup is supported only "
-"for TCRYPT device.\n"
-msgstr ""
-"Valitsinta --tcrypt-hidden, --tcrypt-system tai --tcrypt-backup tuetaan vain "
-"TCRYPT-laiteeelle.\n"
+msgid "Option --tcrypt-hidden, --tcrypt-system or --tcrypt-backup is supported only for TCRYPT device.\n"
+msgstr "Valitsinta --tcrypt-hidden, --tcrypt-system tai --tcrypt-backup tuetaan vain TCRYPT-laiteeelle.\n"
 
 #: src/cryptsetup.c:1738
 msgid "Option --tcrypt-hidden cannot be combined with --allow-discards.\n"
-msgstr ""
-"Valitsinta --tcrypt-hidden ei voida yhdistää valitsimeen --allow-discards.\n"
+msgstr "Valitsinta --tcrypt-hidden ei voida yhdistää valitsimeen --allow-discards.\n"
 
 #: src/cryptsetup.c:1743
 msgid "Option --veracrypt is supported only for TCRYPT device type.\n"
@@ -1558,13 +1473,11 @@ msgstr ""
 msgid ""
 "\n"
 "Default compiled-in dm-verity parameters:\n"
-"\tHash: %s, Data block (bytes): %u, Hash block (bytes): %u, Salt size: %u, "
-"Hash format: %u\n"
+"\tHash: %s, Data block (bytes): %u, Hash block (bytes): %u, Salt size: %u, Hash format: %u\n"
 msgstr ""
 "\n"
 "Käännetyt dm-verity oletusparametrit:\n"
-"\tTiiviste: %s, Data-lohko (tavua): %u, Tiivistelohko (tavua): %u, "
-"Satunnaislukuarvosiemenen koko: %u, Tiivistemuoto: %u\n"
+"\tTiiviste: %s, Data-lohko (tavua): %u, Tiivistelohko (tavua): %u, Satunnaislukuarvosiemenen koko: %u, Tiivistemuoto: %u\n"
 
 #: src/veritysetup.c:377
 msgid "Do not use verity superblock"
@@ -1617,8 +1530,7 @@ msgstr "heksadesimaalimerkkijono"
 #: src/cryptsetup_reencrypt.c:147
 #, c-format
 msgid "Cannot exclusively open %s, device in use.\n"
-msgstr ""
-"Kohteen %s avaaminen eksklusiivisesti epäonnistui, laite on käytössä.\n"
+msgstr "Kohteen %s avaaminen eksklusiivisesti epäonnistui, laite on käytössä.\n"
 
 #: src/cryptsetup_reencrypt.c:151
 #, c-format
@@ -1705,11 +1617,8 @@ msgstr "LUKS-otsake palautettu laitteessa %s.\n"
 
 #: src/cryptsetup_reencrypt.c:690
 #, c-format
-msgid ""
-"Progress: %5.1f%%, ETA %02llu:%02llu, %4llu MiB written, speed %5.1f MiB/s%s"
-msgstr ""
-"Eteneminen: %5.1f%%, ETA %02llu:%02llu, %4llu Mebitavua kirjoitettu, nopeus "
-"%5.1f Mebitavua/s%s"
+msgid "Progress: %5.1f%%, ETA %02llu:%02llu, %4llu MiB written, speed %5.1f MiB/s%s"
+msgstr "Eteneminen: %5.1f%%, ETA %02llu:%02llu, %4llu Mebitavua kirjoitettu, nopeus %5.1f Mebitavua/s%s"
 
 #: src/cryptsetup_reencrypt.c:729 src/cryptsetup_reencrypt.c:805
 #: src/cryptsetup_reencrypt.c:847
@@ -1733,12 +1642,8 @@ msgid "IO error during reencryption.\n"
 msgstr "Siirräntävirhe uudelleensalauksen aikana.\n"
 
 #: src/cryptsetup_reencrypt.c:1049
-msgid ""
-"Key file can be used only with --key-slot or with exactly one key slot "
-"active.\n"
-msgstr ""
-"Avaintiedostoa voidaan käyttää vain valitsimen --key-slot kanssa tai "
-"täsmälleen yhden avainvälin ollessa aktiivisena.\n"
+msgid "Key file can be used only with --key-slot or with exactly one key slot active.\n"
+msgstr "Avaintiedostoa voidaan käyttää vain valitsimen --key-slot kanssa tai täsmälleen yhden avainvälin ollessa aktiivisena.\n"
 
 #: src/cryptsetup_reencrypt.c:1093 src/cryptsetup_reencrypt.c:1108
 #, c-format
@@ -1815,11 +1720,8 @@ msgid "Argument required."
 msgstr "Argumentti vaadittu."
 
 #: src/cryptsetup_reencrypt.c:1355
-msgid ""
-"Only values between 1 MiB and 64 MiB allowed for reencryption block size."
-msgstr ""
-"Vain arvot välillä 1 mebitavua ja 64 mebitavua ovat sallittuja "
-"uudelleensalauslohkokokoja."
+msgid "Only values between 1 MiB and 64 MiB allowed for reencryption block size."
+msgstr "Vain arvot välillä 1 mebitavua ja 64 mebitavua ovat sallittuja uudelleensalauslohkokokoja."
 
 #: src/cryptsetup_reencrypt.c:1374 src/cryptsetup_reencrypt.c:1379
 msgid "Invalid device size specification."
@@ -1835,15 +1737,11 @@ msgstr "Pienennyskoon on oltava 512-tavuisen sektorin monikerta."
 
 #: src/cryptsetup_reencrypt.c:1389
 msgid "Option --new must be used together with --reduce-device-size."
-msgstr ""
-"Valitsinta --new on käytettävä yhdessä valitsimen --reduce-device-size "
-"kanssa."
+msgstr "Valitsinta --new on käytettävä yhdessä valitsimen --reduce-device-size kanssa."
 
 #: src/cryptsetup_reencrypt.c:1393
 msgid "Option --keep-key can be used only with --hash or --iter-time."
-msgstr ""
-"Valitsinta --keep-key voidaan käyttää vain valitsimen --hash tai --iter-time "
-"kanssa."
+msgstr "Valitsinta --keep-key voidaan käyttää vain valitsimen --hash tai --iter-time kanssa."
 
 #: src/cryptsetup_reencrypt.c:1397
 msgid "Option --new cannot be used together with --decrypt."
@@ -1851,8 +1749,7 @@ msgstr "Valitsinta --new ei voi käytttää yhdessä valitsimen --decrypt kanssa
 
 #: src/cryptsetup_reencrypt.c:1401
 msgid "Option --decrypt is incompatible with specified parameters."
-msgstr ""
-"Valitsin --decrypt on yhteensopimaton määriteltyjen parametrien kanssa."
+msgstr "Valitsin --decrypt on yhteensopimaton määriteltyjen parametrien kanssa."
 
 #: src/utils_tools.c:151
 msgid "Error reading response from terminal.\n"
@@ -1882,26 +1779,18 @@ msgstr ""
 " %s\n"
 
 #: src/utils_password.c:82
-#, fuzzy, c-format
+#, c-format
 msgid "Password quality check failed: Bad passphrase (%s)\n"
-msgstr ""
-"Salasanan laatutarkistus epäonnistui:\n"
-" %s\n"
+msgstr "Salasanan laatutarkistus epäonnistui: Virheellinen salasana (%s)\n"
 
-#~ msgid ""
-#~ "WARNING: this is experimental code, it can completely break your data.\n"
-#~ msgstr ""
-#~ "VAROITUS: tämä on kokeellista koodia, se voi rikkoa tietosi kokonaan.\n"
+#~ msgid "WARNING: this is experimental code, it can completely break your data.\n"
+#~ msgstr "VAROITUS: tämä on kokeellista koodia, se voi rikkoa tietosi kokonaan.\n"
 
 #~ msgid "FIPS checksum verification failed.\n"
 #~ msgstr "FIPS-tarkistussummavarmennus epäonnistui.\n"
 
-#~ msgid ""
-#~ "WARNING: device %s is a partition, for TCRYPT system encryption you "
-#~ "usually need to use whole block device path.\n"
-#~ msgstr ""
-#~ "VAROITUS: laite %s on osio, TCRYPT-järjestelmäsalaukselle tarvitaan "
-#~ "normaalisti koko lohkolaitepolun käyttö.\n"
+#~ msgid "WARNING: device %s is a partition, for TCRYPT system encryption you usually need to use whole block device path.\n"
+#~ msgstr "VAROITUS: laite %s on osio, TCRYPT-järjestelmäsalaukselle tarvitaan normaalisti koko lohkolaitepolun käyttö.\n"
 
 #~ msgid "Kernel doesn't support plain64 IV.\n"
 #~ msgstr "Käyttöjärjestelmäydin ei tule plain64 IV.\n"
@@ -1945,12 +1834,8 @@ msgstr ""
 #~ msgid "remove loop-AES mapping"
 #~ msgstr "poista loop-AES -kuvaus"
 
-#~ msgid ""
-#~ "Option --allow-discards is allowed only for luksOpen, loopaesOpen and "
-#~ "create operation.\n"
-#~ msgstr ""
-#~ "Valitsin --allow-discards sallitaan vain luksOpen-, loopaesOpen- ja "
-#~ "create-toiminnoille .\n"
+#~ msgid "Option --allow-discards is allowed only for luksOpen, loopaesOpen and create operation.\n"
+#~ msgstr "Valitsin --allow-discards sallitaan vain luksOpen-, loopaesOpen- ja create-toiminnoille .\n"
 
 #~ msgid "Cannot open device %s for %s%s access.\n"
 #~ msgstr "Ei voida avata laitetta %s kohteeseen %s%s pääsyä varten.\n"
@@ -1976,12 +1861,8 @@ msgstr ""
 #~ msgid "Failed to read from key storage.\n"
 #~ msgstr "Avainsäiliöstä lukeminen epäonnistui.\n"
 
-#~ msgid ""
-#~ "Cannot use device %s (crypt segments overlaps or in use by another "
-#~ "device).\n"
-#~ msgstr ""
-#~ "Ei voida käyttää laitetta %s (salatut segmentit ovat päällekkäin tai "
-#~ "toisen laitteen käyttämiä).\n"
+#~ msgid "Cannot use device %s (crypt segments overlaps or in use by another device).\n"
+#~ msgstr "Ei voida käyttää laitetta %s (salatut segmentit ovat päällekkäin tai toisen laitteen käyttämiä).\n"
 
 #~ msgid "Key slot %d verified.\n"
 #~ msgstr "Avainväli %d on todennettu.\n"
@@ -1990,31 +1871,22 @@ msgstr ""
 #~ msgstr "Virheellinen avainkoko %d.\n"
 
 #~ msgid "Block mode XTS is available since kernel 2.6.24.\n"
-#~ msgstr ""
-#~ "Lohkotila XTS on käytetettävissä käyttöjärjestelmäytimestä 2.6.24 "
-#~ "alkaen.\n"
+#~ msgstr "Lohkotila XTS on käytetettävissä käyttöjärjestelmäytimestä 2.6.24 alkaen.\n"
 
 #~ msgid "Key size in LRW mode must be 256 or 512 bits.\n"
 #~ msgstr "Avainkoon on oltava LRW-tilassa 256 tai 512 bittiä.\n"
 
 #~ msgid "Block mode LRW is available since kernel 2.6.20.\n"
-#~ msgstr ""
-#~ "Lohkotila LRW on käytettävissä käyttöjärjestelmäytimestä 2.6.20 alkaen.\n"
+#~ msgstr "Lohkotila LRW on käytettävissä käyttöjärjestelmäytimestä 2.6.20 alkaen.\n"
 
 #~ msgid "Negative keyfile size not permitted.\n"
 #~ msgstr "Negatiivinen avaintiedostokoko ei ole sallittu.\n"
 
-#~ msgid ""
-#~ "Warning: exhausting read requested, but key file is not a regular file, "
-#~ "function might never return.\n"
-#~ msgstr ""
-#~ "Varoitus: uuvuttava luku pyydetty, mutta avaintiedosto ei ole tavallinen "
-#~ "tiedosto, funktio ei ehkä koskaan palaa.\n"
+#~ msgid "Warning: exhausting read requested, but key file is not a regular file, function might never return.\n"
+#~ msgstr "Varoitus: uuvuttava luku pyydetty, mutta avaintiedosto ei ole tavallinen tiedosto, funktio ei ehkä koskaan palaa.\n"
 
 #~ msgid "Cannot find compatible device-mapper kernel modules.\n"
-#~ msgstr ""
-#~ "Ei voida löytää yhteensopivia laitekuvaimen "
-#~ "käyttöjärjestelmäydinmoduuleja.\n"
+#~ msgstr "Ei voida löytää yhteensopivia laitekuvaimen käyttöjärjestelmäydinmoduuleja.\n"
 
 #~ msgid "Cannot open device: %s\n"
 #~ msgstr "Ei voida avata laitetta: %s\n"
@@ -2032,15 +1904,11 @@ msgstr ""
 #~ msgstr "muokkaa aktiivista laitetta - VANHENTUNUT - katso man-sivua"
 
 #~ msgid ""
-#~ "The reload action is deprecated. Please use \"dmsetup reload\" in case "
-#~ "you really need this functionality.\n"
-#~ "WARNING: do not use reload to touch LUKS devices. If that is the case, "
-#~ "hit Ctrl-C now.\n"
+#~ "The reload action is deprecated. Please use \"dmsetup reload\" in case you really need this functionality.\n"
+#~ "WARNING: do not use reload to touch LUKS devices. If that is the case, hit Ctrl-C now.\n"
 #~ msgstr ""
-#~ "Uudelleenlataustoiminto on vanhentunut. Käytä ”dmsetup reload” siinä "
-#~ "tapauksessa, että todella tarvitset tätä toiminnallisuutta.\n"
-#~ "VAROITUS: älä käytä uudelleenlatausta koskettamaan LUKS-laitteita. Jos "
-#~ "näin on laita, paina nyt näppäimiä Ctrl-C.\n"
+#~ "Uudelleenlataustoiminto on vanhentunut. Käytä ”dmsetup reload” siinä tapauksessa, että todella tarvitset tätä toiminnallisuutta.\n"
+#~ "VAROITUS: älä käytä uudelleenlatausta koskettamaan LUKS-laitteita. Jos näin on laita, paina nyt näppäimiä Ctrl-C.\n"
 
 #~ msgid "Obsolete option --non-exclusive is ignored.\n"
 #~ msgstr "Vanhentunut valitsin --non-exclusive ohitetaan.\n"

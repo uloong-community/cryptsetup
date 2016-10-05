@@ -355,27 +355,25 @@ do_tcrypt () {
 	if [ -n "$KEYSCRIPT" ]; then
 		# keyscript => "key" is just an argument to the keyscript
 		keyscriptarg="$key"
-		#key="-"
+		key="-"
 	elif [ -z "$key" ]; then
 		# no keyscript, no key => password
 		keyscriptarg="$promptmsg"
-		#key="-"
+		key="-"
 		KEYSCRIPT="/lib/cryptsetup/askpass"
 	elif [ "$key" != "${key%/dev/*}" ]; then
 		# no keyscript, device key => special treatment
 		keyscriptarg=""
 		key="$key"
 		KEYSCRIPT=""
-		# only use --key-file here until upstream issue #269 is fixed
-		PARAMS="$PARAMS --key-file=$key"
 	else
 		# no keyscript, key => file input
 		keyscriptarg="$key"
-		#key="-"
+		key="-"
 		KEYSCRIPT="cat"
 	fi
 
-	#PARAMS="$PARAMS --key-file=$key"
+	PARAMS="$PARAMS --key-file=$key"
 
 	while [ "$tried" -lt "$TRIES" ] || [ "$TRIES" -eq "0" ]; do
 		export CRYPTTAB_TRIED="$tried"
@@ -579,7 +577,7 @@ handle_crypttab_line_start () {
 	if [ "${src#UUID=}" != "$src" ]; then
 		src="/dev/disk/by-uuid/${src#UUID=}"
 	elif [ "${src#LABEL=}" != "$src" ]; then
-		src="/dev/disk/by-label/${src#LABEL=}"
+		src="/dev/disk/by-label/$(printf '%s' "${src#LABEL=}" | sed 's,/,\\x2f,g')"
 	fi
 
 	# Do the preparatory steps
@@ -703,7 +701,7 @@ crypttab_start_one_disk () {
 		if [ "xUUID=$ID_FS_UUID" = "x$src" ]; then
 			src="/dev/disk/by-uuid/${src#UUID=}"
 		elif [ "xLABEL=$ID_FS_LABEL_ENC" = "x$src" ]; then
-			src="/dev/disk/by-label/${src#LABEL=}"
+			src="/dev/disk/by-label/$(printf '%s' "${src#LABEL=}" | sed 's,/,\\x2f,g')"
 		elif [ "x$1" != "x$src" ]; then
 			found=
 			for link in $DEVLINKS; do
@@ -744,7 +742,7 @@ do_start () {
 		if [ "${dev_match#UUID=}" != "$dev_match" ]; then
 			dev_match="$(readlink -f /dev/disk/by-uuid/${dev_match#UUID=})"
 		elif [ "${dev_match#LABEL=}" != "$dev_match" ]; then
-			dev_match="$(readlink -f /dev/disk/by-label/${dev_match#LABEL=})"
+			dev_match="$(readlink -f /dev/disk/by-label/$(printf '%s' "${dev_match#LABEL=})" | sed 's,/,\\x2f,g')"
 		fi
 		# only required for the (ubuntu) upstart init system:
 		# if there's already a udev-triggered job running for this
@@ -771,15 +769,14 @@ do_stop () {
 	log_action_begin_msg "Stopping $INITSTATE crypto disks"
 
 	egrep -v "^[[:space:]]*(#|$)" "$TABFILE" | while read dst src key opts; do
-		for i in $(seq 1 30); do
-			handle_crypttab_line_stop "$dst" "$src" "$key" "$opts" <&3
-			if [ $? -eq 2 ]; then
-				sleep 1
-				log_action_cont_msg "$dst busy..."
-			else
-				[ $? -eq 0 ] || log_action_end_msg $?
+		for i in 1 2 4 8 16 32; do
+			handle_crypttab_line_stop "$dst" "$src" "$key" "$opts" <&3 && break || ret=$?
+			if [ $ret -eq 1 ] || [ $ret -eq 2 -a $i -gt 16 ]; then
+				log_action_end_msg $ret
 				break
 			fi
+			log_action_cont_msg "$dst busy..."
+			sleep $i
 		done 3<&1
 	done
 
