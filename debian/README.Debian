@@ -103,7 +103,7 @@ mode 400 (-r--------) and root as owner/group. 'chown root.root keyfile' and
 'chmod 400 keyfile' will do the trick for you.
 
  If a key is stored on a vfat filesystem (very common for removable media),
-chmod and chown will not work. The vfat filesytem (and several others too)
+chmod and chown will not work. The vfat filesystem (and several others too)
 does not support file permissions and ownership. Instead, you should use the
 uid, gid and umask options in /etc/fstab to ensure secure permissions for the
 key.
@@ -249,7 +249,7 @@ the header contains eight keyslots, which do keep an encrypted version of the
 LUKS masterkey. the data on an encrypted LUKS partition is encrypted with this
 masterkey. thus, there's no way to restore the data once the masterkey is
 lost. For that reason, one might want to backup the LUKS header in order to
-prevent accidential data loss.
+prevent accidental data loss.
 
  On the other hand keeping a backup of the LUKS header isn't recommended for
 security reasons. The reason is, that LUKS was designed with key revocation in

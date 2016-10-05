@@ -30,12 +30,12 @@ get_fs_devices() {
 			local devices
 			if [ "$type" = "btrfs" ]; then
 				for dev in $(btrfs filesystem show $(canonical_device "$device" --no-simplify) 2>/dev/null | sed -r -e 's/.*devid .+ path (.+)/\1/;tx;d;:x') ; do
-					devices="$devices $(canonical_device "$dev")"
+					devices="${devices:+$devices }$(canonical_device "$dev")"
 				done
 			else
 				devices=$(canonical_device "$device") || return 0
 			fi
-			echo "$devices"
+			printf '%s' "$devices"
 			return
 		fi
 	done
@@ -51,7 +51,7 @@ get_resume_devices() {
 	if [ -e /etc/uswsusp.conf ]; then
 		device=$(sed -rn 's/^resume device[[:space:]]*[:=][[:space:]]*// p' /etc/uswsusp.conf)
 		if [ -n "$device" ]; then
-			candidates="$candidates $device"
+			candidates="${candidates:+$candidates }$device"
 		fi
 	fi
 
@@ -59,7 +59,7 @@ get_resume_devices() {
 	if [ -e /etc/suspend.conf ]; then
 		device=$(sed -rn 's/^resume device[[:space:]]*[:=][[:space:]]*// p' /etc/suspend.conf)
 		if [ -n "$device" ]; then
-			candidates="$candidates $device"
+			candidates="${candidates:+$candidates }$device"
 		fi
 	fi
 
@@ -68,7 +68,7 @@ get_resume_devices() {
 		case $opt in
 			resume=*)
 				device="${opt#resume=}"
-				candidates="$candidates $device"
+				candidates="${candidates:+$candidates }$device"
 				;;
 		esac
 	done
@@ -77,7 +77,7 @@ get_resume_devices() {
 	if [ -e /etc/initramfs-tools/conf.d/resume ]; then
 		device=$(sed -rn 's/^RESUME[[:space:]]*=[[:space:]]*// p' /etc/initramfs-tools/conf.d/resume)
 		if [ -n "$device" ]; then
-			candidates="$candidates $device"
+			candidates="${candidates:+$candidates }$device"
 		fi
 	fi
 
@@ -86,7 +86,7 @@ get_resume_devices() {
 	count=0
 	for device in $candidates; do
 		# Remove quotes around device candidate
-		device=$(echo $device | sed -e 's/^"\(.*\)"[[:space:]]*$/\1/' -e "s/^'\(.*\)'[[:space:]]*$/\1/")
+		device=$(printf '%s' "$device" | sed -r -e 's/^"(.*)"\s*$/\1/' -e "s/^'(.*)'\s*$/\1/")
 
 		# Weed out clever defaults
 		if [ "$device" = "<path_to_resume_device_file>" ]; then
@@ -96,7 +96,7 @@ get_resume_devices() {
 		# Detect devices required by decrypt_derived
 		derived=$(get_derived_device "$device")
 		if [ -n "$derived" ]; then
-			devices="$devices $derived"
+			devices="${devices:+$devices }$derived"
 		fi
 
 		device=$(canonical_device "$device") || return 0
@@ -113,7 +113,7 @@ get_resume_devices() {
 		fi
 
 		# This device seems ok
-		devices="$devices $device"
+		devices="${devices:+$devices }$device"
 		count=$(( $count + 1 ))
 	done
 
@@ -125,7 +125,7 @@ get_resume_devices() {
 	fi
 
 	if [ $count -gt 0 ]; then
-		echo $devices
+		printf '%s' "$devices"
 	fi
 
 	return 0
@@ -136,7 +136,7 @@ get_initramfs_devices() {
 
 	candidates="$(grep -s '^[^#]' /etc/crypttab | \
 	while read target source key options; do
-		if echo $options | grep -q "\binitramfs\b"; then
+		if printf '%s' "$options" | grep -Eq "^(.*,)?initramfs(,.*)?$"; then
 			echo " /dev/mapper/$target"
 		fi
 	done;)"
@@ -147,7 +147,7 @@ get_initramfs_devices() {
 		# Detect devices required by decrypt_derived
 		derived=$(get_derived_device "$device")
 		if [ -n "$derived" ]; then
-			devices="$devices $derived"
+			devices="${devices:+$devices }$derived"
 		fi
 
 		device=$(canonical_device "$device") || return 0
@@ -164,12 +164,12 @@ get_initramfs_devices() {
 		fi
 
 		# This device seems ok
-		devices="$devices $device"
+		devices="${devices:+$devices }$device"
 		count=$(( $count + 1 ))
 	done
 
 	if [ $count -gt 0 ]; then
-		echo $devices
+		printf '%s' "$devices"
 	fi
 
 	return 0
@@ -180,12 +180,14 @@ get_derived_device() {
 	local device derived
 	device="$1"
 
-	derived="$(grep "^${device#/dev/mapper/}\b.*decrypt_derived" /etc/crypttab 2>/dev/null | awk '{print $3}')"
+	derived="$( awk -vtarget="${device#/dev/mapper/}" \
+		'$1 == target && $4 ~ /^(.*,)?keyscript=([^,]*\/)?decrypt_derived(,.*)?$/ {print $3; exit}' \
+		/etc/crypttab )"
 	if [ -n "$derived" ]; then
-		if grep -q "^$derived\b" /etc/crypttab; then
+		if node_is_in_crypttab "$derived"; then
 			derived=$(canonical_device "/dev/mapper/$derived") || return 0
-			if ! echo "$rootdevs" | grep -q "\b$derived\b"; then
-				echo "$derived"
+			if ! printf '%s' "$rootdevs" | tr ' ' '\n' | grep -Fxq "$derived"; then
+				printf '%s' "$derived"
 			fi
 		else
 			echo "cryptsetup: WARNING: decrypt_derived device $derived not found in crypttab" >&2
@@ -194,11 +196,14 @@ get_derived_device() {
 }
 
 node_is_in_crypttab() {
-	local node
-	node="$1"
+	[ -f /etc/crypttab ] || return 1
 
-	grep -q "^$node\b" /etc/crypttab
-	return $?
+	while [ $# -gt 0 ]; do
+		sed -rn 's/^\s*([^#]\S*)\s.*/\1/p' /etc/crypttab | grep -Fxq "$1" || return 1
+		shift
+	done
+
+	return 0
 }
 
 get_lvm_deps() {
@@ -225,7 +230,7 @@ get_lvm_deps() {
 			get_lvm_deps "$depnode"
 			continue
 		fi
-		echo "$depnode"
+		printf '%s' "$depnode"
 	done
 
 	return 0
@@ -236,7 +241,7 @@ get_device_opts() {
 	target="$1"
 	extraopts="$2"
 	KEYSCRIPT=""
-	KEYFILE=""
+	KEYFILE="" # key file to copy to the initramfs image
 	CRYPTHEADER=""
 	OPTIONS=""
 
@@ -245,10 +250,10 @@ get_device_opts() {
 		return 1
 	fi
 
-	opt=$( grep "^$target\b" /etc/crypttab | head -1 | sed 's/[[:space:]]\+/ /g' )
-	source=$( echo $opt | cut -d " " -f2 )
-	key=$( echo $opt | cut -d " " -f3 )
-	rootopts=$( echo $opt | cut -d " " -f4- )
+	opt="$( awk -vtarget="$target" '$1 == target {gsub(/[ \t]+/," "); print; exit}' /etc/crypttab )"
+	source=$( printf '%s' "$opt" | cut -d " " -f2 )
+	key=$( printf '%s' "$opt" | cut -d " " -f3 )
+	rootopts=$( printf '%s' "$opt" | cut -d " " -f4- )
 
 	if [ -z "$opt" ] || [ -z "$source" ] || [ -z "$key" ] || [ -z "$rootopts" ]; then
 		echo "cryptsetup: WARNING: invalid line in /etc/crypttab for $target - $opt" >&2
@@ -367,14 +372,28 @@ get_device_opts() {
 		case "$key" in
 			$KEYFILE_PATTERN)
 				KEYFILE="$key"
-				OPTIONS="$OPTIONS,keyscript=cat"
 				key="/cryptroot-keyfiles/${target}.key"
 				;;
 			*)
-				echo "cryptsetup: WARNING: target $target uses a key file, skipped" >&2
-			   	return 1
+				key=$(readlink -e "$key")
+				if printf '%s' "$rootdevs" | tr ' ' '\n' | grep -Fxq "$target"; then
+					echo "cryptsetup: WARNING: root target $target refers to a key file on itself, skipped" >&2
+					return 1
+				elif [ "$(stat -c %m -- "$key" 2>/dev/null)" != / ] || ! node_is_in_crypttab $rootdevs; then
+					echo "cryptsetup: WARNING: $target's key file $key is not on an encrypted root FS, skipped" >&2
+					return 1
+				fi
+				if printf '%s' "$resumedevs" | tr ' ' '\n' | grep -Fxq "$target"; then
+					# we'll be able to decrypt the device, but won't be able to use it for resuming
+					echo "cryptsetup: WARNING: resume device $source uses a key file" >&2
+				fi
+				# prepend "/root" (to be substituted by the real root FS
+				# mountpoint "$rootmnt" in the boot script) to the
+				# absolute filename
+				key="/root$key"
 				;;
 		esac
+		OPTIONS="$OPTIONS,keyscript=cat"
 	fi
 	OPTIONS="$OPTIONS,key=$key"
 }
@@ -410,13 +429,11 @@ canonical_device() {
 	dev="$1"
 	opt="$2"
 
-	altdev="${dev#LABEL=}"
-	if [ "$altdev" != "$dev" ]; then
-		dev="/dev/disk/by-label/$altdev"
-	fi
-
-	altdev="${dev#UUID=}"
-	if [ "$altdev" != "$dev" ]; then
+	if [ "${dev#LABEL=}" != "$dev" ]; then
+		altdev="${dev#LABEL=}"
+		dev="/dev/disk/by-label/$(printf '%s' "$altdev" | sed 's,/,\\x2f,g')"
+	elif [ "${dev#UUID=}" != "$dev" ]; then
+		altdev="${dev#UUID=}"
 		dev="/dev/disk/by-uuid/$altdev"
 	fi
 
@@ -426,7 +443,7 @@ canonical_device() {
 	fi
 
 	if [ "$opt" = "--no-simplify" ]; then
-		echo "$dev"
+		printf '%s' "$dev"
 		return 0
 	fi
 
@@ -441,7 +458,7 @@ canonical_device() {
 
 	altdev="${dev#/dev/mapper/}"
 	if [ "$altdev" != "$dev" ]; then
-		echo "$altdev"
+		printf '%s' "$altdev"
 		return 0
 	elif [ "x${original%/dev/disk/by-*/*}" = "x" ]; then
 		# support crypttab UUID/LABEL entries
@@ -465,12 +482,8 @@ add_device() {
 	fi
 
 	# Flag root device
-	if echo "$rootdevs" | grep -q "\b$nodes\b"; then
-		if [ -z "$opts" ]; then
-			opts="rootdev"
-		else
-			opts="$opts,rootdev"
-		fi
+	if printf '%s' "$rootdevs" | tr ' ' '\n' | grep -Fxq "$nodes"; then
+		opts="${opts:+$opts,}rootdev"
 	fi
 
 	# Check that it is a node under /dev/mapper/
@@ -487,24 +500,18 @@ add_device() {
 		fi
 
 		# It is a lvm device!
-		if [ -z "$opts" ]; then
-			opts="lvm=$nodes"
-		else
-			opts="$opts,lvm=$nodes"
-		fi
+		opts="${opts:+$opts,}lvm=$nodes"
 		nodes="$lvmnodes"
 	fi
 
 	# Prepare to setup each node
-	count=$(echo "$nodes" | wc -w)
+	count=$(printf '%s' "$nodes" | wc -w)
 	i=1
 	for node in $nodes; do
 		# Prepare the additional options
 		if [ $i -eq $count ]; then
-			if [ -z "$opts" ]; then
-				opts="$lastopts"
-			elif [ -n "$lastopts" ]; then
-				opts="$opts,$lastopts"
+			if [ -n "$lastopts" ]; then
+				opts="${opts:+$opts,}$lastopts"
 			fi
 		fi
 
@@ -512,7 +519,7 @@ add_device() {
 		if ! get_device_opts "$node" "$opts"; then
 			continue
 		fi
-		echo "$OPTIONS" >>"$DESTDIR/conf/conf.d/cryptroot"
+		printf '%s\n' "$OPTIONS" >>"$DESTDIR/conf/conf.d/cryptroot"
 
 		# If we have a keyscript, make sure it is included
 		if [ -n "$KEYSCRIPT" ]; then
@@ -643,10 +650,32 @@ rootdevs=""
 usrdevs=""
 resumedevs=""
 
+# XXX Backward compatibility: remove once Stretch has been promoted stable
+for v in CRYPTSETUP KEYFILE_PATTERN; do
+    if eval [ "\${$v+x}" ]; then
+        echo "WARNING: Setting $v in /etc/initramfs-tools/initramfs.conf" \
+             "is deprecated and will be removed in a future release!" \
+             "Use /etc/cryptsetup-initramfs/conf-hook instead." >&2
+    fi
+done
+
+# Load the hook's config
+. /etc/cryptsetup-initramfs/conf-hook
+
 # Include cryptsetup modules, regardless of _this_ machine
 # configuration
 if [ -n "$CRYPTSETUP" ] && [ "$CRYPTSETUP" != "n" ]; then
     setup="yes"
+fi
+
+if [ "$KEYFILE_PATTERN" ]; then
+    setup="yes"
+    case "${UMASK:-$(umask)}" in
+        0[0-7]77) ;;
+        *) echo "WARNING: permissive UMASK (${UMASK:-$(umask)})." \
+                "Private key material inside the initrd might be left unprotected." >&2
+        ;;
+    esac
 fi
 
 # Find the root and resume device(s)
