@@ -1,3 +1,11 @@
+cryptsetup (2:1.7.2-2) unstable; urgency=medium
+
+  * debian/cryptdisks.functions: fix a nasty typo in do_start that rendered
+    systems with sysVinit unbootable. Thanks to Marc Haber for bugreport and
+    patch (Closes: #839888)
+
+ -- Jonas Meurer <mejo@debian.org>  Thu, 06 Oct 2016 10:47:05 +0200
+
 cryptsetup (2:1.7.2-1) unstable; urgency=medium
 
   [ Jonas Meurer ]
