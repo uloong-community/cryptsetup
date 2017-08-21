@@ -1,3 +1,9 @@
+cryptsetup (2:1.7.2-0ubuntu4) artful; urgency=medium
+
+  * Add maintscript to drop removed upstart system jobs.
+
+ -- Dimitri John Ledkov <xnox@ubuntu.com>  Mon, 21 Aug 2017 11:36:04 +0100
+
 cryptsetup (2:1.7.2-0ubuntu3) artful; urgency=medium
 
   * Drop _BSD_SOURCE in favor of _DEFAULT_SOURCe
