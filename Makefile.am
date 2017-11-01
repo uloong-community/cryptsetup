@@ -29,7 +29,9 @@ include python/Makemodule.am
 
 include scripts/Makemodule.am
 
-include lib/crypto_backend/argon2/Makemodule.am
+if CRYPTO_INTERNAL_ARGON2
+-include lib/crypto_backend/argon2/Makemodule.am
+endif
 include lib/crypto_backend/Makemodule.am
 include lib/Makemodule.am
 
