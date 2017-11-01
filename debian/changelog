@@ -1,3 +1,12 @@
+cryptsetup (2:2.0.0~rc1-1) experimental; urgency=low
+
+  * debian/rules: Compile with --enable-libargon2 to use system libargon2
+    instead of bundled version.
+  * debian/control: Bump Standards-Version to 4.1.1 (no changes necessary).
+  * debian/copyright: Update licensing information.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Wed, 01 Nov 2017 17:37:15 +0100
+
 cryptsetup (2:2.0.0~rc0-1) experimental; urgency=low
 
   * New upstream release 2.0.0 RC0 (closes: #877566).  Highlights include:
