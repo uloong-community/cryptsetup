@@ -1,3 +1,26 @@
+cryptsetup (2:2.0.0-1) unstable; urgency=low
+
+  [ Guilhem Moulin ]
+  * cryptsetup-bin: Install /usr/lib/tmpfiles.d/cryptsetup.conf to create the
+    LUKS2 locking directory /run/lock/cryptsetup.  For sysVinit, this is taken
+    care of by the cryptdisks-early init file.
+  * Remove debian/patches/Use-system-libargon2.patch (applied upstream).
+  * debian/README.{source,gbp.conf}: Upgrade to latest upstream conventions.
+  * debian/control: Bump Standards-Version to 4.1.3 (remove verbatim copy of
+    CC0-1.0 license from debian/copyright).
+  * debian/rules: Fix symlink target of libcryptsetup.so in libcryptsetup-dev
+    package.  Thanks to Alan Fung for the report and patch.  (Closes: #885435.)
+  * debian/initramfs/cryptroot-{hook,script}: Add support for 'skip' and
+    'offset' crypttab(5) options in the initramfs script.  Thanks to Pascal
+    Liehne for the report and patch.  (Closes: #872342.)
+
+  [ Jonas Meurer ]
+  * debian/initramfs/cryptopensc-*: Install required libs and config files for
+    pcscd and use correct path to pcscd. Thanks to Martijn van de Streek for
+    bugreport and patch. (Closes: #880750)
+
+ -- Guilhem Moulin <guilhem@debian.org>  Mon, 22 Jan 2018 00:25:52 +0100
+
 cryptsetup (2:2.0.0~rc1-1) experimental; urgency=low
 
   * debian/rules: Compile with --enable-libargon2 to use system libargon2
@@ -17,8 +40,10 @@ cryptsetup (2:2.0.0~rc0-1) experimental; urgency=low
     - soname bump of libcryptsetup library.
   * Rename library package from libcryptsetup4 to libcryptsetup12.
   * Also remove deprecated upstart configuration files on upgrade and purge.
+    (Closes: #883677)
   * debian/control: Bump Standards-Version to 4.1.0 (no changes necessary).
   * debian/*: Apply wrap-and-sort(1).
+  * debian/copyright: Update copyright years.
 
  -- Guilhem Moulin <guilhem@debian.org>  Tue, 03 Oct 2017 03:37:36 +0200
 
