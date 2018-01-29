@@ -1,0 +1,2646 @@
+# SOME DESCRIPTIVE TITLE.
+# This file is put in the public domain.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: cryptsetup 2.0.1\n"
+"Report-Msgid-Bugs-To: dm-crypt@saout.de\n"
+"POT-Creation-Date: 2018-01-21 12:29+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: lib/libdevmapper.c:331
+msgid "Cannot initialize device-mapper, running as non-root user.\n"
+msgstr ""
+
+#: lib/libdevmapper.c:334
+msgid "Cannot initialize device-mapper. Is dm_mod kernel module loaded?\n"
+msgstr ""
+
+#: lib/libdevmapper.c:935
+msgid "Requested deferred flag is not supported.\n"
+msgstr ""
+
+#: lib/libdevmapper.c:1000
+#, c-format
+msgid "DM-UUID for device %s was truncated.\n"
+msgstr ""
+
+#: lib/libdevmapper.c:1212
+msgid "Requested dm-crypt performance options are not supported.\n"
+msgstr ""
+
+#: lib/libdevmapper.c:1218
+msgid ""
+"Requested dm-verity data corruption handling options are not supported.\n"
+msgstr ""
+
+#: lib/libdevmapper.c:1222
+msgid "Requested dm-verity FEC options are not supported.\n"
+msgstr ""
+
+#: lib/libdevmapper.c:1226
+msgid "Requested data integrity options are not supported.\n"
+msgstr ""
+
+#: lib/libdevmapper.c:1228
+msgid "Requested sector_size option is not supported.\n"
+msgstr ""
+
+#: lib/random.c:80
+msgid ""
+"System is out of entropy while generating volume key.\n"
+"Please move mouse or type some text in another window to gather some random "
+"events.\n"
+msgstr ""
+
+#: lib/random.c:84
+#, c-format
+msgid "Generating key (%d%% done).\n"
+msgstr ""
+
+#: lib/random.c:170
+msgid "Running in FIPS mode.\n"
+msgstr ""
+
+#: lib/random.c:176
+msgid "Fatal error during RNG initialisation.\n"
+msgstr ""
+
+#: lib/random.c:213
+msgid "Unknown RNG quality requested.\n"
+msgstr ""
+
+#: lib/random.c:218
+msgid "Error reading from RNG.\n"
+msgstr ""
+
+#: lib/setup.c:200
+msgid "Cannot initialize crypto RNG backend.\n"
+msgstr ""
+
+#: lib/setup.c:206
+msgid "Cannot initialize crypto backend.\n"
+msgstr ""
+
+#: lib/setup.c:237 lib/setup.c:1744 lib/verity/verity.c:123
+#, c-format
+msgid "Hash algorithm %s not supported.\n"
+msgstr ""
+
+#: lib/setup.c:240 lib/loopaes/loopaes.c:90
+#, c-format
+msgid "Key processing error (using hash %s).\n"
+msgstr ""
+
+#: lib/setup.c:301 lib/setup.c:328
+msgid "Cannot determine device type. Incompatible activation of device?\n"
+msgstr ""
+
+#: lib/setup.c:307 lib/setup.c:2371
+msgid "This operation is supported only for LUKS device.\n"
+msgstr ""
+
+#: lib/setup.c:334
+msgid "This operation is supported only for LUKS2 device.\n"
+msgstr ""
+
+#: lib/setup.c:379
+msgid "All key slots full.\n"
+msgstr ""
+
+#: lib/setup.c:390
+#, c-format
+msgid "Key slot %d is invalid, please select between 0 and %d.\n"
+msgstr ""
+
+#: lib/setup.c:396
+#, c-format
+msgid "Key slot %d is full, please select another one.\n"
+msgstr ""
+
+#: lib/setup.c:594
+#, c-format
+msgid "Header detected but device %s is too small.\n"
+msgstr ""
+
+#: lib/setup.c:613
+msgid "This operation is not supported for this device type.\n"
+msgstr ""
+
+#: lib/setup.c:1233 lib/setup.c:2084 lib/setup.c:3401
+#, c-format
+msgid "Device %s is not active.\n"
+msgstr ""
+
+#: lib/setup.c:1250
+#, c-format
+msgid "Underlying device for crypt device %s disappeared.\n"
+msgstr ""
+
+#: lib/setup.c:1330
+msgid "Invalid plain crypt parameters.\n"
+msgstr ""
+
+#: lib/setup.c:1335 lib/setup.c:1658 src/integritysetup.c:68
+msgid "Invalid key size.\n"
+msgstr ""
+
+#: lib/setup.c:1340 lib/setup.c:1663 lib/setup.c:1854
+msgid "UUID is not supported for this crypt type.\n"
+msgstr ""
+
+#: lib/setup.c:1350 lib/setup.c:1490 src/cryptsetup.c:960 src/cryptsetup.c:2398
+msgid "Unsupported encryption sector size.\n"
+msgstr ""
+
+#: lib/setup.c:1396 lib/setup.c:1484
+msgid "Can't format LUKS without device.\n"
+msgstr ""
+
+#: lib/setup.c:1454 lib/setup.c:1595 lib/setup.c:1866
+#, c-format
+msgid "Cannot wipe header on device %s.\n"
+msgstr ""
+
+#: lib/setup.c:1516 lib/utils_device.c:591
+#, c-format
+msgid "Cannot use device %s which is in use (already mapped or mounted).\n"
+msgstr ""
+
+#: lib/setup.c:1588
+#, c-format
+msgid "Cannot format device %s which is still in use.\n"
+msgstr ""
+
+#: lib/setup.c:1591 lib/setup.c:1626
+#, c-format
+msgid "Cannot format device %s, permission denied.\n"
+msgstr ""
+
+#: lib/setup.c:1603 lib/luks2/luks2_json_metadata.c:840
+#: lib/luks2/luks2_json_metadata.c:1124 lib/luks2/luks2_keyslot.c:386
+#: lib/luks2/luks2_keyslot_luks2.c:40 lib/luks2/luks2_keyslot_luks2.c:69
+#, c-format
+msgid "Failed to acquire write lock on device %s.\n"
+msgstr ""
+
+#: lib/setup.c:1611 lib/setup.c:1918
+#, c-format
+msgid "Cannot format integrity for device %s.\n"
+msgstr ""
+
+#: lib/setup.c:1623
+#, c-format
+msgid "Cannot format device %s in use.\n"
+msgstr ""
+
+#: lib/setup.c:1630
+#, c-format
+msgid "Cannot format device %s\n"
+msgstr ""
+
+#: lib/setup.c:1653
+msgid "Can't format LOOPAES without device.\n"
+msgstr ""
+
+#: lib/setup.c:1693
+msgid "Can't format VERITY without device.\n"
+msgstr ""
+
+#: lib/setup.c:1701 lib/verity/verity.c:106
+#, c-format
+msgid "Unsupported VERITY hash type %d.\n"
+msgstr ""
+
+#: lib/setup.c:1707 lib/verity/verity.c:114
+msgid "Unsupported VERITY block size.\n"
+msgstr ""
+
+#: lib/setup.c:1712 lib/verity/verity.c:75
+msgid "Unsupported VERITY hash offset.\n"
+msgstr ""
+
+#: lib/setup.c:1717
+msgid "Unsupported VERITY FEC offset.\n"
+msgstr ""
+
+#: lib/setup.c:1738
+msgid "Data area overlaps with hash area.\n"
+msgstr ""
+
+#: lib/setup.c:1763
+msgid "Hash area overlaps with FEC area.\n"
+msgstr ""
+
+#: lib/setup.c:1770
+msgid "Data area overlaps with FEC area.\n"
+msgstr ""
+
+#: lib/setup.c:1975
+#, c-format
+msgid "Unknown crypt device type %s requested.\n"
+msgstr ""
+
+#: lib/setup.c:2112
+msgid "Cannot resize loop device.\n"
+msgstr ""
+
+#: lib/setup.c:2121
+#, c-format
+msgid "Device %s size is not aligned to requested sector size (%u bytes).\n"
+msgstr ""
+
+#: lib/setup.c:2175
+msgid "Do you really want to change UUID of device?"
+msgstr ""
+
+#: lib/setup.c:2251
+msgid "Header backup file does not contain compatible LUKS header.\n"
+msgstr ""
+
+#: lib/setup.c:2379
+#, c-format
+msgid "Volume %s is not active.\n"
+msgstr ""
+
+#: lib/setup.c:2390
+#, c-format
+msgid "Volume %s is already suspended.\n"
+msgstr ""
+
+#: lib/setup.c:2399
+#, c-format
+msgid "Suspend is not supported for device %s.\n"
+msgstr ""
+
+#: lib/setup.c:2401
+#, c-format
+msgid "Error during suspending device %s.\n"
+msgstr ""
+
+#: lib/setup.c:2434 lib/setup.c:2497
+#, c-format
+msgid "Volume %s is not suspended.\n"
+msgstr ""
+
+#: lib/setup.c:2459
+#, c-format
+msgid "Resume is not supported for device %s.\n"
+msgstr ""
+
+#: lib/setup.c:2461 lib/setup.c:2525
+#, c-format
+msgid "Error during resuming device %s.\n"
+msgstr ""
+
+#: lib/setup.c:2593 lib/setup.c:2786
+msgid "Cannot add key slot, all slots disabled and no volume key provided.\n"
+msgstr ""
+
+#: lib/setup.c:2730
+#, c-format
+msgid "Key slot %d changed.\n"
+msgstr ""
+
+#: lib/setup.c:2733
+#, c-format
+msgid "Replaced with key slot %d.\n"
+msgstr ""
+
+#: lib/setup.c:2738
+msgid "Failed to swap new key slot.\n"
+msgstr ""
+
+#: lib/setup.c:2903 lib/setup.c:3251 lib/setup.c:3264 lib/setup.c:3272
+#: lib/setup.c:3285 lib/setup.c:3524 lib/setup.c:4442
+msgid "Volume key does not match the volume.\n"
+msgstr ""
+
+#: lib/setup.c:2924
+#, c-format
+msgid "Key slot %d is invalid.\n"
+msgstr ""
+
+#: lib/setup.c:2930
+#, c-format
+msgid "Key slot %d is not used.\n"
+msgstr ""
+
+#: lib/setup.c:2959
+msgid "Failed to load key in kernel keyring.\n"
+msgstr ""
+
+#: lib/setup.c:3022 lib/setup.c:3177 lib/setup.c:3333
+msgid "Device type is not properly initialised.\n"
+msgstr ""
+
+#: lib/setup.c:3042
+#, c-format
+msgid "Cannot use device %s, name is invalid or still in use.\n"
+msgstr ""
+
+#: lib/setup.c:3045
+#, c-format
+msgid "Device %s already exists.\n"
+msgstr ""
+
+#: lib/setup.c:3238
+msgid "Incorrect volume key specified for plain device.\n"
+msgstr ""
+
+#: lib/setup.c:3299
+msgid "Incorrect root hash specified for verity device.\n"
+msgstr ""
+
+#: lib/setup.c:3375 lib/setup.c:3390
+#, c-format
+msgid "Device %s is still in use.\n"
+msgstr ""
+
+#: lib/setup.c:3405
+#, c-format
+msgid "Invalid device %s.\n"
+msgstr ""
+
+#: lib/setup.c:3466
+msgid "Function not available in FIPS mode.\n"
+msgstr ""
+
+#: lib/setup.c:3475
+msgid "Volume key buffer too small.\n"
+msgstr ""
+
+#: lib/setup.c:3483
+msgid "Cannot retrieve volume key for plain device.\n"
+msgstr ""
+
+#: lib/setup.c:3493
+#, c-format
+msgid "This operation is not supported for %s crypt device.\n"
+msgstr ""
+
+#: lib/setup.c:3680
+msgid "Dump operation is not supported for this device type.\n"
+msgstr ""
+
+#: lib/setup.c:4072
+#, c-format
+msgid "Cannot convert device %s which is still in use.\n"
+msgstr ""
+
+#: lib/setup.c:4335
+msgid "Kernel keyring is not supported by the kernel.\n"
+msgstr ""
+
+#: lib/setup.c:4344
+#, c-format
+msgid "Failed to read passphrase from keyring key %s"
+msgstr ""
+
+#: lib/setup.c:4436
+msgid "Failed to initialise default LUKS2 keyslot parameters.\n"
+msgstr ""
+
+#: lib/setup.c:4448
+#, c-format
+msgid "Failed to assign keyslot %d to digest.\n"
+msgstr ""
+
+#: lib/utils.c:333
+msgid "Cannot get process priority.\n"
+msgstr ""
+
+#: lib/utils.c:347
+msgid "Cannot unlock memory.\n"
+msgstr ""
+
+#: lib/utils.c:421 lib/tcrypt/tcrypt.c:473
+msgid "Failed to open key file.\n"
+msgstr ""
+
+#: lib/utils.c:426
+msgid "Cannot read keyfile from a terminal.\n"
+msgstr ""
+
+#: lib/utils.c:443
+msgid "Failed to stat key file.\n"
+msgstr ""
+
+#: lib/utils.c:451 lib/utils.c:472
+msgid "Cannot seek to requested keyfile offset.\n"
+msgstr ""
+
+#: lib/utils.c:466 lib/utils.c:481 src/utils_password.c:207
+#: src/utils_password.c:220
+msgid "Out of memory while reading passphrase.\n"
+msgstr ""
+
+#: lib/utils.c:501
+msgid "Error reading passphrase.\n"
+msgstr ""
+
+#: lib/utils.c:525
+msgid "Maximum keyfile size exceeded.\n"
+msgstr ""
+
+#: lib/utils.c:530
+msgid "Cannot read requested amount of data.\n"
+msgstr ""
+
+#: lib/utils_device.c:178 lib/luks1/keyencryption.c:101
+#, c-format
+msgid "Device %s doesn't exist or access denied.\n"
+msgstr ""
+
+#: lib/utils_device.c:595
+#, c-format
+msgid "Cannot use device %s, permission denied.\n"
+msgstr ""
+
+#: lib/utils_device.c:598
+#, c-format
+msgid "Cannot get info about device %s.\n"
+msgstr ""
+
+#: lib/utils_device.c:620
+msgid "Cannot use a loopback device, running as non-root user.\n"
+msgstr ""
+
+#: lib/utils_device.c:630
+msgid ""
+"Attaching loopback device failed (loop device with autoclear flag is "
+"required).\n"
+msgstr ""
+
+#: lib/utils_device.c:676
+#, c-format
+msgid "Requested offset is beyond real size of device %s.\n"
+msgstr ""
+
+#: lib/utils_device.c:684
+#, c-format
+msgid "Device %s has zero size.\n"
+msgstr ""
+
+#: lib/utils_device.c:695
+#, c-format
+msgid "Device %s is too small.\n"
+msgstr ""
+
+#: lib/utils_pbkdf.c:73
+#, c-format
+msgid "Unknown PBKDF type %s.\n"
+msgstr ""
+
+#: lib/utils_pbkdf.c:80
+msgid "Requested PBKDF type is not supported for LUKS1.\n"
+msgstr ""
+
+#: lib/utils_pbkdf.c:86
+msgid "PBKDF max memory or parallel threads must not be set with pbkdf2.\n"
+msgstr ""
+
+#: lib/utils_pbkdf.c:93
+#, c-format
+msgid ""
+"Requested maximum PBKDF memory cost is too high (maximum is %d kilobytes).\n"
+msgstr ""
+
+#: lib/utils_pbkdf.c:98
+msgid "Requested maximum PBKDF memory can not be zero.\n"
+msgstr ""
+
+#: lib/utils_pbkdf.c:102
+msgid "Requested PBKDF parallel threads can not be zero.\n"
+msgstr ""
+
+#: lib/utils_pbkdf.c:106
+msgid "Requested PBKDF target time can not be zero.\n"
+msgstr ""
+
+#: lib/utils_benchmark.c:303
+msgid "PBKDF benchmark disabled but iterations not set.\n"
+msgstr ""
+
+#: lib/utils_benchmark.c:321
+#, c-format
+msgid "Not compatible PBKDF2 options (using hash algorithm %s).\n"
+msgstr ""
+
+#: lib/utils_benchmark.c:335
+msgid "Not compatible PBKDF options.\n"
+msgstr ""
+
+#: lib/utils_device_locking.c:85
+#, c-format
+msgid "WARNING: Locking directory %s/%s is missing!\n"
+msgstr ""
+
+#: lib/luks1/keyencryption.c:39
+#, c-format
+msgid ""
+"Failed to setup dm-crypt key mapping for device %s.\n"
+"Check that kernel supports %s cipher (check syslog for more info).\n"
+msgstr ""
+
+#: lib/luks1/keyencryption.c:44
+msgid "Key size in XTS mode must be 256 or 512 bits.\n"
+msgstr ""
+
+#: lib/luks1/keyencryption.c:46
+msgid "Cipher specification should be in [cipher]-[mode]-[iv] format.\n"
+msgstr ""
+
+#: lib/luks1/keyencryption.c:107 lib/luks1/keymanage.c:362
+#: lib/luks1/keymanage.c:654 lib/luks1/keymanage.c:1096
+#: lib/luks2/luks2_json_metadata.c:1132 lib/luks2/luks2_keyslot.c:403
+#, c-format
+msgid "Cannot write to device %s, permission denied.\n"
+msgstr ""
+
+#: lib/luks1/keyencryption.c:122
+msgid "Failed to open temporary keystore device.\n"
+msgstr ""
+
+#: lib/luks1/keyencryption.c:129
+msgid "Failed to access temporary keystore device.\n"
+msgstr ""
+
+#: lib/luks1/keyencryption.c:199 lib/luks2/luks2_keyslot_luks2.c:89
+msgid "IO error while encrypting keyslot.\n"
+msgstr ""
+
+#: lib/luks1/keyencryption.c:261 lib/luks2/luks2_keyslot_luks2.c:150
+msgid "IO error while decrypting keyslot.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:128
+#, c-format
+msgid "Device %s is too small. (LUKS1 requires at least %<PRIu64> bytes.)\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:149 lib/luks1/keymanage.c:157
+#: lib/luks1/keymanage.c:169 lib/luks1/keymanage.c:180
+#: lib/luks1/keymanage.c:192
+#, c-format
+msgid "LUKS keyslot %u is invalid.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:245 lib/luks1/keymanage.c:490
+#: lib/luks2/luks2_json_metadata.c:966 src/cryptsetup_reencrypt.c:1197
+#, c-format
+msgid "Device %s is not a valid LUKS device.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:264 lib/luks2/luks2_json_metadata.c:985
+#, c-format
+msgid "Requested header backup file %s already exists.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:266 lib/luks2/luks2_json_metadata.c:987
+#, c-format
+msgid "Cannot create header backup file %s.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:271 lib/luks2/luks2_json_metadata.c:992
+#, c-format
+msgid "Cannot write header backup file %s.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:304 lib/luks2/luks2_json_metadata.c:1041
+msgid "Backup file doesn't contain valid LUKS header.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:317 lib/luks1/keymanage.c:567
+#: lib/luks2/luks2_json_metadata.c:1062
+#, c-format
+msgid "Cannot open header backup file %s.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:323 lib/luks2/luks2_json_metadata.c:1068
+#, c-format
+msgid "Cannot read header backup file %s.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:335
+msgid "Data offset or key size differs on device and backup, restore failed.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:343
+#, c-format
+msgid "Device %s %s%s"
+msgstr ""
+
+#: lib/luks1/keymanage.c:344
+msgid ""
+"does not contain LUKS header. Replacing header can destroy data on that "
+"device."
+msgstr ""
+
+#: lib/luks1/keymanage.c:345
+msgid ""
+"already contains LUKS header. Replacing header will destroy existing "
+"keyslots."
+msgstr ""
+
+#: lib/luks1/keymanage.c:346 lib/luks2/luks2_json_metadata.c:1104
+msgid ""
+"\n"
+"WARNING: real device header has different UUID than backup!"
+msgstr ""
+
+#: lib/luks1/keymanage.c:365 lib/luks1/keymanage.c:606
+#: lib/luks1/keymanage.c:657 lib/tcrypt/tcrypt.c:635 lib/verity/verity.c:81
+#: lib/verity/verity.c:182 lib/verity/verity_hash.c:308
+#: lib/verity/verity_hash.c:319 lib/verity/verity_hash.c:339
+#: lib/verity/verity_fec.c:218 lib/verity/verity_fec.c:230
+#: lib/verity/verity_fec.c:235 lib/luks2/luks2_json_metadata.c:1135
+#: src/cryptsetup_reencrypt.c:191
+#, c-format
+msgid "Cannot open device %s.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:396
+msgid "Non standard key size, manual repair required.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:401
+msgid "Non standard keyslots alignment, manual repair required.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:407
+msgid "Repairing keyslots.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:427
+#, c-format
+msgid "Keyslot %i: offset repaired (%u -> %u).\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:435
+#, c-format
+msgid "Keyslot %i: stripes repaired (%u -> %u).\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:444
+#, c-format
+msgid "Keyslot %i: bogus partition signature.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:449
+#, c-format
+msgid "Keyslot %i: salt wiped.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:466
+msgid "Writing LUKS header to disk.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:471
+msgid "Repair failed.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:493
+#, c-format
+msgid "Unsupported LUKS version %d.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:499 lib/luks1/keymanage.c:746
+#, c-format
+msgid "Requested LUKS hash %s is not supported.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:527 src/cryptsetup.c:882
+msgid "No known problems detected for LUKS header.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:679
+#, c-format
+msgid "Error during update of LUKS header on device %s.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:686
+#, c-format
+msgid "Error re-reading LUKS header after update on device %s.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:739
+#, c-format
+msgid ""
+"Data offset for detached LUKS header must be either 0 or higher than header "
+"size (%d sectors).\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:751 lib/luks1/keymanage.c:841
+#: lib/luks2/luks2_json_format.c:145 lib/luks2/luks2_json_metadata.c:877
+msgid "Wrong LUKS UUID format provided.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:780
+msgid "Cannot create LUKS header: reading random salt failed.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:801
+#, c-format
+msgid "Cannot create LUKS header: header digest failed (using hash %s).\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:864
+#, c-format
+msgid "Key slot %d active, purge first.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:870
+#, c-format
+msgid "Key slot %d material includes too few stripes. Header manipulation?\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:1029
+#, c-format
+msgid "Key slot %d unlocked.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:1064 src/cryptsetup.c:1200
+#: src/cryptsetup_reencrypt.c:1081 src/cryptsetup_reencrypt.c:1118
+msgid "No key available with this passphrase.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:1082
+#, c-format
+msgid "Key slot %d is invalid, please select keyslot between 0 and %d.\n"
+msgstr ""
+
+#: lib/luks1/keymanage.c:1100 lib/luks2/luks2_keyslot.c:407
+#, c-format
+msgid "Cannot wipe device %s.\n"
+msgstr ""
+
+#: lib/loopaes/loopaes.c:146
+msgid "Detected not yet supported GPG encrypted keyfile.\n"
+msgstr ""
+
+#: lib/loopaes/loopaes.c:147
+msgid "Please use gpg --decrypt <KEYFILE> | cryptsetup --keyfile=- ...\n"
+msgstr ""
+
+#: lib/loopaes/loopaes.c:168 lib/loopaes/loopaes.c:188
+msgid "Incompatible loop-AES keyfile detected.\n"
+msgstr ""
+
+#: lib/loopaes/loopaes.c:246
+msgid "Kernel doesn't support loop-AES compatible mapping.\n"
+msgstr ""
+
+#: lib/tcrypt/tcrypt.c:480
+#, c-format
+msgid "Error reading keyfile %s.\n"
+msgstr ""
+
+#: lib/tcrypt/tcrypt.c:520
+#, c-format
+msgid "Maximum TCRYPT passphrase length (%d) exceeded.\n"
+msgstr ""
+
+#: lib/tcrypt/tcrypt.c:558
+#, c-format
+msgid "PBKDF2 hash algorithm %s not available, skipping.\n"
+msgstr ""
+
+#: lib/tcrypt/tcrypt.c:576 src/cryptsetup.c:807
+msgid "Required kernel crypto interface not available.\n"
+msgstr ""
+
+#: lib/tcrypt/tcrypt.c:578 src/cryptsetup.c:809
+msgid "Ensure you have algif_skcipher kernel module loaded.\n"
+msgstr ""
+
+#: lib/tcrypt/tcrypt.c:724
+#, c-format
+msgid "Activation is not supported for %d sector size.\n"
+msgstr ""
+
+#: lib/tcrypt/tcrypt.c:730
+msgid "Kernel doesn't support activation for this TCRYPT legacy mode.\n"
+msgstr ""
+
+#: lib/tcrypt/tcrypt.c:764
+#, c-format
+msgid "Activating TCRYPT system encryption for partition %s.\n"
+msgstr ""
+
+#: lib/tcrypt/tcrypt.c:832
+msgid "Kernel doesn't support TCRYPT compatible mapping.\n"
+msgstr ""
+
+#: lib/tcrypt/tcrypt.c:1047
+msgid "This function is not supported without TCRYPT header load."
+msgstr ""
+
+#: lib/verity/verity.c:69 lib/verity/verity.c:175
+#, c-format
+msgid "Verity device %s doesn't use on-disk header.\n"
+msgstr ""
+
+#: lib/verity/verity.c:94
+#, c-format
+msgid "Device %s is not a valid VERITY device.\n"
+msgstr ""
+
+#: lib/verity/verity.c:101
+#, c-format
+msgid "Unsupported VERITY version %d.\n"
+msgstr ""
+
+#: lib/verity/verity.c:132
+msgid "VERITY header corrupted.\n"
+msgstr ""
+
+#: lib/verity/verity.c:169
+#, c-format
+msgid "Wrong VERITY UUID format provided on device %s.\n"
+msgstr ""
+
+#: lib/verity/verity.c:202
+#, c-format
+msgid "Error during update of verity header on device %s.\n"
+msgstr ""
+
+#: lib/verity/verity.c:294
+msgid "Kernel doesn't support dm-verity mapping.\n"
+msgstr ""
+
+#: lib/verity/verity.c:305
+msgid "Verity device detected corruption after activation.\n"
+msgstr ""
+
+#: lib/verity/verity_hash.c:59
+#, c-format
+msgid "Spare area is not zeroed at position %<PRIu64>.\n"
+msgstr ""
+
+#: lib/verity/verity_hash.c:160 lib/verity/verity_hash.c:287
+#: lib/verity/verity_hash.c:300
+msgid "Device offset overflow.\n"
+msgstr ""
+
+#: lib/verity/verity_hash.c:200
+#, c-format
+msgid "Verification failed at position %<PRIu64>.\n"
+msgstr ""
+
+#: lib/verity/verity_hash.c:273
+msgid "Invalid size parameters for verity device.\n"
+msgstr ""
+
+#: lib/verity/verity_hash.c:293
+msgid "Hash area overflow.\n"
+msgstr ""
+
+#: lib/verity/verity_hash.c:370
+msgid "Verification of data area failed.\n"
+msgstr ""
+
+#: lib/verity/verity_hash.c:375
+msgid "Verification of root hash failed.\n"
+msgstr ""
+
+#: lib/verity/verity_hash.c:381
+msgid "Input/output error while creating hash area.\n"
+msgstr ""
+
+#: lib/verity/verity_hash.c:383
+msgid "Creation of hash area failed.\n"
+msgstr ""
+
+#: lib/verity/verity_hash.c:430
+#, c-format
+msgid ""
+"WARNING: Kernel cannot activate device if data block size exceeds page size "
+"(%u).\n"
+msgstr ""
+
+#: lib/verity/verity_fec.c:132
+msgid "Failed to allocate RS context.\n"
+msgstr ""
+
+#: lib/verity/verity_fec.c:147
+msgid "Failed to allocate buffer.\n"
+msgstr ""
+
+#: lib/verity/verity_fec.c:157
+#, c-format
+msgid "Failed to read RS block %<PRIu64> byte %d.\n"
+msgstr ""
+
+#: lib/verity/verity_fec.c:169
+#, c-format
+msgid "Failed to write parity for RS block %<PRIu64>.\n"
+msgstr ""
+
+#: lib/verity/verity_fec.c:203
+msgid "Block sizes must match for FEC.\n"
+msgstr ""
+
+#: lib/verity/verity_fec.c:209
+msgid "Invalid number of parity bytes.\n"
+msgstr ""
+
+#: lib/verity/verity_fec.c:242
+#, c-format
+msgid "Failed to determine size for device %s.\n"
+msgstr ""
+
+#: lib/integrity/integrity.c:221 lib/integrity/integrity.c:272
+msgid "Kernel doesn't support dm-integrity mapping.\n"
+msgstr ""
+
+#: lib/luks2/luks2_disk_metadata.c:364
+#, c-format
+msgid "Device %s is too small. (LUKS2 requires at least %<PRIu64> bytes.)\n"
+msgstr ""
+
+#: lib/luks2/luks2_disk_metadata.c:427
+msgid "Failed to acquire write device lock.\n"
+msgstr ""
+
+#: lib/luks2/luks2_json_format.c:99
+msgid "No space for new keyslot.\n"
+msgstr ""
+
+#: lib/luks2/luks2_json_metadata.c:828 lib/luks2/luks2_json_metadata.c:957
+#: lib/luks2/luks2_json_metadata.c:1030 lib/luks2/luks2_keyslot_luks2.c:103
+#: lib/luks2/luks2_keyslot_luks2.c:126
+#, c-format
+msgid "Failed to acquire read lock on device %s.\n"
+msgstr ""
+
+#: lib/luks2/luks2_json_metadata.c:1047
+#, c-format
+msgid "Forbidden LUKS2 requirements detected in backup %s.\n"
+msgstr ""
+
+#: lib/luks2/luks2_json_metadata.c:1088
+msgid "Data offset differ on device and backup, restore failed.\n"
+msgstr ""
+
+#: lib/luks2/luks2_json_metadata.c:1094
+msgid ""
+"Binary header with keyslot areas size differ on device and backup, restore "
+"failed.\n"
+msgstr ""
+
+#: lib/luks2/luks2_json_metadata.c:1101
+#, c-format
+msgid "Device %s %s%s%s%s"
+msgstr ""
+
+#: lib/luks2/luks2_json_metadata.c:1102
+msgid ""
+"does not contain LUKS2 header. Replacing header can destroy data on that "
+"device."
+msgstr ""
+
+#: lib/luks2/luks2_json_metadata.c:1103
+msgid ""
+"already contains LUKS2 header. Replacing header will destroy existing "
+"keyslots."
+msgstr ""
+
+#: lib/luks2/luks2_json_metadata.c:1105
+msgid ""
+"\n"
+"WARNING: unknown LUKS2 requirements detected in real device header!\n"
+"Replacing header with backup may corrupt the data on that device!"
+msgstr ""
+
+#: lib/luks2/luks2_json_metadata.c:1107
+msgid ""
+"\n"
+"WARNING: Unfinished offline reencryption detected on the device!\n"
+"Replacing header with backup may corrupt data."
+msgstr ""
+
+#: lib/luks2/luks2_json_metadata.c:1206
+#, c-format
+msgid "Ignored unknown flag %s."
+msgstr ""
+
+#: lib/luks2/luks2_json_metadata.c:1903
+msgid "Failed to read LUKS2 requirements.\n"
+msgstr ""
+
+#: lib/luks2/luks2_json_metadata.c:1910
+msgid "Unmet LUKS2 requirements detected.\n"
+msgstr ""
+
+#: lib/luks2/luks2_json_metadata.c:1918
+msgid "Offline reencryption in progress. Aborting.\n"
+msgstr ""
+
+#: lib/luks2/luks2_luks1_convert.c:473
+#, c-format
+msgid "Can not check status of device with uuid: %s.\n"
+msgstr ""
+
+#: lib/luks2/luks2_luks1_convert.c:502
+msgid "Unable to move keyslot materials. Not enough space\n"
+msgstr ""
+
+#: lib/luks2/luks2_luks1_convert.c:628
+msgid ""
+"Cannot convert to LUKS1 format - key slot digests are not LUKS1 compatible.\n"
+msgstr ""
+
+#: lib/luks2/luks2_luks1_convert.c:648
+#, c-format
+msgid "Cannot convert to LUKS1 format - keyslot %u is in invalid state.\n"
+msgstr ""
+
+#: lib/luks2/luks2_luks1_convert.c:653
+#, c-format
+msgid ""
+"Cannot convert to LUKS1 format - slot %u (over maximum slots) is still "
+"active.\n"
+msgstr ""
+
+#: lib/luks2/luks2_luks1_convert.c:658
+#, c-format
+msgid "Cannot convert to LUKS1 format - keyslot %u is not LUKS1 compatible.\n"
+msgstr ""
+
+#: lib/luks2/luks2_token.c:260
+msgid "No free token slot\n"
+msgstr ""
+
+#: lib/luks2/luks2_token.c:268
+#, c-format
+msgid "Failed to create builtin token %s\n"
+msgstr ""
+
+#: src/cryptsetup.c:131
+msgid "Can't do passphrase verification on non-tty inputs.\n"
+msgstr ""
+
+#: src/cryptsetup.c:180 src/cryptsetup.c:749 src/cryptsetup.c:998
+#: src/cryptsetup_reencrypt.c:584 src/cryptsetup_reencrypt.c:652
+msgid "No known cipher specification pattern detected.\n"
+msgstr ""
+
+#: src/cryptsetup.c:188
+msgid ""
+"WARNING: The --hash parameter is being ignored in plain mode with keyfile "
+"specified.\n"
+msgstr ""
+
+#: src/cryptsetup.c:196
+msgid ""
+"WARNING: The --keyfile-size option is being ignored, the read size is the "
+"same as the encryption key size.\n"
+msgstr ""
+
+#: src/cryptsetup.c:258
+msgid "Option --key-file is required.\n"
+msgstr ""
+
+#: src/cryptsetup.c:303
+msgid "Enter VeraCrypt PIM: "
+msgstr ""
+
+#: src/cryptsetup.c:312
+msgid "Invalid PIM value: parse error\n"
+msgstr ""
+
+#: src/cryptsetup.c:315
+msgid "Invalid PIM value: 0\n"
+msgstr ""
+
+#: src/cryptsetup.c:318
+msgid "Invalid PIM value: outside of range\n"
+msgstr ""
+
+#: src/cryptsetup.c:341
+msgid "No device header detected with this passphrase.\n"
+msgstr ""
+
+#: src/cryptsetup.c:403 src/cryptsetup.c:1488
+msgid ""
+"Header dump with volume key is sensitive information\n"
+"which allows access to encrypted partition without passphrase.\n"
+"This dump should be always stored encrypted on safe place."
+msgstr ""
+
+#: src/cryptsetup.c:481
+#, c-format
+msgid "Device %s is still active and scheduled for deferred removal.\n"
+msgstr ""
+
+#: src/cryptsetup.c:504
+msgid ""
+"Resize of active device requires volume key in keyring but --disable-keyring "
+"option is set.\n"
+msgstr ""
+
+#: src/cryptsetup.c:690
+msgid "Result of benchmark is not reliable.\n"
+msgstr ""
+
+#: src/cryptsetup.c:741
+msgid "# Tests are approximate using memory only (no storage IO).\n"
+msgstr ""
+
+#: src/cryptsetup.c:768 src/cryptsetup.c:791
+msgid "#     Algorithm | Key |  Encryption |  Decryption\n"
+msgstr ""
+
+#: src/cryptsetup.c:772
+#, c-format
+msgid "Cipher %s is not available.\n"
+msgstr ""
+
+#: src/cryptsetup.c:800
+msgid "N/A"
+msgstr ""
+
+#: src/cryptsetup.c:825 src/integritysetup.c:78
+#, c-format
+msgid "Cannot read keyfile %s.\n"
+msgstr ""
+
+#: src/cryptsetup.c:829 src/integritysetup.c:82
+#, c-format
+msgid "Cannot read %d bytes from keyfile %s.\n"
+msgstr ""
+
+#: src/cryptsetup.c:886
+msgid "Really try to repair LUKS device header?"
+msgstr ""
+
+#: src/cryptsetup.c:902 src/integritysetup.c:140
+msgid ""
+"Wiping device to initialize integrity checksum.\n"
+"You can interrupt this by pressing CTRL+c (rest of not wiped device will "
+"contain invalid checksum).\n"
+msgstr ""
+
+#: src/cryptsetup.c:924 src/integritysetup.c:162
+#, c-format
+msgid "Cannot deactivate temporary device %s.\n"
+msgstr ""
+
+#: src/cryptsetup.c:973
+#, c-format
+msgid "Cannot create header file %s.\n"
+msgstr ""
+
+#: src/cryptsetup.c:984
+#, c-format
+msgid "This will overwrite data on %s irrevocably."
+msgstr ""
+
+#: src/cryptsetup.c:986
+msgid "memory allocation error in action_luksFormat"
+msgstr ""
+
+#: src/cryptsetup.c:1003
+msgid "Integrity option can be used only for LUKS2 format.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1008 src/integritysetup.c:187 src/integritysetup.c:196
+#: src/integritysetup.c:205 src/integritysetup.c:252 src/integritysetup.c:261
+#: src/integritysetup.c:271
+msgid "No known integrity specification pattern detected.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1021
+#, c-format
+msgid "Cannot use %s as on-disk header.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1049 src/cryptsetup.c:1312 src/cryptsetup.c:1396
+msgid "Failed to set pbkdf parameters.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1104
+msgid "Reduced data offset is allowed only for detached LUKS header.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1142
+msgid "Device activated but cannot make flags persistent.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1221 src/cryptsetup.c:1274
+msgid ""
+"This is the last keyslot. Device will become unusable after purging this key."
+msgstr ""
+
+#: src/cryptsetup.c:1222
+msgid "Enter any remaining passphrase: "
+msgstr ""
+
+#: src/cryptsetup.c:1255
+msgid "Enter passphrase to be deleted: "
+msgstr ""
+
+#: src/cryptsetup.c:1271
+#, c-format
+msgid "Key slot %d selected for deletion.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1326 src/cryptsetup.c:1357
+msgid "Enter new passphrase for key slot: "
+msgstr ""
+
+#: src/cryptsetup.c:1342 src/cryptsetup_reencrypt.c:1156
+#, c-format
+msgid "Enter any existing passphrase: "
+msgstr ""
+
+#: src/cryptsetup.c:1400
+msgid "Enter passphrase to be changed: "
+msgstr ""
+
+#: src/cryptsetup.c:1414 src/cryptsetup_reencrypt.c:1141
+msgid "Enter new passphrase: "
+msgstr ""
+
+#: src/cryptsetup.c:1438
+msgid "Only one device argument for isLuks operation is supported.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1605 src/cryptsetup.c:1626
+msgid "Option --header-backup-file is required.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1665
+#, c-format
+msgid "Unrecognized metadata device type %s.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1668
+msgid "Command requires device and mapped name as arguments.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1687
+#, c-format
+msgid ""
+"This operation will erase all keyslots on device %s.\n"
+"Device will become unusable after this operation."
+msgstr ""
+
+#: src/cryptsetup.c:1730
+msgid "Missing LUKS target type, option --type is required.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1746
+#, c-format
+msgid "Device is already %s type.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1751
+#, c-format
+msgid "This operation will convert %s to %s format.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1797
+msgid "Option --priority, --label or --subsystem is missing.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1828
+#, c-format
+msgid "Token %d is invalid.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1831
+#, c-format
+msgid "Token %d in use.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1844
+#, c-format
+msgid "Failed to assign token %d to keyslot %d.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1858
+msgid "--key-description parameter is mandatory for token add action.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1864
+msgid "Missing --token option specifying token for removal.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1869
+#, c-format
+msgid "Invalid token operation %s.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1884
+#, c-format
+msgid "Failed to add keyring token %d.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1886
+#, c-format
+msgid "Failed to remove token %d.\n"
+msgstr ""
+
+#: src/cryptsetup.c:1902
+msgid "<device> [--type <type>] [<name>]"
+msgstr ""
+
+#: src/cryptsetup.c:1902
+msgid "open device as mapping <name>"
+msgstr ""
+
+#: src/cryptsetup.c:1903 src/cryptsetup.c:1904 src/cryptsetup.c:1905
+#: src/veritysetup.c:361 src/veritysetup.c:362 src/integritysetup.c:425
+#: src/integritysetup.c:426
+msgid "<name>"
+msgstr ""
+
+#: src/cryptsetup.c:1903
+msgid "close device (remove mapping)"
+msgstr ""
+
+#: src/cryptsetup.c:1904
+msgid "resize active device"
+msgstr ""
+
+#: src/cryptsetup.c:1905
+msgid "show device status"
+msgstr ""
+
+#: src/cryptsetup.c:1906
+msgid "[--cipher <cipher>]"
+msgstr ""
+
+#: src/cryptsetup.c:1906
+msgid "benchmark cipher"
+msgstr ""
+
+#: src/cryptsetup.c:1907 src/cryptsetup.c:1908 src/cryptsetup.c:1909
+#: src/cryptsetup.c:1910 src/cryptsetup.c:1916 src/cryptsetup.c:1917
+#: src/cryptsetup.c:1918 src/cryptsetup.c:1919 src/cryptsetup.c:1920
+#: src/cryptsetup.c:1921 src/cryptsetup.c:1922 src/cryptsetup.c:1923
+msgid "<device>"
+msgstr ""
+
+#: src/cryptsetup.c:1907
+msgid "try to repair on-disk metadata"
+msgstr ""
+
+#: src/cryptsetup.c:1908
+msgid "erase all keyslots (remove encryption key)"
+msgstr ""
+
+#: src/cryptsetup.c:1909
+msgid "convert LUKS from/to LUKS2 format"
+msgstr ""
+
+#: src/cryptsetup.c:1910
+msgid "set permanent configuration options for LUKS2"
+msgstr ""
+
+#: src/cryptsetup.c:1911 src/cryptsetup.c:1912
+msgid "<device> [<new key file>]"
+msgstr ""
+
+#: src/cryptsetup.c:1911
+msgid "formats a LUKS device"
+msgstr ""
+
+#: src/cryptsetup.c:1912
+msgid "add key to LUKS device"
+msgstr ""
+
+#: src/cryptsetup.c:1913 src/cryptsetup.c:1914
+msgid "<device> [<key file>]"
+msgstr ""
+
+#: src/cryptsetup.c:1913
+msgid "removes supplied key or key file from LUKS device"
+msgstr ""
+
+#: src/cryptsetup.c:1914
+msgid "changes supplied key or key file of LUKS device"
+msgstr ""
+
+#: src/cryptsetup.c:1915
+msgid "<device> <key slot>"
+msgstr ""
+
+#: src/cryptsetup.c:1915
+msgid "wipes key with number <key slot> from LUKS device"
+msgstr ""
+
+#: src/cryptsetup.c:1916
+msgid "print UUID of LUKS device"
+msgstr ""
+
+#: src/cryptsetup.c:1917
+msgid "tests <device> for LUKS partition header"
+msgstr ""
+
+#: src/cryptsetup.c:1918
+msgid "dump LUKS partition information"
+msgstr ""
+
+#: src/cryptsetup.c:1919
+msgid "dump TCRYPT device information"
+msgstr ""
+
+#: src/cryptsetup.c:1920
+msgid "Suspend LUKS device and wipe key (all IOs are frozen)."
+msgstr ""
+
+#: src/cryptsetup.c:1921
+msgid "Resume suspended LUKS device."
+msgstr ""
+
+#: src/cryptsetup.c:1922
+msgid "Backup LUKS device header and keyslots"
+msgstr ""
+
+#: src/cryptsetup.c:1923
+msgid "Restore LUKS device header and keyslots"
+msgstr ""
+
+#: src/cryptsetup.c:1924
+msgid "<add|remove> <device>"
+msgstr ""
+
+#: src/cryptsetup.c:1924
+msgid "Add or remove keyring token"
+msgstr ""
+
+#: src/cryptsetup.c:1941 src/veritysetup.c:378 src/integritysetup.c:442
+msgid ""
+"\n"
+"<action> is one of:\n"
+msgstr ""
+
+#: src/cryptsetup.c:1947
+msgid ""
+"\n"
+"You can also use old <action> syntax aliases:\n"
+"\topen: create (plainOpen), luksOpen, loopaesOpen, tcryptOpen\n"
+"\tclose: remove (plainClose), luksClose, loopaesClose, tcryptClose\n"
+msgstr ""
+
+#: src/cryptsetup.c:1951
+#, c-format
+msgid ""
+"\n"
+"<name> is the device to create under %s\n"
+"<device> is the encrypted device\n"
+"<key slot> is the LUKS key slot number to modify\n"
+"<key file> optional key file for the new key for luksAddKey action\n"
+msgstr ""
+
+#: src/cryptsetup.c:1958
+#, c-format
+msgid ""
+"\n"
+"Default compiled-in key and passphrase parameters:\n"
+"\tMaximum keyfile size: %dkB, Maximum interactive passphrase length %d "
+"(characters)\n"
+"Default PBKDF2 iteration time for LUKS: %d (ms)\n"
+"Default PBKDF for LUKS2: %s\n"
+"\tIteration time: %d, Memory required: %dkB, Parallel threads: %d\n"
+msgstr ""
+
+#: src/cryptsetup.c:1968
+#, c-format
+msgid ""
+"\n"
+"Default compiled-in device cipher parameters:\n"
+"\tloop-AES: %s, Key %d bits\n"
+"\tplain: %s, Key: %d bits, Password hashing: %s\n"
+"\tLUKS1: %s, Key: %d bits, LUKS header hashing: %s, RNG: %s\n"
+msgstr ""
+
+#: src/cryptsetup.c:1985 src/veritysetup.c:534 src/integritysetup.c:579
+#, c-format
+msgid "%s: requires %s as arguments"
+msgstr ""
+
+#: src/cryptsetup.c:2018 src/veritysetup.c:418 src/integritysetup.c:476
+#: src/cryptsetup_reencrypt.c:1347
+msgid "Show this help message"
+msgstr ""
+
+#: src/cryptsetup.c:2019 src/veritysetup.c:419 src/integritysetup.c:477
+#: src/cryptsetup_reencrypt.c:1348
+msgid "Display brief usage"
+msgstr ""
+
+#: src/cryptsetup.c:2023 src/veritysetup.c:423 src/integritysetup.c:481
+#: src/cryptsetup_reencrypt.c:1352
+msgid "Help options:"
+msgstr ""
+
+#: src/cryptsetup.c:2024 src/veritysetup.c:424 src/integritysetup.c:482
+#: src/cryptsetup_reencrypt.c:1353
+msgid "Print package version"
+msgstr ""
+
+#: src/cryptsetup.c:2025 src/veritysetup.c:425 src/integritysetup.c:483
+#: src/cryptsetup_reencrypt.c:1354
+msgid "Shows more detailed error messages"
+msgstr ""
+
+#: src/cryptsetup.c:2026 src/veritysetup.c:426 src/integritysetup.c:484
+#: src/cryptsetup_reencrypt.c:1355
+msgid "Show debug messages"
+msgstr ""
+
+#: src/cryptsetup.c:2027 src/cryptsetup_reencrypt.c:1357
+msgid "The cipher used to encrypt the disk (see /proc/crypto)"
+msgstr ""
+
+#: src/cryptsetup.c:2028 src/cryptsetup_reencrypt.c:1359
+msgid "The hash used to create the encryption key from the passphrase"
+msgstr ""
+
+#: src/cryptsetup.c:2029
+msgid "Verifies the passphrase by asking for it twice"
+msgstr ""
+
+#: src/cryptsetup.c:2030 src/cryptsetup_reencrypt.c:1361
+msgid "Read the key from a file."
+msgstr ""
+
+#: src/cryptsetup.c:2031
+msgid "Read the volume (master) key from file."
+msgstr ""
+
+#: src/cryptsetup.c:2032
+msgid "Dump volume (master) key instead of keyslots info."
+msgstr ""
+
+#: src/cryptsetup.c:2033 src/cryptsetup_reencrypt.c:1358
+msgid "The size of the encryption key"
+msgstr ""
+
+#: src/cryptsetup.c:2033 src/integritysetup.c:498 src/integritysetup.c:502
+#: src/integritysetup.c:506 src/cryptsetup_reencrypt.c:1358
+msgid "BITS"
+msgstr ""
+
+#: src/cryptsetup.c:2034 src/cryptsetup_reencrypt.c:1373
+msgid "Limits the read from keyfile"
+msgstr ""
+
+#: src/cryptsetup.c:2034 src/cryptsetup.c:2035 src/cryptsetup.c:2036
+#: src/cryptsetup.c:2037 src/veritysetup.c:429 src/veritysetup.c:430
+#: src/veritysetup.c:431 src/veritysetup.c:434 src/veritysetup.c:435
+#: src/integritysetup.c:489 src/integritysetup.c:493 src/integritysetup.c:494
+#: src/cryptsetup_reencrypt.c:1372 src/cryptsetup_reencrypt.c:1373
+#: src/cryptsetup_reencrypt.c:1374 src/cryptsetup_reencrypt.c:1375
+msgid "bytes"
+msgstr ""
+
+#: src/cryptsetup.c:2035 src/cryptsetup_reencrypt.c:1372
+msgid "Number of bytes to skip in keyfile"
+msgstr ""
+
+#: src/cryptsetup.c:2036
+msgid "Limits the read from newly added keyfile"
+msgstr ""
+
+#: src/cryptsetup.c:2037
+msgid "Number of bytes to skip in newly added keyfile"
+msgstr ""
+
+#: src/cryptsetup.c:2038
+msgid "Slot number for new key (default is first free)"
+msgstr ""
+
+#: src/cryptsetup.c:2039
+msgid "The size of the device"
+msgstr ""
+
+#: src/cryptsetup.c:2039 src/cryptsetup.c:2040 src/cryptsetup.c:2041
+#: src/cryptsetup.c:2047 src/integritysetup.c:490 src/integritysetup.c:495
+msgid "SECTORS"
+msgstr ""
+
+#: src/cryptsetup.c:2040
+msgid "The start offset in the backend device"
+msgstr ""
+
+#: src/cryptsetup.c:2041
+msgid "How many sectors of the encrypted data to skip at the beginning"
+msgstr ""
+
+#: src/cryptsetup.c:2042
+msgid "Create a readonly mapping"
+msgstr ""
+
+#: src/cryptsetup.c:2043 src/integritysetup.c:485
+#: src/cryptsetup_reencrypt.c:1363
+msgid "Do not ask for confirmation"
+msgstr ""
+
+#: src/cryptsetup.c:2044
+msgid "Timeout for interactive passphrase prompt (in seconds)"
+msgstr ""
+
+#: src/cryptsetup.c:2044 src/cryptsetup.c:2045 src/integritysetup.c:486
+#: src/cryptsetup_reencrypt.c:1364
+msgid "secs"
+msgstr ""
+
+#: src/cryptsetup.c:2045 src/integritysetup.c:486
+#: src/cryptsetup_reencrypt.c:1364
+msgid "Progress line update (in seconds)"
+msgstr ""
+
+#: src/cryptsetup.c:2046 src/cryptsetup_reencrypt.c:1365
+msgid "How often the input of the passphrase can be retried"
+msgstr ""
+
+#: src/cryptsetup.c:2047
+msgid "Align payload at <n> sector boundaries - for luksFormat"
+msgstr ""
+
+#: src/cryptsetup.c:2048
+msgid "File with LUKS header and keyslots backup."
+msgstr ""
+
+#: src/cryptsetup.c:2049 src/cryptsetup_reencrypt.c:1366
+msgid "Use /dev/random for generating volume key."
+msgstr ""
+
+#: src/cryptsetup.c:2050 src/cryptsetup_reencrypt.c:1367
+msgid "Use /dev/urandom for generating volume key."
+msgstr ""
+
+#: src/cryptsetup.c:2051
+msgid "Share device with another non-overlapping crypt segment."
+msgstr ""
+
+#: src/cryptsetup.c:2052 src/veritysetup.c:438
+msgid "UUID for device to use."
+msgstr ""
+
+#: src/cryptsetup.c:2053
+msgid "Allow discards (aka TRIM) requests for device."
+msgstr ""
+
+#: src/cryptsetup.c:2054
+msgid "Device or file with separated LUKS header."
+msgstr ""
+
+#: src/cryptsetup.c:2055
+msgid "Do not activate device, just check passphrase."
+msgstr ""
+
+#: src/cryptsetup.c:2056
+msgid "Use hidden header (hidden TCRYPT device)."
+msgstr ""
+
+#: src/cryptsetup.c:2057
+msgid "Device is system TCRYPT drive (with bootloader)."
+msgstr ""
+
+#: src/cryptsetup.c:2058
+msgid "Use backup (secondary) TCRYPT header."
+msgstr ""
+
+#: src/cryptsetup.c:2059
+msgid "Scan also for VeraCrypt compatible device."
+msgstr ""
+
+#: src/cryptsetup.c:2060
+msgid "Personal Iteration Multiplier for VeraCrypt compatible device."
+msgstr ""
+
+#: src/cryptsetup.c:2061
+msgid "Query Personal Iteration Multiplier for VeraCrypt compatible device."
+msgstr ""
+
+#: src/cryptsetup.c:2062
+msgid "Type of device metadata: luks, plain, loopaes, tcrypt."
+msgstr ""
+
+#: src/cryptsetup.c:2063
+msgid "Disable password quality check (if enabled)."
+msgstr ""
+
+#: src/cryptsetup.c:2064
+msgid "Use dm-crypt same_cpu_crypt performance compatibility option."
+msgstr ""
+
+#: src/cryptsetup.c:2065
+msgid "Use dm-crypt submit_from_crypt_cpus performance compatibility option."
+msgstr ""
+
+#: src/cryptsetup.c:2066
+msgid "Device removal is deferred until the last user closes it."
+msgstr ""
+
+#: src/cryptsetup.c:2067
+msgid "PBKDF iteration time for LUKS (in ms)"
+msgstr ""
+
+#: src/cryptsetup.c:2067 src/cryptsetup_reencrypt.c:1362
+msgid "msecs"
+msgstr ""
+
+#: src/cryptsetup.c:2068
+msgid "PBKDF algorithm (for LUKS2) (argon2i/argon2id/pbkdf2)."
+msgstr ""
+
+#: src/cryptsetup.c:2069
+msgid "PBKDF memory cost limit"
+msgstr ""
+
+#: src/cryptsetup.c:2069
+msgid "kilobytes"
+msgstr ""
+
+#: src/cryptsetup.c:2070
+msgid "PBKDF parallel cost "
+msgstr ""
+
+#: src/cryptsetup.c:2070
+msgid "threads"
+msgstr ""
+
+#: src/cryptsetup.c:2071
+msgid "PBKDF iterations cost (forced, disables benchmark)"
+msgstr ""
+
+#: src/cryptsetup.c:2072
+msgid "Keyslot priority (ignore/normal/prefer)"
+msgstr ""
+
+#: src/cryptsetup.c:2073
+msgid "Disable locking of on-disk metadata"
+msgstr ""
+
+#: src/cryptsetup.c:2074
+msgid "Disable loading volume keys via kernel keyring"
+msgstr ""
+
+#: src/cryptsetup.c:2075
+msgid "Data integrity algorithm (LUKS2 only)"
+msgstr ""
+
+#: src/cryptsetup.c:2076 src/integritysetup.c:509
+msgid "Disable journal for integrity device."
+msgstr ""
+
+#: src/cryptsetup.c:2077 src/integritysetup.c:487
+msgid "Do not wipe device after format"
+msgstr ""
+
+#: src/cryptsetup.c:2078
+msgid "Do not ask for passphrase if activation by token fails"
+msgstr ""
+
+#: src/cryptsetup.c:2079
+msgid "Token number (default: any)"
+msgstr ""
+
+#: src/cryptsetup.c:2080
+msgid "Key description"
+msgstr ""
+
+#: src/cryptsetup.c:2081
+msgid "Encryption sector size (default: 512 bytes)"
+msgstr ""
+
+#: src/cryptsetup.c:2082
+msgid "Set activation flags persistent for device."
+msgstr ""
+
+#: src/cryptsetup.c:2083
+msgid "Set label for the LUKS2 device."
+msgstr ""
+
+#: src/cryptsetup.c:2084
+msgid "Set subsystem label for the LUKS2 device."
+msgstr ""
+
+#: src/cryptsetup.c:2100 src/veritysetup.c:458 src/integritysetup.c:526
+msgid "[OPTION...] <action> <action-specific>"
+msgstr ""
+
+#: src/cryptsetup.c:2157 src/veritysetup.c:498 src/integritysetup.c:543
+msgid "Argument <action> missing."
+msgstr ""
+
+#: src/cryptsetup.c:2213 src/veritysetup.c:529 src/integritysetup.c:574
+msgid "Unknown action."
+msgstr ""
+
+#: src/cryptsetup.c:2223
+msgid "Option --deferred is allowed only for close command.\n"
+msgstr ""
+
+#: src/cryptsetup.c:2228
+msgid "Option --shared is allowed only for open of plain device.\n"
+msgstr ""
+
+#: src/cryptsetup.c:2233
+msgid "Option --allow-discards is allowed only for open operation.\n"
+msgstr ""
+
+#: src/cryptsetup.c:2238
+msgid "Option --persistent is allowed only for open operation.\n"
+msgstr ""
+
+#: src/cryptsetup.c:2246
+msgid ""
+"Option --key-size is allowed only for luksFormat, open and benchmark.\n"
+"To limit read from keyfile use --keyfile-size=(bytes)."
+msgstr ""
+
+#: src/cryptsetup.c:2252
+msgid "Option --integrity is allowed only for luksFormat (LUKS2).\n"
+msgstr ""
+
+#: src/cryptsetup.c:2257
+msgid ""
+"Option --integrity-no-wipe can be used only for format action with integrity "
+"extension.\n"
+msgstr ""
+
+#: src/cryptsetup.c:2263
+msgid ""
+"Options --label and --subsystem are allowed only for luksFormat and config "
+"LUKS2 operations.\n"
+msgstr ""
+
+#: src/cryptsetup.c:2269
+msgid ""
+"Option --test-passphrase is allowed only for open of LUKS and TCRYPT "
+"devices.\n"
+msgstr ""
+
+#: src/cryptsetup.c:2274 src/cryptsetup_reencrypt.c:1436
+msgid "Key size must be a multiple of 8 bits"
+msgstr ""
+
+#: src/cryptsetup.c:2280 src/cryptsetup_reencrypt.c:1441
+msgid "Key slot is invalid."
+msgstr ""
+
+#: src/cryptsetup.c:2287
+msgid "Option --key-file takes precedence over specified key file argument.\n"
+msgstr ""
+
+#: src/cryptsetup.c:2294 src/veritysetup.c:541 src/integritysetup.c:593
+#: src/cryptsetup_reencrypt.c:1425
+msgid "Negative number for option not permitted."
+msgstr ""
+
+#: src/cryptsetup.c:2298
+msgid "Only one --key-file argument is allowed."
+msgstr ""
+
+#: src/cryptsetup.c:2302 src/cryptsetup_reencrypt.c:1419
+#: src/cryptsetup_reencrypt.c:1445
+msgid "Only one of --use-[u]random options is allowed."
+msgstr ""
+
+#: src/cryptsetup.c:2306
+msgid "Option --use-[u]random is allowed only for luksFormat."
+msgstr ""
+
+#: src/cryptsetup.c:2310
+msgid "Option --uuid is allowed only for luksFormat and luksUUID."
+msgstr ""
+
+#: src/cryptsetup.c:2314
+msgid "Option --align-payload is allowed only for luksFormat."
+msgstr ""
+
+#: src/cryptsetup.c:2320
+msgid ""
+"Option --skip is supported only for open of plain and loopaes devices.\n"
+msgstr ""
+
+#: src/cryptsetup.c:2326
+msgid ""
+"Option --offset is supported only for open of plain and loopaes devices.\n"
+msgstr ""
+
+#: src/cryptsetup.c:2332
+msgid ""
+"Option --tcrypt-hidden, --tcrypt-system or --tcrypt-backup is supported only "
+"for TCRYPT device.\n"
+msgstr ""
+
+#: src/cryptsetup.c:2337
+msgid "Option --tcrypt-hidden cannot be combined with --allow-discards.\n"
+msgstr ""
+
+#: src/cryptsetup.c:2342
+msgid "Option --veracrypt is supported only for TCRYPT device type.\n"
+msgstr ""
+
+#: src/cryptsetup.c:2348
+msgid "Invalid argument for parameter --veracrypt-pim supplied.\n"
+msgstr ""
+
+#: src/cryptsetup.c:2352
+msgid ""
+"Option --veracrypt-pim is supported only for VeraCrypt compatible devices.\n"
+msgstr ""
+
+#: src/cryptsetup.c:2360
+msgid ""
+"Option --veracrypt-query-pim is supported only for VeraCrypt compatible "
+"devices.\n"
+msgstr ""
+
+#: src/cryptsetup.c:2364
+msgid ""
+"The options --veracrypt-pim and --veracrypt-query-pim are mutually "
+"exclusive.\n"
+msgstr ""
+
+#: src/cryptsetup.c:2371
+msgid "Option --priority can be only ignore/normal/prefer.\n"
+msgstr ""
+
+#: src/cryptsetup.c:2376
+msgid "Keyslot specification is required.\n"
+msgstr ""
+
+#: src/cryptsetup.c:2381
+msgid ""
+"Password-based key derivation function (PBKDF) can be only pbkdf2 or argon2i/"
+"argon2id.\n"
+msgstr ""
+
+#: src/cryptsetup.c:2386
+msgid ""
+"PBKDF forced iterations cannot be combined with iteration time option.\n"
+msgstr ""
+
+#: src/cryptsetup.c:2392
+msgid "Sector size option is not supported for this command.\n"
+msgstr ""
+
+#: src/cryptsetup.c:2408
+msgid "Cannot disable metadata locking.\n"
+msgstr ""
+
+#: src/veritysetup.c:66
+msgid "Invalid salt string specified.\n"
+msgstr ""
+
+#: src/veritysetup.c:97
+#, c-format
+msgid "Cannot create hash image %s for writing.\n"
+msgstr ""
+
+#: src/veritysetup.c:107
+#, c-format
+msgid "Cannot create FEC image %s for writing.\n"
+msgstr ""
+
+#: src/veritysetup.c:178
+msgid "Invalid root hash string specified.\n"
+msgstr ""
+
+#: src/veritysetup.c:358
+msgid "<data_device> <hash_device>"
+msgstr ""
+
+#: src/veritysetup.c:358 src/integritysetup.c:423
+msgid "format device"
+msgstr ""
+
+#: src/veritysetup.c:359
+msgid "<data_device> <hash_device> <root_hash>"
+msgstr ""
+
+#: src/veritysetup.c:359
+msgid "verify device"
+msgstr ""
+
+#: src/veritysetup.c:360
+msgid "<data_device> <name> <hash_device> <root_hash>"
+msgstr ""
+
+#: src/veritysetup.c:360 src/integritysetup.c:424
+msgid "open device as <name>"
+msgstr ""
+
+#: src/veritysetup.c:361 src/integritysetup.c:425
+msgid "close device (deactivate and remove mapping)"
+msgstr ""
+
+#: src/veritysetup.c:362 src/integritysetup.c:426
+msgid "show active device status"
+msgstr ""
+
+#: src/veritysetup.c:363
+msgid "<hash_device>"
+msgstr ""
+
+#: src/veritysetup.c:363 src/integritysetup.c:427
+msgid "show on-disk information"
+msgstr ""
+
+#: src/veritysetup.c:382
+#, c-format
+msgid ""
+"\n"
+"<name> is the device to create under %s\n"
+"<data_device> is the data device\n"
+"<hash_device> is the device containing verification data\n"
+"<root_hash> hash of the root node on <hash_device>\n"
+msgstr ""
+
+#: src/veritysetup.c:389
+#, c-format
+msgid ""
+"\n"
+"Default compiled-in dm-verity parameters:\n"
+"\tHash: %s, Data block (bytes): %u, Hash block (bytes): %u, Salt size: %u, "
+"Hash format: %u\n"
+msgstr ""
+
+#: src/veritysetup.c:427
+msgid "Do not use verity superblock"
+msgstr ""
+
+#: src/veritysetup.c:428
+msgid "Format type (1 - normal, 0 - original Chrome OS)"
+msgstr ""
+
+#: src/veritysetup.c:428
+msgid "number"
+msgstr ""
+
+#: src/veritysetup.c:429
+msgid "Block size on the data device"
+msgstr ""
+
+#: src/veritysetup.c:430
+msgid "Block size on the hash device"
+msgstr ""
+
+#: src/veritysetup.c:431
+msgid "FEC parity bytes"
+msgstr ""
+
+#: src/veritysetup.c:432
+msgid "The number of blocks in the data file"
+msgstr ""
+
+#: src/veritysetup.c:432
+msgid "blocks"
+msgstr ""
+
+#: src/veritysetup.c:433
+msgid "Path to device with error correction data"
+msgstr ""
+
+#: src/veritysetup.c:433
+msgid "path"
+msgstr ""
+
+#: src/veritysetup.c:434
+msgid "Starting offset on the hash device"
+msgstr ""
+
+#: src/veritysetup.c:435
+msgid "Starting offset on the FEC device"
+msgstr ""
+
+#: src/veritysetup.c:436
+msgid "Hash algorithm"
+msgstr ""
+
+#: src/veritysetup.c:436
+msgid "string"
+msgstr ""
+
+#: src/veritysetup.c:437
+msgid "Salt"
+msgstr ""
+
+#: src/veritysetup.c:437
+msgid "hex string"
+msgstr ""
+
+#: src/veritysetup.c:439
+msgid "Restart kernel if corruption is detected"
+msgstr ""
+
+#: src/veritysetup.c:440
+msgid "Ignore corruption, log it only"
+msgstr ""
+
+#: src/veritysetup.c:441
+msgid "Do not verify zeroed blocks"
+msgstr ""
+
+#: src/veritysetup.c:547
+msgid ""
+"Option --ignore-corruption, --restart-on-corruption or --ignore-zero-blocks "
+"is allowed only for open operation.\n"
+msgstr ""
+
+#: src/veritysetup.c:552
+msgid ""
+"Option --ignore-corruption and --restart-on-corruption cannot be used "
+"together.\n"
+msgstr ""
+
+#: src/integritysetup.c:224
+#, c-format
+msgid "Formatted with tag size %u, internal integrity %s.\n"
+msgstr ""
+
+#: src/integritysetup.c:423 src/integritysetup.c:427
+msgid "<integrity_device>"
+msgstr ""
+
+#: src/integritysetup.c:424
+msgid "<integrity_device> <name>"
+msgstr ""
+
+#: src/integritysetup.c:446
+#, c-format
+msgid ""
+"\n"
+"<name> is the device to create under %s\n"
+"<integrity_device> is the device containing data with integrity tags\n"
+msgstr ""
+
+#: src/integritysetup.c:451
+#, c-format
+msgid ""
+"\n"
+"Default compiled-in dm-integrity parameters:\n"
+"\tTag size: %u bytes, Checksum algorithm: %s\n"
+msgstr ""
+
+#: src/integritysetup.c:489
+msgid "Journal size"
+msgstr ""
+
+#: src/integritysetup.c:490
+msgid "Interleave sectors"
+msgstr ""
+
+#: src/integritysetup.c:491
+msgid "Journal watermark"
+msgstr ""
+
+#: src/integritysetup.c:491
+msgid "percent"
+msgstr ""
+
+#: src/integritysetup.c:492
+msgid "Journal commit time"
+msgstr ""
+
+#: src/integritysetup.c:492
+msgid "ms"
+msgstr ""
+
+#: src/integritysetup.c:493
+msgid "Tag size per-sector"
+msgstr ""
+
+#: src/integritysetup.c:494
+msgid "Sector size"
+msgstr ""
+
+#: src/integritysetup.c:495
+msgid "Buffers size"
+msgstr ""
+
+#: src/integritysetup.c:497
+msgid "Data integrity algorithm (default "
+msgstr ""
+
+#: src/integritysetup.c:498
+msgid "The size of the data integrity key"
+msgstr ""
+
+#: src/integritysetup.c:499
+msgid "Read the integrity key from a file."
+msgstr ""
+
+#: src/integritysetup.c:501
+msgid "Journal integrity algorithm"
+msgstr ""
+
+#: src/integritysetup.c:502
+msgid "The size of the journal integrity key"
+msgstr ""
+
+#: src/integritysetup.c:503
+msgid "Read the journal integrity key from a file."
+msgstr ""
+
+#: src/integritysetup.c:505
+msgid "Journal encryption algorithm"
+msgstr ""
+
+#: src/integritysetup.c:506
+msgid "The size of the journal encryption key"
+msgstr ""
+
+#: src/integritysetup.c:507
+msgid "Read the journal encryption key from a file."
+msgstr ""
+
+#: src/integritysetup.c:510
+msgid "Recovery mode (no journal, no tag checking)."
+msgstr ""
+
+#: src/integritysetup.c:599
+msgid ""
+"Options --journal-size, --interleave-sectors, --sector-size, --tag-size and "
+"--no-wipe can be used only for format action.\n"
+msgstr ""
+
+#: src/integritysetup.c:605
+msgid "Invalid journal size specification."
+msgstr ""
+
+#: src/integritysetup.c:610
+msgid "Both key file and key size options must be specified."
+msgstr ""
+
+#: src/integritysetup.c:613
+msgid "Integrity algorithm must be specified if integrity key is used."
+msgstr ""
+
+#: src/integritysetup.c:618
+msgid "Both journal integrity key file and key size options must be specified."
+msgstr ""
+
+#: src/integritysetup.c:621
+msgid ""
+"Journal integrity algorithm must be specified if journal integrity key is "
+"used."
+msgstr ""
+
+#: src/integritysetup.c:626
+msgid ""
+"Both journal encryption key file and key size options must be specified."
+msgstr ""
+
+#: src/integritysetup.c:629
+msgid ""
+"Journal encryption algorithm must be specified if journal encryption key is "
+"used."
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:158
+msgid "Reencryption already in-progress.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:164
+msgid "Reencryption of device with integrity profile is not supported.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:187
+#, c-format
+msgid "Cannot exclusively open %s, device in use.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:201 src/cryptsetup_reencrypt.c:961
+msgid "Allocation of aligned memory failed.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:208
+#, c-format
+msgid "Cannot read device %s.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:219
+#, c-format
+msgid "Marking LUKS1 device %s unusable.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:223
+#, c-format
+msgid "Setting LUKS2 offline reencrypt flag on device %s.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:240
+#, c-format
+msgid "Cannot write device %s.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:324
+msgid "Cannot write reencryption log file.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:380
+msgid "Cannot read reencryption log file.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:418
+#, c-format
+msgid "Log file %s exists, resuming reencryption.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:468
+msgid "Activating temporary device using old LUKS header.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:479
+msgid "Activating temporary device using new LUKS header.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:489
+msgid "Activation of temporary devices failed.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:516
+#, c-format
+msgid "New LUKS header for device %s created.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:524
+#, c-format
+msgid "Activated keyslot %i.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:564
+#, c-format
+msgid "%s header backup of device %s created.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:604
+msgid "Using default pbkdf parameters for new LUKS2 header.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:618
+msgid "Creation of LUKS backup headers failed.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:731
+#, c-format
+msgid "Cannot restore %s header on device %s.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:733
+#, c-format
+msgid "%s header on device %s restored.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:771 src/cryptsetup_reencrypt.c:851
+#: src/cryptsetup_reencrypt.c:894
+msgid "Cannot seek to device offset.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:933 src/cryptsetup_reencrypt.c:939
+msgid "Cannot open temporary LUKS device.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:944 src/cryptsetup_reencrypt.c:949
+msgid "Cannot get device size.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:986
+msgid "Interrupted by a signal.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:988
+msgid "IO error during reencryption.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1019
+msgid "Provided UUID is invalid.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1110
+msgid ""
+"Key file can be used only with --key-slot or with exactly one key slot "
+"active.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1154 src/cryptsetup_reencrypt.c:1169
+#, c-format
+msgid "Enter passphrase for key slot %u: "
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1223
+msgid "Cannot open reencryption log file.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1229
+msgid ""
+"No decryption in progress, provided UUID can be used only to resume "
+"suspended decryption process.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1356
+msgid "Reencryption block size"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1356
+msgid "MiB"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1360
+msgid "Do not change key, no data area reencryption."
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1362
+msgid "PBKDF2 iteration time for LUKS (in ms)"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1368
+msgid "Use direct-io when accessing devices."
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1369
+msgid "Use fsync after each block."
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1370
+msgid "Update log file after every block."
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1371
+msgid "Use only this slot (others will be disabled)."
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1374
+msgid "Reduce data device size (move data offset). DANGEROUS!"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1375
+msgid "Use only specified device size (ignore rest of device). DANGEROUS!"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1376
+msgid "Create new header on not encrypted device."
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1377
+msgid "Permanently decrypt device (remove encryption)."
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1378
+msgid "The uuid used to resume decryption."
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1379
+msgid "Type of LUKS metadata (luks1 or luks2)."
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1395
+msgid "[OPTION...] <device>"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1409
+#, c-format
+msgid "Reencryption will change: volume key%s%s%s%s.\n"
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1410
+msgid ", set hash to "
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1411
+msgid ", set cipher to "
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1415
+msgid "Argument required."
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1431
+msgid ""
+"Only values between 1 MiB and 64 MiB allowed for reencryption block size."
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1450 src/cryptsetup_reencrypt.c:1455
+msgid "Invalid device size specification."
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1458
+msgid "Maximum device reduce size is 64 MiB."
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1461
+msgid "Reduce size must be multiple of 512 bytes sector."
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1465
+msgid "Option --new must be used together with --reduce-device-size."
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1469
+msgid "Option --keep-key can be used only with --hash or --iter-time."
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1473
+msgid "Option --new cannot be used together with --decrypt."
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1477
+msgid "Option --decrypt is incompatible with specified parameters."
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1481
+msgid "Option --uuid is allowed only together with --decrypt."
+msgstr ""
+
+#: src/cryptsetup_reencrypt.c:1485
+msgid "Invalid luks type. Use one of these: 'luks', 'luks1' or 'luks2'."
+msgstr ""
+
+#: src/utils_tools.c:153
+msgid "Error reading response from terminal.\n"
+msgstr ""
+
+#: src/utils_tools.c:175
+msgid "Command successful.\n"
+msgstr ""
+
+#: src/utils_tools.c:183
+msgid "wrong or missing parameters"
+msgstr ""
+
+#: src/utils_tools.c:185
+msgid "no permission or bad passphrase"
+msgstr ""
+
+#: src/utils_tools.c:187
+msgid "out of memory"
+msgstr ""
+
+#: src/utils_tools.c:189
+msgid "wrong device or file specified"
+msgstr ""
+
+#: src/utils_tools.c:191
+msgid "device already exists or device is busy"
+msgstr ""
+
+#: src/utils_tools.c:193
+msgid "unknown error"
+msgstr ""
+
+#: src/utils_tools.c:195
+#, c-format
+msgid "Command failed with code %i (%s).\n"
+msgstr ""
+
+#: src/utils_password.c:43 src/utils_password.c:75
+#, c-format
+msgid "Cannot check password quality: %s\n"
+msgstr ""
+
+#: src/utils_password.c:51
+#, c-format
+msgid ""
+"Password quality check failed:\n"
+" %s\n"
+msgstr ""
+
+#: src/utils_password.c:83
+#, c-format
+msgid "Password quality check failed: Bad passphrase (%s)\n"
+msgstr ""
+
+#: src/utils_password.c:212 src/utils_password.c:227
+msgid "Error reading passphrase from terminal.\n"
+msgstr ""
+
+#: src/utils_password.c:225
+msgid "Verify passphrase: "
+msgstr ""
+
+#: src/utils_password.c:232
+msgid "Passphrases do not match.\n"
+msgstr ""
+
+#: src/utils_password.c:269
+msgid "Cannot use offset with terminal input.\n"
+msgstr ""
+
+#: src/utils_password.c:272
+#, c-format
+msgid "Enter passphrase: "
+msgstr ""
+
+#: src/utils_password.c:274
+#, c-format
+msgid "Enter passphrase for %s: "
+msgstr ""
