@@ -1,3 +1,17 @@
+cryptsetup (2:2.0.1-1) unstable; urgency=low
+
+  * New upstream release 2.0.1:
+    - Use /run/cryptsetup as default for cryptsetup locking dir.
+    - Add missing symbols for new functions to debian/libcryptsetup12.symbols.
+  * debian/copyright: update copyright years.
+  * debian/patches: backport upstream's 8728ba08 to fix opening of loop-AES
+    devices using --key-file=-.  (Closes: #888162.)
+  * debian/rules: replace `autoreconf -f -i` with `dh_autoreconf` and add
+    `dh_autoreconf_clean` to the "clean:" target.  This bumps the minimum
+    debhelper version to 9.20160403~ in Build-Depends. (Closes: #888742.)
+
+ -- Guilhem Moulin <guilhem@debian.org>  Sun, 11 Feb 2018 00:02:05 +0100
+
 cryptsetup (2:2.0.0-1) unstable; urgency=low
 
   [ Guilhem Moulin ]
