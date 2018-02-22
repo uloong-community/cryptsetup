@@ -1,3 +1,11 @@
+cryptsetup (2:2.0.1-0ubuntu2) bionic; urgency=medium
+
+  * Drop the CRYPTSETUP variable warning from the initramfs hook, as
+    overlayroot package ships a dropin in conf-hooks.d triggering false
+    warnings.
+
+ -- Dimitri John Ledkov <xnox@ubuntu.com>  Thu, 22 Feb 2018 14:49:16 +0000
+
 cryptsetup (2:2.0.1-0ubuntu1) bionic; urgency=medium
 
   * Merge from Debian unstable.  Remaining changes:
