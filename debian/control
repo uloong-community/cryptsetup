@@ -1,7 +1,8 @@
 Source: cryptsetup
 Section: admin
 Priority: optional
-Maintainer: Debian Cryptsetup Team <pkg-cryptsetup-devel@lists.alioth.debian.org>
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+XSBC-Original-Maintainer: Debian Cryptsetup Team <pkg-cryptsetup-devel@lists.alioth.debian.org>
 Uploaders: Jonas Meurer <mejo@debian.org>, Guilhem Moulin <guilhem@debian.org>
 Build-Depends: autoconf,
                automake (>= 1:1.12),
@@ -35,10 +36,11 @@ Depends: cryptsetup-bin (>= 2:1.6.0),
          dmsetup,
          ${misc:Depends},
          ${shlibs:Depends}
-Recommends: busybox | busybox-static,
+Recommends: busybox-static | busybox,
             console-setup,
             initramfs-tools (>= 0.129) | linux-initramfs-tool,
-            kbd
+            kbd,
+            plymouth
 Suggests: dosfstools, keyutils, liblocale-gettext-perl
 Provides: cryptsetup-luks
 Conflicts: cryptsetup-luks
@@ -73,8 +75,7 @@ Package: libcryptsetup12
 Section: libs
 Architecture: linux-any
 Multi-Arch: same
-Depends: libgcrypt20 (>= 1.6.1),
-         libgpg-error0 (>= 1.10-0.1),
+Depends: libgpg-error0 (>= 1.10-0.1),
          ${misc:Depends},
          ${shlibs:Depends}
 Description: disk encryption support - shared library
