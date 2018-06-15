@@ -1,3 +1,38 @@
+cryptsetup (2:2.0.3-1) unstable; urgency=medium
+
+  [ Guilhem Moulin ]
+  * Split cryptsetup package into cryptsetup-run (init scripts and libraries)
+    and cryptsetup-initramfs (initramfs integration).  The 'cryptsetup'
+    package is now a transitional dummy package.  (Closes: #783297.)
+  * debian/cryptsetup-run.preinst: remove logic for rm_conffile
+    /etc/udev/rules.d/z60_cryptsetup.rules, which was added for #493151 in
+    2:1.0.6-5.
+  * debian/cryptdisks.bash_completion: only complete cryptdisks_stop arguments
+    with crypttab(5) targets that already exist, and only complete
+    cryptdisks_start targets with crypttab(5) targets that don't exist yet.
+    (Closes: #827200.)
+  * debian/initramfs/cryptroot-hook:
+    + use copy_file() from hook-functions to copy key files to the initrd.
+      This ensures that relevant messages are printed in verbose mode.
+      (Closes: #898516.)
+    + remove backward compatibility support for setting CRYPTSETUP and
+      KEYFILE_PATTERN in /etc/initramfs-tools/initramfs.conf.  Since 2:1.7.2-1
+      they should be set in /etc/cryptsetup-initramfs/conf-hook.
+    + add 'algif_skcipher' kernel module to large initramfs (if the MODULES
+      variable isn't "dep").  That module is required for unlocking LUKS2
+      devices.
+
+  [ Jonas Meurer ]
+  * New upstream release 2.0.3
+  * debian/control:
+    - Bump standards-version to 4.1.4, no changes required
+    - Change my mail address to 'jonas@freesources.org'
+    - Change Vcs links to the new repository on salsa.debian.org
+  * debian/README.source: minor improvements
+  * debian/doc/crypttab.xml: Fix typo in manpage
+
+ -- Jonas Meurer <jonas@freesources.org>  Fri, 15 Jun 2018 15:32:16 +0200
+
 cryptsetup (2:2.0.2-1) unstable; urgency=low
 
   * New upstream release 2.0.2
