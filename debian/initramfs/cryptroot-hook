@@ -615,7 +615,7 @@ canonical_device() {
 #
 # This function takes a device name, does all required processing and adds the
 # result with all device options to /conf/conf.d/cryptroot in the initramfs.
-# Additionally, it returns required kernel modules.
+# Additionally, it prints required kernel modules to fd nr. 3.
 #
 add_device() {
 	local node nodes lvmnodes opts lastopts i count
@@ -692,7 +692,7 @@ add_device() {
 			case "$KEYFILE" in
 				$KEYFILE_PATTERN)
 					mkdir -pm0700 "$DESTDIR/cryptroot-keyfiles"
-					cp --preserve=all "$KEYFILE" "$DESTDIR/cryptroot-keyfiles/${node}.key"
+					copy_file keyfile "$KEYFILE" "cryptroot-keyfiles/${node}.key"
 					;;
 			esac
 		fi
@@ -722,12 +722,12 @@ add_device() {
 			echo "cryptsetup: WARNING: failed to determine cipher modules to load for $node" >&2
 			continue
 		fi
-		echo dm_mod
-		echo dm_crypt
-		echo "$modules"
+		echo dm_mod >&3
+		echo dm_crypt >&3
+		echo "$modules" >&3
 		# Load hardware aes module
 		if cpu_has_aesni; then
-			echo aesni
+			echo aesni >&3
 		fi
 		i=$(( $i + 1 ))
 	done
@@ -815,16 +815,7 @@ rootdevs=""
 usrdevs=""
 resumedevs=""
 
-# XXX Backward compatibility: remove once Stretch has been promoted stable
-for v in CRYPTSETUP KEYFILE_PATTERN; do
-	if eval [ "\${$v+x}" ]; then
-		echo "WARNING: Setting $v in /etc/initramfs-tools/initramfs.conf" \
-		     "is deprecated and will stop working in the future." \
-		     "Use /etc/cryptsetup-initramfs/conf-hook instead." >&2
-	fi
-done
-
-# Load the hook's config
+# Load the hook config
 if [ -f "/etc/cryptsetup-initramfs/conf-hook" ]; then
 	. /etc/cryptsetup-initramfs/conf-hook
 fi
@@ -838,7 +829,7 @@ if [ "$KEYFILE_PATTERN" ]; then
 	setup="yes"
 	case "${UMASK:-$(umask)}" in
 		0[0-7]77) ;;
-		*) echo "WARNING: permissive UMASK (${UMASK:-$(umask)})." \
+		*) echo "cryptsetup: WARNING: permissive UMASK (${UMASK:-$(umask)})." \
 		        "Private key material inside the initrd might be left unprotected." >&2
 		;;
 	esac
@@ -857,7 +848,7 @@ fi
 
 # Load the config opts and modules for each device
 for dev in $rootdevs $usrdevs $resumedevs $initramfsdevs; do
-	if ! modules=$(add_device "$dev"); then
+	if ! { modules=$(add_device "$dev" 3>&1 1>&4); } 4>&1; then
 		echo "cryptsetup: FAILURE: could not determine configuration for $dev" >&2
 		continue
 	fi
@@ -885,7 +876,7 @@ done
 
 # With large initramfs, we always add a basic subset of modules
 if [ "$MODULES" != "dep" ] && [ "$setup" = "yes" ]; then
-	for mod in aes cbc chainiv cryptomgr krng sha256 xts; do
+	for mod in aes algif_skcipher cbc chainiv cryptomgr krng sha256 xts; do
 		add_crypto_modules $mod
 	done
 fi
