@@ -9,11 +9,11 @@ prereqs()
 	echo "$PREREQ"
 }
 
-case $1 in
-prereqs)
-	prereqs
-	exit 0
-	;;
+case "$1" in
+    prereqs)
+        prereqs
+        exit 0
+        ;;
 esac
 
 . /usr/share/initramfs-tools/hook-functions
@@ -22,7 +22,7 @@ esac
 # keyscript is used
 
 # Check whether the passdev script has been included
-if [ ! -x "${DESTDIR}/lib/cryptsetup/scripts/passdev" ]; then
+if [ ! -x "$DESTDIR/lib/cryptsetup/scripts/passdev" ]; then
 	exit 0
 fi
 
@@ -33,8 +33,6 @@ fi
 # a windows-machine for example.
 
 # This list needs to be kept in sync with the one defined in passdev.c
-for fs in ext4 ext3 ext2 vfat btrfs reiserfs xfs jfs ntfs iso9660 udf; do
-	manual_add_modules "$fs" >/dev/null 2>&1 || true
-done
+manual_add_modules ext4 ext3 ext2 vfat btrfs reiserfs xfs jfs ntfs iso9660 udf
 exit 0
 
