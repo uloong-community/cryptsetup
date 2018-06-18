@@ -1,3 +1,92 @@
+cryptsetup (2:2.0.3-2) unstable; urgency=medium
+
+  The "nights are long in summer" cryptsetup sprint release :-)
+
+  Guilhem and Jonas hacked together for three days (and nights), refactored
+  almost all of the cryptsetup packages, squashed (at least) 19 bugs and
+  started work on several new features. Yay!
+
+  [ Guilhem Moulin ]
+  * cryptsetup-initramfs: Demote "Depends: console-setup, kbd" to Recommends:
+    (Closes: #901641.)
+  * debian/initramfs/*-hook: complete refactoring. Common functions are now in
+    /lib/cryptsetup/functions (source-able from shell scripts).
+    (Closes: #784881.)
+  * debian/initramfs/cryptroot-hook:
+    + Use sysfs(5) block (resp. fs) hierarchies to detect slave dm-crypt
+      devices such as LVM2 on top of LUKS (resp. multiple device filesystems
+      such as btrfs).  This approach is more robust than parsing the output of
+      `lvs` or `btrfs filesystem`.
+    + Export relevant crypttab(5) snippet (for devices that need to be
+      unlocked at initramfs stage) to the initramfs' /cryptroot/crypttab.
+    + Print a warning inviting the user to uninstall 'cryptsetup-initramfs'
+      if 1/ the CRYPTSETUP configuration option is unset or null (the
+      default), and 2/ the hook didn't detect any device to be unlocked at
+      initramfs stage.  The benefit is two-fold: it guides users through the
+      package split, and warns them that their system might not reboot if the
+      hook script didn't work properly.
+  * Remove the 'decrypt_openct' keyscript since openct was last seen in
+    oldoldstable, cf. #760258 (ROM).
+  * debian/initramfs/cryptroot-script: refactoring, using functions from
+    /lib/cryptsetup/functions. (Closes: #720952, #826124.)
+    + One can disable the cryptsetup initramfs scripts for a particular boot
+      by passing "cryptopts=" as kernel boot argument. (Closes: #873840.)
+    + No longer sleep for a full minute after exceeding the maximum number of
+      unlocking tries.  (This was added in 2:1.7.3-2 as an attempt to mitigate
+      CVE-2016-4484.)  Instead, the script sleeps for 1 second after each failed
+      attempt in order to defeat online brute-force attacks. (Closes: #898495.)
+  * debian/README.initramfs: Remove mention that the initramfs scripts and the
+    crypsetup binary are using a different hash algorithm for plain dm-crypt
+    volumes.  This is no longer true since 2:1.0.6~pre1+svn45-1, cf. #406317.
+  * debian/cryptdisks.functions:
+    + Refactoring, using functions from /lib/cryptsetup/functions.
+      (Closes: #859953, #891219.)
+    + Install to /lib/cryptsetup/cryptdisks-functions.
+  * crypttab(5):
+    + Remove support for the 'precheck' option.  The precheck for LUKS devices
+      is still hardcoded to `cryptsetup isLuks`; the script refuses to unlock
+      non-LUKS devices (plain dm-crypt and tcrypt devices) containing a known
+      filesystem (other that swap).
+    + Don't ignore the 'plain' option: disable auto-detection and treat the
+      device as a plain dm-crypt device. (Closes: #886007.)
+    + Add support for some option aliases to unify with systemd's crypttab(5)
+      options.  Namely, 'read-only' is an alias for 'readonly', 'key-slot=' is
+      an alias for 'keyslot=', 'tcrypt-hidden' is an alias for 'tcrypthidden',
+      and 'tcrypt-veracrypt' is an alias for 'veracrypt'.
+    + Add support for 'keyfile-size=' and 'keyfile-offset=' options.
+      (Closes: #849335.)
+    + Source devices can now be specified using their PARTUUID or PARTLABEL,
+      similar to fstab(5).
+  * debian/scripts/cryptdisks_start: Add support for '-r'/'--readonly' switch
+    to setup readonly mappings. (Closes: #782843.)
+  * debian/scripts/cryptdisks_stop: Add support for closing multiple disks at
+    once.  (Closes: #783194.)
+
+  [ Jonas Meurer ]
+  * debian/doc/crypttab.xml:
+    + Add a section about the different crypttab formats of our package and
+      the systemd cryptsetup wrapper.
+    + Document, which options are ignored by the initramfs scripts and which
+      are unsupported by the systemd implementation. (Closes: #714380)
+    + Clarify documentation of option 'tries'. It also applies when using
+      keyscripts, not only with interactive passphrases. (Closes: #826127)
+    + Make it obvious that in case a keyscript is configured, the third option
+      is passed as argument to the keyscript. Mention the optional requirement
+      to quote the value. (Closes: #826122)
+    + Some minor wording improvements.
+  * debian/control, debian/combat: Bump debhelper compatibility level to 11.
+  * debian/rules:
+    + Completely refactor the rules file, adapt to debhelper 11 style.
+      (Closes: #901713)
+    + Run the upstream build-time testsuite thanks to dh_auto_test.
+    + Move the luksformat script from cryptsetup-bin to cryptsetup-run.
+    + Install the bug-script into all packages.
+    + No longer install the sysvinit initscripts into cryptsetup-udeb.
+    + Remove many old build and compile flags, debhelper takes care of most of
+      them nowadays.
+
+ -- Jonas Meurer <jonas@freesources.org>  Mon, 18 Jun 2018 02:40:41 +0200
+
 cryptsetup (2:2.0.3-1) unstable; urgency=medium
 
   [ Guilhem Moulin ]
