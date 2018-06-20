@@ -1,8 +1,9 @@
 Source: cryptsetup
 Section: admin
 Priority: optional
-Maintainer: Debian Cryptsetup Team <pkg-cryptsetup-devel@lists.alioth.debian.org>
-Uploaders: Jonas Meurer <jonas@freesources.org>, Guilhem Moulin <guilhem@debian.org>
+Maintainer: Debian Cryptsetup Team <pkg-cryptsetup-devel@alioth-lists.debian.net>
+Uploaders: Jonas Meurer <jonas@freesources.org>,
+           Guilhem Moulin <guilhem@debian.org>
 Build-Depends: autoconf,
                automake (>= 1:1.12),
                autopoint,
@@ -10,17 +11,16 @@ Build-Depends: autoconf,
                dh-exec,
                dh-strip-nondeterminism,
                docbook-xml,
-               docbook-xsl (>= 1.74.3+dfsg),
-               dpkg-dev (>= 1.15.1),
+               docbook-xsl,
                gettext,
                libargon2-0-dev,
-               libdevmapper-dev (>= 2:1.02.24-4),
-               libgcrypt20-dev (>= 1.6.1),
+               libdevmapper-dev,
+               libgcrypt20-dev,
                libjson-c-dev,
                libpopt-dev,
                libselinux1-dev,
                libsepol1-dev,
-               libtool (>= 2.2),
+               libtool,
                pkg-config,
                po-debconf,
                uuid-dev,
@@ -37,10 +37,10 @@ Depends: cryptsetup-bin (>= 2:1.6.0),
          ${misc:Depends},
          ${shlibs:Depends}
 Suggests: dosfstools, keyutils, liblocale-gettext-perl
-Provides: cryptsetup-luks
-Conflicts: cryptsetup-luks
-Replaces: cryptsetup-luks, hashalot (<< 0.3-2), cryptsetup (<< 2:2.0.2-2)
-Breaks: hashalot (<< 0.3-2), cryptsetup (<< 2:2.0.2-2)
+Replaces: cryptsetup (<< 2:2.0.3-1),
+          cryptsetup-bin (<< 2:2.0.3-2)
+Breaks: cryptsetup (<< 2:2.0.3-1),
+        cryptsetup-bin (<< 2:2.0.3-2)
 Description: disk encryption support - startup scripts
  Cryptsetup provides an interface for configuring encryption on block
  devices (such as /home or swap partitions), using the Linux kernel
@@ -56,8 +56,6 @@ Description: disk encryption support - startup scripts
 Package: cryptsetup-bin
 Architecture: linux-any
 Depends: ${misc:Depends}, ${shlibs:Depends}
-Breaks: cryptsetup (<< 2:1.4.3-1~)
-Replaces: cryptsetup (<< 2:1.4.3-1~)
 Description: disk encryption support - command line tools
  Cryptsetup provides an interface for configuring encryption on block
  devices (such as /home or swap partitions), using the Linux kernel
@@ -68,12 +66,14 @@ Description: disk encryption support - command line tools
 
 Package: cryptsetup-initramfs
 Architecture: all
-Depends: ${misc:Depends}, ${shlibs:Depends}, cryptsetup-run (>= ${source:Version}),
-         busybox | busybox-static,
-         initramfs-tools (>= 0.129) | linux-initramfs-tool
+Depends: busybox | busybox-static,
+         cryptsetup-run (>= ${source:Version}),
+         initramfs-tools (>= 0.129) | linux-initramfs-tool,
+         ${misc:Depends},
+         ${shlibs:Depends}
 Recommends: console-setup, kbd
-Breaks: cryptsetup (<< 2:2.0.2-2)
-Replaces: cryptsetup (<< 2:2.0.2-2)
+Breaks: cryptsetup (<< 2:2.0.3-1)
+Replaces: cryptsetup (<< 2:2.0.3-1)
 Description: disk encryption support - initramfs integration
  Cryptsetup provides an interface for configuring encryption on block
  devices (such as /home or swap partitions), using the Linux kernel
@@ -85,8 +85,8 @@ Description: disk encryption support - initramfs integration
 Package: cryptsetup
 Architecture: all
 Section: oldlibs
-Depends: cryptsetup-initramfs (>= 2:2.0.2-2),
-         cryptsetup-run (>= 2:2.0.2-2),
+Depends: cryptsetup-initramfs (>= 2:2.0.3-1),
+         cryptsetup-run (>= 2:2.0.3-1),
          ${misc:Depends}
 Description: transitional dummy package for cryptsetup-{run,initramfs}
  This is a transitional dummy package to get upgrading systems to install the
@@ -97,8 +97,8 @@ Package: libcryptsetup12
 Section: libs
 Architecture: linux-any
 Multi-Arch: same
-Depends: libgcrypt20 (>= 1.6.1),
-         libgpg-error0 (>= 1.10-0.1),
+Depends: libgcrypt20,
+         libgpg-error0,
          ${misc:Depends},
          ${shlibs:Depends}
 Description: disk encryption support - shared library
