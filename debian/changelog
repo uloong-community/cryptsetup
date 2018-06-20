@@ -1,3 +1,46 @@
+cryptsetup (2:2.0.3-3) unstable; urgency=low
+
+  [ Jonas Meurer ]
+  * debian/*: run wrap-and-sort(1)
+  * debian/control:
+    + Add Conflicts and Breaks on 'cryptsetup-bin (<< 2:2.0.3-2)' to
+      cryptsetup-run. Needed since we moved luksformat between the
+      packages. (Closes: #901773)
+    + Remove all traces of package 'cryptsetup-luks' from dependency
+      headers. This package has never been part of an official Debian
+      release and the time it existed is more than 12 years ago.
+    + Remove Conflicts/Breaks headers from the split of cryptsetup into
+      cryptsetup/cryptsetup-bin in release 2:1.4.1-3. The conflicting
+      version is from Debian Wheezy, which means that there's three
+      releases in between. We don't support dist-upgrades with skipped
+      releases anyway.
+    + Remove obsolete 'Breaks: hashalot (<< 0.3-2)' from cryptsetup-run.
+    + Remove versioned depends of libcryptsetup12 on libgcrypt20 and
+      libgpg-error0. Both versions are satisfied since more than three
+      releases.
+    + Remove versioned build-depends on docbook-xsl, dpkg-dev,
+      libdevmapper-dev, libgcrypt20-dev and libtool. All versions are
+      satisfied since more than three releases.
+  * debian/*: Change maintainer contact address to @alioth-lists.debian.net.
+
+  [ Guilhem Moulin ]
+  * debian/control: Replace 2:2.0.2-2 with 2:2.0.3-1 in Breaks/Replaces/Depends
+    fields.  (2:2.0.2-2 was never released, the version we released after the
+    package split was 2:2.0.3-1.)
+  * debian/initramfs/cryptroot-script: exit immediately when
+    /lib/cryptsetup/functions is not present. (Closes: #901830.)
+  * debian/cryptsetup-run.prerm: use `dmsetup table --target crypt` to avoid
+    manually excluding mapped devices using another subsystem.
+  * d/initramfs/hooks/cryptroot:
+    + Fix parser for cipher specifications in mapping table of crypt targets.
+      In particular, the cipher mode wasn't parsed properly, potentially
+      causing missing modules in initrd.img compiled with MODULES=dep.
+      Regression introduced in 2:2.0.3-2.  (Closes: #901884.)
+    + Print a warning when the mapping table specifies the cipher in kernel
+      crypto API format ("capi:" prefix).  We don't support these yet.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Wed, 20 Jun 2018 17:22:36 +0200
+
 cryptsetup (2:2.0.3-2) unstable; urgency=medium
 
   The "nights are long in summer" cryptsetup sprint release :-)
