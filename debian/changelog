@@ -1,3 +1,35 @@
+cryptsetup (2:2.0.3-4) unstable; urgency=low
+
+  * debian/initramfs/hooks/cryptroot:
+    + Fix typo in warning message. (Closes: #901971.)
+    + sysfs_devdir(): don't croak when the normalized device pathname isn't of
+      the form /dev/$blk.  This is the case in the Debian installer, where the
+      devtmpfs pseudo-filesystem exposes /dev/mapper/$name as a block device
+      instead of a symlink to /dev/dm-$index.
+    + sysfs_devdir(): return /sys/dev/block/$maj:$min (a symlink pointing the
+      sysfs directory corresponding to the device) rather than /sys/block/$blk.
+      While the latter is present for mapped devices, it's not present for
+      block devices corresponding to disk partitions.  See sysfs(5) for
+      details. (Closes: #902183.)
+    + get_crypttab_entry(): skip (harmless) warning if blkid_tag() fails to
+      get the UUID of a dm-crypt device's slave (it's normal with plain
+      dm-crypt devices).
+    + get_crypttab_entry(): don't warn that key file doesn't exist if it's
+      e.g., an existing character special device.
+  * debian/functions:unlock_mapping(): translate crypttab(5) option
+    'size=<size>' to `cryptsetup --key-size=<size>`, not `--size` (which
+    doesn't set the key size but the size of the device in number of 512 byte
+    sectors).  Regression since 2:2.0.3-2. (Closes: #902245.)
+  * debian/initramfs/scripts/local-top/cryptroot, debian/cryptdisks-functions,
+    debian/initramfs/cryptroot-unlock: Fix off-by-one unlock count.  Some
+    keyscripts (such as decrypt_keyctl) don't work properly if on first try
+    the CRYPTTAB_TRIED environment variable isn't set to 0.  Regression since
+    2:2.0.3-2. (Closes: #902116.)
+  * debian/scripts/decrypt_keyctl: replace the source device path with the
+    mapped device name in messages, to match the new askpass behavior.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Sun, 24 Jun 2018 22:48:41 +0200
+
 cryptsetup (2:2.0.3-3) unstable; urgency=low
 
   [ Jonas Meurer ]

@@ -70,22 +70,32 @@ get_mnt_devices() {
 }
 
 # sysfs_devdir($name)
-#   Print the sysfs(5) hierachy /sys/block/$device associated with
-#   device $name.
+#   Print the sysfs(5) entry /sys/dev/block/$maj:$min (a symlink to
+#   pointing to the sysfs directory for the device) corresponding to
+#   device $name, where $maj:$min are its major/minor device numbers.
 #   Return 0 on success, 1 on error.
 sysfs_devdir() {
     local dev="$(normalise_device "$1")" || return 1
-    if [ ! -d "/sys/block/${dev#/dev/}" ]; then
-        cryptsetup_message "ERROR: Couldn't find sysfs hierarchy for $1"
+    local devno dir maj min
+    # normalise_device() fails if $dev isn't a block device
+    if devno="$(stat -c"%t:%T" -- "$dev" 2>/dev/null)" &&
+            maj="${devno%:*}" && min="${devno#*:}" &&
+            [ "$devno" = "$maj:$min" ] && [ -n "$maj" ] && [ -n "$min" ] &&
+            maj=$(( 0x$maj )) && min=$(( 0x$min )) &&
+            dir="/sys/dev/block/$maj:$min" && [ -d "$dir" ]; then
+        printf '%s\n' "$dir"
+        return 0
+    else
+        cryptsetup_message "ERROR: Couldn't find sysfs directory corresponding to $1"
         return 1
     fi
-    printf '/sys/block/%s\n' "${dev#/dev/}"
 }
 
-# get_dmcrypt_slaves(/sys/block/$device)
+# get_dmcrypt_slaves({/sys/dev/block/$maj:$min | /sys/devices/...})
 #   Recursively print the list of underlying dm-crypt devices names for
-#   the given $device (typically an md, lv, or dm-crypt device).  Slaves
-#   that aren't dm-crypt devices are NOT listed.
+#   the given sysfs directory (typically corresponding to an md, lv, or
+#   dm-crypt device).  Slaves that aren't dm-crypt devices are NOT
+#   listed.
 get_dmcrypt_slaves() {
     local d="$1" name slave
     [ -d "$d/slaves" ] || return 0
@@ -118,7 +128,7 @@ get_crypttab_entry() {
             if base="$(sysfs_devdir "/dev/mapper/$name")" && \
                     [ ! -e "$base/slaves/${slave#/dev/}" ]; then
                 cryptsetup_message "ERROR: Source mismatch: $source != $slave"
-            elif uuid="$(blkid_tag "$slave" UUID)"; then
+            elif uuid="$(blkid_tag "$slave" UUID 2>/dev/null)"; then
                 source="UUID=$uuid"
             fi
         fi
@@ -160,11 +170,10 @@ get_crypttab_entry() {
                         cryptsetup_message "WARNING: Skipping target $name: key file is not on the root FS"
                         return 1
                     fi
-                else
+                    key="/FIXME-initramfs-rootmnt$newkey"
+                elif [ ! -e "$key" ]; then
                     cryptsetup_message "WARNING: Target $name has a non-existing key file $key"
-                    newkey="$key"
                 fi
-                key="/FIXME-initramfs-rootmnt$newkey"
         esac
     fi
 
@@ -365,7 +374,7 @@ fi
 # implies CRYPTSETUP=y
 if [ -z "${CRYPTSETUP-}" ] && [ -z "${KEYFILE_PATTERN-}" ] && [ -z "$CRYPTO_MODULES" ]; then
     cryptsetup_message "WARNING: The initramfs image may not contain cryptsetup binaries nor crypto modules." \
-        "If that's on purpose, you may want to uninstall the 'crypsetup-initramfs' package in" \
+        "If that's on purpose, you may want to uninstall the 'cryptsetup-initramfs' package in" \
         "order to disable the cryptsetup initramfs integration and avoid this warning."
 else
     # add required components
