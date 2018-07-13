@@ -19,20 +19,38 @@ esac
 TABFILE="/etc/crypttab"
 
 
-# blkid_tag($device, $tag)
-#   Print the block device attribute for given $device and $tag.
-#   Return 0 on success, 1 on error.
-blkid_tag() {
-    local device="$1" tag="$2" val
-    if [ "${device#"$tag="}" != "$device" ]; then
-        printf '%s\n' "${device#"$tag="}"
-    elif ! val="$(blkid -s "$2" -o value -- "$device")" || [ -z "$val" ]; then
-        cryptsetup_message "ERROR: $device: Couldn't determine $tag"
-        return 1
+# device_uuid($device)
+#   Print the UUID attribute of given block special $device.  Return 0
+#   on success, 1 on error.
+device_uuid() {
+    local device="$1" uuid
+    if uuid="$(blkid -s UUID -o value -- "$device")" && [ -n "$uuid" ]; then
+        printf '%s\n' "$uuid"
     else
-        printf '%s\n' "$val"
+        return 1
     fi
-    return 0
+}
+
+# resolve_device({$device | $spec})
+#   Take a path to (or spec for) a block special device, and set DEV to
+#   the (symlink to block) device, and MAJ (resp. MIN) to its major-ID
+#   (resp. minor ID) decimal value.  On error these variables are not
+#   changed and 1 is returned.
+resolve_device() {
+    local spec="$1" dev devno maj min
+    if dev="$(resolve_device_spec "$spec")" &&
+            devno="$(stat -L -c"%t:%T" -- "$dev" 2>/dev/null)" &&
+            maj="${devno%:*}" && min="${devno#*:}" &&
+            [ "$devno" = "$maj:$min" ] && [ -n "$maj" ] && [ -n "$min" ] &&
+            maj=$(( 0x$maj )) && min=$(( 0x$min )) && [ $maj -gt 0 ]; then
+        DEV="$dev"
+        MAJ="$maj"
+        MIN="$min"
+        return 0
+    else
+        cryptsetup_message "ERROR: Couldn't resolve device $spec"
+    fi
+    return 1
 }
 
 # get_mnt_devno($mountpoint)
@@ -40,31 +58,31 @@ blkid_tag() {
 #   mounted currenty mounted on $mountpoint.
 #   Return 0 on success, 1 on error (if $mountpoint is not a mountpoint).
 get_mnt_devno() {
-    local wantmount="$1" devnos= uuid dev devno IFS
-    local device mountpoint fstype _
+    local wantmount="$1" devnos= uuid dev IFS
+    local spec mountpoint fstype _ DEV MAJ MIN
 
-    while IFS=" 	" read -r device mountpoint fstype _; do
+    while IFS=" 	" read -r spec mountpoint fstype _; do
         # treat lines starting with '#' as comments; /proc/mounts
         # doesn't seem to contain these but per procfs(5) the format of
         # that file is analogous to fstab(5)'s
-        if [ "${device#\#}" = "$device" ] && [ -n "$device" ] &&
+        if [ "${spec#\#}" = "$spec" ] && [ -n "$spec" ] &&
                 [ "$(printf '%b' "$mountpoint")" = "$wantmount" ]; then
             # take the last mountpoint if used several times (shadowed)
             unset -v devnos
-            device="$(printf '%b' "$device")"
-            devno="$(get_device_id "$device")" || continue
+            spec="$(printf '%b' "$spec")"
+            resolve_device "$spec" || continue # resolve_device() already warns on error
             fstype="$(printf '%b' "$fstype")"
             if [ "$fstype" = "btrfs" ]; then
                 # btrfs can span over multiple devices
-                if uuid="$(blkid_tag "/dev/block/$devno" UUID)"; then
+                if uuid="$(device_uuid "$DEV")"; then
                     for dev in "/sys/fs/$fstype/$uuid/devices"/*/dev; do
                         devnos="${devnos:+$devnos }$(cat "$dev")"
                     done
-                    # blkid_tag() produces a warning upon failure, so we
-                    # skip error handling here
+                else
+                    cryptsetup_message "ERROR: $spec: Couldn't determine UUID"
                 fi
             elif [ -n "$fstype" ]; then
-                devnos="$devno"
+                devnos="$MAJ:$MIN"
             fi
         fi
     done </proc/mounts
@@ -129,19 +147,21 @@ crypttab_find_and_print_entry() {
 #   crypttab_parse_options().
 #   Return 0 on success, 1 on error.
 crypttab_print_entry() {
-    local MIN MAJ sourcename uuid keyfile
-    if resolve_device_id "$CRYPTTAB_SOURCE"; then
+    local DEV MAJ MIN sourcename uuid keyfile
+    if resolve_device "$CRYPTTAB_SOURCE"; then
         if [ "$(dmsetup info -c --noheadings -o devnos_used -- "$CRYPTTAB_NAME" 2>/dev/null)" != "$MAJ:$MIN" ]; then
             cryptsetup_message "ERROR: $CRYPTTAB_NAME: Source mismatch"
-       elif sourcename="$(dmsetup info -c --noheadings -o mangled_name -j "$MAJ" -m "$MIN" 2>/dev/null)" &&
+        elif sourcename="$(dmsetup info -c --noheadings -o mangled_name -j "$MAJ" -m "$MIN" 2>/dev/null)" &&
                [ -b "/dev/mapper/$sourcename" ]; then
-           # for mapped sources, use the dm name as the lvm
-           # local-block script doesn't work with UUIDs (#902943)
-           _CRYPTTAB_SOURCE="/dev/mapper/$sourcename"
-        elif uuid="$(blkid_tag "/dev/block/$MAJ:$MIN" UUID 2>/dev/null)"; then
+            # for mapped sources, use the dm name as the lvm
+            # local-block script doesn't work with UUIDs (#902943)
+            _CRYPTTAB_SOURCE="/dev/mapper/$sourcename"
+        elif uuid="$(device_uuid "$DEV")"; then
             # otherwise, use its UUID if possible (eg. for LUKS)
             _CRYPTTAB_SOURCE="UUID=$uuid"
         fi
+        # on failure resolve_device() prints a warning and we try our
+        # luck with the unchanged _CRYPTTAB_SOURCE value
     fi
 
     if [ -n "${CRYPTTAB_OPTION_header+x}" ] && [ ! -f "$CRYPTTAB_OPTION_header" ]; then
@@ -218,21 +238,18 @@ get_resume_devno() {
     # uswsusp
     for filename in /etc/uswsusp.conf /etc/suspend.conf; do
         [ -e "$filename" ] || continue
-        dev="$(sed -nr 's/^resume device\s*[:=]\s*//p' "$filename")"
+        dev="$(sed -nr '/^resume device\s*[:=]\s*/ {s///p;q}' "$filename")"
         if [ -n "$dev" ] && [ "$dev" != "<path_to_resume_device_file>" ]; then
             # trim quotes
             dev="$(printf '%s' "$dev" | sed -re 's/^"(.*)"\s*$/\1/' -e "s/^'(.*)'\s*$/\1/")"
-            dev="$(printf '%b' "$dev")" # unmangle
-            get_device_id "$dev"
+            print_devno "$(printf '%b' "$dev")" # unmangle
         fi
     done
 
     # regular swsusp
     dev="$(sed -nr 's,^(.*\s)?resume=(\S+)(\s.*)?$,\2,p' /proc/cmdline)"
     dev="$(printf '%b' "$dev")" # unmangle
-    if [ -n "$dev" ]; then
-        get_device_id "$dev"
-    fi
+    print_devno "$(printf '%b' "$dev")" # unmangle
 
     # initramfs-tools >=0.129
     dev="${RESUME:-auto}"
@@ -241,10 +258,13 @@ get_resume_devno() {
             # next line from /usr/share/initramfs-tools/hooks/resume
             dev="$(grep ^/dev/ /proc/swaps | sort -rnk3 | head -n 1 | cut -d " " -f 1)"
         fi
-        dev="$(printf '%b' "$dev")" # unmangle
-        if [ -n "$dev" ]; then
-            get_device_id "$dev"
-        fi
+        print_devno "$(printf '%b' "$dev")" # unmangle
+    fi
+}
+print_devno() {
+    local DEV MAJ MIN # locally scope the 3 variables resolve_device() sets
+    if [ -n "$1" ] && resolve_device "$1"; then
+        printf '%d:%d\n' "$MAJ" "$MIN"
     fi
 }
 
@@ -266,7 +286,7 @@ crypttab_print_initramfs_entry() {
 #   stage.  (Devices that aren't required at initramfs stage are
 #   ignored.)
 generate_initrd_crypttab() {
-    local devnos usage IFS=" 	"
+    local devnos usage IFS="$(printf '\t\n ')"
     local name CRYPTTAB_NAME source key options
     mkdir -- "$DESTDIR/cryptroot"
     >"$DESTDIR/cryptroot/targets"
@@ -293,7 +313,7 @@ generate_initrd_crypttab() {
 }
 
 # populate_CRYPTO_MODULES()
-#   Find out which crytpo modules are required for a crypttab(5) entry,
+#   Find out which crypto modules are required for a crypttab(5) entry,
 #   and append them to the CRYPTO_MODULES variable.
 populate_CRYPTO_MODULES() {
     local cipher iv
