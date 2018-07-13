@@ -36,15 +36,15 @@
   * try the patches
     * https://github.com/systemd/systemd/pull/3007#pullrequestreview-39358162
     * https://lists.freedesktop.org/archives/systemd-devel/2012-June/005693.html
-  * or completely remove crytpscripts feature from cryptsetup in Debian?
+  * or completely remove cryptscripts feature from cryptsetup in Debian?
 
 * ephemeral swap encryption
 
 * improve test suite
 
 * cryptroot hook script:
-  - We should add parent device detection for mdadm (#629236) and ZFS (#820888)
-    so users don't have to manually add the 'initramfs' option to the crypttab.
+  - We should add parent device detection for ZFS (#820888) so users
+    don't have to manually add the 'initramfs' option to the crypttab.
 * cryptroot local-top script:
   - Find a solution to run 'lvm vgchange' only after all lvm parent devices
     are unlocked. At the moment, ugly errors and warnings are shown in case
