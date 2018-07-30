@@ -1,3 +1,16 @@
+cryptsetup (2:2.0.3-7) unstable; urgency=medium
+
+  * debian/scripts/gen-ssl-key: avoid storing temporary key file on disk.
+  * debian/initramfs/*, debian/scripts/*: improve quoting.
+  * debian/initramfs/cryptroot-unlock: Normalize paths before comparison.
+    This fixes usage on initramfs images with an usrmerge layout, such as
+    images made by mkinitramfs(8) from initramfs-tools-core 0.132. (Closes:
+    #904926.)
+  * debian/functions: crypttab_find_entry(), crypttab_foreach_entry(): return
+    gracefully if $TABFILE doesn't exist.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Mon, 30 Jul 2018 16:32:07 +0800
+
 cryptsetup (2:2.0.3-6) unstable; urgency=medium
 
   * debian/TODO.md: Remove mention of parent device detection for mdadm
