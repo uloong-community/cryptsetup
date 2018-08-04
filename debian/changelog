@@ -1,3 +1,13 @@
+cryptsetup (2:2.0.4-1) unstable; urgency=medium
+
+  * New upstream release.  Add 'libblkid-dev' to Build-Depends since
+    libcryptsetup and utilities are now linked to libblkid.
+  * debian/cryptsetup-initramfs.preinst: Improve conffile ownership transfer
+    from 'cryptsetup' to 'cryptsetup-initramfs' to comply with Policy §10.7.3.
+    (Closes: #904926.)
+
+ -- Guilhem Moulin <guilhem@debian.org>  Sun, 05 Aug 2018 04:59:10 +0800
+
 cryptsetup (2:2.0.3-7) unstable; urgency=medium
 
   * debian/scripts/gen-ssl-key: avoid storing temporary key file on disk.
