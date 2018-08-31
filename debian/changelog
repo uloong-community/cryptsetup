@@ -1,3 +1,11 @@
+cryptsetup (2:2.0.4-2ubuntu2) cosmic; urgency=medium
+
+  * Implement support for --sector-size cryptsetup plain mode option in
+    crypttab. Matching support is also proposed to systemd-cryptsetup as
+    well. LP: #1776626
+
+ -- Dimitri John Ledkov <xnox@ubuntu.com>  Fri, 31 Aug 2018 17:00:07 +0100
+
 cryptsetup (2:2.0.4-2ubuntu1) cosmic; urgency=low
 
   * Merge from Debian unstable.  LP: #1785610.
