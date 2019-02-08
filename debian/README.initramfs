@@ -82,7 +82,7 @@ still apply, but since most options can be derived from the information stored
 in the LUKS header on-disk, the line to add to /etc/crypttab should look
 something like this:
 
-  cryptroot /dev/sda2 none luks
+  cryptroot /dev/sda2 none luks,discard
 
 
 6. Exotic key types
@@ -95,7 +95,7 @@ steps necessary to retrieve the key and then prints it to stdout.
 Then add a keyscript=/path/to/your/script.sh to the options (fourth column) in
 the above mentioned /etc/crypttab line, so that it looks something like this:
 
-  cryptroot /dev/sda2 none luks,keyscript=/usr/local/sbin/cryptkey
+  cryptroot /dev/sda2 none luks,discard,keyscript=/usr/local/sbin/cryptkey
 
 Next, regenerate your initramfs image. This will copy the script into the
 initramfs image under the /lib/cryptsetup/keyscripts/ directory.
@@ -149,7 +149,7 @@ below.
 ----------------------------------
 Assume that you have two entries in /etc/crypttab:
 
-cryptroot /dev/sda1 none luks
+cryptroot /dev/sda1 none luks,discard
 cryptswap /dev/sda2 none luks
 
 If cryptswap is used as your suspend/resume device, you'd normally need to
@@ -180,6 +180,13 @@ passphrase(s). A LUKS header backup, or better a backup of the data on the
 derived device may be a good idea. See the Cryptsetup FAQ on how to do this
 right.
 
+Note: The decrypt_derived keyscript won't work when the volume key of the
+device being derived from is offloaded to the kernel keyring service (thus not
+readable by userspace). That behavior is the default for LUKS2 devices (unless
+opened with the '--disable-keyring' option) since Linux 4.10. For such devices,
+an alternative is to use the same passphrase and unlock the source device using
+the decrypt_keyctl keyscript.
+
 Note: If you don't use suspend device support, it's better to use completely
 random keys for your encrypted swap device. See the section '2. Encrypted
 swap partition(s)' in /usr/share/doc/cryptsetup/README.Debian for information
@@ -196,7 +203,7 @@ it is strongly recommended that you use one of the persistent device names from
 /dev/disk/*, e.g. /dev/disk/by-label/myusbkey.
 
 This is an example of a suitable line in cryptsetup:
-cryptroot /dev/sda2 /dev/disk/by-label/myusbkey:/keys/root.key cipher=aes-xts-plain64,size=256,hash=sha1,keyscript=passdev
+cryptroot /dev/sda2 /dev/disk/by-label/myusbkey:/keys/root.key discard,cipher=aes-xts-plain64,size=256,hash=sha1,keyscript=passdev
 
 The above line would cause the boot to pause until /dev/disk/by-label/myusbkey
 appears in the fs, then mount that device and use the file /keys/root.key
