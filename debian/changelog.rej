@@ -1,0 +1,20 @@
+--- debian/changelog	2018-12-03 19:16:07.000000000 +0000
++++ debian/changelog	2019-02-05 13:43:25.000000000 +0000
+@@ -1,3 +1,17 @@
++cryptsetup (2:2.0.6-1ubuntu1) disco; urgency=medium
++
++  * Merge from Debian unstable.
++  * Remaining changes:
++    - debian/control:
++      + Recommend plymouth.
++      + Invert the "busybox | busybox-static" Recommends, as the latter
++        is the one we ship in main as part of the ubuntu-standard task.
++    - Apply patch from Trent Nelson to fix cryptroot-unlock for busybox
++      compatibility. LP: #1651818
++  * Dropped delta sector_size support, merged in Debian.
++
++ -- Dimitri John Ledkov <xnox@ubuntu.com>  Tue, 05 Feb 2019 13:43:25 +0000
++
+ cryptsetup (2:2.0.6-1) unstable; urgency=medium
+ 
+   * New upstream bugfix release.  Highlights include:
