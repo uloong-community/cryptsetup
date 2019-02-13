@@ -1,0 +1,17 @@
+--- debian/control	2018-12-03 19:16:07.000000000 +0000
++++ debian/control	2019-02-05 13:43:15.000000000 +0000
+@@ -68,12 +69,12 @@ Description: disk encryption support - c
+ 
+ Package: cryptsetup-initramfs
+ Architecture: all
+-Depends: busybox | busybox-static,
++Depends: busybox-static | busybox,
+          cryptsetup-run (>= ${source:Version}),
+          initramfs-tools (>= 0.129) | linux-initramfs-tool,
+          ${misc:Depends},
+          ${shlibs:Depends}
+-Recommends: console-setup, kbd
++Recommends: console-setup, kbd, plymouth
+ Breaks: cryptsetup (<< 2:2.0.3-1)
+ Replaces: cryptsetup (<< 2:2.0.3-1)
+ Description: disk encryption support - initramfs integration
