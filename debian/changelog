@@ -1,3 +1,17 @@
+cryptsetup (2:2.1.0-2) unstable; urgency=medium
+
+  * debian/copyright:
+    + Update copyright years.
+    + Add OpenSSL linking exception, in accordance with upstream's "COPYING"
+      and "COPYING.LGPL" files.  Since 2:2.1.0-1 the cryptsetup binaries and
+      library are linked against libssl, which is the new upstream default
+      backend for LUKS header processing.
+  * debian/askpass.c: in the console backend, clear stdin's end-of-file
+    indicator before calling getline() again.  Thanks to Ken Milmore for the
+    detailed report and patch.  (Closes: #921906.)
+
+ -- Guilhem Moulin <guilhem@debian.org>  Thu, 28 Feb 2019 22:32:43 +0100
+
 cryptsetup (2:2.1.0-1) unstable; urgency=medium
 
   * New upstream release.  Highlights include:
@@ -2797,4 +2811,3 @@ cryptsetup-luks (0.992-1) unstable; urgency=low
   * "integrated LUKS" support (very messy hack)
 
  -- Michael Gebetsroither <michael.geb@gmx.at>  Thu, 10 Feb 2005 18:16:21 +0100
-
