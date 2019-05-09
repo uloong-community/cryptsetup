@@ -1,3 +1,11 @@
+cryptsetup (2:2.1.0-3ubuntu2) eoan; urgency=medium
+
+  * Depend on busybox-initramfs, which is the implementation we actually use
+    for the initramfs and is guaranteed to always be present, instead of
+    busybox-static.
+
+ -- Steve Langasek <steve.langasek@ubuntu.com>  Thu, 09 May 2019 14:47:04 -0700
+
 cryptsetup (2:2.1.0-3ubuntu1) eoan; urgency=low
 
   * Merge from Debian unstable.  Remaining changes:
