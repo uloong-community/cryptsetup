@@ -1,3 +1,32 @@
+cryptsetup (2:2.1.0-6) unstable; urgency=low
+
+  * debian/control:
+    + Add 'Multi-Arch: foreign' tags to 'cryptsetup-bin' and 'crytsetup-run',
+      as binaries from these packages are architecture independent.
+      (Closes: #930115)
+    + Add 'Build-Depends: jq, xxd' as the jq(1) and xxd(1) executables are
+      required for some upstream tests (skipped if the executables are not
+      found in $PATH).
+    + Swap 'cryptsetup' and 'cryptsetup-run' packages: the former now contains
+      init scripts, libraries, keyscripts, etc. while the latter is now a
+      transitional dummy package.
+    + Remove obsolete cryptsetup.maintscript.
+    + Bump Standards-Version to 4.4.0 (no changes necessary).
+  * debian/*:
+    + Fix path names for /usr/share/doc/cryptsetup*/**. (Closes: #904916).
+    + Remove compatibility warnings regarding setting 'CRYPTSETUP' in
+      the initramfs hook configuration.  The variable is no longer honored,
+      and cryptsetup is always integrated to the initramfs when the
+      'cryptsetup-initramfs' package is installed.
+  * debian/doc/pandoc/encrypted-boot.md: Minor refactoring.
+  * debian/gitlab-ci.yml: Adapt pandoc flags to Debian 9 (pass '-S').
+  * debian/initramfs/conf-hook: Clarify that KEYFILE_PATTERN isn't expanded
+    for crypttab(5) entries with a 'keyscript=' option. (Closes: #930696)
+  * debian/doc/crypttab.xml: Point to README.initramfs in the "See Also"
+    section. (Closes: #913233)
+
+ -- Guilhem Moulin <guilhem@debian.org>  Sat, 20 Jul 2019 22:15:04 -0300
+
 cryptsetup (2:2.1.0-5) unstable; urgency=medium
 
   [ Jonas Meurer ]
