@@ -1,3 +1,22 @@
+cryptsetup (2:2.1.0-7) unstable; urgency=low
+
+  * debian/cryptsetup.NEWS: Mention the 'cryptsetup' and 'cryptsetup-run'
+    package swap.
+  * debian/control: Add 'cryptsetup-initramfs' to 'cryptsetup's Recommends:,
+    so upgrading systems pull it automatically on upgrade.  (cryptsetup
+    <2:2.1.0-6 was a dummy transitional package depending on cryptsetup-run
+    and cryptsetup-initramfs.)  Closes: #932643.
+  * debian/control: Add 'cryptsetup-run' to 'cryptsetup's Recommends.  This
+    avoids it being removed by `apt upgrade --autoremove` from <2:2.1.0-6,
+    thus avoids the old cryptsetup-run's prerm script showing a scary (but
+    moot) warning.  After upgrading the prerm script is gone and the package
+    can be removed without troubles, so we can get rid of it after Bullseye.
+    (Closes: #932625.)
+  * cryptsetup-initramfs: Add loud warning upon "prerm remove" if there are
+    mapped crypt devices (like for cryptsetup.prerm).
+
+ -- Guilhem Moulin <guilhem@debian.org>  Sun, 21 Jul 2019 21:21:10 -0300
+
 cryptsetup (2:2.1.0-6) unstable; urgency=low
 
   * debian/control:
