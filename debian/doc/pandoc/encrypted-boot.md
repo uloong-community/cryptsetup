@@ -9,22 +9,25 @@ the Debian Installer does this in its “encrypted LVM” partitioning method.
 Since not all bootloaders are able to unlock LUKS devices, a plaintext
 `/boot` is the only solution that works for all of them.
 
-Since Jessie GRUB2 has been able to unlock LUKS devices with a new
+However, GRUB2 is (since Jessie) able to unlock LUKS devices with its
 [`cryptomount`](https://www.gnu.org/software/grub/manual/grub/html_node/cryptomount.html)
-command, hence enabling encryption of the `/boot` partition as well.
-(As unlocking happens before booting the kernel, that feature is not
-compatible with remote unlocking.)
+command, which therefore enables encryption of the `/boot` partition as
+well: using that feature reduces the amount of plaintext data written to
+disk.  It is especially interesting when GRUB is installed to a read-only
+media, for instance as [coreboot payload](https://doc.coreboot.org/payloads.html#grub2)
+flashed to a write-protected chip.  On the other hand, it is *incompatible*
+with some other features that only enabled later at initramfs stage, such
+as slash screens or remote unlocking.
 
-Enabling unlocking LUKS devices from GRUB [isn't exposed to the d-i
-interface](https://bugs.debian.org/814798) (as of Buster), hence people
-have come up with various custom workarounds.  But since the Buster
-release [`cryptsetup`(8)] defaults to a new [LUKS header format
-version](https://gitlab.com/cryptsetup/LUKS2-docs), which isn't
-supported by GRUB as of 2.04.  **Hence the pre-Buster workarounds won't
-work anymore**.  Until LUKS *version 2* support is [added to
-GRUB2](https://savannah.gnu.org/bugs/?55093), the device(s) holding
-`/boot` needs to be in *LUKS format version 1* to be unlocked from the
-boot loader.
+Since enabling unlocking LUKS devices from GRUB [isn't exposed to the d-i
+interface](https://bugs.debian.org/814798) (as of Buster), people have
+come up with various custom workarounds.  But as of Buster [`cryptsetup`(8)]
+defaults to a new [LUKS header format version](https://gitlab.com/cryptsetup/LUKS2-docs),
+which isn't supported by GRUB as of 2.04.  **Hence the pre-Buster
+workarounds won't work anymore**.  Until LUKS *version 2* support is
+[added to GRUB2](https://savannah.gnu.org/bugs/?55093), the device(s)
+holding `/boot` needs to be in *LUKS format version 1* to be unlocked from
+the boot loader.
 
 This document describes a generic way to unlock LUKS devices from GRUB
 for Debian Buster.
@@ -46,7 +49,7 @@ These two alternatives are described in the two following sub-sections.
 Formatting the existing `/boot` partition to LUKS1
 --------------------------------------------------
 
-Since the installer creates a separate (cleartext) `/boot` partition by
+Since the installer creates a separate (plaintext) `/boot` partition by
 default in its “encrypted LVM” partitioning method, the simplest
 solution is arguably to re-format it as LUKS1, especially if the root
 device is in LUKS2 format.
@@ -181,7 +184,9 @@ to LUKS *version 1* to be able to unlock from GRUB.  Unlike the rest of
 this document, conversion can't be done on an open device, so you'll
 need reboot into a live CD or an [initramfs shell].  (The `(initramfs)`
 prompt strings in this sub-section indicates commands that are executed
-from an initramfs shell.)
+from an initramfs shell.)  Also, if you have valuable data in the root
+partition, then *make sure you have a backup* (at least of the LUKS
+header)!
 
 [initramfs shell]: https://wiki.debian.org/InitramfsDebug#Rescue_shell_.28also_known_as_initramfs_shell.29
 
@@ -211,14 +216,11 @@ key slots, but LUKS1's only supported PBKDF algorithm is PBKDF2.  Hence
 the key slot has to be converted to PBKDF2 prior to LUKS format version
 downgrade.
 
-    (initramfs) cryptsetup luksChangeKey --key-slot 0 --pbkdf pbkdf2 /dev/sda3
-    Enter passphrase to be changed:
-    Enter new passphrase:
-    Verify passphrase:
+    (initramfs) cryptsetup luksConvertKey --pbkdf pbkdf2 /dev/sda3
+    Enter passphrase for keyslot to be converted:
 
-(You can reuse the existing passphrase in the above prompts.)  Now that
-all key slots use the PBKDF2 algorithm, the device shouldn't have any
-LUKS2-only features left, and can be converted to LUKS1.
+Now that all key slots use the PBKDF2 algorithm, the device shouldn't
+have any LUKS2-only features left, and can be converted to LUKS1.
 
     (initramfs) cryptsetup luksDump /dev/sda3 | grep "PBKDF:"
             PBKDF:      pbkdf2
@@ -232,7 +234,7 @@ LUKS2-only features left, and can be converted to LUKS1.
 
     Are you sure? (Type uppercase yes): YES
 <!-- -->
-    (initramfs) cryptsetup luksDump /dev/sda3 | grep -A1 ^LUKS
+    (initramfs) cryptsetup luksDump /dev/sda3 | grep -A1 "^LUKS"
     LUKS header information
 
 ### Moving `/boot` to the root file system ###
@@ -275,14 +277,52 @@ Enable the feature and update the GRUB image:
 
     root@debian:~$ echo "GRUB_ENABLE_CRYPTODISK=y" >>/etc/default/grub
 <!-- -->
-    root@debian:~$ echo "GRUB_PRELOAD_MODULES=\"luks cryptodisk\"" >>/etc/default/grub
-<!-- -->
     root@debian:~$ update-grub
 <!-- -->
     root@debian:~$ grub-install /dev/sda
 
 If everything went well, `/boot/grub/grub.cfg` should contain `insmod
 cryptodisk` (and also `insmod lvm` if `/boot` is on a Logical Volume).
+
+*Note*: The PBKDF parameters are determined via benchmark upon key slot
+creation (or update).  Thus they only makes sense if the environment in
+which the LUKS device is open matches (same CPU, same RAM size, etc.)
+the one in which it's been formatted.  Unlocking from GRUB does count as
+an environment mismatch, because GRUB operates under tighter memory
+constraints and doesn't take advantage of all crypto-related CPU
+instructions.  Concretely, that means unlocking a LUKS device from GRUB
+might take *a lot* longer than doing it from the normal system.  Since
+GRUB's LUKS implementation isn't able to benchmark, you'll need to do it
+manually.  It's easier for PBKDF2 as there is a single parameter to play
+with (iteration count) — while Argon2 has two (iteration count and
+memory) — and changing it affects the unlocking time linearly: for
+instance halving the iteration count would speed up unlocking by a
+factor of two.  (And of course, making low entropy passphrases twice as
+easy to brute-force.  There is a trade-off to be made here.  Balancing
+convenience and security is the whole point of running PBKDF
+benchmarks.)
+
+    root@debian:~$ cryptsetup luksDump /dev/sda3 | grep -B1 "Iterations:"
+    Key Slot 0: ENABLED
+        Iterations:             1000000
+<!-- -->
+    root@debian:~$ cryptsetup luksChangeKey --pbkdf-force-iterations 500000 /dev/sda3
+    Enter passphrase to be changed:
+    Enter new passphrase:
+    Verify passphrase:
+
+(You can reuse the existing passphrase in the above prompts.)
+
+*Note*: `cryptomount` lacks an option to specify the key slot index to
+open.  All active key slots are tried sequentially until a match is
+found.  Running the PBKDF algorithm is a slow operation, so to speed up
+things you'll want the key slot to unlock at GRUB stage to be the first
+active one.  Run the following command to discover its index.
+
+    root@debian:~$ cryptsetup luksOpen --test-passphrase --verbose /dev/sda3
+    Enter passphrase for /dev/sda3:
+    Key slot 0 unlocked.
+    Command successful.
 
 
 Avoiding the extra password prompt
