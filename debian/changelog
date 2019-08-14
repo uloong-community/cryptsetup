@@ -1,3 +1,16 @@
+cryptsetup (2:2.1.0-8) unstable; urgency=medium
+
+  * encrypted-boot.md:
+    + Clarify partition layout.
+    + encrypted-boot.md: New section 'Using a custom keyboard layout'.
+  * d/gbp.conf: New section [export-orig] mirroring [buildpackage].
+  * d/gitlab-ci.yml: Add 'publish' stage and make yamllint(1) happy.
+  * d/patches: Backport upstream commit c03e3fe8 so libcryptsetup's
+    crypt_keyslot_add_by_volume_key() also works a on LUKS2 header where all
+    bound key slots were deleted, like it does for LUKS1. (Closes: #934715)
+
+ -- Guilhem Moulin <guilhem@debian.org>  Wed, 14 Aug 2019 16:34:23 +0200
+
 cryptsetup (2:2.1.0-7) unstable; urgency=low
 
   * debian/cryptsetup.NEWS: Mention the 'cryptsetup' and 'cryptsetup-run'
@@ -14,6 +27,7 @@ cryptsetup (2:2.1.0-7) unstable; urgency=low
     (Closes: #932625.)
   * cryptsetup-initramfs: Add loud warning upon "prerm remove" if there are
     mapped crypt devices (like for cryptsetup.prerm).
+  * Thanks to David Prévot for helping with the upgrade path!
 
  -- Guilhem Moulin <guilhem@debian.org>  Sun, 21 Jul 2019 21:21:10 -0300
 
