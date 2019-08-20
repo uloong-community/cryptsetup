@@ -1,3 +1,11 @@
+cryptsetup (2:2.2.0-1ubuntu2) eoan; urgency=medium
+
+  * debian/initramfs/cryptroot-unlock: canonicalize executable paths.
+    Thanks to Paride Legovini <paride.legovini@canonical.com> for the patch.
+    LP: #1840752.
+
+ -- Steve Langasek <steve.langasek@ubuntu.com>  Tue, 20 Aug 2019 15:34:10 -0700
+
 cryptsetup (2:2.2.0-1ubuntu1) eoan; urgency=low
 
   * Merge from Debian unstable.  Remaining changes:

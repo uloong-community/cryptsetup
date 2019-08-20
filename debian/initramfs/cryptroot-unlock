@@ -43,7 +43,7 @@ pgrep_exe() {
 	ps | awk '{print $1, $5}' | while read LINE; do
 		set $LINE
 		local pid=$1
-		local cmd=$2
+		local cmd=$(readlink -f -- "$2")
 		if [ "$cmd" == "$exe" ]; then
 			echo $pid
 			break
