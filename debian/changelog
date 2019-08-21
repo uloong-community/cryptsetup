@@ -1,3 +1,14 @@
+cryptsetup (2:2.2.0-2) unstable; urgency=medium
+
+  * debian/control: Add 'Multi-Arch: foreign' tag to the transitional dummy
+    package 'crytsetup-run'.
+  * debian/control, debian/combat: Bump debhelper compatibility level to 12.
+  * debian/rules: Remove dh_makeshlibs(1) override; debhelper 12.3's auto
+    detection feature subsumes our use of --add-udeb=.  This fixes FTBFS with
+    debhelper 12.5.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Wed, 21 Aug 2019 22:45:12 +0200
+
 cryptsetup (2:2.2.0-1) unstable; urgency=medium
 
   * New upstream release 2.2.0.  Highlights include:
