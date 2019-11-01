@@ -1,3 +1,13 @@
+cryptsetup (2:2.2.2-1) unstable; urgency=medium
+
+  * New upstream bugfix release.
+  * debian/control:
+    + Add 'procps' to the Build-Depends since the upstream test suite uses
+      free(1).
+    + Bump Standards-Version to 4.4.1 (no changes necessary).
+
+ -- Guilhem Moulin <guilhem@debian.org>  Fri, 01 Nov 2019 19:32:36 +0100
+
 cryptsetup (2:2.2.1-1) unstable; urgency=medium
 
   * New upstream bugfix release.
