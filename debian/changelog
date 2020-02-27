@@ -1,3 +1,10 @@
+cryptsetup (2:2.2.2-3ubuntu2) focal; urgency=medium
+
+  * Depend on cryptsetup from cryptsetup-initramfs instead of the dummy
+    cryptsetup-run package.  LP: #1864360.
+
+ -- Steve Langasek <steve.langasek@ubuntu.com>  Thu, 27 Feb 2020 00:16:14 -0600
+
 cryptsetup (2:2.2.2-3ubuntu1) focal; urgency=medium
 
   * Merge from Debian unstable.  Remaining changes:
