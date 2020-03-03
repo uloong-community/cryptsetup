@@ -1,7 +1,36 @@
+cryptsetup (2:2.3.0-1) unstable; urgency=low
+
+  * New upstream release, introducing support for BitLocker-compatible
+    devices (BITLK format) used in Windows systems.
+    WARNING: crypttab(5) support for these devices is currently *experimental*
+    and requires blkid from util-linux >=2.33 (i.e., Buster or later).  These
+    devices currently have no keyword to use in the 4th field (unlike 'luks'
+    or 'plain'), the device type is inferred from the signature instead.
+  * crypttab(5): Make the 4th field (options) optional so we don't have to
+    introduce a new keyword for each new device type.  (That field is also
+    optional in the systemd implementation.)  Other fields (dm target name,
+    source device, and key file) remain required.
+  * Install cryptdisks_{start,stop} bash completion scripts to the right
+    path/name so they are loaded automatically. This was no longer the case
+    since 2:1.7.0-1.  (Closes: #949623)
+  * d/*.install: Replace tabs with spaces.
+  * d/cryptdisks-functions: Fix broken $FORCE_START handling.  Since
+    2:2.0.3-2 the SysV init scripts' "force-start" option was no longer
+    overriding noauto/noearly.  (Closes: #933142)
+  * Move some functions to d/function from the initramfs hook.
+  * SysV init scripts: skip devices holding the root FS and/or /usr during the
+    shutdown phase; these file systems are still mounted at this point so any
+    attempt to gracefully close the underlying device(s) is bound to fail.
+    (Closes: #916649, #918008)
+  * Bump Standards-Version to 4.5.0 (no changes necessary).
+
+ -- Guilhem Moulin <guilhem@debian.org>  Wed, 04 Mar 2020 00:48:19 +0100
+
 cryptsetup (2:2.2.2-3) unstable; urgency=high
 
   * initramfs hook: Workaround fix for the libgcc_s's source location.
-    (Closes: #950628, #939766.)  See #950254 for the proper fix.
+    (Closes: #950628, #939766.)  Fixing #950254 will provide a better
+    solution.
 
  -- Guilhem Moulin <guilhem@debian.org>  Tue, 04 Feb 2020 14:11:12 +0100
 
