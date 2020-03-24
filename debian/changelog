@@ -1,3 +1,10 @@
+cryptsetup (2:2.3.1-1) unstable; urgency=medium
+
+  * New upstream release.
+  * d/initramfs/hooks/cryptroot: Don't set unused variable LIBC_DIR.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Tue, 24 Mar 2020 02:07:07 +0100
+
 cryptsetup (2:2.3.0-1) unstable; urgency=low
 
   * New upstream release, introducing support for BitLocker-compatible
