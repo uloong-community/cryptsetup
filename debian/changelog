@@ -1,3 +1,20 @@
+cryptsetup (2:2.3.3-1) unstable; urgency=medium
+
+  [ Guilhem Moulin ]
+  * New upstream bugfix release.
+  * d/scripts/decrypt_derived: Remove useless call to `| tr -d '\n'`.
+  * d/control: Bump debhelper compatibility level to 13.  Remove
+    debian/tmp/lib/$DEB_HOST_MULTIARCH/libcryptsetup.la as we don't install it
+    anywhere.
+
+  [ Rob Pilling ]
+  * d/scripts/decrypt_derived:
+    + move an error message to standard error so it's not accidentally used as
+      a key
+    + exit with a success code when successful
+
+ -- Guilhem Moulin <guilhem@debian.org>  Thu, 04 Jun 2020 01:41:44 +0200
+
 cryptsetup (2:2.3.2-1) unstable; urgency=medium
 
   * New upstream release.
@@ -5,7 +22,7 @@ cryptsetup (2:2.3.2-1) unstable; urgency=medium
   * d/initramfs/hooks/cryptroot: Unconditionally copy 'ecb' kernel module
     when the host CPU lacks AES-NI support.  On such systems XTS needs ECB.
     This is a work around for #883595 on kernels 4.10 and later.
-    (Closes: #901884)
+    (Closes: #959423)
 
  -- Guilhem Moulin <guilhem@debian.org>  Wed, 06 May 2020 16:22:01 +0200
 
