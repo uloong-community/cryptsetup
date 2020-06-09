@@ -945,8 +945,9 @@ int LUKS2_hdr_read(struct crypt_device *cd, struct luks2_hdr *hdr, int repair)
 		/* unlikely: auto-recovery is required and failed due to read lock being held */
 		device_read_unlock(cd, crypt_metadata_device(cd));
 
+		/* Do not use LUKS2_device_write lock. Recovery. */
 		r = device_write_lock(cd, crypt_metadata_device(cd));
-		if (r) {
+		if (r < 0) {
 			log_err(cd, _("Failed to acquire write lock on device %s."),
 				device_path(crypt_metadata_device(cd)));
 			return r;
@@ -961,6 +962,18 @@ int LUKS2_hdr_read(struct crypt_device *cd, struct luks2_hdr *hdr, int repair)
 	return r;
 }
 
+int LUKS2_hdr_write_force(struct crypt_device *cd, struct luks2_hdr *hdr)
+{
+	/* NOTE: is called before LUKS2 validation routines */
+	/* erase unused digests (no assigned keyslot or segment) */
+	LUKS2_digests_erase_unused(cd, hdr);
+
+	if (LUKS2_hdr_validate(cd, hdr->jobj, hdr->hdr_size - LUKS2_HDR_BIN_LEN))
+		return -EINVAL;
+
+	return LUKS2_disk_hdr_write(cd, hdr, crypt_metadata_device(cd), false);
+}
+
 int LUKS2_hdr_write(struct crypt_device *cd, struct luks2_hdr *hdr)
 {
 	/* NOTE: is called before LUKS2 validation routines */
@@ -970,7 +983,7 @@ int LUKS2_hdr_write(struct crypt_device *cd, struct luks2_hdr *hdr)
 	if (LUKS2_hdr_validate(cd, hdr->jobj, hdr->hdr_size - LUKS2_HDR_BIN_LEN))
 		return -EINVAL;
 
-	return LUKS2_disk_hdr_write(cd, hdr, crypt_metadata_device(cd));
+	return LUKS2_disk_hdr_write(cd, hdr, crypt_metadata_device(cd), true);
 }
 
 int LUKS2_hdr_uuid(struct crypt_device *cd, struct luks2_hdr *hdr, const char *uuid)
@@ -1034,9 +1047,9 @@ int LUKS2_hdr_backup(struct crypt_device *cd, struct luks2_hdr *hdr,
 		     const char *backup_file)
 {
 	struct device *device = crypt_metadata_device(cd);
-	int r = 0, devfd = -1;
+	int fd, devfd, r = 0;
 	ssize_t hdr_size;
-	ssize_t buffer_size;
+	ssize_t ret, buffer_size;
 	char *buffer = NULL;
 
 	hdr_size = LUKS2_hdr_and_areas_size(hdr->jobj);
@@ -1065,19 +1078,17 @@ int LUKS2_hdr_backup(struct crypt_device *cd, struct luks2_hdr *hdr,
 		return devfd == -1 ? -EINVAL : devfd;
 	}
 
-	if (read_blockwise(devfd, device_block_size(cd, device),
-			   device_alignment(device), buffer, hdr_size) < hdr_size) {
-		close(devfd);
+	if (read_lseek_blockwise(devfd, device_block_size(cd, device),
+			   device_alignment(device), buffer, hdr_size, 0) < hdr_size) {
 		device_read_unlock(cd, device);
 		crypt_safe_free(buffer);
 		return -EIO;
 	}
-	close(devfd);
 
 	device_read_unlock(cd, device);
 
-	devfd = open(backup_file, O_CREAT|O_EXCL|O_WRONLY, S_IRUSR);
-	if (devfd == -1) {
+	fd = open(backup_file, O_CREAT|O_EXCL|O_WRONLY, S_IRUSR);
+	if (fd == -1) {
 		if (errno == EEXIST)
 			log_err(cd, _("Requested header backup file %s already exists."), backup_file);
 		else
@@ -1085,13 +1096,14 @@ int LUKS2_hdr_backup(struct crypt_device *cd, struct luks2_hdr *hdr,
 		crypt_safe_free(buffer);
 		return -EINVAL;
 	}
-	if (write_buffer(devfd, buffer, buffer_size) < buffer_size) {
+	ret = write_buffer(fd, buffer, buffer_size);
+	close(fd);
+	if (ret < buffer_size) {
 		log_err(cd, _("Cannot write header backup file %s."), backup_file);
 		r = -EIO;
 	} else
 		r = 0;
 
-	close(devfd);
 	crypt_safe_free(buffer);
 	return r;
 }
@@ -1115,8 +1127,8 @@ int LUKS2_hdr_restore(struct crypt_device *cd, struct luks2_hdr *hdr,
 		     const char *backup_file)
 {
 	struct device *backup_device, *device = crypt_metadata_device(cd);
-	int r, devfd = -1, diff_uuid = 0;
-	ssize_t buffer_size = 0;
+	int r, fd, devfd = -1, diff_uuid = 0;
+	ssize_t ret, buffer_size = 0;
 	char *buffer = NULL, msg[1024];
 	struct luks2_hdr hdr_file;
 	struct luks2_hdr tmp_hdr = {};
@@ -1126,7 +1138,6 @@ int LUKS2_hdr_restore(struct crypt_device *cd, struct luks2_hdr *hdr,
 	if (r < 0)
 		return r;
 
-	/* FIXME: why lock backup device ? */
 	r = device_read_lock(cd, backup_device);
 	if (r) {
 		log_err(cd, _("Failed to acquire read lock on device %s."),
@@ -1159,20 +1170,20 @@ int LUKS2_hdr_restore(struct crypt_device *cd, struct luks2_hdr *hdr,
 		goto out;
 	}
 
-	devfd = open(backup_file, O_RDONLY);
-	if (devfd == -1) {
+	fd = open(backup_file, O_RDONLY);
+	if (fd == -1) {
 		log_err(cd, _("Cannot open header backup file %s."), backup_file);
 		r = -EINVAL;
 		goto out;
 	}
 
-	if (read_buffer(devfd, buffer, buffer_size) < buffer_size) {
+	ret = read_buffer(fd, buffer, buffer_size);
+	close(fd);
+	if (ret < buffer_size) {
 		log_err(cd, _("Cannot read header backup file %s."), backup_file);
 		r = -EIO;
 		goto out;
 	}
-	close(devfd);
-	devfd = -1;
 
 	r = LUKS2_hdr_read(cd, &tmp_hdr, 0);
 	if (r == 0) {
@@ -1220,9 +1231,9 @@ int LUKS2_hdr_restore(struct crypt_device *cd, struct luks2_hdr *hdr,
 
 	log_dbg(cd, "Storing backup of header (%zu bytes) to device %s.", buffer_size, device_path(device));
 
-	/* TODO: perform header restore on bdev in stand-alone routine? */
+	/* Do not use LUKS2_device_write lock for checking sequence id on restore */
 	r = device_write_lock(cd, device);
-	if (r) {
+	if (r < 0) {
 		log_err(cd, _("Failed to acquire write lock on device %s."),
 			device_path(device));
 		goto out;
@@ -1240,15 +1251,13 @@ int LUKS2_hdr_restore(struct crypt_device *cd, struct luks2_hdr *hdr,
 		goto out;
 	}
 
-	if (write_blockwise(devfd, device_block_size(cd, device),
-			    device_alignment(device), buffer, buffer_size) < buffer_size)
+	if (write_lseek_blockwise(devfd, device_block_size(cd, device),
+			    device_alignment(device), buffer, buffer_size, 0) < buffer_size)
 		r = -EIO;
 	else
 		r = 0;
 
 	device_write_unlock(cd, device);
-	/* end of TODO */
-
 out:
 	LUKS2_hdr_free(cd, hdr);
 	LUKS2_hdr_free(cd, &hdr_file);
@@ -1257,11 +1266,7 @@ out:
 	crypt_memzero(&tmp_hdr, sizeof(tmp_hdr));
 	crypt_safe_free(buffer);
 
-	if (devfd >= 0) {
-		device_sync(cd, device, devfd);
-		close(devfd);
-	}
-
+	device_sync(cd, device);
 
 	return r;
 }
@@ -1707,11 +1712,11 @@ int LUKS2_hdr_dump(struct crypt_device *cd, struct luks2_hdr *hdr)
 	return 0;
 }
 
-int LUKS2_get_data_size(struct luks2_hdr *hdr, uint64_t *size)
+int LUKS2_get_data_size(struct luks2_hdr *hdr, uint64_t *size, bool *dynamic)
 {
+	int sector_size;
 	json_object *jobj_segments, *jobj_size;
 	uint64_t tmp = 0;
-	int sector_size;
 
 	if (!size || !json_object_object_get_ex(hdr->jobj, "segments", &jobj_segments))
 		return -EINVAL;
@@ -1729,17 +1734,21 @@ int LUKS2_get_data_size(struct luks2_hdr *hdr, uint64_t *size)
 				*size = tmp + (sector_size > 0 ? sector_size : SECTOR_SIZE);
 			else
 				*size = 0;
+			if (dynamic)
+				*dynamic = true;
 			return 0;
 		}
 
 		tmp += json_object_get_uint64(jobj_size);
 	}
 
-	/* impossible, segments with size set to 0 are illegal */
+	/* impossible, real device size must not be zero */
 	if (!tmp)
 		return -EINVAL;
 
 	*size = tmp;
+	if (dynamic)
+		*dynamic = false;
 	return 0;
 }
 
@@ -2029,12 +2038,14 @@ static int _reload_custom_multi(struct crypt_device *cd,
 	const char *name,
 	struct volume_key *vks,
 	json_object *jobj_segments,
+	uint64_t device_size,
 	uint32_t flags)
 {
 	int r, count = json_segments_count(jobj_segments);
 	struct luks2_hdr *hdr = crypt_get_hdr(cd, CRYPT_LUKS2);
 	struct crypt_dm_active_device dmd =  {
 		.uuid   = crypt_get_uuid(cd),
+		.size = device_size >> SECTOR_SHIFT
 	};
 
 	if (count < 0)
@@ -2067,13 +2078,14 @@ static int _reload_custom_multi(struct crypt_device *cd,
 int LUKS2_reload(struct crypt_device *cd,
 	const char *name,
 	struct volume_key *vks,
+	uint64_t device_size,
 	uint32_t flags)
 {
 	if (crypt_get_integrity_tag_size(cd))
 		return -ENOTSUP;
 
 	return _reload_custom_multi(cd, name, vks,
-			LUKS2_get_segments_jobj(crypt_get_hdr(cd, CRYPT_LUKS2)), flags);
+			LUKS2_get_segments_jobj(crypt_get_hdr(cd, CRYPT_LUKS2)), device_size, flags);
 }
 
 int LUKS2_activate_multi(struct crypt_device *cd,

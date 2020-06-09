@@ -28,7 +28,7 @@ static int reenc_keyslot_open(struct crypt_device *cd,
 	char *volume_key,
 	size_t volume_key_len)
 {
-	return -ENOENT; /* TODO: */
+	return -ENOENT;
 }
 
 int reenc_keyslot_alloc(struct crypt_device *cd,
@@ -119,13 +119,6 @@ static int reenc_keyslot_store_data(struct crypt_device *cd,
 	if (!area_offset || !area_length || ((uint64_t)buffer_len > area_length))
 		return -EINVAL;
 
-	r = device_write_lock(cd, device);
-	if (r) {
-		log_err(cd, _("Failed to acquire write lock on device %s."),
-			device_path(device));
-		return r;
-	}
-
 	devfd = device_open_locked(cd, device, O_RDWR);
 	if (devfd >= 0) {
 		if (write_lseek_blockwise(devfd, device_block_size(cd, device),
@@ -134,11 +127,8 @@ static int reenc_keyslot_store_data(struct crypt_device *cd,
 			r = -EIO;
 		else
 			r = 0;
-		close(devfd);
 	} else
 		r = -EINVAL;
-
-	device_write_unlock(cd, device);
 
 	if (r)
 		log_err(cd, _("IO error while encrypting keyslot."));
@@ -169,15 +159,21 @@ static int reenc_keyslot_store(struct crypt_device *cd,
 	if (!jobj_keyslot)
 		return -EINVAL;
 
-	r = reenc_keyslot_store_data(cd, jobj_keyslot, buffer, buffer_len);
-	if (r < 0)
+	r = LUKS2_device_write_lock(cd, hdr, crypt_metadata_device(cd));
+	if (r)
 		return r;
+
+	r = reenc_keyslot_store_data(cd, jobj_keyslot, buffer, buffer_len);
+	if (r < 0) {
+		device_write_unlock(cd, crypt_metadata_device(cd));
+		return r;
+	}
 
 	r = LUKS2_hdr_write(cd, hdr);
-	if (r < 0)
-		return r;
 
-	return keyslot;
+	device_write_unlock(cd, crypt_metadata_device(cd));
+
+	return r < 0 ? r : keyslot;
 }
 
 int reenc_keyslot_update(struct crypt_device *cd,
@@ -201,7 +197,7 @@ int reenc_keyslot_update(struct crypt_device *cd,
 		json_object_object_add(jobj_area, "type", json_object_new_string("checksum"));
 		json_object_object_add(jobj_area, "hash", json_object_new_string(rh->rp.p.csum.hash));
 		json_object_object_add(jobj_area, "sector_size", json_object_new_int64(rh->alignment));
-	} else if (rh->rp.type == REENC_PROTECTION_NOOP) {
+	} else if (rh->rp.type == REENC_PROTECTION_NONE) {
 		log_dbg(cd, "Updating reencrypt keyslot for none protection.");
 		json_object_object_add(jobj_area, "type", json_object_new_string("none"));
 		json_object_object_del(jobj_area, "hash");
@@ -222,6 +218,39 @@ static int reenc_keyslot_wipe(struct crypt_device *cd, int keyslot)
 
 static int reenc_keyslot_dump(struct crypt_device *cd, int keyslot)
 {
+	json_object *jobj_keyslot, *jobj_area, *jobj_direction, *jobj_mode, *jobj_resilience,
+		    *jobj1;
+
+	jobj_keyslot = LUKS2_get_keyslot_jobj(crypt_get_hdr(cd, CRYPT_LUKS2), keyslot);
+	if (!jobj_keyslot)
+		return -EINVAL;
+
+	if (!json_object_object_get_ex(jobj_keyslot, "direction", &jobj_direction) ||
+	    !json_object_object_get_ex(jobj_keyslot, "mode", &jobj_mode) ||
+	    !json_object_object_get_ex(jobj_keyslot, "area", &jobj_area) ||
+	    !json_object_object_get_ex(jobj_area, "type", &jobj_resilience))
+		return -EINVAL;
+
+	log_std(cd, "\t%-12s%s\n", "Mode:", json_object_get_string(jobj_mode));
+	log_std(cd, "\t%-12s%s\n", "Direction:", json_object_get_string(jobj_direction));
+	log_std(cd, "\t%-12s%s\n", "Resilience:", json_object_get_string(jobj_resilience));
+
+	if (!strcmp(json_object_get_string(jobj_resilience), "checksum")) {
+		json_object_object_get_ex(jobj_area, "hash", &jobj1);
+		log_std(cd, "\t%-12s%s\n", "Hash:", json_object_get_string(jobj1));
+		json_object_object_get_ex(jobj_area, "sector_size", &jobj1);
+		log_std(cd, "\t%-12s%d [bytes]\n", "Hash data:", json_object_get_int(jobj1));
+	} else if (!strcmp(json_object_get_string(jobj_resilience), "datashift")) {
+		json_object_object_get_ex(jobj_area, "shift_size", &jobj1);
+		log_std(cd, "\t%-12s%" PRIu64 "[bytes]\n", "Shift size:", json_object_get_uint64(jobj1));
+	}
+
+	json_object_object_get_ex(jobj_area, "offset", &jobj1);
+	log_std(cd, "\tArea offset:%" PRIu64 " [bytes]\n", json_object_get_uint64(jobj1));
+
+	json_object_object_get_ex(jobj_area, "size", &jobj1);
+	log_std(cd, "\tArea length:%" PRIu64 " [bytes]\n", json_object_get_uint64(jobj1));
+
 	return 0;
 }
 

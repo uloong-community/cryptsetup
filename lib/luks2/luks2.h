@@ -53,7 +53,9 @@
 #define CRYPT_ANY_DIGEST -1
 
 /* 20 MiBs */
-#define LUKS2_DEFAULT_REENCRYPTION_LENGTH 0x1400000
+#define LUKS2_DEFAULT_NONE_REENCRYPTION_LENGTH 0x1400000
+
+struct device;
 
 /*
  * LUKS2 header on-disk.
@@ -123,7 +125,7 @@ struct luks2_keyslot_params {
 };
 
 struct reenc_protection {
-	enum { REENC_PROTECTION_NOOP = 0, /* none should be 0 always */
+	enum { REENC_PROTECTION_NONE = 0, /* none should be 0 always */
 	       REENC_PROTECTION_CHECKSUM,
 	       REENC_PROTECTION_JOURNAL,
                REENC_PROTECTION_DATASHIFT } type;
@@ -153,6 +155,7 @@ struct luks2_reenc_context {
 	size_t alignment;
 	uint64_t device_size;
 	bool online;
+	bool fixed_length;
 	crypt_reencrypt_direction_info direction;
 
 	enum { REENCRYPT = 0, ENCRYPT, DECRYPT } type;
@@ -191,10 +194,6 @@ struct luks2_reenc_context {
 	struct crypt_lock_handle *reenc_lock;
 };
 
-int LUKS2_reenc_load_segments(struct crypt_device *cd,
-				struct luks2_hdr *hdr,
-			        struct luks2_reenc_context *rh);
-
 crypt_reencrypt_info LUKS2_reenc_status(struct luks2_hdr *hdr);
 /*
  * Supportable header sizes (hdr_disk + JSON area)
@@ -218,8 +217,12 @@ crypt_reencrypt_info LUKS2_reenc_status(struct luks2_hdr *hdr);
 int LUKS2_hdr_version_unlocked(struct crypt_device *cd,
 	const char *backup_file);
 
+int LUKS2_device_write_lock(struct crypt_device *cd,
+	struct luks2_hdr *hdr, struct device *device);
+
 int LUKS2_hdr_read(struct crypt_device *cd, struct luks2_hdr *hdr, int repair);
 int LUKS2_hdr_write(struct crypt_device *cd, struct luks2_hdr *hdr);
+int LUKS2_hdr_write_force(struct crypt_device *cd, struct luks2_hdr *hdr);
 int LUKS2_hdr_dump(struct crypt_device *cd, struct luks2_hdr *hdr);
 
 int LUKS2_hdr_uuid(struct crypt_device *cd,
@@ -503,6 +506,7 @@ int LUKS2_deactivate(struct crypt_device *cd,
 int LUKS2_reload(struct crypt_device *cd,
 	const char *name,
 	struct volume_key *vks,
+	uint64_t device_size,
 	uint32_t flags);
 
 int LUKS2_keyslot_luks2_format(struct crypt_device *cd,
@@ -533,7 +537,7 @@ int LUKS2_wipe_header_areas(struct crypt_device *cd,
 	struct luks2_hdr *hdr);
 
 uint64_t LUKS2_get_data_offset(struct luks2_hdr *hdr);
-int LUKS2_get_data_size(struct luks2_hdr *hdr, uint64_t *size);
+int LUKS2_get_data_size(struct luks2_hdr *hdr, uint64_t *size, bool *dynamic);
 int LUKS2_get_sector_size(struct luks2_hdr *hdr);
 const char *LUKS2_get_cipher(struct luks2_hdr *hdr, int segment);
 const char *LUKS2_get_integrity(struct luks2_hdr *hdr, int segment);
@@ -596,28 +600,23 @@ int LUKS2_verify_and_upload_keys(struct crypt_device *cd,
 	int digest_new,
 	struct volume_key *vks);
 
-int LUKS2_reenc_load(struct crypt_device *cd,
-	struct luks2_hdr *hdr,
-	uint64_t device_size,
-	const struct crypt_params_reencrypt *params,
-	struct luks2_reenc_context **rh);
-
 int LUKS2_reenc_update_segments(struct crypt_device *cd,
 		struct luks2_hdr *hdr,
 		struct luks2_reenc_context *rh);
 
-int LUKS2_reenc_recover(struct crypt_device *cd,
-	struct luks2_hdr *hdr,
-	struct luks2_reenc_context *rh,
-	struct volume_key *vks);
+int LUKS2_reencrypt_locked_recovery_by_passphrase(struct crypt_device *cd,
+	int keyslot_old,
+	int keyslot_new,
+	const char *passphrase,
+	size_t passphrase_size,
+	uint32_t flags,
+	struct volume_key **vks);
 
 void LUKS2_reenc_context_free(struct crypt_device *cd, struct luks2_reenc_context *rh);
-
-int reenc_erase_backup_segments(struct crypt_device *cd, struct luks2_hdr *hdr);
 
 int crypt_reencrypt_lock(struct crypt_device *cd, const char *uuid, struct crypt_lock_handle **reencrypt_lock);
 void crypt_reencrypt_unlock(struct crypt_device *cd, struct crypt_lock_handle *reencrypt_lock);
 
-int luks2_check_device_size(struct crypt_device *cd, struct luks2_hdr *hdr, uint64_t *device_size, bool activation);
+int luks2_check_device_size(struct crypt_device *cd, struct luks2_hdr *hdr, uint64_t check_size, uint64_t *device_size, bool activation);
 
 #endif

@@ -175,12 +175,15 @@ void logger(struct crypt_device *cd, int level, const char *file,
 {
 	va_list argp;
 	char target[LOG_MAX_LEN + 2];
+	int len;
 
 	va_start(argp, format);
 
-	if (vsnprintf(&target[0], LOG_MAX_LEN, format, argp) > 0 ) {
+	len = vsnprintf(&target[0], LOG_MAX_LEN, format, argp);
+	if (len > 0 && len < LOG_MAX_LEN) {
 		/* All verbose and error messages in tools end with EOL. */
-		if (level == CRYPT_LOG_VERBOSE || level == CRYPT_LOG_ERROR)
+		if (level == CRYPT_LOG_VERBOSE || level == CRYPT_LOG_ERROR ||
+		    level == CRYPT_LOG_DEBUG || level == CRYPT_LOG_DEBUG_JSON)
 			strncat(target, "\n", LOG_MAX_LEN);
 
 		crypt_log(cd, level, target);
@@ -435,7 +438,7 @@ static int keyslot_verify_or_find_empty(struct crypt_device *cd, int *keyslot)
 /*
  * compares UUIDs returned by device-mapper (striped by cryptsetup) and uuid in header
  */
-static int crypt_uuid_cmp(const char *dm_uuid, const char *hdr_uuid)
+int crypt_uuid_cmp(const char *dm_uuid, const char *hdr_uuid)
 {
 	int i, j;
 	char *str;
@@ -702,9 +705,10 @@ static int _crypt_load_luks2(struct crypt_device *cd, int reload, int repair)
 			goto out;
 	}
 
-	if (reload)
+	if (reload) {
 		LUKS2_hdr_free(cd, &cd->u.luks2.hdr);
-	else
+		free(cd->u.luks2.keyslot_cipher);
+	} else
 		cd->type = type;
 
 	r = 0;
@@ -1169,6 +1173,8 @@ static int _init_by_name_crypt(struct crypt_device *cd, const char *name)
 			if (r < 0) {
 				log_dbg(cd, "LUKS device header does not match active device.");
 				crypt_set_null_type(cd);
+				device_close(cd, cd->metadata_device);
+				device_close(cd, cd->device);
 				r = 0;
 				goto out;
 			}
@@ -1791,7 +1797,8 @@ static int _crypt_format_luks2(struct crypt_device *cd,
 	if (r < 0)
 		goto out;
 
-	r = LUKS2_hdr_write(cd, &cd->u.luks2.hdr);
+	/* override sequence id check with format */
+	r = LUKS2_hdr_write_force(cd, &cd->u.luks2.hdr);
 	if (r < 0) {
 		if (r == -EBUSY)
 			log_err(cd, _("Cannot format device %s in use."),
@@ -3696,7 +3703,56 @@ out:
 	return r < 0 ? r : keyslot;
 }
 
+static int _open_all_keys(struct crypt_device *cd,
+	struct luks2_hdr *hdr,
+	int keyslot,
+	const char *passphrase,
+	size_t passphrase_size,
+	uint32_t flags,
+	struct volume_key **vks)
+{
+	int r, segment;
+	struct volume_key *_vks = NULL;
+	crypt_reencrypt_info ri = LUKS2_reenc_status(hdr);
+
+	segment = (flags & CRYPT_ACTIVATE_ALLOW_UNBOUND_KEY) ? CRYPT_ANY_SEGMENT : CRYPT_DEFAULT_SEGMENT;
+
+	switch (ri) {
+	case CRYPT_REENCRYPT_NONE:
+		r = LUKS2_keyslot_open(cd, keyslot, segment, passphrase, passphrase_size, &_vks);
+		break;
+	case CRYPT_REENCRYPT_CLEAN:
+	case CRYPT_REENCRYPT_CRASH:
+		if (segment == CRYPT_ANY_SEGMENT)
+			r = LUKS2_keyslot_open(cd, keyslot, segment, passphrase,
+					       passphrase_size, &_vks);
+		else
+			r = LUKS2_keyslot_open_all_segments(cd, keyslot,
+					keyslot, passphrase, passphrase_size,
+					&_vks);
+		break;
+	default:
+		r = -EINVAL;
+	}
+
+	if (keyslot == CRYPT_ANY_SLOT)
+		keyslot = r;
+
+	if (r >= 0 && (flags & CRYPT_ACTIVATE_KEYRING_KEY))
+		r = load_all_keys(cd, hdr, _vks);
+
+	if (r >= 0 && vks)
+		MOVE_REF(*vks, _vks);
+
+	if (r < 0)
+		crypt_drop_keyring_key(cd, _vks);
+	crypt_free_volume_key(_vks);
+
+	return r < 0 ? r : keyslot;
+}
+
 static int _open_and_activate_reencrypt_device(struct crypt_device *cd,
+	struct luks2_hdr *hdr,
 	int keyslot,
 	const char *name,
 	const char *passphrase,
@@ -3704,16 +3760,15 @@ static int _open_and_activate_reencrypt_device(struct crypt_device *cd,
 	uint32_t flags)
 {
 	crypt_reencrypt_info ri;
-	uint64_t device_size;
-	bool use_keyring, keys_ready = false;
+	uint64_t minimal_size, device_size;
 	struct volume_key *vks = NULL;
 	int r = 0;
 	struct crypt_lock_handle *reencrypt_lock = NULL;
-	struct luks2_reenc_context *rh = NULL;
-	struct luks2_hdr *hdr = crypt_get_hdr(cd, CRYPT_LUKS2);
 
-	if (name)
-		r = crypt_reencrypt_lock(cd, NULL, &reencrypt_lock);
+	if (crypt_use_keyring_for_vk(cd))
+		flags |= CRYPT_ACTIVATE_KEYRING_KEY;
+
+	r = crypt_reencrypt_lock(cd, NULL, &reencrypt_lock);
 	if (r) {
 		if (r == -EBUSY)
 			log_err(cd, _("Reencryption in-progress. Cannot activate device."));
@@ -3722,95 +3777,50 @@ static int _open_and_activate_reencrypt_device(struct crypt_device *cd,
 		return r;
 	}
 
-	if (name && (r = crypt_load(cd, CRYPT_LUKS2, NULL)))
+	if ((r = crypt_load(cd, CRYPT_LUKS2, NULL)))
 		goto err;
 
 	ri = LUKS2_reenc_status(hdr);
 
-	if (name && (r = luks2_check_device_size(cd, hdr, &device_size, true)))
-		goto err;
-
-	if (name && ri == CRYPT_REENCRYPT_CRASH) {
-		log_dbg(cd, _("Entering reencryption crash recovery."));
-
-		r = LUKS2_reenc_load(cd, hdr, device_size, NULL, &rh);
-		if (r < 0) {
-			log_err(cd, _("Failed to load reencryption context from LUKS2 header."));
-			goto err;
-		}
-
-		r = LUKS2_keyslot_open_all_segments(cd, keyslot, keyslot, passphrase, passphrase_size, &vks);
+	if (ri == CRYPT_REENCRYPT_CRASH) {
+		r = LUKS2_reencrypt_locked_recovery_by_passphrase(cd, keyslot,
+				keyslot, passphrase, passphrase_size, flags, &vks);
 		if (r < 0)
 			goto err;
 		keyslot = r;
 
-		r = LUKS2_verify_and_upload_keys(cd, hdr, rh->digest_old, rh->digest_new, vks);
-		if (r) {
-			log_err(cd, _("Failed to verify and upload keys for recovery."));
-			goto err;
-		}
-
-		keys_ready = true;
-		r = LUKS2_reenc_recover(cd, hdr, rh, vks);
-		if (r < 0)
-			goto err;
-
-		if ((r = LUKS2_reenc_update_segments(cd, hdr, rh)))
-			goto err;
-
-		/* FIXME: Create unified cleanup routine when reencryption is finished */
-		if (LUKS2_segments_count(hdr) == 1) {
-			/* FIXME: remove also keyslots assigned to old digest */
-			crypt_keyslot_destroy(cd, rh->reenc_keyslot);
-			reenc_erase_backup_segments(cd, hdr);
-			if (update_reencryption_flag(cd, 0, true)) {
-				r = -EINVAL;
-				goto err;
-			}
-		}
-
 		ri = LUKS2_reenc_status(hdr);
-		LUKS2_reenc_context_free(cd, rh);
-		rh = NULL;
 	}
 
 	/* recovery finished reencryption or it's already finished */
 	if (ri == CRYPT_REENCRYPT_NONE) {
+		crypt_drop_keyring_key(cd, vks);
 		crypt_free_volume_key(vks);
 		crypt_reencrypt_unlock(cd, reencrypt_lock);
 		return _open_and_activate(cd, keyslot, name, passphrase, passphrase_size, flags);
 	}
 
-	if (ri > CRYPT_REENCRYPT_CLEAN && name) {
+	if (ri > CRYPT_REENCRYPT_CLEAN) {
 		r = -EINVAL;
 		goto err;
 	}
 
-	use_keyring = (name || (flags & CRYPT_ACTIVATE_KEYRING_KEY)) &&
-		    crypt_use_keyring_for_vk(cd);
-	if (use_keyring)
-		flags |= CRYPT_ACTIVATE_KEYRING_KEY;
+	if (LUKS2_get_data_size(hdr, &minimal_size, NULL))
+		goto err;
 
-	if (!keys_ready) {
-		log_dbg(cd, "Entering clean reencryption state mode.");
-		/* we need all keys in this case */
-		if (use_keyring || name)
-			r = LUKS2_keyslot_open_all_segments(cd, keyslot, keyslot, passphrase, passphrase_size, &vks);
-		else
-			/* allow user to test passphrase only for whatever keyslot */
-			r = LUKS2_keyslot_open(cd, keyslot, CRYPT_ANY_SEGMENT, passphrase, passphrase_size, &vks);
+	if (!vks) {
+		r = _open_all_keys(cd, hdr, keyslot, passphrase, passphrase_size, flags, &vks);
 		if (r >= 0)
 			keyslot = r;
-		if (r < 0)
-			goto err;
-
-		keys_ready = true;
 	}
 
-	if (use_keyring && keys_ready)
-		r = load_all_keys(cd, hdr, vks);
+	log_dbg(cd, "Entering clean reencryption state mode.");
 
-	if (r >= 0 && name)
+	if (r >= 0)
+		r = luks2_check_device_size(cd, hdr, minimal_size >> SECTOR_SHIFT,
+					    &device_size, true);
+
+	if (r >= 0)
 		r = LUKS2_activate_multi(cd, name, vks, flags);
 err:
 	crypt_reencrypt_unlock(cd, reencrypt_lock);
@@ -3839,10 +3849,14 @@ static int _open_and_activate_luks2(struct crypt_device *cd,
 	if (ri == CRYPT_REENCRYPT_INVALID)
 		return -EINVAL;
 
-	if (ri > CRYPT_REENCRYPT_NONE)
-		r = _open_and_activate_reencrypt_device(cd, keyslot, name, passphrase,
-				passphrase_size, flags);
-	else
+	if (ri > CRYPT_REENCRYPT_NONE) {
+		if (name)
+			r = _open_and_activate_reencrypt_device(cd, hdr, keyslot, name, passphrase,
+					passphrase_size, flags);
+		else
+			r = _open_all_keys(cd, hdr, keyslot, passphrase,
+					   passphrase_size, flags, NULL);
+	} else
 		r = _open_and_activate(cd, keyslot, name, passphrase,
 				passphrase_size, flags);
 
@@ -4802,14 +4816,17 @@ int crypt_keyslot_set_encryption(struct crypt_device *cd,
 	const char *cipher,
 	size_t key_size)
 {
+	char *tmp;
+
 	if (!cd || !cipher || ! key_size || !isLUKS2(cd->type))
 		return -EINVAL;
 
 	if (LUKS2_keyslot_cipher_incompatible(cd, cipher))
 		return -EINVAL;
 
+	tmp = strdup(cipher);
 	free(cd->u.luks2.keyslot_cipher);
-	cd->u.luks2.keyslot_cipher = strdup(cipher);
+	cd->u.luks2.keyslot_cipher = tmp;
 	if (!cd->u.luks2.keyslot_cipher)
 		return -ENOMEM;
 	cd->u.luks2.keyslot_key_size = key_size;

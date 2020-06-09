@@ -95,12 +95,12 @@ static int opt_unbound = 0;
 static int opt_refresh = 0;
 
 /* LUKS2 reencryption parameters */
-static int opt_keep_key = 0;
 static const char *opt_active_name = NULL;
 static const char *opt_resilience_mode = "checksum"; // TODO: default resilience
 static const char *opt_resilience_hash = "sha256"; // TODO: default checksum hash
 static int opt_encrypt = 0;
 static int opt_reencrypt_init_only = 0;
+static int opt_reencrypt_resume_only = 0;
 static int opt_decrypt = 0;
 
 static const char *opt_reduce_size_str = NULL;
@@ -108,6 +108,9 @@ static uint64_t opt_reduce_size = 0;
 
 static const char *opt_hotzone_size_str = NULL;
 static uint64_t opt_hotzone_size = 0;
+
+static const char *opt_device_size_str = NULL;
+static uint64_t opt_device_size = 0;
 
 /* do not set from command line, use helpers above */
 static int64_t opt_data_shift;
@@ -191,6 +194,15 @@ static void _set_activation_flags(uint32_t *flags)
 
 	if (opt_serialize_memory_hard_pbkdf)
 		*flags |= CRYPT_ACTIVATE_SERIALIZE_MEMORY_HARD_PBKDF;
+}
+
+static void _set_reencryption_flags(uint32_t *flags)
+{
+	if (opt_reencrypt_init_only)
+		*flags |= CRYPT_REENCRYPT_INITIALIZE_ONLY;
+
+	if (opt_reencrypt_resume_only)
+		*flags |= CRYPT_REENCRYPT_RESUME_ONLY;
 }
 
 static int _set_keyslot_encryption_params(struct crypt_device *cd)
@@ -967,12 +979,89 @@ static int set_pbkdf_params(struct crypt_device *cd, const char *dev_type)
 	return crypt_set_pbkdf_type(cd, &pbkdf);
 }
 
+static int set_keyslot_params(struct crypt_device *cd, int keyslot)
+{
+	const char *cipher;
+	struct crypt_pbkdf_type pbkdf;
+	size_t key_size;
+
+	cipher = crypt_keyslot_get_encryption(cd, keyslot, &key_size);
+	if (!cipher)
+		return -EINVAL;
+
+	if (crypt_keyslot_set_encryption(cd, cipher, key_size))
+		return -EINVAL;
+
+	/* if requested any of those just reinitialize context pbkdf */
+	if (opt_pbkdf || opt_hash || opt_pbkdf_iterations || opt_iteration_time)
+		return set_pbkdf_params(cd, CRYPT_LUKS2);
+
+	if (crypt_keyslot_get_pbkdf(cd, keyslot, &pbkdf))
+		return -EINVAL;
+
+	pbkdf.flags |= CRYPT_PBKDF_NO_BENCHMARK;
+
+	return crypt_set_pbkdf_type(cd, &pbkdf);
+}
+
+static int _do_luks2_reencrypt_recovery(struct crypt_device *cd)
+{
+	int r;
+	size_t passwordLen;
+	char *password = NULL;
+	struct crypt_params_reencrypt recovery_params = {
+		.flags = CRYPT_REENCRYPT_RECOVERY
+	};
+
+	crypt_reencrypt_info ri = crypt_reencrypt_status(cd, NULL);
+	switch (ri) {
+	case CRYPT_REENCRYPT_NONE:
+		/* fall through */
+	case CRYPT_REENCRYPT_CLEAN:
+		r = noDialog(_("Seems device does not require reencryption recovery.\n"
+				"Do you want to proceed anyway?"), NULL);
+		if (!r)
+			return 0;
+		break;
+	case CRYPT_REENCRYPT_CRASH:
+		r = yesDialog(_("Really proceed with LUKS2 reencryption recovery?"),
+			      _("Operation aborted.\n"));
+		if (!r)
+			return -EINVAL;
+		break;
+	default:
+		return -EINVAL;
+	}
+
+	r = tools_get_key(_("Enter passphrase for reencryption recovery: "),
+			  &password, &passwordLen, opt_keyfile_offset,
+			  opt_keyfile_size, opt_key_file, opt_timeout,
+			  _verify_passphrase(0), 0, cd);
+	if (r < 0)
+		return r;
+
+	r = crypt_activate_by_passphrase(cd, NULL, opt_key_slot,
+					 password, passwordLen, 0);
+	if (r < 0)
+		goto out;
+
+	r = crypt_reencrypt_init_by_passphrase(cd, NULL, password, passwordLen,
+			opt_key_slot, opt_key_slot, NULL, NULL, &recovery_params);
+	if (r > 0)
+		r = 0;
+out:
+	crypt_safe_free(password);
+
+	return r;
+}
+
 static int action_luksRepair(void)
 {
 	struct crypt_device *cd = NULL;
 	int r;
 
-	if ((r = crypt_init(&cd, action_argv[0])))
+	if ((r = crypt_init_data_device(&cd, opt_header_device ?: action_argv[0],
+					action_argv[0])))
 		goto out;
 
 	crypt_set_log_callback(cd, quiet_log, NULL);
@@ -980,7 +1069,7 @@ static int action_luksRepair(void)
 	crypt_set_log_callback(cd, tool_log, NULL);
 	if (r == 0) {
 		log_verbose(_("No known problems detected for LUKS header."));
-		goto out;
+		goto skip_repair;
 	}
 
 	r = tools_detect_signatures(action_argv[0], 1, NULL);
@@ -991,6 +1080,9 @@ static int action_luksRepair(void)
 		       _("Operation aborted.\n")) ? 0 : -EINVAL;
 	if (r == 0)
 		r = crypt_repair(cd, luksType(opt_type), NULL);
+skip_repair:
+	if (!r && crypt_get_type(cd) && !strcmp(crypt_get_type(cd), CRYPT_LUKS2))
+		r = _do_luks2_reencrypt_recovery(cd);
 out:
 	crypt_free(cd);
 	return r;
@@ -2394,10 +2486,7 @@ static int auto_detect_active_name(struct crypt_device *cd, const char *data_dev
 	int r;
 
 	r = tools_lookup_crypt_device(cd, crypt_get_type(cd), data_device, dm_name, dm_name_len);
-	if (r < 0)
-		return r;
-
-	if (r >= 0)
+	if (r > 0)
 		log_dbg("Device %s has %d active holders.", data_device, r);
 
 	return r;
@@ -2405,25 +2494,32 @@ static int auto_detect_active_name(struct crypt_device *cd, const char *data_dev
 
 static int _get_device_active_name(struct crypt_device *cd, const char *data_device, char *buffer, size_t buffer_size)
 {
+	char *msg;
 	int r;
 
 	r = auto_detect_active_name(cd, action_argv[0], buffer, buffer_size);
 	if (r > 0) {
 		if (*buffer == '\0') {
-			log_err("Device %s is in use.", data_device);
+			log_err(_("Device %s is still in use."), data_device);
 			return -EINVAL;
 		}
-		log_std("Autodetected active dm device %s for data device %s.\n", buffer, data_device);
+		if (!opt_batch_mode)
+			log_std(_("Auto-detected active dm device '%s' for data device %s.\n"), buffer, data_device);
 	}
 	if (r < 0) {
 		if (r == -ENOTBLK)
-			log_err("Device %s is not a block device.", data_device);
+			log_std(_("Device %s is not a block device.\n"), data_device);
 		else
-			log_err("Failed to auto-detect device %s holders.", data_device);
-		log_err("To run online LUKS2 reencryption activate the device manually first and\n"
-			"use --active-name parameter to identify the mapped device directly.");
-		/* TODO: prompth with "Do you want to contine with LUKS2 reencryption in offline mode?" */
-		return -EINVAL;
+			log_err(_("Failed to auto-detect device %s holders."), data_device);
+
+		r = asprintf(&msg, _("Unable to decide if device %s is activated or not.\n"
+				     "Are you sure you want to proceed with reencryption in offline mode?\n"
+				     "It may lead to data corruption if the device is actually activated.\n"
+				     "To run reencryption in online mode, use --active-name parameter instead.\n"), data_device);
+		if (r < 0)
+			return -ENOMEM;
+		r = noDialog(msg, _("Operation aborted.\n")) ? 0 : -EINVAL;
+		free(msg);
 	}
 
 	return r;
@@ -2438,23 +2534,27 @@ static int action_reencrypt_load(struct crypt_device *cd)
 	struct crypt_params_reencrypt params = {
 		.resilience = opt_resilience_mode,
 		.hash = opt_resilience_hash,
-		.max_hotzone_size = opt_hotzone_size
+		.max_hotzone_size = opt_hotzone_size,
+		.device_size = opt_device_size,
+		.flags = CRYPT_REENCRYPT_RESUME_ONLY
 	};
-
-	if (!opt_active_name) {
-		r = _get_device_active_name(cd, action_argv[0], dm_name, sizeof(dm_name));
-		if (r > 0)
-			active_name = dm_name;
-		if (r < 0)
-			return -EINVAL;
-	} else
-		active_name = opt_active_name;
 
 	r = tools_get_key(NULL, &password, &passwordLen,
 			opt_keyfile_offset, opt_keyfile_size, opt_key_file,
 			opt_timeout, _verify_passphrase(0), 0, cd);
 	if (r < 0)
 		return r;
+
+	if (!opt_active_name) {
+		r = _get_device_active_name(cd, action_argv[0], dm_name, sizeof(dm_name));
+		if (r > 0)
+			active_name = dm_name;
+		if (r < 0) {
+			crypt_safe_free(password);
+			return -EINVAL;
+		}
+	} else
+		active_name = opt_active_name;
 
 	r = crypt_reencrypt_init_by_passphrase(cd, active_name, password, passwordLen, opt_key_slot, opt_key_slot, NULL, NULL, &params);
 
@@ -2479,9 +2579,12 @@ static int action_encrypt_luks2(struct crypt_device **cd)
 		.resilience = opt_resilience_mode,
 		.hash = opt_resilience_hash,
 		.max_hotzone_size = opt_hotzone_size,
+		.device_size = opt_device_size,
 		.luks2 = &luks2_params,
 		.flags = CRYPT_REENCRYPT_INITIALIZE_ONLY
 	};
+
+	_set_reencryption_flags(&params.flags);
 
 	type = luksType(opt_type);
 	if (!type)
@@ -2638,10 +2741,12 @@ static int action_decrypt_luks2(struct crypt_device *cd)
 		.resilience = opt_data_shift ? "datashift" : opt_resilience_mode,
 		.hash = opt_resilience_hash,
 		.data_shift = imaxabs(opt_data_shift) / SECTOR_SIZE,
+		.device_size = opt_device_size,
 		.max_hotzone_size = opt_hotzone_size,
-		.flags = opt_reencrypt_init_only ? CRYPT_REENCRYPT_INITIALIZE_ONLY : 0
 	};
 	size_t passwordLen;
+
+	_set_reencryption_flags(&params.flags);
 
 	r = tools_get_key(NULL, &password, &passwordLen,
 			opt_keyfile_offset, opt_keyfile_size, opt_key_file,
@@ -2668,12 +2773,180 @@ err:
 	return r;
 }
 
+struct keyslot_passwords {
+	char *password;
+	size_t passwordLen;
+	int new;
+};
+
+static struct keyslot_passwords *init_keyslot_passwords(size_t count)
+{
+	size_t i;
+	struct keyslot_passwords *tmp = calloc(count, sizeof(struct keyslot_passwords));
+
+	if (!tmp)
+		return tmp;
+
+	for (i = 0; i < count; i++)
+		tmp[i].new = -1;
+
+	return tmp;
+}
+
+static int init_passphrase(struct keyslot_passwords *kp, size_t keyslot_passwords_length,
+			   struct crypt_device *cd, const char *msg, int slot_to_check)
+{
+	crypt_keyslot_info ki;
+	char *password;
+	int r = -EINVAL, retry_count;
+	size_t passwordLen;
+
+	if (slot_to_check != CRYPT_ANY_SLOT) {
+		ki = crypt_keyslot_status(cd, slot_to_check);
+		if (ki < CRYPT_SLOT_ACTIVE || ki == CRYPT_SLOT_UNBOUND)
+			return -ENOENT;
+	}
+
+	retry_count = (opt_tries && !opt_key_file) ? opt_tries : 1;
+	while (retry_count--) {
+		r = tools_get_key(msg,  &password, &passwordLen, 0, 0,
+				  opt_key_file, 0, 0, 0 /*pwquality*/, cd);
+		if (r < 0)
+			return r;
+		if (quit) {
+			crypt_safe_free(password);
+			password = NULL;
+			passwordLen = 0;
+			return -EAGAIN;
+		}
+
+		r = crypt_activate_by_passphrase(cd, NULL, slot_to_check,
+						 password, passwordLen, 0);
+		if (r < 0) {
+			crypt_safe_free(password);
+			password = NULL;
+			passwordLen = 0;
+		}
+		if (r < 0 && r != -EPERM)
+			return r;
+
+		if (r >= 0) {
+			tools_keyslot_msg(r, UNLOCKED);
+			if ((size_t)r >= keyslot_passwords_length) {
+				crypt_safe_free(password);
+				return -EINVAL;
+			}
+			kp[r].password = password;
+			kp[r].passwordLen = passwordLen;
+			break;
+		}
+		tools_passphrase_msg(r);
+	}
+
+	password = NULL;
+	passwordLen = 0;
+
+	return r;
+}
+
+static int _check_luks2_keyslots(struct crypt_device *cd)
+{
+	int i, max = crypt_keyslot_max(CRYPT_LUKS2), active = 0, unbound = 0;
+
+	if (max < 0)
+		return max;
+
+	for (i = 0; i < max; i++) {
+		switch (crypt_keyslot_status(cd, i)) {
+		case CRYPT_SLOT_INVALID:
+			return -EINVAL;
+		case CRYPT_SLOT_ACTIVE:
+			/* fall-through */
+		case CRYPT_SLOT_ACTIVE_LAST:
+			active++;
+			break;
+		case CRYPT_SLOT_UNBOUND:
+			unbound++;
+			/* fall-through */
+		default:
+			break;
+		}
+	}
+
+	/* at least one keyslot for reencryption plus new volume key */
+	if (active + unbound > max - 2) {
+		log_err(_("Not enough free keyslots for reencryption."));
+		return -EINVAL;
+	}
+
+	if ((opt_key_slot == CRYPT_ANY_SLOT) &&
+            (2 * active + unbound > max - 1)) {
+		log_err(_("Not enough free keyslots for reencryption."));
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
+static int fill_keyslot_passwords(struct crypt_device *cd,
+		struct keyslot_passwords *kp, size_t kp_size)
+{
+	char msg[128];
+	crypt_keyslot_info ki;
+	int i, r = 0;
+
+	if (opt_key_slot == CRYPT_ANY_SLOT && opt_key_file) {
+		for (i = 0; (size_t)i < kp_size; i++) {
+			ki = crypt_keyslot_status(cd, i);
+			if (ki == CRYPT_SLOT_INVALID)
+				return -EINVAL;
+			if (ki == CRYPT_SLOT_ACTIVE) {
+				log_err(_("Key file can be used only with --key-slot or with "
+					  "exactly one key slot active."));
+				return -EINVAL;
+			}
+		}
+	}
+
+	if (opt_key_slot == CRYPT_ANY_SLOT) {
+		for (i = 0; (size_t)i < kp_size; i++) {
+			snprintf(msg, sizeof(msg), _("Enter passphrase for key slot %d: "), i);
+			r = init_passphrase(kp, kp_size, cd, msg, i);
+			if (r == -ENOENT)
+				r = 0;
+			if (r < 0)
+				break;
+		}
+	} else {
+		snprintf(msg, sizeof(msg), _("Enter passphrase for key slot %u: "), opt_key_slot);
+		r = init_passphrase(kp, kp_size, cd, msg, opt_key_slot);
+	}
+
+	return r < 0 ? r : 0;
+}
+
+static int assign_tokens(struct crypt_device *cd, int keyslot_old, int keyslot_new)
+{
+	int token = 0, r = crypt_token_is_assigned(cd, token, keyslot_old);
+
+	while (r != -EINVAL) {
+		if (!r && (token != crypt_token_assign_keyslot(cd, token, keyslot_new)))
+			return -EINVAL;
+		token++;
+		r = crypt_token_is_assigned(cd, token, keyslot_old);
+	}
+
+	/* we reached max token number, exit */
+	return 0;
+}
+
 static int action_reencrypt_luks2(struct crypt_device *cd)
 {
-	size_t passwordLen;
-	int r, keyslot_old, keyslot_new = CRYPT_ANY_SLOT, key_size;
-	char dm_name[PATH_MAX], cipher [MAX_CIPHER_LEN], mode[MAX_CIPHER_LEN], *password = NULL;
+	size_t i, vk_size, kp_size;
+	int r, keyslot_old = CRYPT_ANY_SLOT, keyslot_new = CRYPT_ANY_SLOT, key_size;
+	char dm_name[PATH_MAX], cipher [MAX_CIPHER_LEN], mode[MAX_CIPHER_LEN], *vk;
 	const char *active_name = NULL;
+	struct keyslot_passwords *kp;
 	struct crypt_params_luks2 luks2_params = {};
 	struct crypt_params_reencrypt params = {
 		.mode = "reencrypt",
@@ -2682,9 +2955,11 @@ static int action_reencrypt_luks2(struct crypt_device *cd)
 		.hash = opt_resilience_hash,
 		.data_shift = imaxabs(opt_data_shift) / SECTOR_SIZE,
 		.max_hotzone_size = opt_hotzone_size,
+		.device_size = opt_device_size,
 		.luks2 = &luks2_params,
-		.flags = opt_reencrypt_init_only ? CRYPT_REENCRYPT_INITIALIZE_ONLY : 0
 	};
+
+	_set_reencryption_flags(&params.flags);
 
 	if (!opt_cipher) {
 		strncpy(cipher, crypt_get_cipher(cd), MAX_CIPHER_LEN - 1);
@@ -2698,57 +2973,107 @@ static int action_reencrypt_luks2(struct crypt_device *cd)
 
 	luks2_params.sector_size = opt_sector_size ?: crypt_get_sector_size(cd);
 
-	r = set_pbkdf_params(cd, CRYPT_LUKS2);
+	r = _check_luks2_keyslots(cd);
 	if (r)
 		return r;
 
-	r = tools_get_key(NULL, &password, &passwordLen,
-			opt_keyfile_offset, opt_keyfile_size, opt_key_file,
-			opt_timeout, _verify_passphrase(0), 0, cd);
+	if (opt_key_size)
+		key_size = opt_key_size / 8;
+	else if (opt_cipher)
+		key_size = DEFAULT_LUKS1_KEYBITS / 8;
+	else
+		key_size = crypt_get_volume_key_size(cd);
+
+	if (!key_size)
+		return -EINVAL;
+
+	r = crypt_keyslot_max(CRYPT_LUKS2);
 	if (r < 0)
 		return r;
+	kp_size = r;
+	kp = init_keyslot_passwords(kp_size);
 
-	r = crypt_activate_by_passphrase(cd, NULL, CRYPT_ANY_SLOT, password, passwordLen, 0);
-	tools_passphrase_msg(r);
+	if (!kp)
+		return -ENOMEM;
+
+	r = fill_keyslot_passwords(cd, kp, kp_size);
+	if (r)
+		goto err;
+
+	vk_size = key_size;
+	vk = crypt_safe_alloc(vk_size);
+	if (!vk) {
+		r = -ENOMEM;
+		goto err;
+	}
+
+	r = -ENOENT;
+
+	for (i = 0; i < kp_size; i++) {
+		if (kp[i].password && keyslot_new < 0) {
+			r = set_keyslot_params(cd, i);
+			if (r < 0)
+				break;
+			r = crypt_keyslot_add_by_key(cd, CRYPT_ANY_SLOT, NULL, key_size,
+					kp[i].password, kp[i].passwordLen, CRYPT_VOLUME_KEY_NO_SEGMENT);
+			tools_keyslot_msg(r, CREATED);
+			if (r < 0)
+				break;
+
+			kp[i].new = r;
+			keyslot_new = r;
+			keyslot_old = i;
+			r = crypt_volume_key_get(cd, keyslot_new, vk, &vk_size, kp[i].password, kp[i].passwordLen);
+			if (r < 0)
+				break;
+			r = assign_tokens(cd, i, r);
+			if (r < 0)
+				break;
+		} else if (kp[i].password) {
+			r = set_keyslot_params(cd, i);
+			if (r < 0)
+				break;
+			r = crypt_keyslot_add_by_key(cd, CRYPT_ANY_SLOT, vk, key_size,
+					kp[i].password, kp[i].passwordLen, CRYPT_VOLUME_KEY_NO_SEGMENT | CRYPT_VOLUME_KEY_DIGEST_REUSE);
+			tools_keyslot_msg(r, CREATED);
+			if (r < 0)
+				break;
+			kp[i].new = r;
+			r = assign_tokens(cd, i, r);
+			if (r < 0)
+				break;
+		}
+	}
+
+	crypt_safe_free(vk);
+
 	if (r < 0)
 		goto err;
-	keyslot_old = r;
 
-	if (!opt_keep_key) {
-		if (opt_key_size)
-			key_size = opt_key_size / 8;
-		else if (opt_cipher)
-			key_size = DEFAULT_LUKS1_KEYBITS / 8;
-		else
-			key_size = crypt_get_volume_key_size(cd);
-		r = crypt_keyslot_add_by_key(cd, CRYPT_ANY_SLOT, NULL, key_size,
-				password, passwordLen, CRYPT_VOLUME_KEY_NO_SEGMENT);
-		tools_keyslot_msg(r, CREATED);
-		if (r < 0)
-			goto err;
-		keyslot_new = r;
-	} else
-		keyslot_new = keyslot_old;
-
-	if (!opt_active_name) {
+	if (!opt_active_name && !opt_reencrypt_init_only) {
 		r = _get_device_active_name(cd, action_argv[0], dm_name, sizeof(dm_name));
 		if (r > 0)
 			active_name = dm_name;
 		if (r < 0)
 			goto err;
-	} else
+	} else if (opt_active_name)
 		active_name = opt_active_name;
 
-	if (!active_name)
+	if (!active_name && !opt_reencrypt_init_only)
 		log_dbg("Device %s seems unused. Proceeding with offline operation.", action_argv[0]);
 
-	r = crypt_reencrypt_init_by_passphrase(cd, active_name, password, passwordLen, keyslot_old, keyslot_new, cipher, mode, &params);
+	r = crypt_reencrypt_init_by_passphrase(cd, active_name, kp[keyslot_old].password,
+			kp[keyslot_old].passwordLen, keyslot_old, kp[keyslot_old].new,
+			cipher, mode, &params);
 err:
-	crypt_safe_free(password);
-	if (r < 0 && keyslot_new >= 0 && !opt_keep_key &&
-	    crypt_reencrypt_status(cd, NULL) == CRYPT_REENCRYPT_NONE &&
-	    crypt_keyslot_destroy(cd, keyslot_new))
-		log_dbg("Failed to remove keyslot with unbound key.");
+	for (i = 0; i < kp_size; i++) {
+		crypt_safe_free(kp[i].password);
+		if (r < 0 && kp[i].new >= 0 &&
+		    crypt_reencrypt_status(cd, NULL) == CRYPT_REENCRYPT_NONE &&
+		    crypt_keyslot_destroy(cd, kp[i].new))
+			log_dbg("Failed to remove keyslot %d with unbound key.", kp[i].new);
+	}
+	free(kp);
 	return r;
 }
 
@@ -2764,7 +3089,7 @@ static int action_reencrypt(void)
 		return -EINVAL;
 	}
 
-	if (!opt_encrypt) {
+	if (!opt_encrypt || opt_reencrypt_resume_only) {
 		if (opt_active_name) {
 			if ((r = crypt_init_by_name_and_header(&cd, opt_active_name, opt_header_device)))
 				return r;
@@ -2811,9 +3136,12 @@ static int action_reencrypt(void)
 			log_err(_("LUKS2 reencryption already initialized. Aborting operation."));
 		else
 			r = action_reencrypt_load(cd);
+	} else if (!r && opt_reencrypt_resume_only) {
+		log_err(_("LUKS2 device is not in reencryption."));
+		r = -EINVAL;
 	} else if (opt_decrypt)
 		r = action_decrypt_luks2(cd);
-	else if (opt_encrypt)
+	else if (opt_encrypt && !opt_reencrypt_resume_only)
 		r = action_encrypt_luks2(&cd);
 	else
 		r = action_reencrypt_luks2(cd);
@@ -2992,6 +3320,7 @@ int main(int argc, const char **argv)
 		{ "new-keyfile-offset",'\0', POPT_ARG_STRING, &popt_tmp,                5, N_("Number of bytes to skip in newly added keyfile"), N_("bytes") },
 		{ "key-slot",          'S',  POPT_ARG_INT, &opt_key_slot,               0, N_("Slot number for new key (default is first free)"), NULL },
 		{ "size",              'b',  POPT_ARG_STRING, &popt_tmp,                1, N_("The size of the device"), N_("SECTORS") },
+		{ "device-size",      '\0',  POPT_ARG_STRING, &opt_device_size_str,     0, N_("Use only specified device size (ignore rest of device). DANGEROUS!"), N_("bytes") },
 		{ "offset",            'o',  POPT_ARG_STRING, &popt_tmp,                2, N_("The start offset in the backend device"), N_("SECTORS") },
 		{ "skip",              'p',  POPT_ARG_STRING, &popt_tmp,                3, N_("How many sectors of the encrypted data to skip at the beginning"), N_("SECTORS") },
 		{ "readonly",          'r',  POPT_ARG_NONE, &opt_readonly,              0, N_("Create a readonly mapping"), NULL },
@@ -3048,6 +3377,7 @@ int main(int argc, const char **argv)
 		{ "encrypt",           '\0', POPT_ARG_NONE, &opt_encrypt,               0, N_("Encrypt LUKS2 device (in-place encryption)."), NULL },
 		{ "decrypt",	       '\0', POPT_ARG_NONE, &opt_decrypt,		0, N_("Decrypt LUKS2 device (remove encryption)."), NULL },
 		{ "init-only",         '\0', POPT_ARG_NONE, &opt_reencrypt_init_only,	0, N_("Initialize LUKS2 reencryption in metadata only."), NULL },
+		{ "resume-only",       '\0', POPT_ARG_NONE, &opt_reencrypt_resume_only,	0, N_("Resume initialized LUKS2 reencryption only."), NULL },
 		{ "reduce-device-size",'\0', POPT_ARG_STRING, &opt_reduce_size_str,     0, N_("Reduce data device size (move data offset). DANGEROUS!"), N_("bytes") },
 		{ "hotzone-size",      '\0', POPT_ARG_STRING, &opt_hotzone_size_str,    0, N_("Maximal reencryption hotzone size."), N_("bytes") },
 		{ "resilience",	       '\0', POPT_ARG_STRING, &opt_resilience_mode,     0, N_("Reencryption hotzone resilience type (checksum,journal,none)"), NULL },
@@ -3466,6 +3796,11 @@ int main(int argc, const char **argv)
 		usage(popt_context, EXIT_FAILURE, _("Reduce size must be multiple of 512 bytes sector."),
 		      poptGetInvocationName(popt_context));
 
+	if (opt_device_size_str &&
+	    tools_string_to_size(NULL, opt_device_size_str, &opt_device_size))
+		usage(popt_context, EXIT_FAILURE, _("Invalid data size specification."),
+		      poptGetInvocationName(popt_context));
+
 	opt_data_shift = -(int64_t)opt_reduce_size;
 	if (opt_data_shift > 0)
 		usage(popt_context, EXIT_FAILURE, _("Reduce size overflow."),
@@ -3473,6 +3808,10 @@ int main(int argc, const char **argv)
 
 	if (opt_decrypt && !opt_header_device)
 		usage(popt_context, EXIT_FAILURE, _("LUKS2 decryption requires option --header."),
+		      poptGetInvocationName(popt_context));
+
+	if (opt_data_shift && opt_device_size)
+		usage(popt_context, EXIT_FAILURE, _("Options --reduce-device-size and --data-size cannot be combined."),
 		      poptGetInvocationName(popt_context));
 
 	r = run_action(action);

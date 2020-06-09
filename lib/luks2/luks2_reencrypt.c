@@ -312,9 +312,9 @@ static json_object *_reenc_segments_forward_after(struct crypt_device *cd,
 	uint64_t data_offset)
 {
 	int reenc_seg;
-	json_object *jobj_new_seg_after, *jobj_old_seg,
+	json_object *jobj_new_seg_after, *jobj_old_seg, *jobj_old_seg_copy = NULL,
 		    *jobj_segs_after = json_object_new_object();
-	uint64_t tmp = rh->offset + rh->length;
+	uint64_t fixed_length = rh->offset + rh->length;
 
 	if (!rh->jobj_segs_pre || !jobj_segs_after)
 		goto err;
@@ -329,14 +329,24 @@ static json_object *_reenc_segments_forward_after(struct crypt_device *cd,
 	 * if there's no old segment after reencryption, we're done.
 	 * Set size to 'dynamic' again.
 	 */
-	jobj_new_seg_after = LUKS2_create_segment_new(cd, hdr, rh, data_offset, 0, 0, jobj_old_seg ? &tmp : NULL);
+	jobj_new_seg_after = LUKS2_create_segment_new(cd, hdr, rh, data_offset, 0, 0, jobj_old_seg ? &fixed_length : NULL);
 	if (!jobj_new_seg_after)
 		goto err;
 	JSON_DBG(cd, jobj_new_seg_after, "jobj_new_seg_after:");
 	json_object_object_add_by_uint(jobj_segs_after, 0, jobj_new_seg_after);
 
-	if (jobj_old_seg)
-		json_object_object_add_by_uint(jobj_segs_after, 1, json_object_get(jobj_old_seg));
+	if (jobj_old_seg) {
+		if (rh->fixed_length) {
+			if (json_object_copy(jobj_old_seg, &jobj_old_seg_copy))
+				goto err;
+			jobj_old_seg = jobj_old_seg_copy;
+			fixed_length = rh->device_size - fixed_length;
+			json_object_object_add(jobj_old_seg, "size", json_object_new_uint64(fixed_length));
+			JSON_DBG(cd, jobj_old_seg, "fixed size jobj_old_seg:");
+		} else
+			json_object_get(jobj_old_seg);
+		json_object_object_add_by_uint(jobj_segs_after, 1, jobj_old_seg);
+	}
 
 	return jobj_segs_after;
 err:
@@ -350,6 +360,8 @@ static json_object *_reenc_segments_backward_after(struct crypt_device *cd,
 	uint64_t data_offset)
 {
 	int reenc_seg;
+	uint64_t fixed_length;
+
 	json_object *jobj_new_seg_after, *jobj_old_seg,
 		    *jobj_segs_after = json_object_new_object();
 
@@ -363,7 +375,11 @@ static json_object *_reenc_segments_backward_after(struct crypt_device *cd,
 	jobj_old_seg = json_segments_get_segment(rh->jobj_segs_pre, reenc_seg - 1);
 	if (jobj_old_seg)
 		json_object_object_add_by_uint(jobj_segs_after, reenc_seg - 1, json_object_get(jobj_old_seg));
-	jobj_new_seg_after = LUKS2_create_segment_new(cd, hdr, rh, data_offset, rh->offset, rh->offset, NULL);
+	if (rh->fixed_length) {
+		fixed_length = rh->device_size - data_offset - rh->offset + rh->data_shift;
+		jobj_new_seg_after = LUKS2_create_segment_new(cd, hdr, rh, data_offset, rh->offset, rh->offset, &fixed_length);
+	} else
+		jobj_new_seg_after = LUKS2_create_segment_new(cd, hdr, rh, data_offset, rh->offset, rh->offset, NULL);
 	if (!jobj_new_seg_after)
 		goto err;
 	JSON_DBG(cd, jobj_new_seg_after, "jobj_new_seg_after:");
@@ -431,8 +447,8 @@ static json_object *_reenc_segments_forward_pre(struct crypt_device *cd,
 		uint64_t data_offset)
 {
 	json_object *jobj_segs_pre, *jobj_reenc_seg, *jobj_old_seg, *jobj_new_seg;
+	uint64_t fixed_length, tmp = rh->offset + rh->length;
 	unsigned int sg = 0;
-	uint64_t tmp = rh->offset + rh->length;
 
 	jobj_segs_pre = json_object_new_object();
 	if (!jobj_segs_pre)
@@ -455,7 +471,8 @@ static json_object *_reenc_segments_forward_pre(struct crypt_device *cd,
 	json_object_object_add_by_uint(jobj_segs_pre, sg++, jobj_reenc_seg);
 
 	if (tmp < device_size) {
-		jobj_old_seg = LUKS2_create_segment_old(cd, hdr, rh, data_offset + rh->data_shift, rh->offset + rh->length, NULL);
+		fixed_length = device_size - tmp;
+		jobj_old_seg = LUKS2_create_segment_old(cd, hdr, rh, data_offset + rh->data_shift, rh->offset + rh->length, rh->fixed_length ? &fixed_length : NULL);
 		if (!jobj_old_seg)
 			goto err;
 		JSON_DBG(cd, jobj_old_seg, "jobj_old_seg:");
@@ -477,7 +494,7 @@ static json_object *_reenc_segments_backward_pre(struct crypt_device *cd,
 	json_object *jobj_reenc_seg, *jobj_new_seg, *jobj_old_seg = NULL,
 		    *jobj_segs_pre = json_object_new_object();
 	int sg = 0;
-	uint64_t tmp = rh->offset + rh->length;
+	uint64_t fixed_length, tmp = rh->offset + rh->length;
 
 	if (!jobj_segs_pre)
 		return NULL;
@@ -500,7 +517,8 @@ static json_object *_reenc_segments_backward_pre(struct crypt_device *cd,
 	json_object_object_add_by_uint(jobj_segs_pre, sg++, jobj_reenc_seg);
 
 	if (tmp < device_size) {
-		jobj_new_seg = LUKS2_create_segment_new(cd, hdr, rh, data_offset, rh->offset + rh->length, rh->offset + rh->length, NULL);
+		fixed_length = device_size - tmp;
+		jobj_new_seg = LUKS2_create_segment_new(cd, hdr, rh, data_offset, rh->offset + rh->length, rh->offset + rh->length, rh->fixed_length ? &fixed_length : NULL);
 		if (!jobj_new_seg)
 			goto err;
 		JSON_DBG(cd, jobj_new_seg, "jobj_new_seg:");
@@ -658,6 +676,8 @@ void LUKS2_reenc_context_free(struct crypt_device *cd, struct luks2_reenc_contex
 	rh->jobj_segment_old = NULL;
 	json_object_put(rh->jobj_segment_new);
 	rh->jobj_segment_new = NULL;
+	json_object_put(rh->jobj_segment_moved);
+	rh->jobj_segment_moved = NULL;
 
 	free(rh->reenc_buffer);
 	rh->reenc_buffer = NULL;
@@ -738,8 +758,6 @@ static int _offset_backward_moved(struct luks2_hdr *hdr, json_object *jobj_segme
 
 	/* all active linear segments length */
 	if (linear_length) {
-		log_dbg(NULL, "linear length: %" PRIu64, linear_length);
-		/* this must not happen. first linear segment is exaclty data offset long */
 		if (linear_length < data_shift)
 			return -EINVAL;
 		tmp = linear_length - data_shift;
@@ -831,8 +849,8 @@ static uint64_t LUKS2_get_reencrypt_length(struct luks2_hdr *hdr, struct luks2_r
 {
 	uint64_t length;
 
-	if (rh->rp.type == REENC_PROTECTION_NOOP)
-		length = length_max;
+	if (rh->rp.type == REENC_PROTECTION_NONE)
+		length = length_max ?: LUKS2_DEFAULT_NONE_REENCRYPTION_LENGTH;
 	else if (rh->rp.type == REENC_PROTECTION_CHECKSUM)
 		length = (keyslot_area_length / rh->rp.p.csum.hash_size) * rh->alignment;
 	else if (rh->rp.type == REENC_PROTECTION_DATASHIFT)
@@ -912,13 +930,18 @@ static int _reenc_load(struct crypt_device *cd, struct luks2_hdr *hdr, struct lu
 			return -ENOMEM;
 	} else if (!strcmp(params->resilience, "none")) {
 		log_dbg(cd, "Initializaing reencryption context with none resilience.");
-		if (!params->max_hotzone_size)
-			return -EINVAL;
-		rh->rp.type = REENC_PROTECTION_NOOP;
+		rh->rp.type = REENC_PROTECTION_NONE;
 	} else {
 		log_err(cd, _("Unsupported resilience mode %s"), params->resilience);
 		return -EINVAL;
 	}
+
+	if (params->device_size) {
+		log_dbg(cd, "Switching reencryption to fixed size mode.");
+		device_size = params->device_size;
+		rh->fixed_length = true;
+	} else
+		rh->fixed_length = false;
 
 	rh->length = LUKS2_get_reencrypt_length(hdr, rh, area_length, params->max_hotzone_size);
 	if (LUKS2_get_reencrypt_offset(hdr, rh->direction, device_size, &rh->length, &rh->offset)) {
@@ -979,17 +1002,16 @@ static int _LUKS2_reenc_load(struct crypt_device *cd,
 	const struct crypt_params_reencrypt hdr_reenc_params = {
 		.resilience = LUKS2_reencrypt_protection_type(hdr),
 		.hash = LUKS2_reencrypt_protection_hash(hdr),
-		.max_hotzone_size = LUKS2_DEFAULT_REENCRYPTION_LENGTH
+		.device_size = params ? params->device_size : 0
 	};
 	struct luks2_reenc_context *tmp = calloc(1, sizeof (*tmp));
 
 	if (!tmp)
 		return -ENOMEM;
 
-	if (!hdr_reenc_params.resilience) {
-		r = -EINVAL;
+	r = -EINVAL;
+	if (!hdr_reenc_params.resilience)
 		goto err;
-	}
 
 	/* skip context update if data shift is detected in header */
 	if (!strcmp(hdr_reenc_params.resilience, "datashift"))
@@ -997,7 +1019,7 @@ static int _LUKS2_reenc_load(struct crypt_device *cd,
 
 	log_dbg(cd, "Initializing reencryption context (%s).", params ? "update" : "load");
 
-	if (!params)
+	if (!params || !params->resilience)
 		params = &hdr_reenc_params;
 
 	r = _reenc_load(cd, hdr, tmp, device_size, params);
@@ -1066,9 +1088,18 @@ static int _load_segments_crashed(struct crypt_device *cd,
 static int LUKS2_reenc_load_crashed(struct crypt_device *cd,
 	struct luks2_hdr *hdr, uint64_t device_size, struct luks2_reenc_context **rh)
 {
+	bool dynamic;
+	uint64_t minimal_size;
 	int r, reenc_seg;
+	struct crypt_params_reencrypt params = {};
 
-	r = _LUKS2_reenc_load(cd, hdr, device_size, rh, NULL);
+	if (LUKS2_get_data_size(hdr, &minimal_size, &dynamic))
+		return -EINVAL;
+
+	if (!dynamic)
+		params.device_size = minimal_size;
+
+	r = _LUKS2_reenc_load(cd, hdr, device_size, rh, &params);
 
 	if (!r) {
 		reenc_seg = json_segments_segment_in_reencrypt(LUKS2_get_segments_jobj(hdr));
@@ -1177,7 +1208,33 @@ static int modify_offset(uint64_t *offset, uint64_t data_shift, crypt_reencrypt_
 	return r;
 }
 
-int LUKS2_reenc_recover(struct crypt_device *cd,
+static int update_reencryption_flag(struct crypt_device *cd, int enable, bool commit)
+{
+	uint32_t reqs;
+	struct luks2_hdr *hdr = crypt_get_hdr(cd, CRYPT_LUKS2);
+
+	if (LUKS2_config_get_requirements(cd, hdr, &reqs))
+		return -EINVAL;
+
+	/* nothing to do */
+	if (enable && (reqs & CRYPT_REQUIREMENT_ONLINE_REENCRYPT))
+		return -EINVAL;
+
+	/* nothing to do */
+	if (!enable && !(reqs & CRYPT_REQUIREMENT_ONLINE_REENCRYPT))
+		return -EINVAL;
+
+	if (enable)
+		reqs |= CRYPT_REQUIREMENT_ONLINE_REENCRYPT;
+	else
+		reqs &= ~CRYPT_REQUIREMENT_ONLINE_REENCRYPT;
+
+	log_dbg(cd, "Going to %s reencryption requirement flag.", enable ? "store" : "wipe");
+
+	return LUKS2_config_set_requirements(cd, hdr, reqs, commit);
+}
+
+static int _reenc_recover(struct crypt_device *cd,
 	struct luks2_hdr *hdr,
 	struct luks2_reenc_context *rh,
 	struct volume_key *vks)
@@ -1188,7 +1245,7 @@ int LUKS2_reenc_recover(struct crypt_device *cd,
 	unsigned resilience;
 	uint64_t area_offset, area_length, area_length_read, crash_iv_offset,
 		 data_offset = crypt_get_data_offset(cd) << SECTOR_SHIFT;
-	int r, new_sector_size, old_sector_size, rseg = json_segments_segment_in_reencrypt(rh->jobj_segs_pre), fd = -1;
+	int devfd, r, new_sector_size, old_sector_size, rseg = json_segments_segment_in_reencrypt(rh->jobj_segs_pre);
 	char *checksum_tmp = NULL, *data_buffer = NULL;
 	struct crypt_storage_wrapper *cw1 = NULL, *cw2 = NULL;
 
@@ -1257,16 +1314,15 @@ int LUKS2_reenc_recover(struct crypt_device *cd,
 		}
 
 		/* TODO: lock for read */
-		fd = device_open(cd, crypt_metadata_device(cd), O_RDONLY);
-		if (fd < 0) {
+		devfd = device_open(cd, crypt_metadata_device(cd), O_RDONLY);
+		if (devfd < 0) {
 			log_err(cd, _("Failed to open mdata device."));
 			goto out;
 		}
 
 		/* read old data checksums */
-		read = read_lseek_blockwise(fd, device_block_size(cd, crypt_metadata_device(cd)),
+		read = read_lseek_blockwise(devfd, device_block_size(cd, crypt_metadata_device(cd)),
 					device_alignment(crypt_metadata_device(cd)), rh->rp.p.csum.checksums, area_length_read, area_offset);
-		close(fd);
 		if (read < 0 || (size_t)read != area_length_read) {
 			log_err(cd, _("Failed to read checksums."));
 			r = -EINVAL;
@@ -1384,6 +1440,9 @@ int LUKS2_reenc_recover(struct crypt_device *cd,
 	default:
 		r = -EINVAL;
 	}
+
+	if (!r)
+		rh->read = rh->length;
 out:
 	free(data_buffer);
 	free(checksum_tmp);
@@ -1564,13 +1623,6 @@ static int reenc_assign_segments(struct crypt_device *cd, struct luks2_hdr *hdr,
 	}
 
 	return commit ? LUKS2_hdr_write(cd, hdr) : 0;
-}
-
-int LUKS2_reenc_update_segments(struct crypt_device *cd,
-		struct luks2_hdr *hdr,
-		struct luks2_reenc_context *rh)
-{
-	return reenc_assign_segments(cd, hdr, rh, 0, 1);
 }
 
 /* FIXME: seems to be temporary and for encryption initialization only */
@@ -1777,7 +1829,6 @@ out:
 static int reenc_replace_device(struct crypt_device *cd, const char *target, const char *source, uint32_t flags)
 {
 	int r, exists = 1;
-	uint64_t size = 0;
 	struct crypt_dm_active_device dmd_source, dmd_target = {};
 	uint32_t dmflags = DM_SUSPEND_SKIP_LOCKFS | DM_SUSPEND_NOFLUSH;
 
@@ -1798,23 +1849,19 @@ static int reenc_replace_device(struct crypt_device *cd, const char *target, con
 	if (r < 0)
 		return r;
 
+	if (exists && ((r = dm_query_device(cd, target, 0, &dmd_target)) < 0))
+		goto err;
+
 	dmd_source.flags |= flags;
 	dmd_source.uuid = crypt_get_uuid(cd);
 
-	r = device_block_adjust(cd, crypt_data_device(cd), DEV_OK,
-				crypt_get_data_offset(cd), &size, &dmd_source.flags);
-
-	if (r)
-		goto err;
-
-	if (exists && size != dmd_source.size) {
-		log_err(cd, _("Source and target device sizes don't match. Source %" PRIu64 ", target: %" PRIu64 "."),
-			dmd_source.size, size);
-		r = -EINVAL;
-		goto err;
-	}
-
 	if (exists) {
+		if (dmd_target.size != dmd_source.size) {
+			log_err(cd, _("Source and target device sizes don't match. Source %" PRIu64 ", target: %" PRIu64 "."),
+				dmd_source.size, dmd_target.size);
+			r = -EINVAL;
+			goto err;
+		}
 		r = dm_reload_device(cd, target, &dmd_source, 0, 0);
 		if (!r) {
 			log_dbg(cd, "Resuming device %s", target);
@@ -1876,14 +1923,15 @@ out:
 	return r;
 }
 
-static int reenc_activate_hotzone_device(struct crypt_device *cd, const char *name, uint32_t flags)
+static int reenc_activate_hotzone_device(struct crypt_device *cd, const char *name, uint64_t device_size, uint32_t flags)
 {
 	int r;
 	uint64_t new_offset = LUKS2_reencrypt_get_data_offset_new(crypt_get_hdr(cd, CRYPT_LUKS2)) >> SECTOR_SHIFT;
 
 	struct crypt_dm_active_device dmd = {
 		.flags = flags,
-		.uuid = crypt_get_uuid(cd)
+		.uuid = crypt_get_uuid(cd),
+		.size = device_size >> SECTOR_SHIFT
 	};
 
 	log_dbg(cd, "Activating hotzone device %s.", name);
@@ -1906,16 +1954,14 @@ err:
 
 /* pass reenc context instead? */
 static int reenc_init_helper_devices(struct crypt_device *cd,
-				     const char *name,
-				     const char *hotzone,
-				     const char *overlay)
+		                     const struct luks2_reenc_context *rh)
 {
 	int r;
 
 	/* Activate hotzone device 1:1 linear mapping to data_device */
-	r = reenc_activate_hotzone_device(cd, hotzone, CRYPT_ACTIVATE_PRIVATE);
+	r = reenc_activate_hotzone_device(cd, rh->hotzone_name, rh->device_size, CRYPT_ACTIVATE_PRIVATE);
 	if (r) {
-		log_err(cd, _("Failed to activate hotzone device %s."), hotzone);
+		log_err(cd, _("Failed to activate hotzone device %s."), rh->hotzone_name);
 		return r;
 	}
 
@@ -1930,16 +1976,16 @@ static int reenc_init_helper_devices(struct crypt_device *cd,
 	 *
 	 * TODO: in crypt_activate_by*
 	 */
-	r = reenc_replace_device(cd, overlay, name, CRYPT_ACTIVATE_PRIVATE);
+	r = reenc_replace_device(cd, rh->overlay_name, rh->device_name, CRYPT_ACTIVATE_PRIVATE);
 	if (r) {
-		log_err(cd, _("Failed to activate overlay device %s with actual origin table."), overlay);
+		log_err(cd, _("Failed to activate overlay device %s with actual origin table."), rh->overlay_name);
 		goto err;
 	}
 
 	/* swap origin mapping to overlay device */
-	r = reenc_swap_backing_device(cd, name, overlay, CRYPT_ACTIVATE_KEYRING_KEY);
+	r = reenc_swap_backing_device(cd, rh->device_name, rh->overlay_name, CRYPT_ACTIVATE_KEYRING_KEY);
 	if (r) {
-		log_err(cd, _("Failed to load new maping for device %s."), name);
+		log_err(cd, _("Failed to load new maping for device %s."), rh->device_name);
 		goto err;
 	}
 
@@ -1951,8 +1997,8 @@ static int reenc_init_helper_devices(struct crypt_device *cd,
 	return 0;
 err:
 	/* TODO: force error helper devices on error path */
-	dm_remove_device(cd, overlay, 0);
-	dm_remove_device(cd, hotzone, 0);
+	dm_remove_device(cd, rh->overlay_name, 0);
+	dm_remove_device(cd, rh->hotzone_name, 0);
 
 	return r;
 }
@@ -2073,32 +2119,6 @@ err:
 	return r;
 }
 
-int update_reencryption_flag(struct crypt_device *cd, int enable, bool commit)
-{
-	uint32_t reqs;
-	struct luks2_hdr *hdr = crypt_get_hdr(cd, CRYPT_LUKS2);
-
-	if (LUKS2_config_get_requirements(cd, hdr, &reqs))
-		return -EINVAL;
-
-	/* nothing to do */
-	if (enable && (reqs & CRYPT_REQUIREMENT_ONLINE_REENCRYPT))
-		return -EINVAL;
-
-	/* nothing to do */
-	if (!enable && !(reqs & CRYPT_REQUIREMENT_ONLINE_REENCRYPT))
-		return -EINVAL;
-
-	if (enable)
-		reqs |= CRYPT_REQUIREMENT_ONLINE_REENCRYPT;
-	else
-		reqs &= ~CRYPT_REQUIREMENT_ONLINE_REENCRYPT;
-
-	log_dbg(cd, "Going to %s reencryption requirement flag.", enable ? "store" : "wipe");
-
-	return LUKS2_config_set_requirements(cd, hdr, reqs, commit);
-}
-
 static int _create_backup_segments(struct crypt_device *cd,
 		struct luks2_hdr *hdr,
 		int keyslot_new,
@@ -2140,7 +2160,7 @@ static int _create_backup_segments(struct crypt_device *cd,
 	if (digest_old >= 0)
 		json_object_copy(LUKS2_get_segment_jobj(hdr, CRYPT_DEFAULT_SEGMENT), &jobj_segment_old);
 	else if (!strcmp(params->mode, "encrypt")) {
-		r = LUKS2_get_data_size(hdr, &tmp);
+		r = LUKS2_get_data_size(hdr, &tmp, NULL);
 		if (r)
 			goto err;
 		jobj_segment_old = json_segment_create_linear(0, tmp ? &tmp : NULL, 0);
@@ -2210,22 +2230,6 @@ static int parse_reencryption_mode(const char *mode)
 {
 	return (!mode ||
 		(strcmp(mode, "reencrypt") && strcmp(mode, "encrypt") && strcmp(mode, "decrypt")));
-}
-
-static int atomic_get_reencryption_flag(struct crypt_device *cd)
-{
-	int r;
-	crypt_reencrypt_info ri;
-
-	r = crypt_load(cd, CRYPT_LUKS2, NULL);
-	if (r)
-		return r;
-
-	ri = LUKS2_reenc_status(crypt_get_hdr(cd, CRYPT_LUKS2));
-	if (ri > CRYPT_REENCRYPT_NONE)
-		return -EBUSY;
-
-	return 0;
 }
 
 /* This function must be called with metadata lock held */
@@ -2305,8 +2309,10 @@ static int _reencrypt_init(struct crypt_device *cd,
 		}
 		devfd = device_open_excl(cd, crypt_data_device(cd), O_RDWR);
 		if (devfd < 0) {
-			log_err(cd, _("Failed to open %s in exclusive mode (perhaps already mapped or mounted)."),
-				device_path(crypt_data_device(cd)));
+			if (devfd == -EBUSY)
+				log_err(cd,_("Failed to open %s in exclusive mode (already mapped or mounted)."), device_path(crypt_data_device(cd)));
+			else
+				log_err(cd,_("Failed to open %s in exclusive mode."), device_path(crypt_data_device(cd)));
 			return -EINVAL;
 		}
 	}
@@ -2346,9 +2352,7 @@ static int _reencrypt_init(struct crypt_device *cd,
 	} else
 		r = reencrypt_keyslot;
 err:
-	if (devfd >= 0)
-		close(devfd);
-
+	device_release_excl(cd, crypt_data_device(cd));
 	if (r < 0)
 		crypt_load(cd, CRYPT_LUKS2, NULL);
 
@@ -2363,7 +2367,7 @@ static int reencrypt_hotzone_protect_final(struct crypt_device *cd,
 	size_t data_offset, len;
 	int r;
 
-	if (rh->rp.type == REENC_PROTECTION_NOOP)
+	if (rh->rp.type == REENC_PROTECTION_NONE)
 		return 0;
 
 	if (rh->rp.type == REENC_PROTECTION_CHECKSUM) {
@@ -2482,7 +2486,7 @@ err:
 	return r;
 }
 
-int LUKS2_reenc_load(struct crypt_device *cd, struct luks2_hdr *hdr,
+static int LUKS2_reenc_load(struct crypt_device *cd, struct luks2_hdr *hdr,
 		uint64_t device_size,
 		const struct crypt_params_reencrypt *params,
 		struct luks2_reenc_context **rh)
@@ -2495,7 +2499,10 @@ int LUKS2_reenc_load(struct crypt_device *cd, struct luks2_hdr *hdr,
 		r = _LUKS2_reenc_load(cd, hdr, device_size, &tmp, params);
 	else if (ri == CRYPT_REENCRYPT_CRASH)
 		r = LUKS2_reenc_load_crashed(cd, hdr, device_size, &tmp);
-	else
+	else if (ri == CRYPT_REENCRYPT_NONE) {
+		log_err(cd, _("No LUKS2 reencryption in progress."));
+		return -EINVAL;
+	} else
 		r = -EINVAL;
 
 	if (r < 0 || !tmp) {
@@ -2598,11 +2605,19 @@ static int _reencrypt_load(struct crypt_device *cd,
 		struct volume_key **vks,
 		const struct crypt_params_reencrypt *params)
 {
-	int r;
+	int r, old_ss, new_ss;
 	struct luks2_hdr *hdr;
 	struct crypt_lock_handle *reencrypt_lock;
 	struct luks2_reenc_context *rh;
-	uint64_t device_size;
+	struct crypt_dm_active_device dmd;
+	uint64_t minimal_size, device_size, mapping_size = 0, required_size = 0;
+	bool dynamic;
+	struct crypt_params_reencrypt rparams = {};
+
+	if (params) {
+		rparams = *params;
+		required_size = params->device_size;
+	}
 
 	log_dbg(cd, "Loading LUKS2 reencryption context.");
 
@@ -2621,17 +2636,62 @@ static int _reencrypt_load(struct crypt_device *cd,
 
 	/* From now on we hold reencryption lock */
 
+	if (LUKS2_get_data_size(hdr, &minimal_size, &dynamic))
+		return -EINVAL;
+
 	/* some configurations provides fixed device size */
-	if ((r = luks2_check_device_size(cd, hdr, &device_size, false))) {
+	if ((r = luks2_check_device_size(cd, hdr, minimal_size >> SECTOR_SHIFT, &device_size, false))) {
 		r = -EINVAL;
 		goto err;
 	}
 
-	r = LUKS2_reenc_load(cd, hdr, device_size, params, &rh);
-	if (r < 0 || !rh) {
-		log_err(cd, _("Failed to load reenc context."));
+	old_ss = LUKS2_reencrypt_get_sector_size_old(hdr);
+	new_ss = LUKS2_reencrypt_get_sector_size_new(hdr);
+
+	if (name) {
+		r = dm_query_device(cd, name, DM_ACTIVE_UUID, &dmd);
+		if (r < 0) {
+			log_err(cd, _("Failed to read device info from %s."), name);
+			r = -EINVAL;
+			goto err;
+		}
+		if (crypt_uuid_cmp(dmd.uuid, hdr->uuid)) {
+			log_dbg(cd, "LUKS device header uuid: %s mismatches DM returned uuid %s",
+				hdr->uuid, dmd.uuid);
+			r = -EINVAL;
+		}
+		dm_targets_free(cd, &dmd);
+		free(CONST_CAST(void*)dmd.uuid);
+		if (r < 0)
+			goto err;
+		mapping_size = dmd.size << SECTOR_SHIFT;
+	}
+
+	r = -EINVAL;
+	if (required_size && mapping_size && (required_size != mapping_size)) {
+		log_err(cd, _("Active device size and requested reencryption size don't match."));
 		goto err;
 	}
+
+	if (mapping_size)
+		required_size = mapping_size;
+
+	if (required_size) {
+		/* TODO: Add support for chaning fixed minimal size in reencryption mda where possible */
+		if ((minimal_size && (required_size < minimal_size)) ||
+		    (required_size > device_size) ||
+		    (!dynamic && (required_size != minimal_size)) ||
+		    (old_ss > 0 && MISALIGNED(required_size, old_ss)) ||
+		    (new_ss > 0 && MISALIGNED(required_size, new_ss))) {
+			log_err(cd, _("Illegal device size requested in reencryption parameters."));
+			goto err;
+		}
+		rparams.device_size = required_size;
+	}
+
+	r = LUKS2_reenc_load(cd, hdr, device_size, &rparams, &rh);
+	if (r < 0 || !rh)
+		goto err;
 
 	r = LUKS2_verify_and_upload_keys(cd, hdr, rh->digest_old, rh->digest_new, *vks);
 	if (r == -ENOENT) {
@@ -2664,6 +2724,48 @@ err:
 	return r;
 }
 
+static int _reencrypt_recovery_by_passphrase(struct crypt_device *cd,
+	struct luks2_hdr *hdr,
+	int keyslot_old,
+	int keyslot_new,
+	const char *passphrase,
+	size_t passphrase_size)
+{
+	int r;
+	crypt_reencrypt_info ri;
+	struct crypt_lock_handle *reencrypt_lock;
+
+	r = crypt_reencrypt_lock(cd, NULL, &reencrypt_lock);
+	if (r) {
+		if (r == -EBUSY)
+			log_err(cd, _("Reencryption in-progress. Cannot perform recovery."));
+		else
+			log_err(cd, _("Failed to get reencryption lock."));
+		return r;
+	}
+
+	if ((r = crypt_load(cd, CRYPT_LUKS2, NULL))) {
+		crypt_reencrypt_unlock(cd, reencrypt_lock);
+		return r;
+	}
+
+	ri = LUKS2_reenc_status(hdr);
+	if (ri == CRYPT_REENCRYPT_INVALID) {
+		crypt_reencrypt_unlock(cd, reencrypt_lock);
+		return -EINVAL;
+	}
+
+	if (ri == CRYPT_REENCRYPT_CRASH)
+		r = LUKS2_reencrypt_locked_recovery_by_passphrase(cd, keyslot_old, keyslot_new, passphrase, passphrase_size, 0, NULL);
+	else {
+		log_dbg(cd, "No LUKS2 reencryption recovery needed.");
+		r = 0;
+	}
+
+	crypt_reencrypt_unlock(cd, reencrypt_lock);
+	return r;
+}
+
 static int _reencrypt_init_by_passphrase(struct crypt_device *cd,
 	const char *name,
 	const char *passphrase,
@@ -2674,41 +2776,44 @@ static int _reencrypt_init_by_passphrase(struct crypt_device *cd,
 	const char *cipher_mode,
 	const struct crypt_params_reencrypt *params)
 {
-	struct luks2_hdr *hdr;
 	int r;
+	crypt_reencrypt_info ri;
 	struct volume_key *vks = NULL;
 	uint32_t flags = params ? params->flags : 0;
+	struct luks2_hdr *hdr = crypt_get_hdr(cd, CRYPT_LUKS2);
+
+	/* short-circuit in recovery and finish immediately. */
+	if (flags & CRYPT_REENCRYPT_RECOVERY)
+		return _reencrypt_recovery_by_passphrase(cd, hdr, keyslot_old, keyslot_new, passphrase, passphrase_size);
 
 	if (cipher) {
-		r = LUKS2_check_cipher(cd, crypt_keyslot_get_key_size(cd, keyslot_new),
-			       cipher, cipher_mode);
+		r = crypt_keyslot_get_key_size(cd, keyslot_new);
+		if (r < 0)
+			return r;
+		r = LUKS2_check_cipher(cd, r, cipher, cipher_mode);
 		if (r < 0)
 			return r;
 	}
 
-	hdr = crypt_get_hdr(cd, CRYPT_LUKS2);
-
-	r = device_write_lock(cd, crypt_metadata_device(cd));
-	if (r) {
-		log_err(cd, _("Failed to acquire write lock on device %s."),
-			device_path(crypt_metadata_device(cd)));
+	r = LUKS2_device_write_lock(cd, hdr, crypt_metadata_device(cd));
+	if (r)
 		return r;
+
+	ri = LUKS2_reenc_status(hdr);
+	if (ri == CRYPT_REENCRYPT_INVALID) {
+		device_write_unlock(cd, crypt_metadata_device(cd));
+		return -EINVAL;
 	}
 
-	r = atomic_get_reencryption_flag(cd);
-
-	if (r && (flags & CRYPT_REENCRYPT_INITIALIZE_ONLY)) {
+	if ((ri > CRYPT_REENCRYPT_NONE) && (flags & CRYPT_REENCRYPT_INITIALIZE_ONLY)) {
 		device_write_unlock(cd, crypt_metadata_device(cd));
 		log_err(cd, _("LUKS2 reencryption already initialized."));
-		return r;
+		return -EBUSY;
 	}
 
-	/* r == 0, proceed with initialization */
-	/* r == -EBUSY, skip initialization and proceed with reencrypt load */
-
-	if (!r)
+	if (ri == CRYPT_REENCRYPT_NONE && !(flags & CRYPT_REENCRYPT_RESUME_ONLY))
 		r = _reencrypt_init(cd, hdr, passphrase, passphrase_size, keyslot_old, keyslot_new, cipher, cipher_mode, params, &vks);
-	else if (r == -EBUSY) {
+	else if (ri > CRYPT_REENCRYPT_NONE) {
 		log_dbg(cd, "LUKS2 reencryption already initialized.");
 		r = 0;
 	}
@@ -2741,6 +2846,8 @@ int crypt_reencrypt_init_by_keyring(struct crypt_device *cd,
 
 	if (onlyLUKS2mask(cd, CRYPT_REQUIREMENT_ONLINE_REENCRYPT) || !passphrase_description)
 		return -EINVAL;
+	if (params && (params->flags & CRYPT_REENCRYPT_INITIALIZE_ONLY) && (params->flags & CRYPT_REENCRYPT_RESUME_ONLY))
+		return -EINVAL;
 
 	r = keyring_get_passphrase(passphrase_description, &passphrase, &passphrase_size);
 	if (r < 0) {
@@ -2767,6 +2874,8 @@ int crypt_reencrypt_init_by_passphrase(struct crypt_device *cd,
 	const struct crypt_params_reencrypt *params)
 {
 	if (onlyLUKS2mask(cd, CRYPT_REQUIREMENT_ONLINE_REENCRYPT) || !passphrase)
+		return -EINVAL;
+	if (params && (params->flags & CRYPT_REENCRYPT_INITIALIZE_ONLY) && (params->flags & CRYPT_REENCRYPT_RESUME_ONLY))
 		return -EINVAL;
 
 	return _reencrypt_init_by_passphrase(cd, name, passphrase, passphrase_size, keyslot_old, keyslot_new, cipher, cipher_mode, params);
@@ -2858,13 +2967,13 @@ static reenc_status_t _reencrypt_step(struct crypt_device *cd,
 		return REENC_FATAL;
 	}
 
-	if (rh->rp.type != REENC_PROTECTION_NOOP && crypt_storage_wrapper_datasync(rh->cw2)) {
+	if (rh->rp.type != REENC_PROTECTION_NONE && crypt_storage_wrapper_datasync(rh->cw2)) {
 		log_err(cd, _("Failed to sync data."));
 		return REENC_FATAL;
 	}
 
 	/* metadata commit safe point */
-	r = reenc_assign_segments(cd, hdr, rh, 0, rh->rp.type != REENC_PROTECTION_NOOP);
+	r = reenc_assign_segments(cd, hdr, rh, 0, rh->rp.type != REENC_PROTECTION_NONE);
 	if (r) {
 		/* severity fatal */
 		log_err(cd, _("Failed to update metadata or reassign device segments."));
@@ -2884,19 +2993,61 @@ static reenc_status_t _reencrypt_step(struct crypt_device *cd,
 	return REENC_OK;
 }
 
+static int reenc_erase_backup_segments(struct crypt_device *cd,
+		struct luks2_hdr *hdr)
+{
+	int segment = LUKS2_get_segment_id_by_flag(hdr, "backup-previous");
+	if (segment >= 0) {
+		if (LUKS2_digest_segment_assign(cd, hdr, segment, CRYPT_ANY_DIGEST, 0, 0))
+			return -EINVAL;
+		json_object_object_del_by_uint(LUKS2_get_segments_jobj(hdr), segment);
+	}
+	segment = LUKS2_get_segment_id_by_flag(hdr, "backup-final");
+	if (segment >= 0) {
+		if (LUKS2_digest_segment_assign(cd, hdr, segment, CRYPT_ANY_DIGEST, 0, 0))
+			return -EINVAL;
+		json_object_object_del_by_uint(LUKS2_get_segments_jobj(hdr), segment);
+	}
+	segment = LUKS2_get_segment_id_by_flag(hdr, "backup-moved-segment");
+	if (segment >= 0) {
+		if (LUKS2_digest_segment_assign(cd, hdr, segment, CRYPT_ANY_DIGEST, 0, 0))
+			return -EINVAL;
+		json_object_object_del_by_uint(LUKS2_get_segments_jobj(hdr), segment);
+	}
+
+	return 0;
+}
+
+static int _wipe_moved_segment(struct crypt_device *cd, struct luks2_hdr *hdr, struct luks2_reenc_context *rh)
+{
+	int r = 0;
+	uint64_t offset, length;
+
+	if (rh->jobj_segment_moved) {
+		offset = json_segment_get_offset(rh->jobj_segment_moved, 0);
+		length = json_segment_get_size(rh->jobj_segment_moved, 0);
+		log_dbg(cd, "Wiping %" PRIu64 " bytes of backup segment data at offset %" PRIu64,
+			length, offset);
+		r = crypt_wipe_device(cd, crypt_data_device(cd), CRYPT_WIPE_RANDOM,
+				offset, length, 1024 * 1024, NULL, NULL);
+	}
+
+	return r;
+}
+
 static int _reencrypt_teardown_ok(struct crypt_device *cd, struct luks2_hdr *hdr, struct luks2_reenc_context *rh)
 {
 	int i, r;
 	bool finished = (!continue_reencryption(cd, rh, rh->device_size));
 
-	if (rh->rp.type == REENC_PROTECTION_NOOP &&
+	if (rh->rp.type == REENC_PROTECTION_NONE &&
 	    LUKS2_hdr_write(cd, hdr)) {
 		log_err(cd, _("Failed to write LUKS2 metadata."));
 		return -EINVAL;
 	}
 
 	if (rh->online) {
-		r = LUKS2_reload(cd, rh->device_name, rh->vks, CRYPT_ACTIVATE_KEYRING_KEY | CRYPT_ACTIVATE_SHARED);
+		r = LUKS2_reload(cd, rh->device_name, rh->vks, rh->device_size, CRYPT_ACTIVATE_KEYRING_KEY | CRYPT_ACTIVATE_SHARED);
 		if (r)
 			log_err(cd, _("Failed to reload %s device."), rh->device_name);
 		if (!r) {
@@ -2909,6 +3060,8 @@ static int _reencrypt_teardown_ok(struct crypt_device *cd, struct luks2_hdr *hdr
 	}
 
 	if (finished) {
+		if (_wipe_moved_segment(cd, hdr, rh))
+			log_err(cd, _("Failed to wipe backup segment data."));
 		if (LUKS2_reencrypt_get_data_offset_new(hdr) && LUKS2_set_keyslots_size(cd, hdr, LUKS2_reencrypt_get_data_offset_new(hdr)))
 			log_err(cd, _("Failed to set new keyslots_size after reencryption"));
 		if (rh->digest_old >= 0 && rh->digest_new != rh->digest_old)
@@ -2924,10 +3077,6 @@ static int _reencrypt_teardown_ok(struct crypt_device *cd, struct luks2_hdr *hdr
 			log_err(cd, _("Failed to disable reencryption requirement flag."));
 	}
 
-	/* this frees reencryption lock */
-	LUKS2_reenc_context_free(cd, rh);
-	crypt_set_reenc_context(cd, NULL);
-
 	return 0;
 }
 
@@ -2940,39 +3089,42 @@ static void _reencrypt_teardown_fatal(struct crypt_device *cd, struct luks2_hdr 
 		log_err(cd, "Reencryption was run in online mode.");
 		if (dm_status_suspended(cd, rh->hotzone_name) > 0) {
 			log_dbg(cd, "Hotzone device %s suspended, replacing with dm-error.", rh->hotzone_name);
-			if (dm_error_device(cd, rh->hotzone_name)) {
+			if (dm_error_device(cd, rh->hotzone_name))
 				log_err(cd, _("Failed to replace hotzone device %s with error target.\n" \
 					      "Do not resume the device unless replaced with error target manually."), rh->hotzone_name);
-				goto out;
-			}
 		}
 	}
-out:
-	/* this frees reencryption lock */
-	LUKS2_reenc_context_free(cd, rh);
-	crypt_set_reenc_context(cd, NULL);
 }
 
 static int _reencrypt_free(struct crypt_device *cd, struct luks2_hdr *hdr, struct luks2_reenc_context *rh, reenc_status_t rs,
 		    int (*progress)(uint64_t size, uint64_t offset, void *usrptr))
 {
+	int r;
+
 	switch (rs) {
 	case REENC_OK:
 		if (progress)
 			progress(rh->device_size, rh->progress, NULL);
-		return _reencrypt_teardown_ok(cd, hdr, rh);
+		r = _reencrypt_teardown_ok(cd, hdr, rh);
+		break;
 	case REENC_FATAL:
 		_reencrypt_teardown_fatal(cd, hdr, rh);
 		/* fall-through */
 	default:
-		return -EIO;
+		r = -EIO;
 	}
+
+	/* this frees reencryption lock */
+	LUKS2_reenc_context_free(cd, rh);
+	crypt_set_reenc_context(cd, NULL);
+
+	return r;
 }
 
 int crypt_reencrypt(struct crypt_device *cd,
 		    int (*progress)(uint64_t size, uint64_t offset, void *usrptr))
 {
-	int r, excl_devfd = -1;
+	int r;
 	crypt_reencrypt_info ri;
 	struct luks2_hdr *hdr;
 	struct luks2_reenc_context *rh;
@@ -2999,7 +3151,7 @@ int crypt_reencrypt(struct crypt_device *cd,
 	log_dbg(cd, "Resuming LUKS2 reencryption.");
 
 	if (rh->online) {
-		r = reenc_init_helper_devices(cd, rh->device_name, rh->hotzone_name, rh->overlay_name);
+		r = reenc_init_helper_devices(cd, rh);
 		if (r) {
 			log_err(cd, _("Failed to initalize reencryption device stack."));
 			return -EINVAL;
@@ -3007,9 +3159,8 @@ int crypt_reencrypt(struct crypt_device *cd,
 	} else {
 		if (crypt_storage_wrapper_get_type(rh->cw1) != DMCRYPT &&
 		    crypt_storage_wrapper_get_type(rh->cw2) != DMCRYPT) {
-			excl_devfd = device_open_excl(cd, crypt_data_device(cd), O_RDONLY);
-			if (excl_devfd < 0) {
-				log_err(cd, _("Failed to open device %s in exclusive mode. Already mounted?."), device_path(crypt_data_device(cd)));
+			if (device_open_excl(cd, crypt_data_device(cd), O_RDONLY) < 0) {
+				log_err(cd,_("Failed to open %s in exclusive mode (already mapped or mounted)."), device_path(crypt_data_device(cd)));
 				return -EBUSY;
 			}
 		}
@@ -3042,61 +3193,57 @@ int crypt_reencrypt(struct crypt_device *cd,
 	}
 
 	r = _reencrypt_free(cd, hdr, rh, rs, progress);
-	if (excl_devfd >= 0)
-		close(excl_devfd);
+	device_release_excl(cd, crypt_data_device(cd));
 	return r;
 }
 
-int reenc_erase_backup_segments(struct crypt_device *cd,
-		struct luks2_hdr *hdr)
+static int _reencrypt_recover(struct crypt_device *cd,
+		struct luks2_hdr *hdr,
+		uint64_t device_size,
+		struct volume_key *vks)
 {
-	int segment = LUKS2_get_segment_id_by_flag(hdr, "backup-previous");
-	if (segment >= 0) {
-		if (LUKS2_digest_segment_assign(cd, hdr, segment, CRYPT_ANY_DIGEST, 0, 0))
-			return -EINVAL;
-		json_object_object_del_by_uint(LUKS2_get_segments_jobj(hdr), segment);
-	}
-	segment = LUKS2_get_segment_id_by_flag(hdr, "backup-final");
-	if (segment >= 0) {
-		if (LUKS2_digest_segment_assign(cd, hdr, segment, CRYPT_ANY_DIGEST, 0, 0))
-			return -EINVAL;
-		json_object_object_del_by_uint(LUKS2_get_segments_jobj(hdr), segment);
-	}
-	segment = LUKS2_get_segment_id_by_flag(hdr, "backup-moved-segment");
-	if (segment >= 0) {
-		if (LUKS2_digest_segment_assign(cd, hdr, segment, CRYPT_ANY_DIGEST, 0, 0))
-			return -EINVAL;
-		json_object_object_del_by_uint(LUKS2_get_segments_jobj(hdr), segment);
+	int r;
+	struct luks2_reenc_context *rh = NULL;
+
+	r = LUKS2_reenc_load(cd, hdr, device_size, NULL, &rh);
+	if (r < 0) {
+		log_err(cd, _("Failed to load reencryption context from LUKS2 header."));
+		return r;
 	}
 
-	return 0;
+	r = _reenc_recover(cd, hdr, rh, vks);
+	if (r < 0)
+		goto err;
+
+	if ((r = reenc_assign_segments(cd, hdr, rh, 0, 0)))
+		goto err;
+
+	r = _update_reencrypt_context(cd, rh);
+	if (r) {
+		log_err(cd, _("Failed to update reencryption context."));
+		goto err;
+	}
+
+	r = _reencrypt_teardown_ok(cd, hdr, rh);
+	if (!r)
+		r = LUKS2_hdr_write(cd, hdr);
+err:
+	LUKS2_reenc_context_free(cd, rh);
+
+	return r;
 }
 
 /* internal only */
-int luks2_check_device_size(struct crypt_device *cd, struct luks2_hdr *hdr, uint64_t *device_size, bool activation)
+int luks2_check_device_size(struct crypt_device *cd, struct luks2_hdr *hdr, uint64_t check_size, uint64_t *device_size, bool activation)
 {
 	int r;
-	int64_t data_shift;
-	uint64_t check_size, real_size = 0;
+	crypt_reencrypt_direction_info di;
+	uint64_t real_size = 0;
 
-	/*
-	 * Calculate sum of all segments. The last dynamic segment adds one encryption sector to the sum
-	 * If there's only single dynamic segment it returns 0 which later reads data device size (minus offset)
-	 */
-	if (LUKS2_get_data_size(hdr, &check_size))
-		return -EINVAL;
+	if (!LUKS2_reencrypt_direction(hdr, &di) && (di == CRYPT_REENCRYPT_BACKWARD) &&
+	    LUKS2_get_segment_by_flag(hdr, "backup-moved-segment"))
+		check_size += LUKS2_reencrypt_data_shift(hdr) >> SECTOR_SHIFT;
 
-	data_shift = LUKS2_reencrypt_data_shift(hdr);
-	/* initial data device reduction must be extended for spare space for data shift
-	 * layout looks like:
-	 * [LUKS2 hdr (data offset)][segment s with fixed size] [spare space for shift] [moved segment]
-	 */
-	if (LUKS2_get_segment_id_by_flag(hdr, "backup-moved-segment") >= 0)
-		check_size += data_shift;
-
-	check_size >>= SECTOR_SHIFT;
-
-	/* Here we check minimal size */
 	r = device_block_adjust(cd, crypt_data_device(cd), activation ? DEV_EXCL : DEV_OK,
 				crypt_get_data_offset(cd), &check_size, NULL);
 
@@ -3110,5 +3257,54 @@ int luks2_check_device_size(struct crypt_device *cd, struct luks2_hdr *hdr, uint
 
 	*device_size = real_size << SECTOR_SHIFT;
 
-	return r;
+	return 0;
+}
+
+/* returns keyslot number on success (>= 0) or negative errnor otherwise */
+int LUKS2_reencrypt_locked_recovery_by_passphrase(struct crypt_device *cd,
+	int keyslot_old,
+	int keyslot_new,
+	const char *passphrase,
+	size_t passphrase_size,
+	uint32_t flags,
+	struct volume_key **vks)
+{
+	uint64_t minimal_size, device_size;
+	int keyslot, r = -EINVAL;
+	struct luks2_hdr *hdr = crypt_get_hdr(cd, CRYPT_LUKS2);
+	struct volume_key *vk, *_vks = NULL;
+
+	log_dbg(cd, "Entering reencryption crash recovery.");
+
+	if (LUKS2_get_data_size(hdr, &minimal_size, NULL))
+		return r;
+
+	r = LUKS2_keyslot_open_all_segments(cd, keyslot_old, keyslot_new,
+			passphrase, passphrase_size, &_vks);
+	if (r < 0)
+		goto err;
+	keyslot = r;
+
+	vk = _vks;
+	while (vk) {
+		r = LUKS2_volume_key_load_in_keyring_by_digest(cd, hdr, vk, crypt_volume_key_get_id(vk));
+		if (r < 0)
+			goto err;
+		vk = vk->next;
+	}
+
+	if (luks2_check_device_size(cd, hdr, minimal_size >> SECTOR_SHIFT,
+				    &device_size, true))
+		goto err;
+
+	r = _reencrypt_recover(cd, hdr, device_size, _vks);
+
+	if (!r && vks)
+		MOVE_REF(*vks, _vks);
+err:
+	if (r < 0)
+		crypt_drop_keyring_key(cd, _vks);
+	crypt_free_volume_key(_vks);
+
+	return r < 0 ? r : keyslot;
 }
