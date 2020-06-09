@@ -1,0 +1,137 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: cryptsetup 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-03-04 21:06+0100\n"
+"PO-Revision-Date: 2004-03-02 14:47+0100\n"
+"Last-Translator: Christophe Saout <christophe@saout.de>\n"
+"Language-Team: German <de@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=ISO-8859-15\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/cryptsetup.c:40
+msgid "create device"
+msgstr "Gerät erstellen"
+
+#: src/cryptsetup.c:41
+msgid "remove device"
+msgstr "Gerät entfernen"
+
+#: src/cryptsetup.c:42
+msgid "modify active device"
+msgstr "aktives Gerät verändern"
+
+#: src/cryptsetup.c:43
+msgid "resize active device"
+msgstr "Größe eines aktiven Gerätes verändern"
+
+#: src/cryptsetup.c:44
+msgid "show device status"
+msgstr "Zustand des Gerätes anzeigen"
+
+#: src/cryptsetup.c:61
+msgid "Command failed"
+msgstr "Befehl fehlgeschlagen"
+
+#: src/cryptsetup.c:177
+msgid ""
+"\n"
+"<action> is one of:\n"
+msgstr ""
+"\n"
+"<Aktion> ist eine von:\n"
+
+#: src/cryptsetup.c:184
+#, c-format
+msgid ""
+"<name> is the device to create under %s\n"
+"<device> is the encrypted device\n"
+msgstr ""
+"<Name> ist der Name des unter %s zu erstellenden Gerätes\n"
+"<Gerät> ist das verschlüsselte Gerät\n"
+
+#: src/cryptsetup.c:196 src/cryptsetup.c:197
+msgid "Show this help message"
+msgstr "Diese Hilfemeldung anzeigen"
+
+#: src/cryptsetup.c:201
+msgid "Help options:"
+msgstr "Hilfe-Optionen:"
+
+#: src/cryptsetup.c:202
+#, fuzzy
+msgid "Shows more detailed error messages"
+msgstr "Diese Hilfemeldung anzeigen"
+
+#: src/cryptsetup.c:203
+msgid "The cipher used to encrypt the disk (see /proc/crypto)"
+msgstr "Der für die Verschlüsselung zu verwendende Cipher (siehe /proc/crypto)"
+
+#: src/cryptsetup.c:204
+msgid "The hash used to create the encryption key from the passphrase"
+msgstr ""
+"Der für die Erzeugung des Schlüssels aus der Phassphrase zu verwendende Hash"
+
+#: src/cryptsetup.c:205
+msgid "Verifies the passphrase by asking for it twice"
+msgstr "Überprüft das Paßwort durch eine Sicherheitsabfrage"
+
+#: src/cryptsetup.c:206
+msgid "Read the key from a file (can be /dev/random)"
+msgstr "Liest den Schlüssel aus einer Datei (kann /dev/random sein)"
+
+#: src/cryptsetup.c:207
+msgid "The size of the encryption key"
+msgstr "Die Größe des Schlüssels"
+
+#: src/cryptsetup.c:207
+msgid "BITS"
+msgstr "BITS"
+
+#: src/cryptsetup.c:208
+msgid "The size of the device"
+msgstr "Die Größe des Gerätes"
+
+#: src/cryptsetup.c:208 src/cryptsetup.c:209 src/cryptsetup.c:210
+msgid "SECTORS"
+msgstr "SEKTOREN"
+
+#: src/cryptsetup.c:209
+msgid "The start offset in the backend device"
+msgstr "Der Start-Offset im Backend-Gerät"
+
+#: src/cryptsetup.c:210
+msgid "How many sectors of the encrypted data to skip at the beginning"
+msgstr ""
+"Wieviele Sektoren der verschlüsselten Daten am Beginn übersprungen werden "
+"sollen"
+
+#: src/cryptsetup.c:225
+msgid "[OPTION...] <action> <name> [<device>]"
+msgstr "[OPTION...] <Aktion> <Name> [<Gerät>]"
+
+#: src/cryptsetup.c:256
+msgid "Argument <action> missing."
+msgstr "Argument <Aktion> fehlt."
+
+#: src/cryptsetup.c:262
+msgid "Unknown action."
+msgstr "Unbekannte Aktion."
+
+#: src/cryptsetup.c:266
+msgid "Argument <name> missing."
+msgstr "Argument <Name> fehlt."
+
+#: src/cryptsetup.c:271
+msgid "Argument <device> missing."
+msgstr "Argument <Gerät> fehlt."
+
+#: src/cryptsetup.c:276
+msgid "Key size must be a multiple of 8 bits"
+msgstr "Schlüsselgröße muß ein Vielfaches von 8 Bit sein"
