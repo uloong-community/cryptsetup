@@ -40,7 +40,11 @@ host_triplet = @host@
 subdir = luks
 DIST_COMMON = $(srcdir)/Makefile.am $(srcdir)/Makefile.in
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
-am__aclocal_m4_deps = $(top_srcdir)/acinclude.m4 \
+am__aclocal_m4_deps = $(top_srcdir)/m4/gettext.m4 \
+	$(top_srcdir)/m4/iconv.m4 $(top_srcdir)/m4/lib-ld.m4 \
+	$(top_srcdir)/m4/lib-link.m4 $(top_srcdir)/m4/lib-prefix.m4 \
+	$(top_srcdir)/m4/nls.m4 $(top_srcdir)/m4/po.m4 \
+	$(top_srcdir)/m4/progtest.m4 $(top_srcdir)/acinclude.m4 \
 	$(top_srcdir)/configure.in
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
@@ -236,6 +240,7 @@ INCLUDES = -D_GNU_SOURCE			\
 EXTRA_DIST = sha/hmac.c testing/fileDiffer.py
 ORIG_IMG = /tmp/luks-test-orig
 IMG = /tmp/luks-test
+IMG1 = /tmp/luks-test1
 LUKS_HEADER = S0-5 S6-7 S8-39 S40-71 S72-103 S104-107 S108-111 R112-131 R132-163 S164-167 S168-207 A0-591
 KEY_SLOT0 = S208-211 S212-215 R216-247 S248-251 S251-255
 KEY_MATERIAL0 = R4096-68096
@@ -706,62 +711,107 @@ test:
 	@if [ ! -e /tmp/key1 ]; then	\
 		dd if=/dev/urandom of=/tmp/key1 count=1 bs=32; \
 	fi
-	@dd if=/dev/zero of=$(IMG) count=20000
+	@bzip2 -cd testing/compatimage.bz2 > $(IMG)
 	@-/sbin/losetup -d $(LOOPDEV)
 	@/sbin/losetup $(LOOPDEV) $(IMG)
 
-# Format Test
+	@echo Case: open - compat image - acceptance check
+# Image must not change
+	@cp $(IMG) $(ORIG_IMG)
+	echo "compatkey" | ../src/cryptsetup -v luksOpen $(LOOPDEV) dummy
+	@sync
+	testing/fileDiffer.py $(IMG) $(ORIG_IMG) 
+	@-ls -l /dev/mapper/dummy > /dev/null
+	@../src/cryptsetup remove dummy
+	@echo "success"
+
+	@echo Case: open - compat image - denial check
+# Image must not change
+	@cp $(IMG) $(ORIG_IMG)
+	echo "wrongkey" | ../src/cryptsetup -v luksOpen $(LOOPDEV) dummy || true
+	@sync
+	testing/fileDiffer.py $(IMG) $(ORIG_IMG) 
+	@echo "success"
+
+	@echo Case: format
 # All headers items and first key material section must change
 	@cp $(IMG) $(ORIG_IMG)
-	echo "kuh" | ../src/cryptsetup -v -i 1000 -c aes-cbc-essiv:sha256 luksFormat $(LOOPDEV)
+	echo "key0" | ../src/cryptsetup -v -i 1000 -c aes-cbc-essiv:sha256 luksFormat $(LOOPDEV)
 	@sync
 	testing/fileDiffer.py $(IMG) $(ORIG_IMG) $(LUKS_HEADER) $(KEY_SLOT0) $(KEY_MATERIAL0)
 
-# Open Test
+	@echo Case: open 
 # Image must not change
 	@cp $(IMG) $(ORIG_IMG)
-	echo "kuh" | ../src/cryptsetup -v luksOpen $(LOOPDEV) dummy
+	echo "key0" | ../src/cryptsetup -v luksOpen $(LOOPDEV) dummy
 	@sync
 	testing/fileDiffer.py $(IMG) $(ORIG_IMG) 
-	@-ls -l /dev/mapper/dummy > /dev/null && echo "success (1 of 5)"
+	@-ls -l /dev/mapper/dummy > /dev/null
 	@../src/cryptsetup remove dummy
+	@echo "success"
 
-# Add Key Test
+	@echo Case: add key
 # Key Slot 1 and key material section 1 must change, the rest must not.
 	@cp $(IMG) $(ORIG_IMG)
-	@echo -e "kuh\nlala\n" | ../src/cryptsetup -v luksAddKey $(LOOPDEV)
+	echo -e "key0\nkey1" | ../src/cryptsetup -v luksAddKey $(LOOPDEV)
 	@sync
 	testing/fileDiffer.py $(IMG) $(ORIG_IMG) $(KEY_SLOT1) $(KEY_MATERIAL1)
-	@echo "lala" | ../src/cryptsetup -v luksOpen $(LOOPDEV) dummy
-	@-ls -l /dev/mapper/dummy > /dev/null && echo "success (2 of 5)"
+	echo "key1" | ../src/cryptsetup -v luksOpen $(LOOPDEV) dummy
+	@-ls -l /dev/mapper/dummy > /dev/null
 	@../src/cryptsetup -v remove dummy
+	@echo "success"
+
+# Unsuccessful Key Delete - nothing may change
+	@echo Case: unsuccessful delete
+	@cp $(IMG) $(ORIG_IMG)
+	echo "invalid" | ../src/cryptsetup -v luksDelKey $(LOOPDEV) 1 || true
+	@sync
+	testing/fileDiffer.py $(IMG) $(ORIG_IMG)
+	@echo "success"
 
 # Delete Key Test
 # Key Slot 1 and key material section 1 must change, the rest must not
+	@echo Case: successful delete
 	@cp $(IMG) $(ORIG_IMG)
-	@../src/cryptsetup -v luksDelKey $(LOOPDEV) 1
+	../src/cryptsetup -v -q luksDelKey $(LOOPDEV) 1
 	@sync
 	testing/fileDiffer.py $(IMG) $(ORIG_IMG) $(KEY_SLOT1) $(KEY_MATERIAL1_EXT)
-	@echo "lala" | ../src/cryptsetup -v luksOpen $(LOOPDEV) dummy 2>/dev/null || echo "success (3 of 4)"
+	echo "key1" | ../src/cryptsetup -v luksOpen $(LOOPDEV) dummy 2>/dev/null || true
+	echo "key0" | ../src/cryptsetup -v luksOpen $(LOOPDEV) dummy 2>/dev/null 
+	@../src/cryptsetup -v remove dummy
+	@echo "success"
 
-# Add Key Test for Key Files
 # Key Slot 1 and key material section 1 must change, the rest must not
+	@echo Case: add key test for key files
 	@cp $(IMG) $(ORIG_IMG)
-	@echo -e "kuh\n" | ../src/cryptsetup -v luksAddKey $(LOOPDEV) /tmp/key1
+	echo "key0" | ../src/cryptsetup -v luksAddKey $(LOOPDEV) /tmp/key1
 	@sync
 	testing/fileDiffer.py $(IMG) $(ORIG_IMG) $(KEY_SLOT1) $(KEY_MATERIAL1)
-	@../src/cryptsetup -d /tmp/key1 -v luksOpen $(LOOPDEV) dummy
-	@-ls -l /dev/mapper/dummy > /dev/null && echo "success (4 of 5)"
+	../src/cryptsetup -d /tmp/key1 -v luksOpen $(LOOPDEV) dummy
+	@-ls -l /dev/mapper/dummy > /dev/null
 	@../src/cryptsetup -v remove dummy
+	@echo "success"
+
+	@echo Case: delete key test with /tmp/key1 as remaining key
+# Key Slot 1 and key material section 1 must change, the rest must not
+	@cp $(IMG) $(ORIG_IMG)
+	../src/cryptsetup -v -d /tmp/key1 luksDelKey $(LOOPDEV) 0
+	@sync
+	testing/fileDiffer.py $(IMG) $(ORIG_IMG) $(KEY_SLOT0) $(KEY_MATERIAL0_EXT)
+	echo "key0" | ../src/cryptsetup -v luksOpen $(LOOPDEV) dummy 2>/dev/null || true
+	../src/cryptsetup -v luksOpen -d /tmp/key1 $(LOOPDEV) dummy 2>/dev/null
+	@../src/cryptsetup -v remove dummy
+	@echo "success"
 
 # Format test for ESSIV, and some other parameters. 
+	@echo Case: parameter variation test
 	@dd if=/dev/zero of=$(IMG) count=20000
 	@cp $(IMG) $(ORIG_IMG)
 	@../src/cryptsetup -q -v -i 1000 -c aes-cbc-essiv:sha256 luksFormat $(LOOPDEV) /tmp/key1
 	@sync
 	testing/fileDiffer.py $(IMG) $(ORIG_IMG) $(LUKS_HEADER) $(KEY_SLOT0) $(KEY_MATERIAL0)
 	@../src/cryptsetup -d /tmp/key1 -v luksOpen $(LOOPDEV) dummy
-	@-ls -l /dev/mapper/dummy > /dev/null && echo "success (5 of 5)"
+	@-ls -l /dev/mapper/dummy > /dev/null && echo "success"
 	@../src/cryptsetup -v remove dummy
 # Tell versions [3.59,3.63) of GNU make to not export all variables.
 # Otherwise a system limit (for SysV at least) may be exceeded.

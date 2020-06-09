@@ -6,6 +6,7 @@
 #define	CRYPT_FLAG_VERIFY	        (1 << 0)
 #define CRYPT_FLAG_READONLY	        (1 << 1)
 #define	CRYPT_FLAG_VERIFY_IF_POSSIBLE	(1 << 2)
+#define	CRYPT_FLAG_VERIFY_ON_DELKEY	(1 << 3)
 
 struct crypt_options {
 	const char	*name;

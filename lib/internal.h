@@ -20,7 +20,7 @@
 #define CRYPT_FLAG_PRIVATE_MASK ((unsigned int)-1 << 24)
 
 struct hash_type {
-	const char	*name;
+	char		*name;
 	void		*private;
 	int		(*fn)(void *data, int size, char *key,
 			      const char *passphrase);
