@@ -11,16 +11,17 @@
 #include <stdio.h>
 #include <unistd.h>
 
-int getRandom(char *buf, int len)
+int getRandom(char *buf, size_t len)
 {
-	int randomfd = 0; 
+	int randomfd, r = 0, index = 0;
 
 	//FIXME Run a FIPS test for the random device or include
 	// PRNG if urandom not avail.
 	
-	randomfd = open("/dev/urandom",O_RDONLY);
+	randomfd = open("/dev/urandom", O_RDONLY);
 	if(-1 == randomfd) {
-		perror("getRandom:"); return -EINVAL;
+		perror("getRandom:");
+		return -EINVAL;
 	}
 	while(len) {
 		int r;
@@ -31,5 +32,6 @@ int getRandom(char *buf, int len)
 		len-= r; buf += r;
 	}
 	close(randomfd);
-	return 0;
+
+	return r;
 }

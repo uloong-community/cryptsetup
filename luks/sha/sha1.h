@@ -33,6 +33,7 @@
 #ifndef _SHA1_H
 #define _SHA1_H
 
+#include <stddef.h>
 #include <limits.h>
 
 #define SHA1_BLOCK_SIZE  64
@@ -73,9 +74,9 @@ typedef struct
 void sha1_compile(sha1_ctx ctx[1]);
 
 void sha1_begin(sha1_ctx ctx[1]);
-void sha1_hash(const unsigned char data[], unsigned long len, sha1_ctx ctx[1]);
+void sha1_hash(const unsigned char data[], size_t len, sha1_ctx ctx[1]);
 void sha1_end(unsigned char hval[], sha1_ctx ctx[1]);
-void sha1(unsigned char hval[], const unsigned char data[], unsigned long len);
+void sha1(unsigned char hval[], const unsigned char data[], size_t len);
 
 #if defined(__cplusplus)
 }

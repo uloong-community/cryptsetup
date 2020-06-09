@@ -279,7 +279,7 @@ void sha1_begin(sha1_ctx ctx[1])
 /* SHA1 hash data in an array of bytes into hash buffer and */
 /* call the hash_compile function as required.              */
 
-void sha1_hash(const unsigned char data[], unsigned long len, sha1_ctx ctx[1])
+void sha1_hash(const unsigned char data[], size_t len, sha1_ctx ctx[1])
 {   sha1_32t pos = (sha1_32t)(ctx->count[0] & SHA1_MASK),
             space = SHA1_BLOCK_SIZE - pos;
     const unsigned char *sp = data;
@@ -344,7 +344,7 @@ void sha1_end(unsigned char hval[], sha1_ctx ctx[1])
         hval[i] = (unsigned char)(ctx->hash[i >> 2] >> (8 * (~i & 3)));
 }
 
-void sha1(unsigned char hval[], const unsigned char data[], unsigned long len)
+void sha1(unsigned char hval[], const unsigned char data[], size_t len)
 {   sha1_ctx    cx[1];
 
     sha1_begin(cx); sha1_hash(data, len, cx); sha1_end(hval, cx);

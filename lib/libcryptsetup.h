@@ -3,8 +3,9 @@
 
 #include <stdint.h>
 
-#define	CRYPT_FLAG_VERIFY	(1 << 0)
-#define CRYPT_FLAG_READONLY	(1 << 1)
+#define	CRYPT_FLAG_VERIFY	        (1 << 0)
+#define CRYPT_FLAG_READONLY	        (1 << 1)
+#define	CRYPT_FLAG_VERIFY_IF_POSSIBLE	(1 << 2)
 
 struct crypt_options {
 	const char	*name;
@@ -20,12 +21,16 @@ struct crypt_options {
 	int		key_size;
 	
 	unsigned int	flags;
-	int 	key_slot;
+	int 	        key_slot;
 
 	uint64_t	size;
 	uint64_t	offset;
 	uint64_t	skip;
 	uint64_t        iteration_time;
+ 	uint64_t	timeout;
+
+ 	uint64_t	align_payload;
+	int             tries;
 };
 
 int crypt_create_device(struct crypt_options *options);

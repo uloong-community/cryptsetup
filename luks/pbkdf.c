@@ -27,14 +27,14 @@
 static unsigned int *__PBKDF2_global_j;
 static unsigned int __PBKDF2_performance=0;
 
-void PBKDF2_HMAC_SHA1(const char *password, unsigned int passwordLen, 
-			const char *salt, unsigned int saltLen, unsigned int iterations, 
-			char *dKey, unsigned int dKeyLen)
+void PBKDF2_HMAC_SHA1(const char *password, size_t passwordLen, 
+		      const char *salt, size_t saltLen, unsigned int iterations, 
+		      char *dKey, size_t dKeyLen)
 {
 	uint32_t i=1;
 	unsigned int j;
 	/* U_n is the buffer for U_n values */
-	char U_n[SHA1_DIGEST_SIZE];
+	unsigned char U_n[SHA1_DIGEST_SIZE];
 	/* F_buf is the XOR buffer for F function */
 	char F_buf[SHA1_DIGEST_SIZE];
 	hmac_ctx templateCtx;
@@ -44,7 +44,7 @@ void PBKDF2_HMAC_SHA1(const char *password, unsigned int passwordLen,
 
 	/* Make a template context initialized with password as key */
 	hmac_sha_begin(&templateCtx);
-	hmac_sha_key(password,passwordLen,&templateCtx);
+	hmac_sha_key((unsigned char *) password,passwordLen,&templateCtx);
 	
 #define HMAC_REINIT(__ctx)		memcpy(&__ctx,&templateCtx,sizeof(__ctx))
 	
@@ -61,7 +61,7 @@ void PBKDF2_HMAC_SHA1(const char *password, unsigned int passwordLen,
 		j=iterations;
 		HMAC_REINIT(ctx);
 		// U_1 hashing 
-		hmac_sha_data(salt,saltLen,&ctx);
+		hmac_sha_data((unsigned char *) salt,saltLen,&ctx);
 		iNetworkOrdered = htonl(i);
 		hmac_sha_data((unsigned char *)&iNetworkOrdered, sizeof(uint32_t), &ctx);
 		hmac_sha_end(U_n, SHA1_DIGEST_SIZE, &ctx);
@@ -72,7 +72,7 @@ void PBKDF2_HMAC_SHA1(const char *password, unsigned int passwordLen,
 			HMAC_REINIT(ctx);
 			hmac_sha_data(U_n,SHA1_DIGEST_SIZE, &ctx);
 			hmac_sha_end(U_n,SHA1_DIGEST_SIZE, &ctx);
-			XORblock(F_buf,U_n,F_buf,SHA1_DIGEST_SIZE);
+			XORblock(F_buf,(char*) U_n,F_buf,SHA1_DIGEST_SIZE);
 		}
 		memcpy(dKey,F_buf,blocksize);
 		dKey+=blocksize; dKeyLen-=blocksize; i++;
@@ -92,21 +92,21 @@ unsigned int PBKDF2_performance_check()
 	iterations/second per SHA1_DIGEST_SIZE */
 	
 	char buf;
- 	struct itimerval it;
+	struct itimerval it;
 
 	if(__PBKDF2_performance != 0) return __PBKDF2_performance;
 
 	signal(SIGVTALRM,sigvtalarm);
 	it.it_interval.tv_usec = 0;
-  	it.it_interval.tv_sec = 0;
-  	it.it_value.tv_usec = 0;
-  	it.it_value.tv_sec =  1;
-  	if (setitimer (ITIMER_VIRTUAL, &it, NULL) < 0)
-    	return 0;	
-  
-  	PBKDF2_HMAC_SHA1("foo", 3, 
-					"bar", 3, ~(0U), 
-					&buf, 1);
+	it.it_interval.tv_sec = 0;
+	it.it_value.tv_usec = 0;
+	it.it_value.tv_sec =  1;
+	if (setitimer (ITIMER_VIRTUAL, &it, NULL) < 0)
+	return 0;
+
+	PBKDF2_HMAC_SHA1("foo", 3,
+			 "bar", 3, ~(0U),
+			 &buf, 1);
 	
 	return __PBKDF2_performance;
 }

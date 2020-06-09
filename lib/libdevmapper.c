@@ -149,13 +149,14 @@ static int dm_create_device(int reload, struct crypt_options *options,
                             const char *key)
 {
 	struct dm_task *dmt = NULL;
+	struct dm_task *dmt_query = NULL;
 	struct dm_info dmi;
 	char *params = NULL;
 	int r = -EINVAL;
 
 	params = get_params(options, key);
 	if (!params)
-		goto out;
+		goto out_no_removal;
 	if (!(dmt = dm_task_create(reload ? DM_DEVICE_RELOAD
 	                                  : DM_DEVICE_CREATE)))
 		goto out;
@@ -205,10 +206,14 @@ out_restore_error:
 		if (error)
 			free(error);
 	}
+
+out_no_removal:
 	if (params)
 		safe_free(params);
 	if (dmt)
 		dm_task_destroy(dmt);
+	if(dmt_query)
+		dm_task_destroy(dmt_query);
 	flush_dm_workqueue();
 	return r;
 }
@@ -235,6 +240,11 @@ static int dm_query_device(int details, struct crypt_options *options,
 	r = -EINVAL;
 	if (!dm_task_get_info(dmt, &dmi))
 		goto out;
+
+	if (!dmi.exists) {
+		r = -ENODEV;
+		goto out;
+	}
 
 	next = dm_get_next_target(dmt, next, &start, &length,
 	                          &target_type, &params);

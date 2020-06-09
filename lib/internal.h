@@ -56,7 +56,7 @@ char *safe_strdup(const char *s);
 struct hash_backend *get_hash_backend(const char *name);
 void put_hash_backend(struct hash_backend *backend);
 int hash(const char *backend_name, const char *hash_name,
-         char *result, int size, const char *passphrase);
+         char *result, size_t size, const char *passphrase);
 
 struct setup_backend *get_setup_backend(const char *name);
 void put_setup_backend(struct setup_backend *backend);

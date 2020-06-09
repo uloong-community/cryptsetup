@@ -1,7 +1,7 @@
 /*
  * LUKS - Linux Unified Key Setup 
  *
- * Copyright (C) 2004-2005, Clemens Fruhwirth <clemens@endorphin.org>
+ * Copyright (C) 2004-2006, Clemens Fruhwirth <clemens@endorphin.org>
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -28,43 +28,49 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <errno.h>
-#include <libdevmapper.h>
-
-
-
-#include <libdevmapper.h>
 
 #include "luks.h"
 #include "../lib/libcryptsetup.h"
 #include "../lib/internal.h"
 #include "../lib/blockdev.h"
 
+#define div_round_up(a,b) ({           \
+	typeof(a) __a = (a);          \
+	typeof(b) __b = (b);          \
+	(__a - 1) / __b + 1;        \
+})
+
+
 static int setup_mapping(const char *cipher, const char *name, 
 			 const char *device, unsigned int payloadOffset,
-			 const char *key, unsigned int keyLength, 
-			 unsigned int sector, unsigned int srcLength, 
+			 const char *key, size_t keyLength, 
+			 unsigned int sector, size_t srcLength, 
 			 struct setup_backend *backend,
 			 int mode)
 {
 	struct crypt_options k;
 	struct crypt_options *options = &k;
-
+	int device_sector_size = sector_size_for_device(device);
 	int r;
 
-	options->offset = sector;
-	options->size = payloadOffset;	
+	/*
+	 * we need to round this to nearest multiple of the underlying
+	 * device's sector size, otherwise the mapping will be refused.
+	 */
+	if(device_sector_size < 0) {
+		fprintf(stderr,_("Unable to obtain sector size for %s"),device);
+		return -EINVAL;
+	}
+	options->size = round_up_modulo(srcLength,device_sector_size)/SECTOR_SIZE;
 
+	options->offset = sector;
 	options->cipher = cipher;
 	options->key_size = keyLength;
-	options->skip = 0; options->flags = 0;
+	options->skip = 0; 
+	options->flags = 0;
 	options->name = name;
 	options->device = device;
 	
-	if (options->size <= options->offset) {
-		set_error("Invalid offset");
-		return -EINVAL;
-	}
-
 	if (mode == O_RDONLY) {
 		options->flags |= CRYPT_FLAG_READONLY;
 	}
@@ -84,45 +90,36 @@ static int clear_mapping(const char *name, struct setup_backend *backend)
 	return backend->remove(&options);
 }
 
-static int LUKS_endec_template(char *src, unsigned int srcLength, 
+static int LUKS_endec_template(char *src, size_t srcLength, 
 			       struct luks_phdr *hdr, 
-			       char *key, unsigned int keyLength, 
+			       char *key, size_t keyLength, 
 			       const char *device, 
 			       unsigned int sector, struct setup_backend *backend,
 			       ssize_t (*func)(int, void *, size_t),
 			       int mode)
 {
 	int devfd;
-	char *name;
-	char *fullpath;
-	char *dmCipherSpec;
-	/* FIXME: we are breaking the abstraction here  */
-	const char *dmDir = dm_dir(); 
-	int r;
+	char *name = NULL;
+	char *fullpath = NULL;
+	char *dmCipherSpec = NULL;
+	const char *dmDir = backend->dir(); 
+	int r = -1;
 
-	/* Otherwise this function would look even more ugly. C is obsolet. */
-#define EXIT_ON_ALLOC_FAIL(label)                                                         \
-	if(r < 0) {                                                                       \
-		fprintf(stderr,"memory allocation failed in LUKS_endec_template.\n");     \
-		goto label;                                                               \
-	}
-
-	
 	if(dmDir == NULL) {
-		fprintf(stderr,"failed to obtain dm_dir from device mapper library.\n");
+		fputs(_("Failed to obtain device mapper directory."), stderr);
 		return -1;
 	}
-	r = asprintf(&name,"temporary-cryptsetup-%d",getpid());
-	EXIT_ON_ALLOC_FAIL(out1a);
-	r = asprintf(&fullpath,"%s/%s",dmDir,name);
-	EXIT_ON_ALLOC_FAIL(out1b);
-	asprintf(&dmCipherSpec,"%s-%s",hdr->cipherName, hdr->cipherMode);
-	EXIT_ON_ALLOC_FAIL(out1c);
+	if(asprintf(&name,"temporary-cryptsetup-%d",getpid())               == -1 ||
+	   asprintf(&fullpath,"%s/%s",dmDir,name)                           == -1 ||
+	   asprintf(&dmCipherSpec,"%s-%s",hdr->cipherName, hdr->cipherMode) == -1) {
+	        r = -ENOMEM;
+		goto out1;
+        }
 
 	r = setup_mapping(dmCipherSpec,name,device,hdr->payloadOffset,key,keyLength,sector,srcLength,backend,mode);
 	if(r < 0) {
-		fprintf(stderr,"failed to setup dm-crypt mapping.\n");
-		goto out1c;
+	  fprintf(stderr,"Failed to setup dm-crypt key mapping.\nCheck kernel for support for the %s cipher spec and verify that %s contains at least %d sectors.\n",dmCipherSpec, device, sector + div_round_up(srcLength,SECTOR_SIZE));
+		goto out1;
 	}
 
 	devfd = open(fullpath, mode | O_DIRECT | O_SYNC);
@@ -136,19 +133,16 @@ static int LUKS_endec_template(char *src, unsigned int srcLength,
 	close(devfd);
  out2:
 	clear_mapping(name,backend);
- out1c:
+ out1:
 	free(dmCipherSpec);
- out1b:
 	free(fullpath); 
- out1a:
 	free(name); 
 	return r;
-#undef EXIT_ON_ALLOC_FAIL
 }
 
-int LUKS_encrypt_to_storage(char *src, unsigned int srcLength, 
+int LUKS_encrypt_to_storage(char *src, size_t srcLength, 
 			    struct luks_phdr *hdr, 
-			    char *key, unsigned int keyLength, 
+			    char *key, size_t keyLength, 
 			    const char *device, 
 			    unsigned int sector, struct setup_backend *backend)
 {
@@ -157,9 +151,9 @@ int LUKS_encrypt_to_storage(char *src, unsigned int srcLength,
 				   (ssize_t (*)(int, void *, size_t)) write_blockwise, O_RDWR);
 }	
 
-int LUKS_decrypt_from_storage(char *dst, unsigned int dstLength, 
+int LUKS_decrypt_from_storage(char *dst, size_t dstLength, 
 			      struct luks_phdr *hdr, 
-			      char *key, unsigned int keyLength, 
+			      char *key, size_t keyLength, 
 			      const char *device, 
 			      unsigned int sector, struct setup_backend *backend)
 {

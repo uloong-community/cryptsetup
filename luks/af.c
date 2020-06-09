@@ -35,14 +35,14 @@
  * the help of sha512. 
  */
 
-static void diffuse(unsigned char *src, unsigned char *dst, unsigned int size)
+static void diffuse(unsigned char *src, unsigned char *dst, size_t size)
 {
 	sha1_ctx ctx;
 	uint32_t i;
 	uint32_t IV;	/* host byte order independend hash IV */
 	
-	unsigned int fullblocks = size/SHA1_DIGEST_SIZE;
-	unsigned int padding = size%SHA1_DIGEST_SIZE;
+	unsigned int fullblocks = size / SHA1_DIGEST_SIZE;
+	unsigned int padding = size % SHA1_DIGEST_SIZE;
 	unsigned char final[SHA1_DIGEST_SIZE];
 
 	/* hash block the whole data set with different IVs to produce
@@ -51,18 +51,18 @@ static void diffuse(unsigned char *src, unsigned char *dst, unsigned int size)
 	for (i=0; i < fullblocks; i++) {
 		sha1_begin(&ctx);
 		IV = htonl(i);
-		sha1_hash((const char *)&IV,sizeof(IV),&ctx);
-		sha1_hash(src+SHA1_DIGEST_SIZE*i,SHA1_DIGEST_SIZE,&ctx);
-		sha1_end(dst+SHA1_DIGEST_SIZE*i,&ctx);
+		sha1_hash((const unsigned char *) &IV, sizeof(IV), &ctx);
+		sha1_hash(src + SHA1_DIGEST_SIZE * i, SHA1_DIGEST_SIZE, &ctx);
+		sha1_end(dst + SHA1_DIGEST_SIZE * i, &ctx);
 	}
-	
+
 	if(padding) {
 		sha1_begin(&ctx);
 		IV = htonl(i);
-		sha1_hash((const char *)&IV,sizeof(IV),&ctx);
-		sha1_hash(src+SHA1_DIGEST_SIZE*i,padding,&ctx);
-		sha1_end(final,&ctx);
-		memcpy(dst+SHA1_DIGEST_SIZE*i,final,padding);
+		sha1_hash((const unsigned char *) &IV, sizeof(IV), &ctx);
+		sha1_hash(src + SHA1_DIGEST_SIZE * i, padding, &ctx);
+		sha1_end(final, &ctx);
+ 		memcpy(dst + SHA1_DIGEST_SIZE * i, final, padding);
 	}
 }
 
@@ -72,19 +72,19 @@ static void diffuse(unsigned char *src, unsigned char *dst, unsigned int size)
  * must be supplied to AF_merge to recover information.
  */
 
-int AF_split(char *src, char *dst, unsigned int blocksize, unsigned int blocknumbers)
+int AF_split(char *src, char *dst, size_t blocksize, unsigned int blocknumbers)
 {
 	unsigned int i;
 	char *bufblock;
 	int r = -EINVAL;
 
-	if((bufblock = malloc(blocksize)) == NULL) return -ENOMEM;
+	if((bufblock = calloc(blocksize, 1)) == NULL) return -ENOMEM;
 
-	memset(bufblock,0,blocksize);
 	/* process everything except the last block */
 	for(i=0; i<blocknumbers-1; i++) {
 		r = getRandom(dst+(blocksize*i),blocksize);
 		if(r < 0) goto out;
+
 		XORblock(dst+(blocksize*i),bufblock,bufblock,blocksize);
 		diffuse(bufblock,bufblock,blocksize);
 	}
@@ -96,19 +96,19 @@ out:
 	return r;
 }
 
-int AF_merge(char *src, char *dst, unsigned int blocksize, unsigned int blocknumbers)
+int AF_merge(char *src, char *dst, size_t blocksize, unsigned int blocknumbers)
 {
 	unsigned int i;
 	char *bufblock;
 
-	if((bufblock = malloc(blocksize)) == NULL) return -ENOMEM;
+	if((bufblock = calloc(blocksize, 1)) == NULL) return -ENOMEM;
 
 	memset(bufblock,0,blocksize);
 	for(i=0; i<blocknumbers-1; i++) {
 		XORblock(src+(blocksize*i),bufblock,bufblock,blocksize);
 		diffuse(bufblock,bufblock,blocksize);
 	}
-	XORblock(src+(i*blocksize),bufblock,dst,blocksize);
+	XORblock(src + blocksize * i, bufblock, dst, blocksize);
 
 	free(bufblock);	
 	return 0;

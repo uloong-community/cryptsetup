@@ -8,6 +8,7 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <errno.h>
+#include <signal.h>
 #include <assert.h>
 
 #include "libcryptsetup.h"
@@ -22,6 +23,12 @@ struct device_infos {
 
 static int memory_unsafe = 0;
 static char *default_backend = NULL;
+
+static void catch_alarm(int sig_num)
+{
+       fprintf(stderr, "Operation timed out. Exiting.\n");
+       exit(0);
+}
 
 static int setup_enter(struct setup_backend *backend)
 {
@@ -76,12 +83,15 @@ static int setup_leave(struct setup_backend *backend)
  *
  * Legend: p..prompt, v..can verify, n..newline-stop
  * 
+ * Returns true when more keys are available (that is when password
+ * reading can be retried as for interactive terminals).
  */
 
-static void get_key(struct crypt_options *options, char *prompt, char **key, int *passLen) 
+static int get_key(struct crypt_options *options, char *prompt, char **key, int *passLen)
 {
 	int fd;
 	const int verify = options->flags & CRYPT_FLAG_VERIFY;
+	const int verify_if_possible = options->flags & CRYPT_FLAG_VERIFY_IF_POSSIBLE;
 	char *pass = NULL;
 	int newline_stop;
 	
@@ -98,6 +108,13 @@ static void get_key(struct crypt_options *options, char *prompt, char **key, int
 		fd = options->passphrase_fd;
 		newline_stop = 1;
 	}	
+
+	signal(SIGALRM, catch_alarm);
+	if(options->timeout) {
+		alarm(options->timeout);
+	} else {
+		alarm(0);
+	}
 	
 	/* Interactive case */
 	if(isatty(fd)) {
@@ -111,7 +128,7 @@ static void get_key(struct crypt_options *options, char *prompt, char **key, int
 		pass = safe_strdup(pass2);
 		memset(pass2, 0, strlen(pass2));
 		
-		if (verify) {
+		if (verify || verify_if_possible) {
 			char *pass_verify = getpass("Verify passphrase: ");
 			if (!pass_verify || strcmp(pass, pass_verify) != 0) {
 				set_error("Passphrases do not match");
@@ -170,15 +187,17 @@ static void get_key(struct crypt_options *options, char *prompt, char **key, int
 		pass[i] = 0;
 		*key = pass;
 		*passLen = i;
+		alarm(0);
 	}
-	return;
+
+	return isatty(fd); /* Return true, when password reading can be tried on interactive fds */
 
 out_err:
 	if(pass)
 		safe_free(pass);
 	*key = NULL;
 	*passLen = 0;
-	return;
+	return 0;
 }
 
 /*
@@ -278,18 +297,18 @@ out:
 }
 
 static int parse_into_name_and_mode(const char *nameAndMode, char *name,
-					char *mode)
+				    char *mode)
 {
 	// Token content stringification, see info cpp/stringification
 #define str(s) #s
 #define xstr(s) str(s)
-#define sp1 "%" xstr(LUKS_CIPHERNAME_L) "[^-]-%" xstr(LUKS_CIPHERMODE_L)  "s"
-#define sp2 "%" xstr(LUKS_CIPHERNAME_L) "[^-]"
+#define scanpattern1 "%" xstr(LUKS_CIPHERNAME_L) "[^-]-%" xstr(LUKS_CIPHERMODE_L)  "s"
+#define scanpattern2 "%" xstr(LUKS_CIPHERNAME_L) "[^-]"
 
 	int r;
 
-	if(sscanf(nameAndMode,sp1, name, mode) != 2) {
-		if((r = sscanf(nameAndMode,sp2,name)) == 1) {
+	if(sscanf(nameAndMode,scanpattern1, name, mode) != 2) {
+		if((r = sscanf(nameAndMode,scanpattern2,name)) == 1) {
 			strncpy(mode,"cbc-plain",10);
 		} 
 		else {
@@ -364,7 +383,14 @@ static int __crypt_create_device(int reload, struct setup_backend *backend,
 	safe_free(key);
 	
 	if (!processed_key) {
-		set_error("Key processing error");
+		const char *error=get_error();
+		if(error) {
+			char *c_error_handling_sucks;
+			asprintf(&c_error_handling_sucks,"Key processing error: %s",error);
+			set_error(c_error_handling_sucks);
+			free(c_error_handling_sucks);
+		} else
+			set_error("Key processing error");
 		return -ENOENT;
 	}
 	
@@ -481,7 +507,7 @@ static int __crypt_luks_format(int arg, struct setup_backend *backend, struct cr
 	r = parse_into_name_and_mode(options->cipher, cipherName, cipherMode);
 	if(r < 0) return r;
 
-	r = LUKS_generate_phdr(&header,&mk,cipherName, cipherMode,LUKS_STRIPES);
+	r = LUKS_generate_phdr(&header,&mk,cipherName, cipherMode,LUKS_STRIPES, options->align_payload);
 	if(r < 0) { 
 		set_error("Can't write phdr");
 		return r; 
@@ -499,7 +525,6 @@ static int __crypt_luks_format(int arg, struct setup_backend *backend, struct cr
 	if(!password) {
 		r = -EINVAL; goto out;
 	}
-	
 	r = LUKS_set_key(options->device, 0, password, passwordLen, &header, &mk, backend);
 	if(r < 0) goto out; 
 
@@ -516,9 +541,18 @@ static int __crypt_luks_open(int arg, struct setup_backend *backend, struct cryp
 	struct luks_phdr hdr;
 	char *password; int passwordLen;
 	struct device_infos infos;
+	struct crypt_options tmp = {
+		.name = options->name,
+	};
 	char *dmCipherSpec;
-	int r;
+	int r, tries = options->tries;
 	
+	r = backend->status(0, &tmp, NULL);
+	if (r >= 0) {
+		set_error("Device already exists");
+		return -EEXIST;
+	}
+
 	if (get_device_infos(options->device, &infos) < 0) {
 		set_error("Can't get device information.\n");
 		r = -ENOTBLK; goto out;
@@ -526,8 +560,14 @@ static int __crypt_luks_open(int arg, struct setup_backend *backend, struct cryp
 	if (infos.readonly)
 		options->flags |= CRYPT_FLAG_READONLY;
 
+start:
 	options->key_size = 0; // FIXME, define a clean interface some day.
-	get_key(options,"Enter LUKS passphrase: ",&password,&passwordLen);
+
+	if(get_key(options,"Enter LUKS passphrase: ",&password,&passwordLen))
+		tries--;
+	else
+		tries = 0;
+
 	if(!password) {
 		r = -EINVAL; goto out;
 	}
@@ -556,15 +596,18 @@ static int __crypt_luks_open(int arg, struct setup_backend *backend, struct cryp
 		r = -EINVAL; goto out2;
 	}
 	options->size -= options->offset;
-	backend->create(0, options, mk.key);
+	r = backend->create(0, options, mk.key);
 
-	r = 0;
  out2:
 	free(dmCipherSpec);
  out1:
-	safe_free(password);	
+	safe_free(password);
  out:
 	memset(&mk,0,sizeof(mk));
+
+	if (r != 0 && tries > 0)
+		goto start;
+
 	return r;
 }
 

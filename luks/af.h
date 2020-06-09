@@ -1,3 +1,6 @@
+#ifndef INCLUDED_CRYPTSETUP_LUKS_AF_H
+#define INCLUDED_CRYPTSETUP_LUKS_AF_H
+
 /*
  * AFsplitter - Anti forensic information splitter
  * Copyright 2004, Clemens Fruhwirth <clemens@endorphin.org>
@@ -16,5 +19,7 @@
  * On error, both functions return -1, 0 otherwise.
  */ 
 
-int AF_split(char *src, char *dst, unsigned int blocksize, unsigned int blocknumbers);
-int AF_merge(char *src, char *dst, unsigned int blocksize, unsigned int blocknumbers);
+int AF_split(char *src, char *dst, size_t blocksize, unsigned int blocknumbers);
+int AF_merge(char *src, char *dst, size_t blocksize, unsigned int blocknumbers);
+
+#endif

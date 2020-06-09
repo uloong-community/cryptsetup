@@ -9,10 +9,12 @@
 #include <libcryptsetup.h>
 #include <popt.h>
 
+#include "../config.h"
+
 #include "cryptsetup.h"
 
-static int opt_verbose = 0;
-static char *opt_cipher = DEFAULT_CIPHER;
+static int opt_verbose = 1;
+static char *opt_cipher = NULL;
 static char *opt_hash = DEFAULT_HASH;
 static int opt_verify_passphrase = 0;
 static char *opt_key_file = NULL;
@@ -22,25 +24,30 @@ static uint64_t opt_offset = 0;
 static uint64_t opt_skip = 0;
 static int opt_readonly = 0;
 static int opt_iteration_time = 1000;
+static int opt_batch_mode = 0;
+static int opt_version_mode = 0;
+static int opt_timeout = 0;
+static int opt_tries = 3;
+static int opt_align_payload = 0;
 
 static const char **action_argv;
 static int action_argc;
 
-static void action_create(int arg);
-static void action_remove(int arg);
-static void action_resize(int arg);
-static void action_status(int arg);
-static void action_luksFormat(int arg);
-static void action_luksOpen(int arg);
-static void action_luksDelKey(int arg);
-static void action_luksAddKey(int arg);
-static void action_isLuks(int arg);
-static void action_luksUUID(int arg);
-static void action_luksDump(int arg);
+static int action_create(int arg);
+static int action_remove(int arg);
+static int action_resize(int arg);
+static int action_status(int arg);
+static int action_luksFormat(int arg);
+static int action_luksOpen(int arg);
+static int action_luksDelKey(int arg);
+static int action_luksAddKey(int arg);
+static int action_isLuks(int arg);
+static int action_luksUUID(int arg);
+static int action_luksDump(int arg);
 
 static struct action_type {
 	const char *type;
-	void (*handler)(int);
+ 	int (*handler)(int);
 	int arg;
 	int required_action_argc;
 	const char *arg_desc;
@@ -56,21 +63,26 @@ static struct action_type {
 	{ "luksDelKey",	action_luksDelKey, 0, 2, N_("<device> <key slot>"), N_("wipes key with number <key slot> from LUKS device") },
 	{ "luksAddKey",	action_luksAddKey, 0, 1, N_("<device> [<new key file>]"), N_("add key to LUKS device") },
 	{ "luksUUID",	action_luksUUID, 0, 1, N_("<device>"), N_("print UUID of LUKS device") },
-	{ "isLuks",	action_isLuks, 0, 1, N_("<device>"), N_("add key to LUKS device") },
+	{ "isLuks",	action_isLuks, 0, 1, N_("<device>"), N_("tests <device> for LUKS partition header") },
 	{ "luksClose",	action_remove, 0, 1, N_("<name>"), N_("remove LUKS mapping") },
 	{ "luksDump",	action_luksDump, 0, 1, N_("<device>"), N_("dump LUKS partition information") },
 	{ NULL, NULL, 0, 0, NULL }
 };
 
-static void show_error(int errcode)
+static void show_status(int errcode)
 {
 	char error[256];
 
-	crypt_get_error(error, sizeof error);
+	if(!errcode) {
+	  fprintf(stderr, _("Command successful.\n"));
+	  return;
+	}
+
+	crypt_get_error(error, sizeof(error));
 	if (!opt_verbose) {
 		char *error_ = strerror_r(errcode, error, sizeof(error));
 		if (error_ != error) {
-			strncpy(error, error_, sizeof error);
+			strncpy(error, error_, sizeof(error));
 			error[sizeof error - 1] = '\0';
 		}
 	}
@@ -79,17 +91,16 @@ static void show_error(int errcode)
 	if (*error)
 		fprintf(stderr, ": %s\n", error);
 	else
-		fprintf(stderr, ".\n");
-
-	exit(1);
+		fputs(".", stderr);
+	return;
 }
 
-static void action_create(int reload)
+static int action_create(int reload)
 {
 	struct crypt_options options = {
 		.name = action_argv[0],
 		.device = action_argv[1],
-		.cipher = opt_cipher,
+		.cipher = opt_cipher?opt_cipher:DEFAULT_CIPHER,
 		.hash = opt_hash,
 		.key_file = opt_key_file,
 		.key_size = ((opt_key_size)?opt_key_size:DEFAULT_KEY_SIZE)/8,
@@ -97,7 +108,9 @@ static void action_create(int reload)
 		.flags = 0,
 		.size = opt_size,
 		.offset = opt_offset,
-		.skip = opt_skip
+		.skip = opt_skip,
+		.timeout = opt_timeout,
+		.tries = opt_tries
 	};
 	int r;
 
@@ -113,10 +126,11 @@ static void action_create(int reload)
 	else
 		r = crypt_create_device(&options);
 	if (r < 0)
-		show_error(-r);
+		show_status(-r);
+	return r;
 }
 
-static void action_remove(int arg)
+static int action_remove(int arg)
 {
 	struct crypt_options options = {
 		.name = action_argv[0],
@@ -125,10 +139,11 @@ static void action_remove(int arg)
 
 	r = crypt_remove_device(&options);
 	if (r < 0)
-		show_error(-r);
+		show_status(-r);
+	return r;
 }
 
-static void action_resize(int arg)
+static int action_resize(int arg)
 {
 	struct crypt_options options = {
 		.name = action_argv[0],
@@ -138,10 +153,11 @@ static void action_resize(int arg)
 
 	r = crypt_resize_device(&options);
 	if (r < 0)
-		show_error(-r);
+		show_status(-r);
+	return r;
 }
 
-static void action_status(int arg)
+static int action_status(int arg)
 {
 	struct crypt_options options = {
 		.name = action_argv[0],
@@ -150,12 +166,12 @@ static void action_status(int arg)
 
 	r = crypt_query_device(&options);
 	if (r < 0) {
-		show_error(-r);
-		return;
+		show_status(-r);
+		return r;
 	}
 	if (r == 0) {
 		printf("%s/%s is inactive.\n", crypt_get_dir(), options.name);
-		return;
+		return r;
 	}
 
 	printf("%s/%s is active:\n", crypt_get_dir(), options.name);
@@ -170,12 +186,13 @@ static void action_status(int arg)
 	                           ? "readonly" : "read/write");
 
 	crypt_put_options(&options);
+	return r;
 }
 
 static int yesDialog(char *msg)
 {
 	int r = 0;
-	if(isatty(0)) {
+	if(isatty(0) && !opt_batch_mode) {
 		char *answer=NULL;
 		int size=0;
 		fprintf(stderr,"\nWARNING!\n========\n");
@@ -189,41 +206,39 @@ static int yesDialog(char *msg)
 	return r;
 }
 
-static void action_luksFormat(int arg)
+static int action_luksFormat(int arg)
 {
 	struct crypt_options options = {
-		.key_size = ((opt_key_size)?opt_key_size:DEFAULT_LUKS_KEY_SIZE)/8,
+		.key_size = (opt_key_size != 0 ? opt_key_size : DEFAULT_LUKS_KEY_SIZE) / 8,
 		.device = action_argv[0],
-		.cipher = opt_cipher,
-		.new_key_file = action_argc>1?action_argv[1]:NULL,
-		.flags = opt_verify_passphrase?CRYPT_FLAG_VERIFY:0,
+		.cipher = opt_cipher?opt_cipher:DEFAULT_LUKS_CIPHER,
+		.new_key_file = action_argc > 1 ? action_argv[1] : NULL,
+		.flags = opt_verify_passphrase ? CRYPT_FLAG_VERIFY : (!opt_batch_mode?CRYPT_FLAG_VERIFY_IF_POSSIBLE :  0),
 		.iteration_time = opt_iteration_time,
+		.timeout = opt_timeout,
+		.align_payload = opt_align_payload,
 	};
-	int r; char *msg;
 
-	asprintf(&msg,"This will overwrite data on %s irrevocably.",options.device);
-	if(msg == NULL) {
-		fprintf(stderr,"memory allocation error in action_luksFormat\n");
-		return;
-	}
-	if(!yesDialog(msg)) {
-		r = -EINVAL;
-		goto out;
-	}
+	int r = 0; char *msg = NULL;
 
-	r = crypt_luksFormat(&options);
- out:
-	free(msg);
-	if (r < 0)
-		show_error(-r);
+	if(asprintf(&msg, _("This will overwrite data on %s irrevocably."), options.device) == -1) {
+		fputs(_("memory allocation error in action_luksFormat"), stderr);
+	} else {
+		r = yesDialog(msg) ? crypt_luksFormat(&options) : -EINVAL;
+		free(msg);
+		show_status(-r);
+	}
+	return r;
 }
 
-static void action_luksOpen(int arg)
+static int action_luksOpen(int arg)
 {
 	struct crypt_options options = {
 		.name = action_argv[1],
 		.device = action_argv[0],
 		.key_file = opt_key_file,
+		.timeout = opt_timeout,
+		.tries = opt_tries
 	};
 	int r; 
 
@@ -232,11 +247,11 @@ static void action_luksOpen(int arg)
 	if (opt_readonly)
 		options.flags |= CRYPT_FLAG_READONLY;
 	r = crypt_luksOpen(&options);
-	if (r < 0)
-		show_error(-r);
+	show_status(-r);
+	return r;
 }
 
-static void action_luksDelKey(int arg)
+static int action_luksDelKey(int arg)
 {
 	struct crypt_options options = {
 		.device = action_argv[0],
@@ -245,47 +260,44 @@ static void action_luksDelKey(int arg)
 	int r; 
 
 	opt_verbose = 1;
-	if(LUKS_is_last_keyslot(options.device, options.key_slot)) {
-		if(!yesDialog("This is the last keyslot. Device will become unusable after purging this key.")) {
-			r = -EINVAL;
-			goto out;
-		}
+	if(LUKS_is_last_keyslot(options.device, options.key_slot) && 
+	   !yesDialog(_("This is the last keyslot. Device will become unusable after purging this key."))) {
+		r = -EINVAL;
+	} else {
+	        r = crypt_luksDelKey(&options);
 	}
-
-        r = crypt_luksDelKey(&options);
-out:
-	if (r < 0)
-		show_error(-r);
-
+	show_status(-r);
+	return r;
 }
 
-static void action_luksAddKey(int arg)
+static int action_luksAddKey(int arg)
 {
 	struct crypt_options options = {
 		.device = action_argv[0],
 		.key_file = opt_key_file,
 		.new_key_file = action_argc>1?action_argv[1]:NULL,
 		.key_file = opt_key_file,
-		.flags = opt_verify_passphrase?CRYPT_FLAG_VERIFY:0,
+		.flags = opt_verify_passphrase ? CRYPT_FLAG_VERIFY : (!opt_batch_mode?CRYPT_FLAG_VERIFY_IF_POSSIBLE : 0),
 		.iteration_time = opt_iteration_time,
+		.timeout = opt_timeout,
 	};
 	int r; 
 
 	opt_verbose = 1;
 	r = crypt_luksAddKey(&options);
-	if (r < 0)
-		show_error(-r);
+	show_status(-r);
+	return r;
 }
 
-static void action_isLuks(int arg)
+static int action_isLuks(int arg)
 {
 	struct crypt_options options = {
 		.device = action_argv[0],
 	};
-	exit(crypt_isLuks(&options));
+	return crypt_isLuks(&options);
 }
 
-static void action_luksUUID(int arg)
+static int action_luksUUID(int arg)
 {
 	struct crypt_options options = {
 		.device = action_argv[0],
@@ -294,10 +306,11 @@ static void action_luksUUID(int arg)
 
 	r = crypt_luksUUID(&options);
 	if (r < 0)
-		show_error(-r);
+		show_status(-r);
+	return r;
 }
 
-static void action_luksDump(int arg)
+static int action_luksDump(int arg)
 {
 	struct crypt_options options = {
 		.device = action_argv[0],
@@ -306,7 +319,8 @@ static void action_luksDump(int arg)
 
 	r = crypt_luksDump(&options);
 	if (r < 0)
-		show_error(-r);
+		show_status(-r);
+	return r;
 }
 
 static void usage(poptContext popt_context, int exitcode,
@@ -324,21 +338,21 @@ static void help(poptContext popt_context, enum poptCallbackReason reason,
 	if (key->shortName == '?') {
 		struct action_type *action;
 
+		fprintf(stdout, "%s\n",PACKAGE_STRING);
+
 		poptPrintHelp(popt_context, stdout, 0);
 
-		fprintf(stdout, _(
-			"\n"
-			"<action> is one of:\n"));
+		printf(_("\n"
+			 "<action> is one of:\n"));
 
 		for(action = action_types; action->type; action++)
-			fprintf(stdout, "\t%s %s - %s\n", action->type, gettext(action->arg_desc),
-			        gettext(action->desc));
+			printf("\t%s %s - %s\n", action->type, _(action->arg_desc), _(action->desc));
 		
-		fprintf(stdout, _("\n"
-			"<name> is the device to create under %s\n"
-			"<device> is the encrypted device\n"
-			"<key slot> is the LUKS key slot number to modify\n"
-			"<key file> optional key file for the new key for luksAddKey action\n"),
+		printf(_("\n"
+			 "<name> is the device to create under %s\n"
+			 "<device> is the encrypted device\n"
+			 "<key slot> is the LUKS key slot number to modify\n"
+			 "<key file> optional key file for the new key for luksAddKey action\n"),
 			crypt_get_dir());
 		exit(0);
 	} else
@@ -366,8 +380,13 @@ int main(int argc, char **argv)
 		{ "offset",            'o',  POPT_ARG_STRING,                             &popt_tmp,              2, N_("The start offset in the backend device"),                          N_("SECTORS") },
 		{ "skip",              'p',  POPT_ARG_STRING,                             &popt_tmp,              3, N_("How many sectors of the encrypted data to skip at the beginning"), N_("SECTORS") },
 		{ "readonly",          'r',  POPT_ARG_NONE,                               &opt_readonly,          0, N_("Create a readonly mapping"),                                       NULL },
-		{ "iter-time",         'i',  POPT_ARG_INT,                                &opt_iteration_time,        0, N_("PBKDF2 iteration time for LUKS (in ms)"),
+		{ "iter-time",         'i',  POPT_ARG_INT,                                &opt_iteration_time,    0, N_("PBKDF2 iteration time for LUKS (in ms)"),
 		  N_("msecs") },
+		{ "batch-mode",        'q',  POPT_ARG_NONE,                               &opt_batch_mode,        0, N_("Do not ask for confirmation"),                                     NULL },
+		{ "version",        '\0',  POPT_ARG_NONE,                               &opt_version_mode,        0, N_("Print package version"),                                     NULL },
+ 		{ "timeout",           't',  POPT_ARG_INT,                                &opt_timeout,           0, N_("Timeout for interactive passphrase prompt (in seconds)"),          N_("secs") },
+  		{ "tries",             'T',  POPT_ARG_INT,                                &opt_tries,             0, N_("How often the input of the passphrase can be retried"),            NULL },
+ 		{ "align-payload",     '\0',  POPT_ARG_INT,                                &opt_align_payload,     0, N_("Align payload at <n> sector boundaries - for luksFormat"),         N_("SECTORS") },
 		POPT_TABLEEND
 	};
 	poptContext popt_context;
@@ -412,7 +431,11 @@ int main(int argc, char **argv)
 	if (r < -1)
 		usage(popt_context, 1, poptStrerror(r),
 		      poptBadOption(popt_context, POPT_BADOPTION_NOALIAS));
-
+	if (opt_version_mode) {
+	        printf("%s %s\n", PACKAGE_NAME, PACKAGE_VERSION);
+		exit(0);
+	}
+	 
 	if (opt_key_size % 8)
 		usage(popt_context, 1,
 		      _("Key size must be a multiple of 8 bits"),
@@ -444,7 +467,5 @@ int main(int argc, char **argv)
 		usage(popt_context, 1, buf,
 		      poptGetInvocationName(popt_context));
 	}	
-	action->handler(action->arg);
-
-	return 0;
+	return action->handler(action->arg);
 }

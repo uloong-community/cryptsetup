@@ -48,7 +48,7 @@ void put_hash_backend(struct hash_backend *backend)
 }
 
 int hash(const char *backend_name, const char *hash_name,
-         char *result, int size, const char *passphrase)
+         char *result, size_t size, const char *passphrase)
 {
 	struct hash_backend *backend;
 	struct hash_type *hashes = NULL, *hash;

@@ -7,6 +7,9 @@
 #include <linux/fs.h>
 #include <sys/types.h>
 #include <unistd.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <fcntl.h>
 
 #include "libcryptsetup.h"
 #include "internal.h"
@@ -145,10 +148,22 @@ static void *aligned_malloc(char **base, int size, int alignment)
 	return ptr;
 }
 
-static int sector_size(int fd) {
+static int sector_size(int fd) 
+{
 	int bsize;
 	ioctl(fd,BLKSSZGET, &bsize);
 	return bsize;
+}
+
+int sector_size_for_device(const char *device)
+{
+	int fd = open(device, O_RDONLY);
+	int r;
+	if(fd < 0)
+		return -EINVAL;
+	r = sector_size(fd);
+	close(fd);
+	return r;
 }
 
 ssize_t write_blockwise(int fd, const void *orig_buf, size_t count) 
