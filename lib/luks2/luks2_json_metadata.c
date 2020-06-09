@@ -169,6 +169,16 @@ json_object *LUKS2_get_digest_jobj(struct luks2_hdr *hdr, int digest)
 	return jobj2;
 }
 
+static json_object *json_get_segments_jobj(json_object *hdr_jobj)
+{
+	json_object *jobj_segments;
+
+	if (!hdr_jobj || !json_object_object_get_ex(hdr_jobj, "segments", &jobj_segments))
+		return NULL;
+
+	return jobj_segments;
+}
+
 json_object *LUKS2_get_segment_jobj(struct luks2_hdr *hdr, int segment)
 {
 	if (!hdr)
@@ -187,12 +197,10 @@ json_object *LUKS2_get_segments_jobj(struct luks2_hdr *hdr)
 
 int LUKS2_segments_count(struct luks2_hdr *hdr)
 {
-	json_object *jobj_segments;
-
-	if (!hdr || !(jobj_segments = LUKS2_get_segments_jobj(hdr)))
+	if (!hdr)
 		return -EINVAL;
 
-	return json_segments_count(jobj_segments);
+	return json_segments_count(LUKS2_get_segments_jobj(hdr));
 }
 
 int LUKS2_get_default_segment(struct luks2_hdr *hdr)
@@ -395,7 +403,7 @@ static json_bool validate_intervals(struct crypt_device *cd,
 	return TRUE;
 }
 
-int LUKS2_keyslot_validate(struct crypt_device *cd, json_object *hdr_jobj, json_object *hdr_keyslot, const char *key)
+static int LUKS2_keyslot_validate(struct crypt_device *cd, json_object *hdr_jobj, json_object *hdr_keyslot, const char *key)
 {
 	json_object *jobj_key_size;
 
@@ -1754,16 +1762,14 @@ int LUKS2_get_data_size(struct luks2_hdr *hdr, uint64_t *size, bool *dynamic)
 
 uint64_t LUKS2_get_data_offset(struct luks2_hdr *hdr)
 {
-	uint64_t new = 0, old = 0;
+	crypt_reencrypt_info ri;
 	json_object *jobj;
 
-	jobj = LUKS2_get_segment_by_flag(hdr, "backup-final");
-	if (jobj) {
-		new = json_segment_get_offset(jobj, 1);
-		jobj = LUKS2_get_segment_by_flag(hdr, "backup-previous");
+	ri = LUKS2_reenc_status(hdr);
+	if (ri == CRYPT_REENCRYPT_CLEAN || ri == CRYPT_REENCRYPT_CRASH) {
+		jobj = LUKS2_get_segment_by_flag(hdr, "backup-final");
 		if (jobj)
-			old = json_segment_get_offset(jobj, 1);
-		return new > old ? new : old;
+			return json_segment_get_offset(jobj, 1);
 	}
 
 	return json_segments_get_minimal_offset(LUKS2_get_segments_jobj(hdr), 1);
@@ -1948,7 +1954,7 @@ int LUKS2_get_sector_size(struct luks2_hdr *hdr)
 	return json_segment_get_sector_size(jobj_segment) ?: SECTOR_SIZE;
 }
 
-static int _prepare_multi_dmd(struct crypt_device *cd,
+int LUKS2_assembly_multisegment_dmd(struct crypt_device *cd,
 	struct luks2_hdr *hdr,
 	struct volume_key *vks,
 	json_object *jobj_segments,
@@ -1967,18 +1973,16 @@ static int _prepare_multi_dmd(struct crypt_device *cd,
 	else
 		device_check = DEV_EXCL;
 
-	/* FIXME: replace == 0 with < LUKS2_header_size() */
-	data_offset = json_segments_get_minimal_offset(jobj_segments, 1);
-	if (data_offset == 0 &&
-	    crypt_data_device(cd) == crypt_metadata_device(cd)) {
-		log_dbg(cd, "Internal error. Wrong data offset");
-		return -EINVAL;
-	}
+	data_offset = LUKS2_reencrypt_data_offset(hdr, true);
 
 	r = device_block_adjust(cd, crypt_data_device(cd), device_check,
 			                                data_offset, &dmd->size, &dmd->flags);
 	if (r)
 		return r;
+
+	r = dm_targets_allocate(&dmd->segment, json_segments_count(jobj_segments));
+	if (r)
+		goto err;
 
 	r = -EINVAL;
 
@@ -1986,7 +1990,8 @@ static int _prepare_multi_dmd(struct crypt_device *cd,
 		jobj = json_segments_get_segment(jobj_segments, s);
 		if (!jobj) {
 			log_dbg(cd, "Internal error. Segment %u is null.", s);
-			return -EINVAL;
+			r = -EINVAL;
+			goto err;
 		}
 
 		segment_offset = json_segment_get_offset(jobj, 1);
@@ -1996,14 +2001,16 @@ static int _prepare_multi_dmd(struct crypt_device *cd,
 			segment_size = dmd->size - segment_start;
 		if (!segment_size) {
 			log_dbg(cd, "Internal error. Wrong segment size %u", s);
-			return -EINVAL;
+			r = -EINVAL;
+			goto err;
 		}
 
 		if (!strcmp(json_segment_type(jobj), "crypt")) {
 			vk = crypt_volume_key_by_id(vks, LUKS2_digest_by_segment(hdr, s));
 			if (!vk) {
 				log_err(cd, _("Missing key for dm-crypt segment %u"), s);
-				return -EINVAL;
+				r = -EINVAL;
+				goto err;
 			}
 
 			r = dm_crypt_target_set(t, segment_start, segment_size,
@@ -2014,22 +2021,27 @@ static int _prepare_multi_dmd(struct crypt_device *cd,
 					json_segment_get_sector_size(jobj));
 			if (r) {
 				log_err(cd, _("Failed to set dm-crypt segment."));
-				return r;
+				goto err;
 			}
 		} else if (!strcmp(json_segment_type(jobj), "linear")) {
 			r = dm_linear_target_set(t, segment_start, segment_size, crypt_data_device(cd), segment_offset);
 			if (r) {
 				log_err(cd, _("Failed to set dm-linear segment."));
-				return r;
+				goto err;
 			}
-		} else
-			return -EINVAL;
+		} else {
+			r = -EINVAL;
+			goto err;
+		}
 
 		segment_start += segment_size;
 		t = t->next;
 		s++;
 	}
 
+	return r;
+err:
+	dm_targets_free(cd, dmd);
 	return r;
 }
 
@@ -2041,15 +2053,12 @@ static int _reload_custom_multi(struct crypt_device *cd,
 	uint64_t device_size,
 	uint32_t flags)
 {
-	int r, count = json_segments_count(jobj_segments);
+	int r;
 	struct luks2_hdr *hdr = crypt_get_hdr(cd, CRYPT_LUKS2);
 	struct crypt_dm_active_device dmd =  {
 		.uuid   = crypt_get_uuid(cd),
 		.size = device_size >> SECTOR_SHIFT
 	};
-
-	if (count < 0)
-		return -EINVAL;
 
 	/* do not allow activation when particular requirements detected */
 	if ((r = LUKS2_unmet_requirements(cd, hdr, CRYPT_REQUIREMENT_ONLINE_REENCRYPT, 0)))
@@ -2061,13 +2070,7 @@ static int _reload_custom_multi(struct crypt_device *cd,
 
 	dmd.flags |= (flags | CRYPT_ACTIVATE_SHARED);
 
-	r = dm_targets_allocate(&dmd.segment, count);
-	if (r) {
-		dm_targets_free(cd, &dmd);
-		return r;
-	}
-
-	r = _prepare_multi_dmd(cd, hdr, vks, jobj_segments, &dmd);
+	r = LUKS2_assembly_multisegment_dmd(cd, hdr, vks, jobj_segments, &dmd);
 	if (!r)
 		r = dm_reload_device(cd, name, &dmd, 0, 0);
 
@@ -2091,17 +2094,16 @@ int LUKS2_reload(struct crypt_device *cd,
 int LUKS2_activate_multi(struct crypt_device *cd,
 	const char *name,
 	struct volume_key *vks,
+	uint64_t device_size,
 	uint32_t flags)
 {
 	struct luks2_hdr *hdr = crypt_get_hdr(cd, CRYPT_LUKS2);
 	json_object *jobj_segments = LUKS2_get_segments_jobj(hdr);
-	int r, count = json_segments_count(jobj_segments);
+	int r;
 	struct crypt_dm_active_device dmd = {
-		.uuid   = crypt_get_uuid(cd),
+		.size	= device_size,
+		.uuid   = crypt_get_uuid(cd)
 	};
-
-	if (count < 0)
-		return -EINVAL;
 
 	/* do not allow activation when particular requirements detected */
 	if ((r = LUKS2_unmet_requirements(cd, hdr, CRYPT_REQUIREMENT_ONLINE_REENCRYPT, 0)))
@@ -2113,13 +2115,7 @@ int LUKS2_activate_multi(struct crypt_device *cd,
 
 	dmd.flags |= flags;
 
-	r = dm_targets_allocate(&dmd.segment, count);
-	if (r) {
-		dm_targets_free(cd, &dmd);
-		return r;
-	}
-
-	r = _prepare_multi_dmd(cd, hdr, vks, jobj_segments, &dmd);
+	r = LUKS2_assembly_multisegment_dmd(cd, hdr, vks, jobj_segments, &dmd);
 	if (!r)
 		r = dm_create_device(cd, name, CRYPT_LUKS2, &dmd);
 
@@ -2135,7 +2131,7 @@ int LUKS2_activate(struct crypt_device *cd,
 	int r;
 	struct luks2_hdr *hdr = crypt_get_hdr(cd, CRYPT_LUKS2);
 	struct crypt_dm_active_device dmdi = {}, dmd = {
-		.uuid   = crypt_get_uuid(cd),
+		.uuid   = crypt_get_uuid(cd)
 	};
 
 	/* do not allow activation when particular requirements detected */
@@ -2165,6 +2161,8 @@ int LUKS2_activate(struct crypt_device *cd,
 		if (r)
 			return r;
 
+		dmdi.flags |= CRYPT_ACTIVATE_PRIVATE;
+		dmdi.uuid = dmd.uuid;
 		dmd.segment.u.crypt.offset = 0;
 		dmd.segment.size = dmdi.segment.size;
 
@@ -2186,7 +2184,7 @@ static bool is_reencryption_helper(const char *name)
 		return false;
 
 	len = strlen(name);
-	return (len >= 9 && (!strcmp(name + len - 8, "-hotzone") ||
+	return (len >= 9 && (!strncmp(name + len - 8, "-hotzone-", 9) ||
 			     !strcmp(name + len - 8, "-overlay")));
 
 }
@@ -2207,20 +2205,20 @@ int LUKS2_deactivate(struct crypt_device *cd, const char *name, struct luks2_hdr
 	struct dm_target *tgt;
 	crypt_status_info ci;
 	struct crypt_dm_active_device dmdc;
-	char **dep, uuid[37], deps_uuid_prefix[38], *deps[65] = { 0 };
+	char **dep, uuid[37], deps_uuid_prefix[40], *deps[MAX_DM_DEPS+1] = { 0 };
 	const char *namei = NULL;
 	struct crypt_lock_handle *reencrypt_lock = NULL;
 
 	if (!dmd || !dmd->uuid)
 		return -EINVAL;
 
-	r = snprintf(deps_uuid_prefix, sizeof(deps_uuid_prefix), "TEMP-%.32s", dmd->uuid + 6);
-	if (r < 0 || (size_t)r != 37)
+	r = snprintf(deps_uuid_prefix, sizeof(deps_uuid_prefix), CRYPT_SUBDEV "-%.32s", dmd->uuid + 6);
+	if (r < 0 || (size_t)r != (sizeof(deps_uuid_prefix) - 1))
 		return -EINVAL;
 
 	r = snprintf(uuid, sizeof(uuid), "%.8s-%.4s-%.4s-%.4s-%.12s",
 		 dmd->uuid + 6, dmd->uuid + 14, dmd->uuid + 18, dmd->uuid + 22, dmd->uuid + 26);
-	if (r < 0 || (size_t)r != 36)
+	if (r < 0 || (size_t)r != (sizeof(uuid) - 1))
 		return -EINVAL;
 
 	/* uuid mismatch with metadata (if available) */
@@ -2252,7 +2250,7 @@ int LUKS2_deactivate(struct crypt_device *cd, const char *name, struct luks2_hdr
 	while (*dep) {
 		if (is_reencryption_helper(*dep) && (dm_status_suspended(cd, *dep) > 0)) {
 			if (dm_error_device(cd, *dep))
-				log_err(cd, _("Failed to error suspended device %s."), *dep);
+				log_err(cd, _("Failed to replace suspended device %s with dm-error target."), *dep);
 		}
 		dep++;
 	}

@@ -659,6 +659,9 @@ static int action_resize(void)
 		crypt_safe_free(password);
 	}
 
+	if (opt_device_size)
+		opt_size = opt_device_size / SECTOR_SIZE;
+
 	if (r >= 0)
 		r = crypt_resize(cd, action_argv[0], opt_size);
 out:
@@ -669,6 +672,7 @@ out:
 static int action_status(void)
 {
 	crypt_status_info ci;
+	crypt_reencrypt_info ri;
 	struct crypt_active_device cad;
 	struct crypt_params_integrity ip = {};
 	struct crypt_device *cd = NULL;
@@ -706,6 +710,14 @@ static int action_status(void)
 			goto out;
 
 		log_std("  type:    %s\n", crypt_get_type(cd) ?: "n/a");
+
+		/* Print only CRYPT type devices */
+		if (!crypt_get_cipher(cd))
+			goto out;
+
+		ri = crypt_reencrypt_status(cd, NULL);
+		if (ri > CRYPT_REENCRYPT_NONE && ri < CRYPT_REENCRYPT_INVALID)
+			log_std("  reencryption:  in-progress\n");
 
 		r = crypt_get_active_device(cd, action_argv[0], &cad);
 		if (r < 0)
@@ -1375,6 +1387,13 @@ static int action_open_luks(void)
 
 	if (opt_master_key_file) {
 		keysize = crypt_get_volume_key_size(cd);
+		if (!keysize && !opt_key_size) {
+			log_err(_("Cannot dermine volume key size for LUKS without keyslots, please use --key-size option."));
+			r = -EINVAL;
+			goto out;
+		} else if (!keysize)
+			keysize = opt_key_size / 8;
+
 		r = tools_read_mk(opt_master_key_file, &key, keysize);
 		if (r < 0)
 			goto out;
@@ -1558,7 +1577,7 @@ static int action_luksRemoveKey(void)
 	tools_keyslot_msg(r, UNLOCKED);
 
 	opt_key_slot = r;
-	log_verbose(_("Key slot %d selected for deletion."), opt_key_slot);
+	log_verbose(_("Keyslot %d is selected for deletion."), opt_key_slot);
 
 	if (crypt_keyslot_status(cd, opt_key_slot) == CRYPT_SLOT_ACTIVE_LAST &&
 	    !yesDialog(_("This is the last keyslot. "
@@ -1679,6 +1698,13 @@ static int action_luksAddKey(void)
 	}
 
 	if (opt_master_key_file) {
+		if (!keysize && !opt_key_size) {
+			log_err(_("Cannot dermine volume key size for LUKS without keyslots, please use --key-size option."));
+			r = -EINVAL;
+			goto out;
+		} else if (!keysize)
+			keysize = opt_key_size / 8;
+
 		r = tools_read_mk(opt_master_key_file, &key, keysize);
 		if (r < 0)
 			goto out;
@@ -2534,8 +2560,8 @@ static int action_reencrypt_load(struct crypt_device *cd)
 	struct crypt_params_reencrypt params = {
 		.resilience = opt_resilience_mode,
 		.hash = opt_resilience_hash,
-		.max_hotzone_size = opt_hotzone_size,
-		.device_size = opt_device_size,
+		.max_hotzone_size = opt_hotzone_size / SECTOR_SIZE,
+		.device_size = opt_device_size / SECTOR_SIZE,
 		.flags = CRYPT_REENCRYPT_RESUME_ONLY
 	};
 
@@ -2574,12 +2600,12 @@ static int action_encrypt_luks2(struct crypt_device **cd)
 		.sector_size = opt_sector_size ?: SECTOR_SIZE
 	};
 	struct crypt_params_reencrypt params = {
-		.mode = "encrypt",
+		.mode = CRYPT_REENCRYPT_ENCRYPT,
 		.direction = opt_data_shift < 0 ? CRYPT_REENCRYPT_BACKWARD : CRYPT_REENCRYPT_FORWARD,
 		.resilience = opt_resilience_mode,
 		.hash = opt_resilience_hash,
-		.max_hotzone_size = opt_hotzone_size,
-		.device_size = opt_device_size,
+		.max_hotzone_size = opt_hotzone_size / SECTOR_SIZE,
+		.device_size = opt_device_size / SECTOR_SIZE,
 		.luks2 = &luks2_params,
 		.flags = CRYPT_REENCRYPT_INITIALIZE_ONLY
 	};
@@ -2736,13 +2762,13 @@ static int action_decrypt_luks2(struct crypt_device *cd)
 	char dm_name[PATH_MAX], *password = NULL;
 	const char *active_name = NULL;
 	struct crypt_params_reencrypt params = {
-		.mode = "decrypt",
+		.mode = CRYPT_REENCRYPT_DECRYPT,
 		.direction = opt_data_shift > 0 ? CRYPT_REENCRYPT_FORWARD : CRYPT_REENCRYPT_BACKWARD,
 		.resilience = opt_data_shift ? "datashift" : opt_resilience_mode,
 		.hash = opt_resilience_hash,
 		.data_shift = imaxabs(opt_data_shift) / SECTOR_SIZE,
-		.device_size = opt_device_size,
-		.max_hotzone_size = opt_hotzone_size,
+		.device_size = opt_device_size / SECTOR_SIZE,
+		.max_hotzone_size = opt_hotzone_size / SECTOR_SIZE,
 	};
 	size_t passwordLen;
 
@@ -2949,13 +2975,13 @@ static int action_reencrypt_luks2(struct crypt_device *cd)
 	struct keyslot_passwords *kp;
 	struct crypt_params_luks2 luks2_params = {};
 	struct crypt_params_reencrypt params = {
-		.mode = "reencrypt",
+		.mode = CRYPT_REENCRYPT_REENCRYPT,
 		.direction = opt_data_shift < 0 ? CRYPT_REENCRYPT_BACKWARD : CRYPT_REENCRYPT_FORWARD,
 		.resilience = opt_data_shift ? "datashift" : opt_resilience_mode,
 		.hash = opt_resilience_hash,
 		.data_shift = imaxabs(opt_data_shift) / SECTOR_SIZE,
-		.max_hotzone_size = opt_hotzone_size,
-		.device_size = opt_device_size,
+		.max_hotzone_size = opt_hotzone_size / SECTOR_SIZE,
+		.device_size = opt_device_size / SECTOR_SIZE,
 		.luks2 = &luks2_params,
 	};
 
@@ -3091,9 +3117,8 @@ static int action_reencrypt(void)
 
 	if (!opt_encrypt || opt_reencrypt_resume_only) {
 		if (opt_active_name) {
-			if ((r = crypt_init_by_name_and_header(&cd, opt_active_name, opt_header_device)))
-				return r;
-			if (!crypt_get_type(cd) || strcmp(crypt_get_type(cd), CRYPT_LUKS2)) {
+			r = crypt_init_by_name_and_header(&cd, opt_active_name, opt_header_device);
+			if (r || !crypt_get_type(cd) || strcmp(crypt_get_type(cd), CRYPT_LUKS2)) {
 				log_err(_("Device %s is not a valid LUKS device."), opt_active_name);
 				r = -EINVAL;
 				goto out;
@@ -3102,9 +3127,14 @@ static int action_reencrypt(void)
 			if ((r = crypt_init_data_device(&cd, uuid_or_device(opt_header_device ?: action_argv[0]), action_argv[0])))
 				return r;
 
-			if ((r = crypt_load(cd, CRYPT_LUKS2, NULL))) {
+			if ((r = crypt_load(cd, CRYPT_LUKS, NULL))) {
 				log_err(_("Device %s is not a valid LUKS device."),
 					uuid_or_device(opt_header_device ?: action_argv[0]));
+				goto out;
+			}
+			if (strcmp(crypt_get_type(cd), CRYPT_LUKS2)) {
+				log_err(_("Only LUKS2 format is currently supported. Please use cryptsetup-reencrypt tool for LUKS1."));
+				r = -EINVAL;
 				goto out;
 			}
 		}
@@ -3164,7 +3194,7 @@ static struct action_type {
 	const char *arg_desc;
 	const char *desc;
 } action_types[] = {
-	{ "open",         action_open,         1, 1, N_("<device> [--type <type>] [<name>]"),N_("open device as mapping <name>") },
+	{ "open",         action_open,         1, 1, N_("<device> [--type <type>] [<name>]"),N_("open device as <name>") },
 	{ "close",        action_close,        1, 1, N_("<name>"), N_("close device (remove mapping)") },
 	{ "resize",       action_resize,       1, 1, N_("<name>"), N_("resize active device") },
 	{ "status",       action_status,       1, 0, N_("<name>"), N_("show device status") },
@@ -3343,7 +3373,7 @@ int main(int argc, const char **argv)
 		{ "veracrypt",         '\0', POPT_ARG_NONE, &opt_veracrypt,             0, N_("Scan also for VeraCrypt compatible device"), NULL },
 		{ "veracrypt-pim",     '\0', POPT_ARG_INT, &opt_veracrypt_pim,          0, N_("Personal Iteration Multiplier for VeraCrypt compatible device"), NULL },
 		{ "veracrypt-query-pim", '\0', POPT_ARG_NONE, &opt_veracrypt_query_pim, 0, N_("Query Personal Iteration Multiplier for VeraCrypt compatible device"), NULL },
-		{ "type",               'M', POPT_ARG_STRING, &opt_type,                0, N_("Type of device metadata: luks, plain, loopaes, tcrypt"), NULL },
+		{ "type",               'M', POPT_ARG_STRING, &opt_type,                0, N_("Type of device metadata: luks, luks1, luks2, plain, loopaes, tcrypt"), NULL },
 		{ "force-password",    '\0', POPT_ARG_NONE, &opt_force_password,        0, N_("Disable password quality check (if enabled)"), NULL },
 		{ "perf-same_cpu_crypt",'\0', POPT_ARG_NONE, &opt_perf_same_cpu_crypt,  0, N_("Use dm-crypt same_cpu_crypt performance compatibility option"), NULL },
 		{ "perf-submit_from_crypt_cpus",'\0', POPT_ARG_NONE, &opt_perf_submit_from_crypt_cpus,0,N_("Use dm-crypt submit_from_crypt_cpus performance compatibility option"), NULL },
@@ -3571,9 +3601,9 @@ int main(int argc, const char **argv)
 	   strcmp(aname, "luksFormat") &&
 	   strcmp(aname, "open") &&
 	   strcmp(aname, "benchmark") &&
-	   (strcmp(aname, "luksAddKey") || !opt_unbound))
+	   strcmp(aname, "luksAddKey"))
 		usage(popt_context, EXIT_FAILURE,
-		      _("Option --key-size is allowed only for luksFormat, luksAddKey (with --unbound),\n"
+		      _("Option --key-size is allowed only for luksFormat, luksAddKey,\n"
 			"open and benchmark actions. To limit read from keyfile use --keyfile-size=(bytes)."),
 		      poptGetInvocationName(popt_context));
 
@@ -3810,8 +3840,16 @@ int main(int argc, const char **argv)
 		usage(popt_context, EXIT_FAILURE, _("LUKS2 decryption requires option --header."),
 		      poptGetInvocationName(popt_context));
 
+	if (opt_device_size % SECTOR_SIZE)
+		usage(popt_context, EXIT_FAILURE, _("Device size must be multiple of 512 bytes sector."),
+		      poptGetInvocationName(popt_context));
+
 	if (opt_data_shift && opt_device_size)
 		usage(popt_context, EXIT_FAILURE, _("Options --reduce-device-size and --data-size cannot be combined."),
+		      poptGetInvocationName(popt_context));
+
+	if (opt_device_size && opt_size)
+		usage(popt_context, EXIT_FAILURE, _("Options --device-size and --size cannot be combined."),
 		      poptGetInvocationName(popt_context));
 
 	r = run_action(action);

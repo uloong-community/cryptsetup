@@ -1100,10 +1100,11 @@ static void crypt_free_type(struct crypt_device *cd)
 
 static int _init_by_name_crypt(struct crypt_device *cd, const char *name)
 {
-	char *cipher_spec = NULL, cipher[MAX_CIPHER_LEN], cipher_mode[MAX_CIPHER_LEN];
-	const char *namei;
+	bool found = false;
+	char **dep, *cipher_spec = NULL, cipher[MAX_CIPHER_LEN], cipher_mode[MAX_CIPHER_LEN], deps_uuid_prefix[40], *deps[MAX_DM_DEPS+1] = {};
+	const char *dev, *namei;
 	int key_nums, r;
-	struct crypt_dm_active_device dmd, dmdi = {};
+	struct crypt_dm_active_device dmd, dmdi = {}, dmdep = {};
 	struct dm_target *tgt = &dmd.segment, *tgti = &dmdi.segment;
 
 	r = dm_query_device(cd, name,
@@ -1114,11 +1115,24 @@ static int _init_by_name_crypt(struct crypt_device *cd, const char *name)
 	if (r < 0)
 		return r;
 
-	/* TODO: segment count */
-	if (!(tgt->type == DM_CRYPT || tgt->type == DM_LINEAR)) {
+	if (tgt->type != DM_CRYPT && tgt->type != DM_LINEAR) {
 		log_dbg(cd, "Unsupported device table detected in %s.", name);
 		r = -EINVAL;
 		goto out;
+	}
+
+	r = -EINVAL;
+
+	if (dmd.uuid) {
+		r = snprintf(deps_uuid_prefix, sizeof(deps_uuid_prefix), CRYPT_SUBDEV "-%.32s", dmd.uuid + 6);
+		if (r < 0 || (size_t)r != (sizeof(deps_uuid_prefix) - 1))
+			r = -EINVAL;
+	}
+
+	if (r >= 0) {
+		r = dm_device_deps(cd, name, deps_uuid_prefix, deps, ARRAY_SIZE(deps));
+		if (r)
+			goto out;
 	}
 
 	r = crypt_parse_name_and_mode(tgt->type == DM_LINEAR ? "null" : tgt->u.crypt.cipher, cipher,
@@ -1127,6 +1141,8 @@ static int _init_by_name_crypt(struct crypt_device *cd, const char *name)
 		log_dbg(cd, "Cannot parse cipher and mode from active device.");
 		goto out;
 	}
+
+	dep = deps;
 
 	if (tgt->type == DM_CRYPT && tgt->u.crypt.integrity && (namei = device_dm_name(tgt->data_device))) {
 		r = dm_query_device(cd, namei, DM_ACTIVE_DEVICE, &dmdi);
@@ -1143,13 +1159,44 @@ static int _init_by_name_crypt(struct crypt_device *cd, const char *name)
 		}
 	}
 
+	/* do not try to lookup LUKS2 header in detached header mode */
+	if (!cd->metadata_device && !found) {
+		while (*dep && !found) {
+			r = dm_query_device(cd, *dep, DM_ACTIVE_DEVICE, &dmdep);
+			if (r < 0)
+				goto out;
+
+			tgt = &dmdep.segment;
+
+			while (tgt && !found) {
+				dev = device_path(tgt->data_device);
+				if (!dev) {
+					tgt = tgt->next;
+					continue;
+				}
+				if (!strstr(dev, dm_get_dir()) ||
+				    !crypt_string_in(dev + strlen(dm_get_dir()) + 1, deps, ARRAY_SIZE(deps))) {
+					device_free(cd, cd->device);
+					MOVE_REF(cd->device, tgt->data_device);
+					found = true;
+				}
+				tgt = tgt->next;
+			}
+			dep++;
+			dm_targets_free(cd, &dmdep);
+		}
+	}
+
 	if (asprintf(&cipher_spec, "%s-%s", cipher, cipher_mode) < 0) {
 		cipher_spec = NULL;
 		r = -ENOMEM;
 		goto out;
 	}
 
-	if (isPLAIN(cd->type)) {
+	tgt = &dmd.segment;
+	r = 0;
+
+	if (isPLAIN(cd->type) && single_segment(&dmd) && tgt->type == DM_CRYPT) {
 		cd->u.plain.hdr.hash = NULL; /* no way to get this */
 		cd->u.plain.hdr.offset = tgt->u.crypt.offset;
 		cd->u.plain.hdr.skip = tgt->u.crypt.iv_offset;
@@ -1158,7 +1205,7 @@ static int _init_by_name_crypt(struct crypt_device *cd, const char *name)
 		cd->u.plain.cipher = strdup(cipher);
 		MOVE_REF(cd->u.plain.cipher_spec, cipher_spec);
 		cd->u.plain.cipher_mode = cd->u.plain.cipher_spec + strlen(cipher) + 1;
-	} else if (isLOOPAES(cd->type)) {
+	} else if (isLOOPAES(cd->type) && single_segment(&dmd) && tgt->type == DM_CRYPT) {
 		cd->u.loopaes.hdr.offset = tgt->u.crypt.offset;
 		cd->u.loopaes.cipher = strdup(cipher);
 		MOVE_REF(cd->u.loopaes.cipher_spec, cipher_spec);
@@ -1192,15 +1239,19 @@ static int _init_by_name_crypt(struct crypt_device *cd, const char *name)
 			crypt_set_null_type(cd);
 			r = 0;
 		}
-	} else if (isTCRYPT(cd->type)) {
+	} else if (isTCRYPT(cd->type) && single_segment(&dmd) && tgt->type == DM_CRYPT) {
 		r = TCRYPT_init_by_name(cd, name, dmd.uuid, tgt, &cd->device,
 					&cd->u.tcrypt.params, &cd->u.tcrypt.hdr);
 	}
 out:
 	dm_targets_free(cd, &dmd);
 	dm_targets_free(cd, &dmdi);
+	dm_targets_free(cd, &dmdep);
 	free(CONST_CAST(void*)dmd.uuid);
 	free(cipher_spec);
+	dep = deps;
+	while (*dep)
+		free(*dep++);
 	return r;
 }
 
@@ -1321,13 +1372,6 @@ int crypt_init_by_name_and_header(struct crypt_device **cd,
 	r = dm_query_device(NULL, name, DM_ACTIVE_DEVICE | DM_ACTIVE_UUID, &dmd);
 	if (r < 0)
 		return r;
-	/* TODO: segment count */
-	/*
-	if (dmd.segment_count > 4) {
-		log_dbg(NULL, "Unsupported device table detected in %s.", name);
-		r = -EINVAL;
-		goto out;
-	}*/
 
 	*cd = NULL;
 
@@ -1745,6 +1789,14 @@ static int _crypt_format_luks2(struct crypt_device *cd,
 	if (dev_size < (crypt_get_data_offset(cd) * SECTOR_SIZE))
 		log_std(cd, _("WARNING: Data offset is outside of currently available data device.\n"));
 
+	if (cd->metadata_size && (cd->metadata_size != LUKS2_metadata_size(cd->u.luks2.hdr.jobj)))
+		log_std(cd, _("WARNING: LUKS2 metadata size changed to %" PRIu64 " bytes.\n"),
+			LUKS2_metadata_size(cd->u.luks2.hdr.jobj));
+
+	if (cd->keyslots_size && (cd->keyslots_size != LUKS2_keyslots_size(cd->u.luks2.hdr.jobj)))
+		log_std(cd, _("WARNING: LUKS2 keyslots area size changed to %" PRIu64 " bytes.\n"),
+			LUKS2_keyslots_size(cd->u.luks2.hdr.jobj));
+
 	if (!integrity && sector_size > SECTOR_SIZE) {
 		dev_size -= (crypt_get_data_offset(cd) * SECTOR_SIZE);
 		if (dev_size % sector_size) {
@@ -1765,6 +1817,8 @@ static int _crypt_format_luks2(struct crypt_device *cd,
 	if (r < 0) {
 		log_err(cd, _("Cannot wipe header on device %s."),
 			mdata_device_path(cd));
+		if (dev_size < LUKS2_hdr_and_areas_size(cd->u.luks2.hdr.jobj))
+			log_err(cd, _("Device %s is too small."), device_path(crypt_metadata_device(cd)));
 		goto out;
 	}
 
@@ -1775,7 +1829,7 @@ static int _crypt_format_luks2(struct crypt_device *cd,
 				      8 * SECTOR_SIZE, 8 * SECTOR_SIZE, NULL, NULL);
 		if (r < 0) {
 			if (r == -EBUSY)
-				log_err(cd, _("Cannot format device %s which is still in use."),
+				log_err(cd, _("Cannot format device %s in use."),
 					data_device_path(cd));
 			else if (r == -EACCES) {
 				log_err(cd, _("Cannot format device %s, permission denied."),
@@ -2217,17 +2271,10 @@ static int _compare_volume_keys(struct volume_key *svk, unsigned skeyring_only, 
 	if (!skeyring_only && !tkeyring_only)
 		return memcmp(svk->key, tvk->key, svk->keylength);
 
-	return 0;
-}
+	if (svk->key_description && tvk->key_description)
+		return strcmp(svk->key_description, tvk->key_description);
 
-/* compare two strings (allows NULL) */
-static int _strcmp_null(const char *a, const char *b)
-{
-	if (!a && !b)
-		return 0;
-	else if (!a || !b)
-		return 1;
-	return strcmp(a, b);
+	return 0;
 }
 
 static int _compare_device_types(struct crypt_device *cd,
@@ -2239,9 +2286,9 @@ static int _compare_device_types(struct crypt_device *cd,
 		return -EINVAL;
 	}
 
-	if (isLUKS2(cd->type) && !src->uuid) {
-		if (strncmp("INTEGRITY-", tgt->uuid, strlen("INTEGRITY-"))) {
-			log_dbg(cd, "Unexpected uuid prefix %s in target integrity device.", tgt->uuid);
+	if (isLUKS2(cd->type) && !strncmp("INTEGRITY-", tgt->uuid, strlen("INTEGRITY-"))) {
+		if (crypt_uuid_cmp(tgt->uuid, src->uuid)) {
+			log_dbg(cd, "LUKS UUID mismatch.");
 			return -EINVAL;
 		}
 	} else if (isLUKS(cd->type)) {
@@ -2283,7 +2330,7 @@ static int _compare_crypt_devices(struct crypt_device *cd,
 		log_dbg(cd, "Cipher specs do not match.");
 		return -EINVAL;
 	}
-	if (_strcmp_null(src->u.crypt.integrity, tgt->u.crypt.integrity)) {
+	if (crypt_strcmp(src->u.crypt.integrity, tgt->u.crypt.integrity)) {
 		log_dbg(cd, "Integrity parameters do not match.");
 		return -EINVAL;
 	}
@@ -2326,9 +2373,9 @@ static int _compare_integrity_devices(struct crypt_device *cd,
 		return -EINVAL;
 	}
 
-	if (_strcmp_null(src->u.integrity.integrity,	     tgt->u.integrity.integrity) ||
-	    _strcmp_null(src->u.integrity.journal_integrity, tgt->u.integrity.journal_integrity) ||
-	    _strcmp_null(src->u.integrity.journal_crypt,     tgt->u.integrity.journal_crypt)) {
+	if (crypt_strcmp(src->u.integrity.integrity,	     tgt->u.integrity.integrity) ||
+	    crypt_strcmp(src->u.integrity.journal_integrity, tgt->u.integrity.journal_integrity) ||
+	    crypt_strcmp(src->u.integrity.journal_crypt,     tgt->u.integrity.journal_crypt)) {
 		log_dbg(cd, "Journal parameters do not match.");
 		return -EINVAL;
 	}
@@ -2358,7 +2405,7 @@ static int _compare_integrity_devices(struct crypt_device *cd,
 	return 0;
 }
 
-static int _compare_dm_devices(struct crypt_device *cd,
+int crypt_compare_dm_devices(struct crypt_device *cd,
 			       const struct crypt_dm_active_device *src,
 			       const struct crypt_dm_active_device *tgt)
 {
@@ -2392,6 +2439,9 @@ static int _compare_dm_devices(struct crypt_device *cd,
 			break;
 		case DM_INTEGRITY:
 			r = _compare_integrity_devices(cd, s, t);
+			break;
+		case DM_LINEAR:
+			r = (s->u.linear.offset == t->u.linear.offset) ? 0 : -EINVAL;
 			break;
 		default:
 			r = -ENOTSUP;
@@ -2431,7 +2481,7 @@ static int _reload_device(struct crypt_device *cd, const char *name,
 		goto out;
 	}
 
-	r = _compare_dm_devices(cd, sdmd, &tdmd);
+	r = crypt_compare_dm_devices(cd, sdmd, &tdmd);
 	if (r) {
 		log_err(cd, _("Mismatching parameters on device %s."), name);
 		goto out;
@@ -2516,7 +2566,7 @@ static int _reload_device_with_integrity(struct crypt_device *cd,
 		goto out;
 	}
 
-	r = _compare_dm_devices(cd, sdmdi, &tdmdi);
+	r = crypt_compare_dm_devices(cd, sdmdi, &tdmdi);
 	if (r) {
 		log_err(cd, _("Mismatching parameters on device %s."), iname);
 		goto out;
@@ -2536,7 +2586,7 @@ static int _reload_device_with_integrity(struct crypt_device *cd,
 
 	src->data_device = data_device;
 
-	r = _compare_dm_devices(cd, sdmd, &tdmd);
+	r = crypt_compare_dm_devices(cd, sdmd, &tdmd);
 	if (r) {
 		log_err(cd, _("Crypt devices mismatch."));
 		goto out;
@@ -2575,17 +2625,17 @@ static int _reload_device_with_integrity(struct crypt_device *cd,
 	tdmd.size = sdmd->size;
 
 	if ((r = dm_reload_device(cd, iname, sdmdi, 0, 0))) {
-		log_dbg(cd, "Failed to reload device %s.", iname);
+		log_err(cd, _("Failed to reload device %s."), iname);
 		goto out;
 	}
 
 	if ((r = dm_reload_device(cd, name, &tdmd, 0, 0))) {
-		log_dbg(cd, "Failed to reload device %s.", name);
+		log_err(cd, _("Failed to reload device %s."), name);
 		goto err_clear;
 	}
 
 	if ((r = dm_suspend_device(cd, name, 0))) {
-		log_dbg(cd, "Failed to suspend device %s.", name);
+		log_err(cd, _("Failed to suspend device %s."), name);
 		goto err_clear;
 	}
 
@@ -2695,8 +2745,7 @@ int crypt_resize(struct crypt_device *cd, const char *name, uint64_t new_size)
 		goto out;
 
 	if (MISALIGNED(new_size, tgt->u.crypt.sector_size >> SECTOR_SHIFT)) {
-		log_err(cd, _("Device %s size is not aligned to requested sector size (%u bytes)."),
-			crypt_get_device_name(cd), (unsigned)tgt->u.crypt.sector_size);
+		log_err(cd, _("Device size is not aligned to requested sector size."));
 		r = -EINVAL;
 		goto out;
 	}
@@ -2869,12 +2918,13 @@ void crypt_free(struct crypt_device *cd)
 	dm_backend_exit(cd);
 	crypt_free_volume_key(cd->volume_key);
 
+	crypt_free_type(cd);
+
 	device_free(cd, cd->device);
 	device_free(cd, cd->metadata_device);
 
 	free(CONST_CAST(void*)cd->pbkdf.type);
 	free(CONST_CAST(void*)cd->pbkdf.hash);
-	crypt_free_type(cd);
 
 	/* Some structures can contain keys (TCRYPT), wipe it */
 	crypt_memzero(cd, sizeof(*cd));
@@ -3487,7 +3537,7 @@ int crypt_keyslot_destroy(struct crypt_device *cd, int keyslot)
 
 	if (isLUKS1(cd->type)) {
 		if (ki == CRYPT_SLOT_INACTIVE) {
-			log_err(cd, _("Key slot %d is not used."), keyslot);
+			log_err(cd, _("Keyslot %d is not active."), keyslot);
 			return -EINVAL;
 		}
 		return LUKS_del_key(keyslot, &cd->u.luks1.hdr, cd);
@@ -3560,7 +3610,7 @@ static int _create_device_with_integrity(struct crypt_device *cd,
 
 	device_check = dmd->flags & CRYPT_ACTIVATE_SHARED ? DEV_OK : DEV_EXCL;
 
-	r = INTEGRITY_activate_dmd_device(cd, iname, dmdi);
+	r = INTEGRITY_activate_dmd_device(cd, iname, CRYPT_INTEGRITY, dmdi);
 	if (r)
 		return r;
 
@@ -3759,6 +3809,7 @@ static int _open_and_activate_reencrypt_device(struct crypt_device *cd,
 	size_t passphrase_size,
 	uint32_t flags)
 {
+	bool dynamic_size;
 	crypt_reencrypt_info ri;
 	uint64_t minimal_size, device_size;
 	struct volume_key *vks = NULL;
@@ -3785,8 +3836,10 @@ static int _open_and_activate_reencrypt_device(struct crypt_device *cd,
 	if (ri == CRYPT_REENCRYPT_CRASH) {
 		r = LUKS2_reencrypt_locked_recovery_by_passphrase(cd, keyslot,
 				keyslot, passphrase, passphrase_size, flags, &vks);
-		if (r < 0)
+		if (r < 0) {
+			log_err(cd, _("LUKS2 reencryption recovery failed."));
 			goto err;
+		}
 		keyslot = r;
 
 		ri = LUKS2_reenc_status(hdr);
@@ -3805,7 +3858,7 @@ static int _open_and_activate_reencrypt_device(struct crypt_device *cd,
 		goto err;
 	}
 
-	if (LUKS2_get_data_size(hdr, &minimal_size, NULL))
+	if (LUKS2_get_data_size(hdr, &minimal_size, &dynamic_size))
 		goto err;
 
 	if (!vks) {
@@ -3817,11 +3870,10 @@ static int _open_and_activate_reencrypt_device(struct crypt_device *cd,
 	log_dbg(cd, "Entering clean reencryption state mode.");
 
 	if (r >= 0)
-		r = luks2_check_device_size(cd, hdr, minimal_size >> SECTOR_SHIFT,
-					    &device_size, true);
+		r = luks2_check_device_size(cd, hdr, minimal_size, &device_size, true, dynamic_size);
 
 	if (r >= 0)
-		r = LUKS2_activate_multi(cd, name, vks, flags);
+		r = LUKS2_activate_multi(cd, name, vks, device_size >> SECTOR_SHIFT, flags);
 err:
 	crypt_reencrypt_unlock(cd, reencrypt_lock);
 	if (r < 0)
@@ -4271,6 +4323,7 @@ int crypt_get_active_device(struct crypt_device *cd, const char *name,
 	struct crypt_dm_active_device dmd, dmdi = {};
 	const char *namei = NULL;
 	struct dm_target *tgt = &dmd.segment;
+	uint64_t min_offset = UINT64_MAX;
 
 	if (!cd || !name || !cad)
 		return -EINVAL;
@@ -4279,21 +4332,8 @@ int crypt_get_active_device(struct crypt_device *cd, const char *name,
 	if (r < 0)
 		return r;
 
-	if (!single_segment(&dmd)) {
-		log_dbg(cd, "Unexpected multi-segment device detected.");
-		r = -ENOTSUP;
-		goto out;
-	}
-
-	if (tgt->type != DM_CRYPT &&
-	    tgt->type != DM_VERITY &&
-	    tgt->type != DM_INTEGRITY) {
-		r = -ENOTSUP;
-		goto out;
-	}
-
 	/* For LUKS2 with integrity we need flags from underlying dm-integrity */
-	if (isLUKS2(cd->type) && crypt_get_integrity_tag_size(cd)) {
+	if (isLUKS2(cd->type) && crypt_get_integrity_tag_size(cd) && single_segment(&dmd)) {
 		namei = device_dm_name(tgt->data_device);
 		if (namei && dm_query_device(cd, namei, 0, &dmdi) >= 0)
 			dmd.flags |= dmdi.flags;
@@ -4302,15 +4342,29 @@ int crypt_get_active_device(struct crypt_device *cd, const char *name,
 	if (cd && isTCRYPT(cd->type)) {
 		cad->offset	= TCRYPT_get_data_offset(cd, &cd->u.tcrypt.hdr, &cd->u.tcrypt.params);
 		cad->iv_offset	= TCRYPT_get_iv_offset(cd, &cd->u.tcrypt.hdr, &cd->u.tcrypt.params);
-	} else if (tgt->type == DM_CRYPT) {
-		cad->offset	= tgt->u.crypt.offset;
-		cad->iv_offset	= tgt->u.crypt.iv_offset;
+	} else {
+		while (tgt) {
+			if (tgt->type == DM_CRYPT && (min_offset > tgt->u.crypt.offset)) {
+				min_offset = tgt->u.crypt.offset;
+				cad->iv_offset = tgt->u.crypt.iv_offset;
+			} else if (tgt->type == DM_INTEGRITY && (min_offset > tgt->u.integrity.offset)) {
+				min_offset = tgt->u.integrity.offset;
+				cad->iv_offset = 0;
+			} else if (tgt->type == DM_LINEAR && (min_offset > tgt->u.linear.offset)) {
+				min_offset = tgt->u.linear.offset;
+				cad->iv_offset = 0;
+			}
+			tgt = tgt->next;
+		}
 	}
+
+	if (min_offset != UINT64_MAX)
+		cad->offset = min_offset;
+
 	cad->size	= dmd.size;
 	cad->flags	= dmd.flags;
 
 	r = 0;
-out:
 	dm_targets_free(cd, &dmd);
 	dm_targets_free(cd, &dmdi);
 
@@ -4352,16 +4406,6 @@ int crypt_volume_key_get(struct crypt_device *cd,
 
 	if (!cd || !volume_key || !volume_key_size || (!isTCRYPT(cd->type) && !passphrase))
 		return -EINVAL;
-
-	/* wrapped keys or unbound keys may be exported */
-	if (crypt_fips_mode() &&
-	    !crypt_cipher_wrapped_key(crypt_get_cipher(cd), crypt_get_cipher_mode(cd))) {
-		if (!isLUKS2(cd->type) || keyslot == CRYPT_ANY_SLOT ||
-		    !LUKS2_keyslot_for_segment(&cd->u.luks2.hdr, keyslot, CRYPT_DEFAULT_SEGMENT)) {
-			log_err(cd, _("Function not available in FIPS mode."));
-			return -EACCES;
-		}
-	}
 
 	if (isLUKS2(cd->type) && keyslot != CRYPT_ANY_SLOT)
 		key_len = LUKS2_get_keyslot_stored_key_size(&cd->u.luks2.hdr, keyslot);
@@ -5508,10 +5552,10 @@ int crypt_keyslot_add_by_key(struct crypt_device *cd,
 
 	if (volume_key)
 		vk = crypt_alloc_volume_key(volume_key_size, volume_key);
-	else if (cd->volume_key)
-		vk = crypt_alloc_volume_key(cd->volume_key->keylength, cd->volume_key->key);
 	else if (flags & CRYPT_VOLUME_KEY_NO_SEGMENT)
 		vk = crypt_generate_volume_key(cd, volume_key_size);
+	else if (cd->volume_key)
+		vk = crypt_alloc_volume_key(cd->volume_key->keylength, cd->volume_key->key);
 	else
 		return -EINVAL;
 
@@ -5753,25 +5797,13 @@ void crypt_serialize_unlock(struct crypt_device *cd)
 crypt_reencrypt_info crypt_reencrypt_status(struct crypt_device *cd,
 		struct crypt_params_reencrypt *params)
 {
-	crypt_reencrypt_info ri;
-	struct luks2_hdr *hdr;
+	if (!cd || !isLUKS2(cd->type))
+		return CRYPT_REENCRYPT_NONE;
 
 	if (_onlyLUKS2(cd, CRYPT_CD_QUIET, CRYPT_REQUIREMENT_ONLINE_REENCRYPT))
 		return CRYPT_REENCRYPT_INVALID;
 
-	hdr = crypt_get_hdr(cd, CRYPT_LUKS2);
-
-	ri = LUKS2_reenc_status(hdr);
-	if (ri == CRYPT_REENCRYPT_NONE || ri == CRYPT_REENCRYPT_INVALID || !params)
-		return ri;
-
-	params->mode = LUKS2_reencrypt_mode(hdr);
-	params->resilience = LUKS2_reencrypt_protection_type(hdr);
-	params->hash = LUKS2_reencrypt_protection_hash(hdr);
-	params->data_shift = LUKS2_reencrypt_data_shift(hdr);
-	params->max_hotzone_size = 0;
-
-	return ri;
+	return LUKS2_reencrypt_status(cd, params);
 }
 
 static void __attribute__((destructor)) libcryptsetup_exit(void)

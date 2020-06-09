@@ -76,7 +76,7 @@ int LUKS2_keyslot_find_empty(struct luks2_hdr *hdr)
 	return -EINVAL;
 }
 
-/* Check if a keyslot is asssigned to specific segment */
+/* Check if a keyslot is assigned to specific segment */
 static int _keyslot_for_segment(struct luks2_hdr *hdr, int keyslot, int segment)
 {
 	int keyslot_digest, segment_digest, s, count = 0;
@@ -271,7 +271,8 @@ crypt_keyslot_info LUKS2_keyslot_info(struct luks2_hdr *hdr, int keyslot)
 	if (!LUKS2_get_keyslot_jobj(hdr, keyslot))
 		return CRYPT_SLOT_INACTIVE;
 
-	if (LUKS2_keyslot_unbound(hdr, keyslot))
+	if (LUKS2_digest_by_keyslot(hdr, keyslot) < 0 ||
+	    LUKS2_keyslot_unbound(hdr, keyslot))
 		return CRYPT_SLOT_UNBOUND;
 
 	if (LUKS2_keyslot_active_count(hdr, CRYPT_DEFAULT_SEGMENT) == 1 &&
@@ -926,25 +927,4 @@ int LUKS2_find_keyslot(struct luks2_hdr *hdr, const char *type)
 	}
 
 	return -ENOENT;
-}
-
-int LUKS2_find_keyslot_for_segment(struct luks2_hdr *hdr, int segment, const char *type)
-{
-	int i;
-	json_object *jobj_keyslot, *jobj_type;
-
-	for (i = 0; i < LUKS2_KEYSLOTS_MAX; i++) {
-		jobj_keyslot = LUKS2_get_keyslot_jobj(hdr, i);
-		if (!jobj_keyslot)
-			continue;
-
-		json_object_object_get_ex(jobj_keyslot, "type", &jobj_type);
-		if (strcmp(json_object_get_string(jobj_type), type))
-			continue;
-
-		if (!LUKS2_keyslot_for_segment(hdr, i, segment))
-			return i;
-	}
-
-	return -EINVAL;
 }

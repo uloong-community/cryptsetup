@@ -16,14 +16,15 @@ KEYFILE=keyfile1
 
 function remove_mapping()
 {
-	[ -b /dev/mapper/$MAP ] && dmsetup remove $MAP
+	[ -b /dev/mapper/$MAP ] && dmsetup remove --retry $MAP
 }
 
 function fail()
 {
 	[ -n "$1" ] && echo "$1"
 	echo " [FAILED]"
-	echo "FAILED at line $(caller)"
+	echo "FAILED backtrace:"
+	while caller $frame; do ((frame++)); done
 	remove_mapping
 	exit 2
 }

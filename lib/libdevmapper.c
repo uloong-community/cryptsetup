@@ -383,6 +383,16 @@ char *dm_device_path(const char *prefix, int major, int minor)
 	return strdup(path);
 }
 
+char *dm_device_name(const char *path)
+{
+	struct stat st;
+
+	if (stat(path, &st) < 0 || !S_ISBLK(st.st_mode))
+		return NULL;
+
+	return dm_device_path(NULL, major(st.st_rdev), minor(st.st_rdev));
+}
+
 static void hex_key(char *hexkey, size_t key_size, const char *key)
 {
 	unsigned i;
@@ -728,7 +738,7 @@ static char *get_dm_integrity_params(const struct dm_target *tgt, uint32_t flags
 	if (tgt->u.integrity.journal_watermark) {
 		num_options++;
 		snprintf(feature, sizeof(feature),
-			 /* bitmap oveloaded values */
+			 /* bitmap overloaded values */
 			 (flags & CRYPT_ACTIVATE_NO_JOURNAL_BITMAP) ? "sectors_per_bit:%u " : "journal_watermark:%u ",
 			 tgt->u.integrity.journal_watermark);
 		strncat(features, feature, sizeof(features) - strlen(features) - 1);
@@ -736,7 +746,7 @@ static char *get_dm_integrity_params(const struct dm_target *tgt, uint32_t flags
 	if (tgt->u.integrity.journal_commit_time) {
 		num_options++;
 		snprintf(feature, sizeof(feature),
-			 /* bitmap oveloaded values */
+			 /* bitmap overloaded values */
 			 (flags & CRYPT_ACTIVATE_NO_JOURNAL_BITMAP) ? "bitmap_flush_interval:%u " : "commit_time:%u ",
 			 tgt->u.integrity.journal_commit_time);
 		strncat(features, feature, sizeof(features) - strlen(features) - 1);
@@ -1449,10 +1459,9 @@ int dm_targets_allocate(struct dm_target *first, unsigned count)
 		return -EINVAL;
 
 	while (--count) {
-		first->next = malloc(sizeof(*first));
+		first->next = crypt_zalloc(sizeof(*first));
 		if (!first->next)
 			return -ENOMEM;
-		memset(first->next, 0, sizeof(*first));
 		first = first->next;
 	}
 
@@ -1540,7 +1549,7 @@ int dm_create_device(struct crypt_device *cd, const char *name,
 
 	if (r == -EINVAL && dmd->segment.type == DM_INTEGRITY && (dmd->flags & CRYPT_ACTIVATE_NO_JOURNAL_BITMAP) &&
 	    !(dmt_flags & DM_INTEGRITY_BITMAP_SUPPORTED))
-		log_err(cd, _("Requested dm-integtity bitmap mode is not supported."));
+		log_err(cd, _("Requested dm-integrity bitmap mode is not supported."));
 out:
 	dm_exit_context();
 	return r;
@@ -1566,7 +1575,7 @@ int dm_reload_device(struct crypt_device *cd, const char *name,
 	if (r == -EINVAL && (dmd->segment.type == DM_CRYPT || dmd->segment.type == DM_LINEAR)) {
 		if ((dmd->flags & (CRYPT_ACTIVATE_SAME_CPU_CRYPT|CRYPT_ACTIVATE_SUBMIT_FROM_CRYPT_CPUS)) &&
 	    !dm_flags(cd, DM_CRYPT, &dmt_flags) && !(dmt_flags & (DM_SAME_CPU_CRYPT_SUPPORTED|DM_SUBMIT_FROM_CRYPT_CPUS_SUPPORTED)))
-			log_err(cd, _("Requested dmcrypt performance options are not supported."));
+			log_err(cd, _("Requested dm-crypt performance options are not supported."));
 		if ((dmd->flags & CRYPT_ACTIVATE_ALLOW_DISCARDS) &&
 		    !dm_flags(cd, DM_CRYPT, &dmt_flags) && !(dmt_flags & DM_DISCARDS_SUPPORTED))
 			log_err(cd, _("Discard/TRIM is not supported."));
@@ -1911,10 +1920,9 @@ static int _dm_target_query_verity(struct crypt_device *cd,
 	char *hash_name = NULL, *root_hash = NULL, *salt = NULL, *fec_dev_str = NULL;
 
 	if (get_flags & DM_ACTIVE_VERITY_PARAMS) {
-		vp = malloc(sizeof(*vp));
+		vp = crypt_zalloc(sizeof(*vp));
 		if (!vp)
 			return -ENOMEM;
-		memset(vp, 0, sizeof(*vp));
 	}
 
 	tgt->type = DM_VERITY;
@@ -2212,12 +2220,12 @@ static int _dm_target_query_integrity(struct crypt_device *cd,
 			else if (sscanf(arg, "sectors_per_bit:%" PRIu64, &val64) == 1) {
 				if (val64 > UINT_MAX)
 					goto err;
-				/* overrloaded value for bitmap mode */
+				/* overloaded value for bitmap mode */
 				tgt->u.integrity.journal_watermark = (unsigned int)val64;
 			} else if (sscanf(arg, "commit_time:%u", &val) == 1)
 				tgt->u.integrity.journal_commit_time = val;
 			else if (sscanf(arg, "bitmap_flush_interval:%u", &val) == 1)
-				/* overrloaded value for bitmap mode */
+				/* overloaded value for bitmap mode */
 				tgt->u.integrity.journal_commit_time = val;
 			else if (sscanf(arg, "interleave_sectors:%u", &val) == 1)
 				tgt->u.integrity.interleave_sectors = val;
@@ -2517,16 +2525,6 @@ int dm_query_device(struct crypt_device *cd, const char *name,
 	return r;
 }
 
-static bool name_in_list(char **names, const char *name)
-{
-	while (*names) {
-		if (!strcmp(*names++, name))
-			return true;
-	}
-
-	return false;
-}
-
 static int _process_deps(struct crypt_device *cd, const char *prefix, struct dm_deps *deps, char **names, size_t names_offset, size_t names_length)
 {
 	struct crypt_dm_active_device dmd;
@@ -2553,7 +2551,7 @@ static int _process_deps(struct crypt_device *cd, const char *prefix, struct dm_
 
 		if (!dmd.uuid ||
 		    strncmp(prefix, dmd.uuid, strlen(prefix)) ||
-		    name_in_list(names, dmname))
+		    crypt_string_in(dmname, names, names_length))
 			*dmname = '\0';
 
 		dm_targets_free(cd, &dmd);

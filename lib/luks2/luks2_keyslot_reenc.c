@@ -77,7 +77,7 @@ int reenc_keyslot_alloc(struct crypt_device *cd,
 
 	json_object_object_add(jobj_keyslot, "type", json_object_new_string("reencrypt"));
 	json_object_object_add(jobj_keyslot, "key_size", json_object_new_int(1)); /* useless but mandatory */
-	json_object_object_add(jobj_keyslot, "mode", json_object_new_string(params->mode));
+	json_object_object_add(jobj_keyslot, "mode", json_object_new_string(crypt_reencrypt_mode_to_str(params->mode)));
 	if (params->direction == CRYPT_REENCRYPT_FORWARD)
 		json_object_object_add(jobj_keyslot, "direction", json_object_new_string("forward"));
 	else if (params->direction == CRYPT_REENCRYPT_BACKWARD)
@@ -256,8 +256,8 @@ static int reenc_keyslot_dump(struct crypt_device *cd, int keyslot)
 
 static int reenc_keyslot_validate(struct crypt_device *cd, json_object *jobj_keyslot)
 {
-	json_object *jobj_mode, *jobj_area, *jobj_type, *jobj_shift_size, *jobj_hash, *jobj_sector_size;
-	const char *mode, *type;
+	json_object *jobj_mode, *jobj_area, *jobj_type, *jobj_shift_size, *jobj_hash, *jobj_sector_size, *jobj_direction;
+	const char *mode, *type, *direction;
 	uint32_t sector_size;
 	uint64_t shift_size;
 
@@ -277,16 +277,23 @@ static int reenc_keyslot_validate(struct crypt_device *cd, json_object *jobj_key
 		return -EINVAL;
 
 	jobj_mode = json_contains(cd, jobj_keyslot, "", "reencrypt keyslot", "mode", json_type_string);
+	jobj_direction = json_contains(cd, jobj_keyslot, "", "reencrypt keyslot", "direction", json_type_string);
 
-	if (!jobj_mode || !json_contains(cd, jobj_keyslot, "", "reencrypt keyslot", "direction", json_type_string))
+	if (!jobj_mode || !jobj_direction)
 		return -EINVAL;
 
 	mode = json_object_get_string(jobj_mode);
 	type = json_object_get_string(jobj_type);
+	direction = json_object_get_string(jobj_direction);
 
 	if (strcmp(mode, "reencrypt") && strcmp(mode, "encrypt") &&
 	    strcmp(mode, "decrypt")) {
 		log_dbg(cd, "Illegal reencrypt mode %s.", mode);
+		return -EINVAL;
+	}
+
+	if (strcmp(direction, "forward") && strcmp(direction, "backward")) {
+		log_dbg(cd, "Illegal reencrypt direction %s.", direction);
 		return -EINVAL;
 	}
 

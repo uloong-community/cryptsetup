@@ -16,7 +16,7 @@ LOOPDEV=$(losetup -f 2>/dev/null)
 
 function dmremove() { # device
 	udevadm settle >/dev/null 2>&1
-	dmsetup remove $1 >/dev/null 2>&1
+	dmsetup remove --retry $1 >/dev/null 2>&1
 }
 
 function remove_mapping()
@@ -29,7 +29,8 @@ function remove_mapping()
 
 function fail()
 {
-	echo "FAILED at line $(caller)"
+	echo "FAILED backtrace:"
+	while caller $frame; do ((frame++)); done
 	remove_mapping
 	exit 2
 }
