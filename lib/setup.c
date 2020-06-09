@@ -27,15 +27,16 @@ static char *default_backend = NULL;
 #define at_least_one(a) ({ __typeof__(a) __at_least_one=(a); (__at_least_one)?__at_least_one:1; })
 
 static void logger(struct crypt_options *options, int class, char *format, ...) {
-        va_list argp;
-        char *target;
+	va_list argp;
+	char *target = NULL;
 
-        va_start(argp, format);
-        vasprintf(&target, format, argp);
-        options->icb->log(class, target);
+	va_start(argp, format);
 
-        va_end(argp);
-        free(target);
+	if (vasprintf(&target, format, argp) > 0)
+		options->icb->log(class, target);
+
+	va_end(argp);
+	free(target);
 }
 
 static void hexprintICB(struct crypt_options *options, int class, char *d, int n)
@@ -107,7 +108,7 @@ static char *process_key(struct crypt_options *options, char *pass, int passLen)
 		memcpy(key,pass,options->key_size);
 		return key;
 	}
-	
+
 	/* key is coming from tty, fd or binary stdin */
 	if (options->hash) {
 		if (hash(NULL, options->hash,
@@ -299,7 +300,7 @@ static int __crypt_create_device(int reload, struct setup_backend *backend,
 			return r;
 	} else {
 		if (r >= 0) {
-			set_error("Device already exists");
+			set_error("Device %s already exists.", options->name);
 			return -EEXIST;
 		}
 		if (r != -ENODEV)
@@ -335,24 +336,24 @@ static int __crypt_create_device(int reload, struct setup_backend *backend,
 		set_error("Key reading error");
 		return -ENOENT;
 	}
-	
+
 	processed_key = process_key(options,key,keyLen);
 	safe_free(key);
-	
+
 	if (!processed_key) {
 		const char *error=get_error();
 		if(error) {
-			char *c_error_handling_sucks;
-			asprintf(&c_error_handling_sucks,"Key processing error: %s",error);
-			set_error(c_error_handling_sucks);
+			char *c_error_handling_sucks = NULL;
+			if (asprintf(&c_error_handling_sucks,"Key processing error: %s",error) > 0)
+				set_error(c_error_handling_sucks);
 			free(c_error_handling_sucks);
 		} else
 			set_error("Key processing error");
 		return -ENOENT;
 	}
-	
-	r = backend->create(reload, options, processed_key);
-	
+
+	r = backend->create(reload, options, processed_key, NULL);
+
 	safe_free(processed_key);
 
 	return r;
@@ -404,7 +405,7 @@ static int __crypt_resize_device(int details, struct setup_backend *backend,
 	if (infos.readonly)
 		options->flags |= CRYPT_FLAG_READONLY;
 
-	r = backend->create(1, &tmp, key);
+	r = backend->create(1, &tmp, key, NULL);
 
 	safe_free(key);
 
@@ -430,7 +431,7 @@ static int __crypt_remove_device(int arg, struct setup_backend *backend,
 static int __crypt_luks_format(int arg, struct setup_backend *backend, struct crypt_options *options)
 {
 	int r;
-	
+
 	struct luks_phdr header;
 	struct luks_masterkey *mk=NULL;
 	char *password=NULL; 
@@ -440,10 +441,8 @@ static int __crypt_luks_format(int arg, struct setup_backend *backend, struct cr
 	int PBKDF2perSecond;
         int keyIndex;
 
-	if (!LUKS_device_ready(options->device, O_RDWR | O_EXCL)) {
-		set_error("Can not access device");
-		r = -ENOTBLK; goto out;
-	}
+	if (!LUKS_device_ready(options->device, O_RDWR | O_EXCL))
+		return -ENOTBLK;
 
 	mk = LUKS_generate_masterkey(options->key_size);
 	if(NULL == mk) return -ENOMEM; // FIXME This may be misleading, since we don't know what went wrong
@@ -509,26 +508,25 @@ static int __crypt_luks_open(int arg, struct setup_backend *backend, struct cryp
 {
 	struct luks_masterkey *mk=NULL;
 	struct luks_phdr hdr;
+	char *prompt = NULL;
 	char *password;
 	unsigned int passwordLen;
 	struct device_infos infos;
 	struct crypt_options tmp = {
 		.name = options->name,
 	};
-	char *dmCipherSpec;
+	char *dmCipherSpec = NULL;
 	int r, tries = options->tries;
 	int excl = (options->flags & CRYPT_FLAG_NON_EXCLUSIVE_ACCESS) ? 0 : O_EXCL ;
 
 	r = backend->status(0, &tmp, NULL);
 	if (r >= 0) {
-		set_error("Device already exists");
+		set_error("Device %s already exists.", options->name);
 		return -EEXIST;
 	}
 
-	if (!LUKS_device_ready(options->device, O_RDONLY | excl)) {
-		set_error("Can not access device");
+	if (!LUKS_device_ready(options->device, O_RDONLY | excl))
 		return -ENOTBLK;
-	}
 
 	if (get_device_infos(options->device, &infos) < 0) {
 		set_error("Can't get device information.\n");
@@ -538,10 +536,13 @@ static int __crypt_luks_open(int arg, struct setup_backend *backend, struct cryp
 	if (infos.readonly)
 		options->flags |= CRYPT_FLAG_READONLY;
 
+	if(asprintf(&prompt, "Enter LUKS passphrase for %s: ", options->device) < 0)
+		return -ENOMEM;
+
 start:
 	mk=NULL;
 
-	if(get_key("Enter LUKS passphrase: ",&password,&passwordLen, 0, options->key_file,  options->passphrase_fd, options->timeout, options->flags))
+	if(get_key(prompt, &password, &passwordLen, 0, options->key_file, options->passphrase_fd, options->timeout, options->flags))
 		tries--;
 	else
 		tries = 0;
@@ -558,10 +559,9 @@ start:
 
 	logger(options, CRYPT_LOG_NORMAL,"key slot %d unlocked.\n", r);
 
-	
+
 	options->offset = hdr.payloadOffset;
- 	asprintf(&dmCipherSpec, "%s-%s", hdr.cipherName, hdr.cipherMode);
-	if(!dmCipherSpec) {
+ 	if (asprintf(&dmCipherSpec, "%s-%s", hdr.cipherName, hdr.cipherMode) < 0) {
 		r = -ENOMEM;
 		goto out2;
 	}
@@ -579,16 +579,21 @@ start:
 		r = -EINVAL; goto out2;
 	}
 	options->size -= options->offset;
-	r = backend->create(0, options, mk->key);
+	/* FIXME: code allows multiple crypt mapping, cannot use uuid then.
+	 * anyway, it is dangerous and can corrupt data. Remove it in next version! */
+	r = backend->create(0, options, mk->key, excl ? hdr.uuid : NULL);
 
  out2:
 	free(dmCipherSpec);
+	dmCipherSpec = NULL;
  out1:
 	safe_free(password);
  out:
 	LUKS_dealloc_masterkey(mk);
 	if (r == -EPERM && tries > 0)
 		goto start;
+
+	free(prompt);
 
 	return r;
 }
@@ -601,11 +606,9 @@ static int __crypt_luks_add_key(int arg, struct setup_backend *backend, struct c
         unsigned int keyIndex;
 	const char *device = options->device;
 	int r;
-	
-	if (!LUKS_device_ready(options->device, O_RDWR)) {
-		set_error("Can not access device");
-		r = -ENOTBLK; goto out;
-	}
+
+	if (!LUKS_device_ready(options->device, O_RDWR))
+		return -ENOTBLK;
 
 	r = LUKS_read_phdr(device, &hdr);
 	if(r < 0) return r;
@@ -636,7 +639,7 @@ static int __crypt_luks_add_key(int arg, struct setup_backend *backend, struct c
 	        logger(options, CRYPT_LOG_NORMAL,"key slot %d unlocked.\n", r);
 
 	safe_free(password);
-	
+
 	get_key("Enter new passphrase for key slot: ",
                 &password,
                 &passwordLen,
@@ -671,10 +674,9 @@ static int luks_remove_helper(int arg, struct setup_backend *backend, struct cry
 	int keyIndex;
 	int openedIndex;
 	int r;
-	if (!LUKS_device_ready(options->device, O_RDWR)) {
-	    set_error("Can not access device");
-	    r = -ENOTBLK; goto out;
-	}
+
+	if (!LUKS_device_ready(options->device, O_RDWR))
+	    return -ENOTBLK;
 
 	if(supply_it) {
 	    get_key("Enter LUKS passphrase to be deleted: ",&password,&passwordLen, 0, options->new_key_file, options->passphrase_fd, options->timeout, options->flags);
@@ -881,7 +883,7 @@ int crypt_luksDump(struct crypt_options *options)
 
 			logger(options, CRYPT_LOG_NORMAL, "\tKey material offset:\t%d\n",hdr.keyblock[i].keyMaterialOffset);
 			logger(options, CRYPT_LOG_NORMAL, "\tAF stripes:            \t%d\n",hdr.keyblock[i].stripes);
-		}		
+		}
 		else 
 			logger(options, CRYPT_LOG_NORMAL, "Key Slot %d: DISABLED\n",i);
 	}

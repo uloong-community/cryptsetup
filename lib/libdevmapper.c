@@ -6,18 +6,24 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <sys/sysmacros.h>
+#include <sys/ioctl.h>
 #include <unistd.h>
 #include <dirent.h>
 #include <errno.h>
 #include <libdevmapper.h>
+#include <fcntl.h>
+#include <linux/fs.h>
 
 #include "libcryptsetup.h"
 #include "internal.h"
+#include "luks.h"
 
-#define DEVICE_DIR	"/dev"
-
-#define	CRYPT_TARGET	"crypt"
-#define	RETRY_COUNT	5
+#define DEVICE_DIR		"/dev"
+#define DM_UUID_PREFIX		"CRYPT-"
+#define DM_UUID_PREFIX_LEN	6
+#define DM_UUID_LEN		UUID_STRING_L
+#define DM_CRYPT_TARGET		"crypt"
+#define RETRY_COUNT		5
 
 static void set_dm_error(int level, const char *file, int line,
                          const char *f, ...)
@@ -109,6 +115,23 @@ static char *lookup_dev(const char *dev)
 	buf[PATH_MAX] = '\0';
 
 	return __lookup_dev(buf, makedev(major, minor));
+}
+
+static int _dev_read_ahead(const char *dev, uint32_t *read_ahead)
+{
+	int fd, r = 0;
+	long read_ahead_long;
+
+	if ((fd = open(dev, O_RDONLY)) < 0)
+		return 0;
+
+	r = ioctl(fd, BLKRAGET, &read_ahead_long) ? 0 : 1;
+	close(fd);
+
+	if (r)
+		*read_ahead = (uint32_t) read_ahead_long;
+
+	return r;
 }
 
 static char *get_params(struct crypt_options *options, const char *key)
@@ -227,17 +250,27 @@ static int _dm_remove(struct crypt_options *options, int force)
 }
 
 static int dm_create_device(int reload, struct crypt_options *options,
-                            const char *key)
+			    const char *key, const char *uuid)
 {
 	struct dm_task *dmt = NULL;
 	struct dm_task *dmt_query = NULL;
 	struct dm_info dmi;
 	char *params = NULL;
+	char *error = NULL;
+	char dev_uuid[DM_UUID_PREFIX_LEN + DM_UUID_LEN + 1] = {0};
 	int r = -EINVAL;
+	uint32_t read_ahead = 0;
 
 	params = get_params(options, key);
 	if (!params)
 		goto out_no_removal;
+ 
+	if (uuid) {
+		strncpy(dev_uuid, DM_UUID_PREFIX, DM_UUID_PREFIX_LEN);
+		strncpy(dev_uuid + DM_UUID_PREFIX_LEN, uuid, DM_UUID_LEN);
+		dev_uuid[DM_UUID_PREFIX_LEN + DM_UUID_LEN] = '\0';
+	}
+
 	if (!(dmt = dm_task_create(reload ? DM_DEVICE_RELOAD
 	                                  : DM_DEVICE_CREATE)))
 		goto out;
@@ -245,8 +278,18 @@ static int dm_create_device(int reload, struct crypt_options *options,
 		goto out;
 	if (options->flags & CRYPT_FLAG_READONLY && !dm_task_set_ro(dmt))
                 goto out;
-	if (!dm_task_add_target(dmt, 0, options->size, CRYPT_TARGET, params))
+	if (!dm_task_add_target(dmt, 0, options->size, DM_CRYPT_TARGET, params))
 		goto out;
+
+#ifdef DM_READ_AHEAD_MINIMUM_FLAG
+	if (_dev_read_ahead(options->device, &read_ahead) &&
+	    !dm_task_set_read_ahead(dmt, read_ahead, DM_READ_AHEAD_MINIMUM_FLAG))
+		goto out;
+#endif
+
+	if (uuid && !dm_task_set_uuid(dmt, dev_uuid))
+		goto out;
+
 	if (!dm_task_run(dmt))
 		goto out;
 
@@ -255,6 +298,8 @@ static int dm_create_device(int reload, struct crypt_options *options,
 		if (!(dmt = dm_task_create(DM_DEVICE_RESUME)))
 			goto out;
 		if (!dm_task_set_name(dmt, options->name))
+			goto out;
+		if (uuid && !dm_task_set_uuid(dmt, dev_uuid))
 			goto out;
 		if (!dm_task_run(dmt))
 			goto out;
@@ -268,17 +313,15 @@ static int dm_create_device(int reload, struct crypt_options *options,
 	r = 0;
 out:
 	if (r < 0 && !reload) {
-		char *error = (char *)get_error();
-		if (error)
-			error = strdup(error);
+		if (get_error())
+			error = strdup(get_error());
 
-		if (!_dm_remove(options, 0))
-			goto out_restore_error;
+		_dm_remove(options, 0);
 
-out_restore_error:
-		set_error("%s", error);
-		if (error)
+		if (error) {
+			set_error(error);
 			free(error);
+		}
 	}
 
 out_no_removal:
@@ -322,7 +365,7 @@ static int dm_query_device(int details, struct crypt_options *options,
 
 	next = dm_get_next_target(dmt, next, &start, &length,
 	                          &target_type, &params);
-	if (!target_type || strcmp(target_type, CRYPT_TARGET) != 0 ||
+	if (!target_type || strcmp(target_type, DM_CRYPT_TARGET) != 0 ||
 	    start != 0 || next)
 		goto out;
 

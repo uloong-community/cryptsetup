@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cryptsetup\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2009-01-13 20:50+0100\n"
+"POT-Creation-Date: 2009-06-22 16:15+0200\n"
 "PO-Revision-Date: 2007-09-29 20:44+0100\n"
 "Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
@@ -15,72 +15,82 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: lib/setup.c:690
+#: lib/setup.c:698
 msgid ""
 "This is the last keyslot. Device will become unusable after purging this key."
 msgstr ""
 "Det här är sista nyckelplatsen. Enheten kommer att bli oanvändbar efter att "
 "denna nyckel tagits bort."
 
-#: luks/keyencryption.c:70
+#: luks/keyencryption.c:72
 #, c-format
 msgid "Unable to obtain sector size for %s"
 msgstr "Kunde inte få sektorstorlek för %s"
 
-#: luks/keyencryption.c:132
+#: luks/keyencryption.c:162
 msgid "Failed to obtain device mapper directory."
 msgstr "Misslyckades med att få katalog för enhetsmappare."
 
-#: luks/keymanage.c:89
+#: luks/keymanage.c:91
 #, c-format
 msgid "Can't open device: %s\n"
 msgstr "Kan inte öppna enhet: %s\n"
 
-#: luks/keymanage.c:96
+#: luks/keymanage.c:98
 #, c-format
 msgid "%s is not a LUKS partition\n"
 msgstr "%s är inte en LUKS-partition\n"
 
-#: luks/keymanage.c:99
+#: luks/keymanage.c:101
 #, fuzzy
 msgid "unknown hash spec in phdr\n"
 msgstr "okänd hash angiven i phdr"
 
-#: luks/keymanage.c:102
+#: luks/keymanage.c:104
 #, fuzzy, c-format
 msgid "unknown LUKS version %d\n"
 msgstr "okänd version %d\n"
 
-#: luks/keymanage.c:130 luks/keymanage.c:412
+#: luks/keymanage.c:122
+#, c-format
+msgid "LUKS header detected but device %s is too small.\n"
+msgstr ""
+
+#: luks/keymanage.c:140 luks/keymanage.c:422
 #, fuzzy, c-format
 msgid "Can't open device %s"
 msgstr "Kan inte öppna enhet: %s\n"
 
-#: luks/keymanage.c:220
+#: luks/keymanage.c:230
 #, fuzzy, c-format
 msgid "key %d active, purge first"
 msgstr "nyckel %d är aktiv, ta bort först.\n"
 
-#: luks/keymanage.c:225
+#: luks/keymanage.c:235
 #, fuzzy, c-format
 msgid "key material section %d includes too few stripes. Header manipulation?"
 msgstr "nyckelmaterialsektion %d inkluderar för få delar. Manipulerat huvud?\n"
 
-#: luks/keymanage.c:447
+#: luks/keymanage.c:457
 #, c-format
 msgid "Key %d not active. Can't wipe.\n"
 msgstr "Nyckel %d är inte aktiv. Kan inte rensa.\n"
 
-#: luks/keymanage.c:492
+#: luks/keymanage.c:504
+#, c-format
+msgid "Device %s doesn't exist or access denied."
+msgstr ""
+
+#: luks/keymanage.c:510
 #, fuzzy, c-format
-msgid "Can't open device for %s%saccess: %s\n"
+msgid "Can't open device %s for %s%saccess."
 msgstr "Kan inte öppna enhet: %s\n"
 
-#: luks/keymanage.c:492
+#: luks/keymanage.c:511
 msgid "exclusive "
 msgstr ""
 
-#: luks/keymanage.c:492
+#: luks/keymanage.c:512
 msgid "writable "
 msgstr ""
 
