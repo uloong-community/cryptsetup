@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cryptsetup 1.0.1.fk01\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2006-08-04 23:05+0200\n"
+"POT-Creation-Date: 2007-01-02 16:49+0100\n"
 "PO-Revision-Date: 2005-08-18 19:52+0200\n"
 "Last-Translator: Florian Knauf <i-sys@gmx.net>\n"
 "Language-Team: German <de@li.org>\n"
@@ -25,47 +25,43 @@ msgstr ""
 msgid "Failed to obtain device mapper directory."
 msgstr ""
 
-#: luks/keymanage.c:53
-msgid "automatic header conversion from 0.99 to 0.991 triggered"
-msgstr ""
-
-#: luks/keymanage.c:68 luks/keymanage.c:117 luks/keymanage.c:380
+#: luks/keymanage.c:79 luks/keymanage.c:120 luks/keymanage.c:390
 #, fuzzy, c-format
 msgid "Can't open device: %s\n"
 msgstr "Fehler beim Öffnen des Geräts: %s"
 
-#: luks/keymanage.c:75
+#: luks/keymanage.c:86
 #, c-format
 msgid "%s is not a LUKS partition\n"
 msgstr ""
 
-#: luks/keymanage.c:78
+#: luks/keymanage.c:89
 #, fuzzy
 msgid "unknown hash spec in phdr"
 msgstr "Unbekannter Hash im Partitions-Header"
 
-#: luks/keymanage.c:81
+#: luks/keymanage.c:92
 #, c-format
 msgid "unknown version %d\n"
 msgstr ""
 
-#: luks/keymanage.c:210
+#: luks/keymanage.c:213
 #, c-format
 msgid "key %d active, purge first.\n"
 msgstr ""
 
-#: luks/keymanage.c:215
+#: luks/keymanage.c:218
 #, c-format
 msgid ""
 "key material section %d includes too few stripes. Header manipulation?\n"
 msgstr ""
 
-#: luks/keymanage.c:278
+#: luks/keymanage.c:281
 #, c-format
 msgid "key %d is disabled.\n"
 msgstr ""
 
-#: luks/keymanage.c:417
+#: luks/keymanage.c:427
 #, c-format
 msgid "Key %d not active. Can't wipe.\n"
 msgstr ""
