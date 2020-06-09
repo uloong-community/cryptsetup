@@ -40,6 +40,9 @@ def askyes(txt):
     print("Question:", txt)
     return 1
 
+def askpassword(txt):
+    return PASSWORD
+
 def print_status(c):
     r = c.status()
     print("status  :",end="")
@@ -53,7 +56,7 @@ def print_status(c):
 
 if os.geteuid() != 0:
 	print("WARNING: You must be root to run this test, test skipped.")
-	sys.exit(77)
+	sys.exit(0)
 
 os.system("dd if=/dev/zero of=" + IMG + " bs=1M count=32 >/dev/null 2>&1")
 
@@ -61,7 +64,8 @@ c = pycryptsetup.CryptSetup(
         device = IMG,
         name = DEVICE,
         yesDialog = askyes,
-        logFunc = log)
+        logFunc = log,
+        passwordDialog = askpassword)
 
 #c.debugLevel(pycryptsetup.CRYPT_DEBUG_ALL);
 c.debugLevel(pycryptsetup.CRYPT_DEBUG_NONE);
@@ -104,14 +108,16 @@ c = pycryptsetup.CryptSetup(
         device = IMG,
         name = DEVICE,
         yesDialog = askyes,
-        logFunc = log)
+        logFunc = log,
+        passwordDialog = askpassword)
 
 print("activate:", c.activate(name = DEVICE, passphrase = PASSWORD))
 
 c2 = pycryptsetup.CryptSetup(
         name = DEVICE,
         yesDialog = askyes,
-        logFunc = log)
+        logFunc = log,
+        passwordDialog = askpassword)
 
 info = c2.info()
 print("cipher  :", info["cipher"])

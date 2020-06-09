@@ -24,7 +24,6 @@
 #include <fcntl.h>
 #include <errno.h>
 #include "luks.h"
-#include "af.h"
 #include "internal.h"
 
 static void _error_hint(struct crypt_device *ctx, const char *device,
@@ -47,7 +46,7 @@ static int LUKS_endec_template(char *src, size_t srcLength,
 			       const char *cipher, const char *cipher_mode,
 			       struct volume_key *vk,
 			       unsigned int sector,
-			       ssize_t (*func)(int, size_t, size_t, void *, size_t),
+			       ssize_t (*func)(int, int, void *, size_t),
 			       int mode,
 			       struct crypt_device *ctx)
 {
@@ -63,17 +62,14 @@ static int LUKS_endec_template(char *src, size_t srcLength,
 			.vk     = vk,
 			.offset = sector,
 			.iv_offset = 0,
-			.sector_size = SECTOR_SIZE,
 		}
 	};
-	int r, devfd = -1;
-	size_t bsize, alignment;
+	int r, bsize, devfd = -1;
 
 	log_dbg("Using dmcrypt to access keyslot area.");
 
 	bsize = device_block_size(dmd.data_device);
-	alignment = device_alignment(dmd.data_device);
-	if (!bsize || !alignment)
+	if (bsize <= 0)
 		return -EINVAL;
 
 	dmd.size = size_round_up(srcLength, bsize) / SECTOR_SIZE;
@@ -117,16 +113,16 @@ static int LUKS_endec_template(char *src, size_t srcLength,
 		goto out;
 	}
 
-	r = func(devfd, bsize, alignment, src, srcLength);
+	r = func(devfd, bsize, src, srcLength);
 	if (r < 0) {
 		log_err(ctx, _("Failed to access temporary keystore device.\n"));
 		r = -EIO;
 	} else
 		r = 0;
  out:
-	if (devfd != -1)
+	if(devfd != -1)
 		close(devfd);
-	dm_remove_device(ctx, name, CRYPT_DEACTIVATE_FORCE);
+	dm_remove_device(ctx, name, 1, dmd.size);
 	return r;
 }
 
@@ -140,7 +136,7 @@ int LUKS_encrypt_to_storage(char *src, size_t srcLength,
 
 	struct device *device = crypt_metadata_device(ctx);
 	struct crypt_storage *s;
-	int devfd = -1, r = 0;
+	int devfd = -1, bsize, r = 0;
 
 	/* Only whole sector writes supported */
 	if (srcLength % SECTOR_SIZE)
@@ -175,18 +171,21 @@ int LUKS_encrypt_to_storage(char *src, size_t srcLength,
 	r = -EIO;
 
 	/* Write buffer to device */
+	bsize = device_block_size(device);
+	if (bsize <= 0)
+		goto out;
+
 	devfd = device_open(device, O_RDWR);
-	if (devfd < 0)
+	if (devfd == -1)
 		goto out;
 
 	if (lseek(devfd, sector * SECTOR_SIZE, SEEK_SET) == -1 ||
-	    write_blockwise(devfd, device_block_size(device),
-			    device_alignment(device), src, srcLength) == -1)
+	    write_blockwise(devfd, bsize, src, srcLength) == -1)
 		goto out;
 
 	r = 0;
 out:
-	if (devfd >= 0)
+	if(devfd != -1)
 		close(devfd);
 	if (r)
 		log_err(ctx, _("IO error while encrypting keyslot.\n"));
@@ -203,7 +202,7 @@ int LUKS_decrypt_from_storage(char *dst, size_t dstLength,
 {
 	struct device *device = crypt_metadata_device(ctx);
 	struct crypt_storage *s;
-	int devfd = -1, r = 0;
+	int devfd = -1, bsize, r = 0;
 
 	/* Only whole sector reads supported */
 	if (dstLength % SECTOR_SIZE)
@@ -231,13 +230,16 @@ int LUKS_decrypt_from_storage(char *dst, size_t dstLength,
 	r = -EIO;
 
 	/* Read buffer from device */
+	bsize = device_block_size(device);
+	if (bsize <= 0)
+		goto bad;
+
 	devfd = device_open(device, O_RDONLY);
-	if (devfd < 0)
+	if (devfd == -1)
 		goto bad;
 
 	if (lseek(devfd, sector * SECTOR_SIZE, SEEK_SET) == -1 ||
-	    read_blockwise(devfd, device_block_size(device),
-			   device_alignment(device), dst, dstLength) == -1)
+	    read_blockwise(devfd, bsize, dst, dstLength) == -1)
 		goto bad;
 
 	close(devfd);
@@ -248,7 +250,7 @@ int LUKS_decrypt_from_storage(char *dst, size_t dstLength,
 
 	return r;
 bad:
-	if (devfd >= 0)
+	if(devfd != -1)
 		close(devfd);
 
 	log_err(ctx, _("IO error while decrypting keyslot.\n"));

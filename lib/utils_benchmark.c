@@ -197,7 +197,7 @@ int crypt_benchmark(struct crypt_device *cd,
 	char *c;
 	int r;
 
-	if (!cipher || !cipher_mode || !volume_key_size || !encryption_mbs || !decryption_mbs)
+	if (!cipher || !cipher_mode || !volume_key_size)
 		return -EINVAL;
 
 	r = init_crypto(cd);
@@ -231,109 +231,39 @@ out:
 	return r;
 }
 
-int crypt_benchmark_pbkdf(struct crypt_device *cd,
-	struct crypt_pbkdf_type *pbkdf,
+int crypt_benchmark_kdf(struct crypt_device *cd,
+	const char *kdf,
+	const char *hash,
 	const char *password,
 	size_t password_size,
 	const char *salt,
 	size_t salt_size,
-	size_t volume_key_size,
-	int (*progress)(uint32_t time_ms, void *usrptr),
-	void *usrptr)
+	uint64_t *iterations_sec)
 {
-	int r;
-	const char *kdf_opt;
+	int r, key_length = 0;
 
-	if (!pbkdf || (!password && password_size))
+	if (!iterations_sec)
 		return -EINVAL;
 
 	r = init_crypto(cd);
 	if (r < 0)
 		return r;
 
-	kdf_opt = !strcmp(pbkdf->type, CRYPT_KDF_PBKDF2) ? pbkdf->hash : "";
+	// FIXME: this should be in KDF check API parameters later
+	if (cd)
+		key_length = crypt_get_volume_key_size(cd);
 
-	log_dbg("Running %s(%s) benchmark.", pbkdf->type, kdf_opt);
+	if (key_length == 0)
+		key_length = DEFAULT_LUKS1_KEYBITS / 8;
 
-	r = crypt_pbkdf_perf(pbkdf->type, pbkdf->hash, password, password_size,
-			     salt, salt_size, volume_key_size, pbkdf->time_ms,
-			     pbkdf->max_memory_kb, pbkdf->parallel_threads,
-			     &pbkdf->iterations, &pbkdf->max_memory_kb, progress, usrptr);
+	if (!strncmp(kdf, "pbkdf2", 6))
+		r = crypt_pbkdf_check(kdf, hash, password, password_size,
+				      salt, salt_size, key_length, iterations_sec);
+	else
+		r = -EINVAL;
 
 	if (!r)
-		log_dbg("Benchmark returns %s(%s) %u iterations, %u memory, %u threads (for %zu-bits key).",
-			pbkdf->type, kdf_opt, pbkdf->iterations, pbkdf->max_memory_kb,
-			pbkdf->parallel_threads, volume_key_size * 8);
-	return r;
-}
-
-static int benchmark_callback(uint32_t time_ms, void *usrptr)
-{
-	struct crypt_pbkdf_type *pbkdf = usrptr;
-
-	log_dbg("PBKDF benchmark: memory cost = %u, iterations = %u, "
-		"threads = %u (took %u ms)", pbkdf->max_memory_kb,
-		pbkdf->iterations, pbkdf->parallel_threads, time_ms);
-
-	return 0;
-}
-
-/*
- * Used in internal places to benchmark crypt_device context PBKDF.
- * Once requested parameters are benchmarked, iterations attribute is set,
- * and the benchamarked values can be reused.
- * Note that memory cost can be changed after benchark (if used).
- * NOTE: You need to check that you are benchmarking for the same key size.
- */
-int crypt_benchmark_pbkdf_internal(struct crypt_device *cd,
-				   struct crypt_pbkdf_type *pbkdf,
-				   size_t volume_key_size)
-{
-	double PBKDF2_tmp;
-	uint32_t ms_tmp;
-	int r = -EINVAL;
-
-	/* Already benchmarked */
-	if (pbkdf->iterations) {
-		log_dbg("Reusing PBKDF values.");
-		return 0;
-	}
-
-	if (pbkdf->flags & CRYPT_PBKDF_NO_BENCHMARK) {
-		log_err(cd, _("PBKDF benchmark disabled but iterations not set.\n"));
-		return -EINVAL;
-	}
-
-	if (!strcmp(pbkdf->type, CRYPT_KDF_PBKDF2)) {
-		/*
-		 * For PBKDF2 it is enouch to run benchmark for only 1 second
-		 * and interpolate final iterarions value from it.
-		 */
-		ms_tmp = pbkdf->time_ms;
-		pbkdf->time_ms = 1000;
-		pbkdf->parallel_threads = 0; /* N/A in PBKDF2 */
-		pbkdf->max_memory_kb = 0; /* N/A in PBKDF2 */
-
-		r = crypt_benchmark_pbkdf(cd, pbkdf, "foo", 3, "bar", 3,
-					volume_key_size, &benchmark_callback, pbkdf);
-		pbkdf->time_ms = ms_tmp;
-		if (r < 0) {
-			log_err(cd, _("Not compatible PBKDF2 options (using hash algorithm %s).\n"),
-				pbkdf->hash);
-			return r;
-		}
-
-		PBKDF2_tmp = ((double)pbkdf->iterations * pbkdf->time_ms / 1000.);
-		if (PBKDF2_tmp > (double)UINT32_MAX)
-			return -EINVAL;
-		pbkdf->iterations = at_least((uint32_t)PBKDF2_tmp, MIN_PBKDF2_ITERATIONS);
-	} else {
-		r = crypt_benchmark_pbkdf(cd, pbkdf, "foo", 3,
-			"0123456789abcdef0123456789abcdef", 32,
-			volume_key_size, &benchmark_callback, pbkdf);
-		if (r < 0)
-			log_err(cd, _("Not compatible PBKDF options.\n"));
-	}
-
+		log_dbg("KDF %s, hash %s: %" PRIu64 " iterations per second (%d-bits key).",
+			kdf, hash, *iterations_sec, key_length * 8);
 	return r;
 }

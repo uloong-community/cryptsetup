@@ -531,14 +531,6 @@ static int TCRYPT_init_hdr(struct crypt_device *cd,
 			continue;
 		if (!(params->flags & CRYPT_TCRYPT_VERA_MODES) && tcrypt_kdf[i].veracrypt)
 			continue;
-		if ((params->flags & CRYPT_TCRYPT_VERA_MODES) && params->veracrypt_pim) {
-			/* adjust iterations to given PIM cmdline parameter */
-			if (params->flags & CRYPT_TCRYPT_SYSTEM_HEADER)
-				tcrypt_kdf[i].iterations = params->veracrypt_pim * 2048;
-			else
-				tcrypt_kdf[i].iterations = 15000 + (params->veracrypt_pim * 1000);
-		}
-
 		/* Derive header key */
 		log_dbg("TCRYPT: trying KDF: %s-%s-%d.",
 			tcrypt_kdf[i].name, tcrypt_kdf[i].hash, tcrypt_kdf[i].iterations);
@@ -546,7 +538,7 @@ static int TCRYPT_init_hdr(struct crypt_device *cd,
 				(char*)pwd, passphrase_size,
 				hdr->salt, TCRYPT_HDR_SALT_LEN,
 				key, TCRYPT_HDR_KEY_LEN,
-				tcrypt_kdf[i].iterations, 0, 0);
+				tcrypt_kdf[i].iterations);
 		if (r < 0 && crypt_hash_size(tcrypt_kdf[i].hash) < 0) {
 			log_verbose(cd, _("PBKDF2 hash algorithm %s not available, skipping.\n"),
 				      tcrypt_kdf[i].hash);
@@ -600,12 +592,16 @@ int TCRYPT_read_phdr(struct crypt_device *cd,
 	struct device *base_device, *device = crypt_metadata_device(cd);
 	ssize_t hdr_size = sizeof(struct tcrypt_phdr);
 	char *base_device_path;
-	int devfd = 0, r;
+	int devfd = 0, r, bs;
 
 	assert(sizeof(struct tcrypt_phdr) == 512);
 
 	log_dbg("Reading TCRYPT header of size %zu bytes from device %s.",
 		hdr_size, device_path(device));
+
+	bs = device_block_size(device);
+	if (bs < 0)
+		return bs;
 
 	if (params->flags & CRYPT_TCRYPT_SYSTEM_HEADER &&
 	    crypt_dev_is_partition(device_path(device))) {
@@ -624,41 +620,35 @@ int TCRYPT_read_phdr(struct crypt_device *cd,
 	} else
 		devfd = device_open(device, O_RDONLY);
 
-	if (devfd < 0) {
+	if (devfd == -1) {
 		log_err(cd, _("Cannot open device %s.\n"), device_path(device));
 		return -EINVAL;
 	}
 
 	r = -EIO;
 	if (params->flags & CRYPT_TCRYPT_SYSTEM_HEADER) {
-		if (read_lseek_blockwise(devfd, device_block_size(device),
-			device_alignment(device), hdr, hdr_size,
+		if (read_lseek_blockwise(devfd, bs, hdr, hdr_size,
 			TCRYPT_HDR_SYSTEM_OFFSET) == hdr_size) {
 			r = TCRYPT_init_hdr(cd, hdr, params);
 		}
 	} else if (params->flags & CRYPT_TCRYPT_HIDDEN_HEADER) {
 		if (params->flags & CRYPT_TCRYPT_BACKUP_HEADER) {
-			if (read_lseek_blockwise(devfd, device_block_size(device),
-				device_alignment(device), hdr, hdr_size,
+			if (read_lseek_blockwise(devfd, bs, hdr, hdr_size,
 				TCRYPT_HDR_HIDDEN_OFFSET_BCK) == hdr_size)
 				r = TCRYPT_init_hdr(cd, hdr, params);
 		} else {
-			if (read_lseek_blockwise(devfd, device_block_size(device),
-				device_alignment(device), hdr, hdr_size,
+			if (read_lseek_blockwise(devfd, bs, hdr, hdr_size,
 				TCRYPT_HDR_HIDDEN_OFFSET) == hdr_size)
 				r = TCRYPT_init_hdr(cd, hdr, params);
-			if (r && read_lseek_blockwise(devfd, device_block_size(device),
-				device_alignment(device), hdr, hdr_size,
+			if (r && read_lseek_blockwise(devfd, bs, hdr, hdr_size,
 				TCRYPT_HDR_HIDDEN_OFFSET_OLD) == hdr_size)
 				r = TCRYPT_init_hdr(cd, hdr, params);
 		}
 	} else if (params->flags & CRYPT_TCRYPT_BACKUP_HEADER) {
-		if (read_lseek_blockwise(devfd, device_block_size(device),
-			device_alignment(device), hdr, hdr_size,
+		if (read_lseek_blockwise(devfd, bs, hdr, hdr_size,
 			TCRYPT_HDR_OFFSET_BCK) == hdr_size)
 			r = TCRYPT_init_hdr(cd, hdr, params);
-	} else if (read_blockwise(devfd, device_block_size(device),
-			device_alignment(device), hdr, hdr_size) == hdr_size)
+	} else if (read_blockwise(devfd, bs, hdr, hdr_size) == hdr_size)
 		r = TCRYPT_init_hdr(cd, hdr, params);
 
 	close(devfd);
@@ -693,7 +683,7 @@ int TCRYPT_activate(struct crypt_device *cd,
 	struct device *device = NULL, *part_device = NULL;
 	unsigned int i;
 	int r;
-	uint32_t req_flags, dmc_flags;
+	uint32_t req_flags;
 	struct tcrypt_algs *algs;
 	enum devcheck device_check;
 	struct crypt_dm_active_device dmd = {
@@ -704,7 +694,6 @@ int TCRYPT_activate(struct crypt_device *cd,
 			.cipher = cipher,
 			.offset = crypt_get_data_offset(cd),
 			.iv_offset = crypt_get_iv_offset(cd),
-			.sector_size = crypt_get_sector_size(cd),
 		}
 	};
 
@@ -820,8 +809,7 @@ int TCRYPT_activate(struct crypt_device *cd,
 			break;
 	}
 
-	if (r < 0 &&
-	    (dm_flags(DM_CRYPT, &dmc_flags) || ((dmc_flags & req_flags) != req_flags))) {
+	if (r < 0 && !(dm_flags() & req_flags)) {
 		log_err(cd, _("Kernel doesn't support TCRYPT compatible mapping.\n"));
 		r = -ENOTSUP;
 	}
@@ -832,7 +820,7 @@ int TCRYPT_activate(struct crypt_device *cd,
 }
 
 static int TCRYPT_remove_one(struct crypt_device *cd, const char *name,
-		      const char *base_uuid, int index, uint32_t flags)
+		      const char *base_uuid, int index)
 {
 	struct crypt_dm_active_device dmd = {};
 	char dm_name[PATH_MAX];
@@ -847,13 +835,13 @@ static int TCRYPT_remove_one(struct crypt_device *cd, const char *name,
 
 	r = dm_query_device(cd, dm_name, DM_ACTIVE_UUID, &dmd);
 	if (!r && !strncmp(dmd.uuid, base_uuid, strlen(base_uuid)))
-		r = dm_remove_device(cd, dm_name, flags);
+		r = dm_remove_device(cd, dm_name, 0, 0);
 
 	free(CONST_CAST(void*)dmd.uuid);
 	return r;
 }
 
-int TCRYPT_deactivate(struct crypt_device *cd, const char *name, uint32_t flags)
+int TCRYPT_deactivate(struct crypt_device *cd, const char *name)
 {
 	struct crypt_dm_active_device dmd = {};
 	int r;
@@ -864,15 +852,15 @@ int TCRYPT_deactivate(struct crypt_device *cd, const char *name, uint32_t flags)
 	if (!dmd.uuid)
 		return -EINVAL;
 
-	r = dm_remove_device(cd, name, flags);
+	r = dm_remove_device(cd, name, 0, 0);
 	if (r < 0)
 		goto out;
 
-	r = TCRYPT_remove_one(cd, name, dmd.uuid, 1, flags);
+	r = TCRYPT_remove_one(cd, name, dmd.uuid, 1);
 	if (r < 0)
 		goto out;
 
-	r = TCRYPT_remove_one(cd, name, dmd.uuid, 2, flags);
+	r = TCRYPT_remove_one(cd, name, dmd.uuid, 2);
 	if (r < 0)
 		goto out;
 out:
