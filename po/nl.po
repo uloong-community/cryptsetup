@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cryptsetup-1.7.1\n"
 "Report-Msgid-Bugs-To: dm-crypt@saout.de\n"
-"POT-Creation-Date: 2016-06-04 13:16+0200\n"
+"POT-Creation-Date: 2016-02-21 21:24+0100\n"
 "PO-Revision-Date: 2016-02-29 19:15+0100\n"
 "Last-Translator: Koen Torfs <koen@drunkfelines.com>\n"
 "Language-Team: Dutch <vertaling@vrijschrift.org>\n"
@@ -18,43 +18,30 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Poedit 1.6.10\n"
 
-#: lib/libdevmapper.c:262
+#: lib/libdevmapper.c:253
 msgid "Cannot initialize device-mapper, running as non-root user.\n"
-msgstr ""
-"Kan apparaatstoewijzer niet initialiseren, uitvoering als non-root "
-"gebruiker.\n"
+msgstr "Kan apparaatstoewijzer niet initialiseren, uitvoering als non-root gebruiker.\n"
 
-#: lib/libdevmapper.c:265
+#: lib/libdevmapper.c:256
 msgid "Cannot initialize device-mapper. Is dm_mod kernel module loaded?\n"
-msgstr ""
-"Kan apparaatstoewijzer niet initialiseren. Is kernelmodule dm_mod geladen?\n"
+msgstr "Kan apparaatstoewijzer niet initialiseren. Is kernelmodule dm_mod geladen?\n"
 
-#: lib/libdevmapper.c:581
+#: lib/libdevmapper.c:551
 #, c-format
 msgid "DM-UUID for device %s was truncated.\n"
 msgstr "DM-UUID voor apparaat %s werd afgekapt.\n"
 
-#: lib/libdevmapper.c:729
-#, fuzzy
-msgid "Requested dm-crypt performance options are not supported.\n"
-msgstr "Aangevraagde prestatie-opties voor dmcrypt worden niet ondersteund.\n"
-
-#: lib/libdevmapper.c:735
-#, fuzzy
-msgid ""
-"Requested dm-verity data corruption handling options are not supported.\n"
+#: lib/libdevmapper.c:699
+msgid "Requested dmcrypt performance options are not supported.\n"
 msgstr "Aangevraagde prestatie-opties voor dmcrypt worden niet ondersteund.\n"
 
 #: lib/random.c:76
 msgid ""
 "System is out of entropy while generating volume key.\n"
-"Please move mouse or type some text in another window to gather some random "
-"events.\n"
+"Please move mouse or type some text in another window to gather some random events.\n"
 msgstr ""
-"Systeem heeft niet genoeg willekeurige gegevens om de sleutel tot het "
-"opslagmedium verder te genereren.\n"
-"Beweeg de muis of typ wat tekst in een nieuw venster om enkele willekeurige "
-"evenementen te verzamelen.\n"
+"Systeem heeft niet genoeg willekeurige gegevens om de sleutel tot het opslagmedium verder te genereren.\n"
+"Beweeg de muis of typ wat tekst in een nieuw venster om enkele willekeurige evenementen te verzamelen.\n"
 
 #: lib/random.c:80
 #, c-format
@@ -98,8 +85,7 @@ msgstr "Sleutelbehandelingsfout (met hash %s in gebruik).\n"
 
 #: lib/setup.c:285
 msgid "Cannot determine device type. Incompatible activation of device?\n"
-msgstr ""
-"Apparaatstype kan niet bepaald worden. Incompatibele apparaatsactivering?\n"
+msgstr "Apparaatstype kan niet bepaald worden. Incompatibele apparaatsactivering?\n"
 
 #: lib/setup.c:289 lib/setup.c:1546
 msgid "This operation is supported only for LUKS device.\n"
@@ -250,9 +236,7 @@ msgstr "Voer wachtwoord in: "
 
 #: lib/setup.c:1716 lib/setup.c:1852
 msgid "Cannot add key slot, all slots disabled and no volume key provided.\n"
-msgstr ""
-"Kan geen sleutelplaats toevoegen, alle plaatsen zijn uitgeschakeld en er is "
-"geen sleutel tot het opslagmedium voorzien.\n"
+msgstr "Kan geen sleutelplaats toevoegen, alle plaatsen zijn uitgeschakeld en er is geen sleutel tot het opslagmedium voorzien.\n"
 
 #: lib/setup.c:1725 lib/setup.c:1858 lib/setup.c:1862
 msgid "Enter any passphrase: "
@@ -298,8 +282,7 @@ msgstr "Apparaat %s bestaat reeds.\n"
 
 #: lib/setup.c:2180
 msgid "Incorrect volume key specified for plain device.\n"
-msgstr ""
-"Incorrecte sleutel tot het opslagmedium voor normaal apparaat verschaft.\n"
+msgstr "Incorrecte sleutel tot het opslagmedium voor normaal apparaat verschaft.\n"
 
 #: lib/setup.c:2213
 msgid "Incorrect root hash specified for verity device.\n"
@@ -369,7 +352,7 @@ msgstr "Wachtwoorden komen niet overeen.\n"
 msgid "Cannot use offset with terminal input.\n"
 msgstr "Kan de gegevenspositie niet via terminalinvoer gebruiken.\n"
 
-#: lib/utils_crypt.c:369 lib/tcrypt/tcrypt.c:468
+#: lib/utils_crypt.c:369 lib/tcrypt/tcrypt.c:467
 msgid "Failed to open key file.\n"
 msgstr "Openen van sleutelbestand is mislukt.\n"
 
@@ -393,53 +376,44 @@ msgstr "Maximum sleutelbestandsgrootte overschreden.\n"
 msgid "Cannot read requested amount of data.\n"
 msgstr "Kan aangevraagde hoeveelheid data niet lezen.\n"
 
-#: lib/utils_device.c:138 lib/luks1/keyencryption.c:90
+#: lib/utils_device.c:136 lib/luks1/keyencryption.c:90
 #, c-format
 msgid "Device %s doesn't exist or access denied.\n"
 msgstr "Apparaat %s bestaat niet of toegang is geweigerd.\n"
 
-#: lib/utils_device.c:432
+#: lib/utils_device.c:430
 msgid "Cannot use a loopback device, running as non-root user.\n"
-msgstr ""
-"Kan geen loopback-apparaat gebruiken, uitvoering als non-root gebruiker.\n"
+msgstr "Kan geen loopback-apparaat gebruiken, uitvoering als non-root gebruiker.\n"
 
-#: lib/utils_device.c:435
+#: lib/utils_device.c:433
 msgid "Cannot find a free loopback device.\n"
 msgstr "Kan geen vrij loopback-apparaat vinden.\n"
 
-#: lib/utils_device.c:442
-msgid ""
-"Attaching loopback device failed (loop device with autoclear flag is "
-"required).\n"
-msgstr ""
-"Vastmaken loopback-apparaat gefaald (loop-apparaat met autoclear-vlag is "
-"vereist).\n"
+#: lib/utils_device.c:440
+msgid "Attaching loopback device failed (loop device with autoclear flag is required).\n"
+msgstr "Vastmaken loopback-apparaat gefaald (loop-apparaat met autoclear-vlag is vereist).\n"
 
-#: lib/utils_device.c:486
+#: lib/utils_device.c:484
 #, c-format
 msgid "Cannot use device %s which is in use (already mapped or mounted).\n"
-msgstr ""
-"Kan apparaat %s niet gebruiken; het is nog actief (reeds toegewezen of "
-"aangekoppeld).\n"
+msgstr "Kan apparaat %s niet gebruiken; het is nog actief (reeds toegewezen of aangekoppeld).\n"
 
-#: lib/utils_device.c:490
+#: lib/utils_device.c:488
 #, c-format
 msgid "Cannot get info about device %s.\n"
 msgstr "Kan geen informatie verkrijgen over apparaat %s.\n"
 
-#: lib/utils_device.c:496
+#: lib/utils_device.c:494
 #, c-format
 msgid "Requested offset is beyond real size of device %s.\n"
-msgstr ""
-"De aangevraagde gegevenspositie valt buiten de werkelijke grootte van "
-"apparaat %s.\n"
+msgstr "De aangevraagde gegevenspositie valt buiten de werkelijke grootte van apparaat %s.\n"
 
-#: lib/utils_device.c:504
+#: lib/utils_device.c:502
 #, c-format
 msgid "Device %s has zero size.\n"
 msgstr "Apparaat %s heeft grootte nul.\n"
 
-#: lib/utils_device.c:515
+#: lib/utils_device.c:513
 #, c-format
 msgid "Device %s is too small.\n"
 msgstr "Apparaat %s is te klein.\n"
@@ -451,15 +425,14 @@ msgid ""
 "Check that kernel supports %s cipher (check syslog for more info).\n"
 msgstr ""
 "Kan dm-crypt sleuteltoewijzing niet instellen voor apparaat %s.\n"
-"Kijk na of de kernel versleutelalgoritme %s ondersteunt (bekijk syslog voor "
-"meer informatie).\n"
+"Kijk na of de kernel versleutelalgoritme %s ondersteunt (bekijk syslog voor meer informatie).\n"
 
 #: lib/luks1/keyencryption.c:42
 msgid "Key size in XTS mode must be 256 or 512 bits.\n"
 msgstr "In XTS-modus moet de sleutelgrootte 256 of 512 bits zijn.\n"
 
 #: lib/luks1/keyencryption.c:96 lib/luks1/keymanage.c:296
-#: lib/luks1/keymanage.c:583 lib/luks1/keymanage.c:1033
+#: lib/luks1/keymanage.c:572 lib/luks1/keymanage.c:1022
 #, c-format
 msgid "Cannot write to device %s, permission denied.\n"
 msgstr "Kan apparaat %s niet beschrijven: toestemming geweigerd.\n"
@@ -485,8 +458,8 @@ msgstr "Invoer/uitvoerfout tijdens het ontsleutelen van de sleutelplaats.\n"
 msgid "Device %s is too small. (LUKS requires at least %<PRIu64> bytes.)\n"
 msgstr "Apparaat %s is te klein. (LUKS vereist minstens %<PRIu64> bytes.)\n"
 
-#: lib/luks1/keymanage.c:180 lib/luks1/keymanage.c:419
-#: src/cryptsetup_reencrypt.c:1152
+#: lib/luks1/keymanage.c:180 lib/luks1/keymanage.c:418
+#: src/cryptsetup_reencrypt.c:1131
 #, c-format
 msgid "Device %s is not a valid LUKS device.\n"
 msgstr "Apparaat %s is geen geldig LUKS-apparaat.\n"
@@ -506,25 +479,23 @@ msgstr "Kan reservekopiebestand %s van koptekst niet aanmaken.\n"
 msgid "Cannot write header backup file %s.\n"
 msgstr "Kan reservekopiebestand %s van koptekst niet schrijven.\n"
 
-#: lib/luks1/keymanage.c:238
+#: lib/luks1/keymanage.c:239
 msgid "Backup file doesn't contain valid LUKS header.\n"
 msgstr "Reservekopiebestand bevat geen geldige LUKS-koptekst.\n"
 
-#: lib/luks1/keymanage.c:251 lib/luks1/keymanage.c:497
+#: lib/luks1/keymanage.c:252 lib/luks1/keymanage.c:496
 #, c-format
 msgid "Cannot open header backup file %s.\n"
 msgstr "Kan reservekopiebestand %s van koptekst niet openen.\n"
 
-#: lib/luks1/keymanage.c:257
+#: lib/luks1/keymanage.c:258
 #, c-format
 msgid "Cannot read header backup file %s.\n"
 msgstr "Kan reservekopiebestand %s van koptekst niet lezen.\n"
 
 #: lib/luks1/keymanage.c:269
 msgid "Data offset or key size differs on device and backup, restore failed.\n"
-msgstr ""
-"Verschillende gegevenspositie of sleutelgrootte in apparaat en reservekopie; "
-"herstelling is mislukt.\n"
+msgstr "Verschillende gegevenspositie of sleutelgrootte in apparaat en reservekopie; herstelling is mislukt.\n"
 
 #: lib/luks1/keymanage.c:277
 #, c-format
@@ -532,20 +503,12 @@ msgid "Device %s %s%s"
 msgstr "Apparaat %s %s%s"
 
 #: lib/luks1/keymanage.c:278
-msgid ""
-"does not contain LUKS header. Replacing header can destroy data on that "
-"device."
-msgstr ""
-"bevat geen LUKS-koptekst. Het vervangen van de koptekst kan gegevens op het "
-"apparaat vernietigen."
+msgid "does not contain LUKS header. Replacing header can destroy data on that device."
+msgstr "bevat geen LUKS-koptekst. Het vervangen van de koptekst kan gegevens op het apparaat vernietigen."
 
 #: lib/luks1/keymanage.c:279
-msgid ""
-"already contains LUKS header. Replacing header will destroy existing "
-"keyslots."
-msgstr ""
-"bevat reeds een LUKS-koptekst. Het vervangen van de koptekst zal bestaande "
-"sleutelplaatsen vernietigen."
+msgid "already contains LUKS header. Replacing header will destroy existing keyslots."
+msgstr "bevat reeds een LUKS-koptekst. Het vervangen van de koptekst zal bestaande sleutelplaatsen vernietigen."
 
 #: lib/luks1/keymanage.c:280
 msgid ""
@@ -553,146 +516,134 @@ msgid ""
 "WARNING: real device header has different UUID than backup!"
 msgstr ""
 "\n"
-"WAARSCHUWING: originele apparaatkoptekst heeft een ander UUID dan de "
-"reservekopie!"
+"WAARSCHUWING: originele apparaatkoptekst heeft een ander UUID dan de reservekopie!"
 
-#: lib/luks1/keymanage.c:299 lib/luks1/keymanage.c:536
-#: lib/luks1/keymanage.c:586 lib/tcrypt/tcrypt.c:625 lib/verity/verity.c:82
-#: lib/verity/verity.c:180 lib/verity/verity_hash.c:292
+#: lib/luks1/keymanage.c:299 lib/luks1/keymanage.c:535
+#: lib/luks1/keymanage.c:575 lib/tcrypt/tcrypt.c:624 lib/verity/verity.c:82
+#: lib/verity/verity.c:179 lib/verity/verity_hash.c:292
 #: lib/verity/verity_hash.c:303 lib/verity/verity_hash.c:323
-#: src/cryptsetup_reencrypt.c:154
 #, c-format
 msgid "Cannot open device %s.\n"
 msgstr "Kan apparaat %s niet openen.\n"
 
-#: lib/luks1/keymanage.c:330
+#: lib/luks1/keymanage.c:329
 msgid "Non standard key size, manual repair required.\n"
 msgstr "Niet-standaard sleutelgrootte, handmatige herstelling is vereist.\n"
 
-#: lib/luks1/keymanage.c:335
+#: lib/luks1/keymanage.c:334
 msgid "Non standard keyslots alignment, manual repair required.\n"
-msgstr ""
-"Niet-standaard sleutelplaatsuitlijning, handmatige herstelling is vereist.\n"
+msgstr "Niet-standaard sleutelplaatsuitlijning, handmatige herstelling is vereist.\n"
 
-#: lib/luks1/keymanage.c:341
+#: lib/luks1/keymanage.c:340
 msgid "Repairing keyslots.\n"
 msgstr "Sleutelplaatsen worden hersteld.\n"
 
-#: lib/luks1/keymanage.c:352
+#: lib/luks1/keymanage.c:351
 msgid "Repair failed."
 msgstr "Herstelling is mislukt."
 
-#: lib/luks1/keymanage.c:364
+#: lib/luks1/keymanage.c:363
 #, c-format
 msgid "Keyslot %i: offset repaired (%u -> %u).\n"
 msgstr "Sleutelplaats %i: gegevenspositie hersteld (%u -> %u).\n"
 
-#: lib/luks1/keymanage.c:372
+#: lib/luks1/keymanage.c:371
 #, c-format
 msgid "Keyslot %i: stripes repaired (%u -> %u).\n"
 msgstr "Sleutelplaats %i: fragmenten hersteld (%u -> %u).\n"
 
-#: lib/luks1/keymanage.c:381
+#: lib/luks1/keymanage.c:380
 #, c-format
 msgid "Keyslot %i: bogus partition signature.\n"
 msgstr "Sleutelplaats %i: valse partitiehandtekening.\n"
 
-#: lib/luks1/keymanage.c:386
+#: lib/luks1/keymanage.c:385
 #, c-format
 msgid "Keyslot %i: salt wiped.\n"
 msgstr "Sleutelplaats %i: salt uitgewist.\n"
 
-#: lib/luks1/keymanage.c:397
+#: lib/luks1/keymanage.c:396
 msgid "Writing LUKS header to disk.\n"
 msgstr "LUKS-koptekst wordt naar schijf geschreven.\n"
 
-#: lib/luks1/keymanage.c:422
+#: lib/luks1/keymanage.c:421
 #, c-format
 msgid "Unsupported LUKS version %d.\n"
 msgstr "Niet-ondersteunde LUKS-versie %d.\n"
 
-#: lib/luks1/keymanage.c:428 lib/luks1/keymanage.c:672
+#: lib/luks1/keymanage.c:427 lib/luks1/keymanage.c:661
 #, c-format
 msgid "Requested LUKS hash %s is not supported.\n"
 msgstr "Aangevraagde LUKS-hash %s wordt niet ondersteund.\n"
 
-#: lib/luks1/keymanage.c:443
+#: lib/luks1/keymanage.c:442
 #, c-format
 msgid "LUKS keyslot %u is invalid.\n"
 msgstr "LUKS-sleutelplaats %u is ongeldig.\n"
 
-#: lib/luks1/keymanage.c:457 src/cryptsetup.c:668
+#: lib/luks1/keymanage.c:456 src/cryptsetup.c:668
 msgid "No known problems detected for LUKS header.\n"
 msgstr "Geen gekende problemen gevonden bij LUKS-koptekst.\n"
 
-#: lib/luks1/keymanage.c:607
+#: lib/luks1/keymanage.c:596
 #, c-format
 msgid "Error during update of LUKS header on device %s.\n"
 msgstr "Fout bij het bijwerken van LUKS-koptekst op apparaat %s.\n"
 
-#: lib/luks1/keymanage.c:614
+#: lib/luks1/keymanage.c:603
 #, c-format
 msgid "Error re-reading LUKS header after update on device %s.\n"
-msgstr ""
-"Fout bij het herlezen van LUKS-koptekst na bijwerken van apparaat %s.\n"
+msgstr "Fout bij het herlezen van LUKS-koptekst na bijwerken van apparaat %s.\n"
 
-#: lib/luks1/keymanage.c:665
+#: lib/luks1/keymanage.c:654
 #, c-format
-msgid ""
-"Data offset for detached LUKS header must be either 0 or higher than header "
-"size (%d sectors).\n"
-msgstr ""
-"De datagegevenspositie voor een aparte LUKS-koptekst moet of 0 zijn, of "
-"hoger liggen dan de koptekstgrootte (%d sectoren).\n"
+msgid "Data offset for detached LUKS header must be either 0 or higher than header size (%d sectors).\n"
+msgstr "De datagegevenspositie voor een aparte LUKS-koptekst moet of 0 zijn, of hoger liggen dan de koptekstgrootte (%d sectoren).\n"
 
-#: lib/luks1/keymanage.c:677 lib/luks1/keymanage.c:768
+#: lib/luks1/keymanage.c:666 lib/luks1/keymanage.c:757
 msgid "Wrong LUKS UUID format provided.\n"
 msgstr "Verkeerd LUKS UUID-formaat verschaft.\n"
 
-#: lib/luks1/keymanage.c:706
+#: lib/luks1/keymanage.c:695
 msgid "Cannot create LUKS header: reading random salt failed.\n"
 msgstr "Kan LUKS-koptekst niet aanmaken: lezen van random salt is mislukt.\n"
 
-#: lib/luks1/keymanage.c:713 lib/luks1/keymanage.c:809
+#: lib/luks1/keymanage.c:702 lib/luks1/keymanage.c:798
 #, c-format
 msgid "Not compatible PBKDF2 options (using hash algorithm %s).\n"
 msgstr "Niet-compatibele PBKDF2-opties (met hash-algoritme %s in gebruik).\n"
 
-#: lib/luks1/keymanage.c:728
+#: lib/luks1/keymanage.c:717
 #, c-format
 msgid "Cannot create LUKS header: header digest failed (using hash %s).\n"
-msgstr ""
-"Kan LUKS-koptekst niet aanmaken: koptekst-extract is mislukt (met %s-hash).\n"
+msgstr "Kan LUKS-koptekst niet aanmaken: koptekst-extract is mislukt (met %s-hash).\n"
 
-#: lib/luks1/keymanage.c:793
+#: lib/luks1/keymanage.c:782
 #, c-format
 msgid "Key slot %d active, purge first.\n"
 msgstr "Sleutelplaats %d is actief; ruim eerst op.\n"
 
-#: lib/luks1/keymanage.c:799
+#: lib/luks1/keymanage.c:788
 #, c-format
 msgid "Key slot %d material includes too few stripes. Header manipulation?\n"
-msgstr ""
-"Inhoud van sleutelplaats %d bevat te weinig fragmenten. "
-"Koptekstmanipulatie?\n"
+msgstr "Inhoud van sleutelplaats %d bevat te weinig fragmenten. Koptekstmanipulatie?\n"
 
-#: lib/luks1/keymanage.c:966
+#: lib/luks1/keymanage.c:955
 #, c-format
 msgid "Key slot %d unlocked.\n"
 msgstr "Sleutelplaats %d is ontgrendeld.\n"
 
-#: lib/luks1/keymanage.c:1001 src/cryptsetup.c:867
-#: src/cryptsetup_reencrypt.c:1041 src/cryptsetup_reencrypt.c:1078
+#: lib/luks1/keymanage.c:990 src/cryptsetup.c:867
+#: src/cryptsetup_reencrypt.c:1020 src/cryptsetup_reencrypt.c:1057
 msgid "No key available with this passphrase.\n"
 msgstr "Geen sleutel beschikbaar met dit wachtwoord.\n"
 
-#: lib/luks1/keymanage.c:1019
+#: lib/luks1/keymanage.c:1008
 #, c-format
 msgid "Key slot %d is invalid, please select keyslot between 0 and %d.\n"
-msgstr ""
-"Sleutelplaats %d is ongeldig, selecteer een sleutelplaats tussen 0 en %d.\n"
+msgstr "Sleutelplaats %d is ongeldig, selecteer een sleutelplaats tussen 0 en %d.\n"
 
-#: lib/luks1/keymanage.c:1037
+#: lib/luks1/keymanage.c:1026
 #, c-format
 msgid "Cannot wipe device %s.\n"
 msgstr "Kan apparaat %s niet wissen.\n"
@@ -711,59 +662,54 @@ msgstr "Onverenigbaar loop-AES-sleutelbestand gevonden.\n"
 
 #: lib/loopaes/loopaes.c:244
 msgid "Kernel doesn't support loop-AES compatible mapping.\n"
-msgstr ""
-"Toewijzingen compatibel met loop-AES worden niet ondersteund door de "
-"kernel.\n"
+msgstr "Toewijzingen compatibel met loop-AES worden niet ondersteund door de kernel.\n"
 
-#: lib/tcrypt/tcrypt.c:476
+#: lib/tcrypt/tcrypt.c:475
 #, c-format
 msgid "Error reading keyfile %s.\n"
 msgstr "Fout bij het lezen van sleutelbestand %s.\n"
 
-#: lib/tcrypt/tcrypt.c:514
+#: lib/tcrypt/tcrypt.c:513
 #, c-format
 msgid "Maximum TCRYPT passphrase length (%d) exceeded.\n"
 msgstr "Maximum TCRYPT-wachtwoorlengte (%d) overschreden.\n"
 
-#: lib/tcrypt/tcrypt.c:544
+#: lib/tcrypt/tcrypt.c:543
 #, c-format
 msgid "PBKDF2 hash algorithm %s not available, skipping.\n"
 msgstr "PBKDF2 hash-algoritme %s is niet beschikbaar, wordt overgeslaan.\n"
 
-#: lib/tcrypt/tcrypt.c:562 src/cryptsetup.c:621
+#: lib/tcrypt/tcrypt.c:561 src/cryptsetup.c:621
 msgid "Required kernel crypto interface not available.\n"
 msgstr "Benodigde kernel cryptografie-interface is niet beschikbaar.\n"
 
-#: lib/tcrypt/tcrypt.c:564 src/cryptsetup.c:623
+#: lib/tcrypt/tcrypt.c:563 src/cryptsetup.c:623
 msgid "Ensure you have algif_skcipher kernel module loaded.\n"
 msgstr "Kijk na of kernelmodule algif_skcipher geladen is.\n"
 
-#: lib/tcrypt/tcrypt.c:708
+#: lib/tcrypt/tcrypt.c:707
 #, c-format
 msgid "Activation is not supported for %d sector size.\n"
 msgstr "Activatie wordt niet ondersteund voor %d sectorgrootte.\n"
 
-#: lib/tcrypt/tcrypt.c:714
+#: lib/tcrypt/tcrypt.c:713
 msgid "Kernel doesn't support activation for this TCRYPT legacy mode.\n"
-msgstr ""
-"Activatie voor deze TCRYPT-legacymodus wordt niet ondersteund door de "
-"kernel.\n"
+msgstr "Activatie voor deze TCRYPT-legacymodus wordt niet ondersteund door de kernel.\n"
 
-#: lib/tcrypt/tcrypt.c:748
+#: lib/tcrypt/tcrypt.c:744
 #, c-format
 msgid "Activating TCRYPT system encryption for partition %s.\n"
 msgstr "TCRYPT-systeemversleuteling voor partitie %s wordt geactiveerd.\n"
 
-#: lib/tcrypt/tcrypt.c:815
+#: lib/tcrypt/tcrypt.c:810
 msgid "Kernel doesn't support TCRYPT compatible mapping.\n"
-msgstr ""
-"Toewijzingen compatibel met TCRYPT worden niet ondersteund door de kernel.\n"
+msgstr "Toewijzingen compatibel met TCRYPT worden niet ondersteund door de kernel.\n"
 
-#: lib/tcrypt/tcrypt.c:1030
+#: lib/tcrypt/tcrypt.c:1024
 msgid "This function is not supported without TCRYPT header load."
 msgstr "Deze functie wordt niet ondersteund zonder TCRYPT-koptekst."
 
-#: lib/verity/verity.c:70 lib/verity/verity.c:173
+#: lib/verity/verity.c:70 lib/verity/verity.c:172
 #, c-format
 msgid "Verity device %s doesn't use on-disk header.\n"
 msgstr "VERITY-apparaat %s gebruikt geen on-disk koptekst.\n"
@@ -782,21 +728,21 @@ msgstr "Niet-ondersteunde VERITY-versie %d.\n"
 msgid "VERITY header corrupted.\n"
 msgstr "VERITY-koptekst beschadigd.\n"
 
-#: lib/verity/verity.c:167
+#: lib/verity/verity.c:166
 #, c-format
 msgid "Wrong VERITY UUID format provided on device %s.\n"
 msgstr "Verkeerd VERITY UUID-formaat verschaft op apparaat %s.\n"
 
-#: lib/verity/verity.c:199
+#: lib/verity/verity.c:196
 #, c-format
 msgid "Error during update of verity header on device %s.\n"
 msgstr "Fout bij het bijwerken van VERITY-koptekst op apparaat %s.\n"
 
-#: lib/verity/verity.c:279
+#: lib/verity/verity.c:276
 msgid "Kernel doesn't support dm-verity mapping.\n"
 msgstr "dm-verity toewijzingen niet ondersteund door kernel.\n"
 
-#: lib/verity/verity.c:290
+#: lib/verity/verity.c:287
 msgid "Verity device detected corruption after activation.\n"
 msgstr "VERITY-apparaat ontdekte beschadiging na activatie.\n"
 
@@ -841,38 +787,25 @@ msgstr "Creatie hash-gebied gefaald.\n"
 
 #: lib/verity/verity_hash.c:414
 #, c-format
-msgid ""
-"WARNING: Kernel cannot activate device if data block size exceeds page size "
-"(%u).\n"
-msgstr ""
-"WAARSCHUWING: Kernel kan apparaat niet activeren als de gegevensblokgrootte "
-"groter is dan de paginagrootte (%u).\n"
+msgid "WARNING: Kernel cannot activate device if data block size exceeds page size (%u).\n"
+msgstr "WAARSCHUWING: Kernel kan apparaat niet activeren als de gegevensblokgrootte groter is dan de paginagrootte (%u).\n"
 
 #: src/cryptsetup.c:92
 msgid "Can't do passphrase verification on non-tty inputs.\n"
-msgstr ""
-"Kan geen wachtwoordverificatie uitvoeren op invoer van buiten de terminal.\n"
+msgstr "Kan geen wachtwoordverificatie uitvoeren op invoer van buiten de terminal.\n"
 
 #: src/cryptsetup.c:133 src/cryptsetup.c:564 src/cryptsetup.c:711
-#: src/cryptsetup_reencrypt.c:524 src/cryptsetup_reencrypt.c:578
+#: src/cryptsetup_reencrypt.c:523 src/cryptsetup_reencrypt.c:577
 msgid "No known cipher specification pattern detected.\n"
 msgstr "Geen bekend specificatiepatroon voor het sleutelalgoritme gevonden.\n"
 
 #: src/cryptsetup.c:141
-msgid ""
-"WARNING: The --hash parameter is being ignored in plain mode with keyfile "
-"specified.\n"
-msgstr ""
-"WAARSCHUWING: In normale modus met opgegeven sleutelbestand wordt de --hash-"
-"parameter genegeerd.\n"
+msgid "WARNING: The --hash parameter is being ignored in plain mode with keyfile specified.\n"
+msgstr "WAARSCHUWING: In normale modus met opgegeven sleutelbestand wordt de --hash-parameter genegeerd.\n"
 
 #: src/cryptsetup.c:149
-msgid ""
-"WARNING: The --keyfile-size option is being ignored, the read size is the "
-"same as the encryption key size.\n"
-msgstr ""
-"WAARSCHUWING: De optie --keyfile-size wordt genegeerd, de leesgrootte is "
-"gelijk aan de encryptiesleutelgrootte.\n"
+msgid "WARNING: The --keyfile-size option is being ignored, the read size is the same as the encryption key size.\n"
+msgstr "WAARSCHUWING: De optie --keyfile-size wordt genegeerd, de leesgrootte is gelijk aan de encryptiesleutelgrootte.\n"
 
 #: src/cryptsetup.c:215
 msgid "Option --key-file is required.\n"
@@ -888,11 +821,9 @@ msgid ""
 "which allows access to encrypted partition without passphrase.\n"
 "This dump should be always stored encrypted on safe place."
 msgstr ""
-"Dump van koptekst met sleutel tot het opslagmedium bevat gevoelige "
-"informatie\n"
+"Dump van koptekst met sleutel tot het opslagmedium bevat gevoelige informatie\n"
 "die zonder wachtwoord toegang verschaft tot versleutelde partities.\n"
-"De dump zou steeds versleuteld en op een veilige plaats bewaard moeten "
-"worden."
+"De dump zou steeds versleuteld en op een veilige plaats bewaard moeten worden."
 
 #: src/cryptsetup.c:517
 msgid "Result of benchmark is not reliable.\n"
@@ -900,8 +831,7 @@ msgstr "Benchmarkresultaat is niet betrouwbaar.\n"
 
 #: src/cryptsetup.c:558
 msgid "# Tests are approximate using memory only (no storage IO).\n"
-msgstr ""
-"# Tests zijn bij benadering met enkel geheugen in gebruik (geen opslag-IO).\n"
+msgstr "# Tests zijn bij benadering met enkel geheugen in gebruik (geen opslag-IO).\n"
 
 #: src/cryptsetup.c:583 src/cryptsetup.c:605
 msgid "#  Algorithm | Key |  Encryption |  Decryption\n"
@@ -946,9 +876,7 @@ msgstr "Kan %s niet als on-diskkoptekst gebruiken.\n"
 
 #: src/cryptsetup.c:788
 msgid "Reduced data offset is allowed only for detached LUKS header.\n"
-msgstr ""
-"Een verlaagde datagegevenspositie wordt enkel toegestaan voor een "
-"vrijstaande LUKS-koptekst.\n"
+msgstr "Een verlaagde datagegevenspositie wordt enkel toegestaan voor een vrijstaande LUKS-koptekst.\n"
 
 #: src/cryptsetup.c:890 src/cryptsetup.c:946
 #, c-format
@@ -961,11 +889,8 @@ msgid "Key %d not active. Can't wipe.\n"
 msgstr "Sleutel %d is niet actief. Kan niet wissen.\n"
 
 #: src/cryptsetup.c:901 src/cryptsetup.c:949
-msgid ""
-"This is the last keyslot. Device will become unusable after purging this key."
-msgstr ""
-"Dit is de laatste sleutelplaats. Apparaat zal onbruikbaar worden na het "
-"verwijderen van deze sleutel."
+msgid "This is the last keyslot. Device will become unusable after purging this key."
+msgstr "Dit is de laatste sleutelplaats. Apparaat zal onbruikbaar worden na het verwijderen van deze sleutel."
 
 #: src/cryptsetup.c:902
 msgid "Enter any remaining passphrase: "
@@ -975,7 +900,7 @@ msgstr "Voer enig overblijvend wachtwoord in: "
 msgid "Enter passphrase to be deleted: "
 msgstr "Voer het te verwijderen wachtwoord in: "
 
-#: src/cryptsetup.c:1017 src/cryptsetup_reencrypt.c:1116
+#: src/cryptsetup.c:1017 src/cryptsetup_reencrypt.c:1095
 #, c-format
 msgid "Enter any existing passphrase: "
 msgstr "Voer een bestaand wachtwoord in: "
@@ -984,14 +909,13 @@ msgstr "Voer een bestaand wachtwoord in: "
 msgid "Enter passphrase to be changed: "
 msgstr "Voer het te wijzigen wachtwoord in: "
 
-#: src/cryptsetup.c:1086 src/cryptsetup_reencrypt.c:1101
+#: src/cryptsetup.c:1086 src/cryptsetup_reencrypt.c:1080
 msgid "Enter new passphrase: "
 msgstr "Voer nieuw wachtwoord in: "
 
 #: src/cryptsetup.c:1110
 msgid "Only one device argument for isLuks operation is supported.\n"
-msgstr ""
-"Voor de isLuks-operatie wordt slechts één apparaatsargument ondersteund.\n"
+msgstr "Voor de isLuks-operatie wordt slechts één apparaatsargument ondersteund.\n"
 
 #: src/cryptsetup.c:1266 src/cryptsetup.c:1287
 msgid "Option --header-backup-file is required.\n"
@@ -1024,7 +948,7 @@ msgid "open device as mapping <name>"
 msgstr "apparaat als toewijzing <naam> openen"
 
 #: src/cryptsetup.c:1381 src/cryptsetup.c:1382 src/cryptsetup.c:1383
-#: src/veritysetup.c:329 src/veritysetup.c:330
+#: src/cryptsetup.c:1384 src/veritysetup.c:311 src/veritysetup.c:312
 msgid "<name>"
 msgstr "<naam>"
 
@@ -1039,10 +963,6 @@ msgstr "actief apparaat vergroten of verkleinen"
 #: src/cryptsetup.c:1383
 msgid "show device status"
 msgstr "apparaatstatus tonen"
-
-#: src/cryptsetup.c:1384
-msgid "[--cipher <cipher>]"
-msgstr ""
 
 #: src/cryptsetup.c:1384
 msgid "benchmark cipher"
@@ -1113,8 +1033,7 @@ msgstr "TCRYPT-apparaatsinformatie dumpen"
 
 #: src/cryptsetup.c:1396
 msgid "Suspend LUKS device and wipe key (all IOs are frozen)."
-msgstr ""
-"LUKS-apparaat schorsen en sleutel wissen (alle in-/uitvoer wordt bevroren)."
+msgstr "LUKS-apparaat schorsen en sleutel wissen (alle in-/uitvoer wordt bevroren)."
 
 #: src/cryptsetup.c:1397
 msgid "Resume suspended LUKS device."
@@ -1128,7 +1047,7 @@ msgstr "Reservekopie van LUKS-apparaatkoptekst en -sleutelplaatsen maken"
 msgid "Restore LUKS device header and keyslots"
 msgstr "LUKS-apparaatkoptekst en -sleutelplaatsen herstellen"
 
-#: src/cryptsetup.c:1416 src/veritysetup.c:346
+#: src/cryptsetup.c:1416 src/veritysetup.c:328
 msgid ""
 "\n"
 "<action> is one of:\n"
@@ -1161,22 +1080,19 @@ msgstr ""
 "<naam> is het onder %s aan te maken apparaat\n"
 "<apparaat> is het versleutelde apparaat\n"
 "<sleutelplaats> is het nummer van de te wijzigen LUKS-sleutelplaats\n"
-"<sleutelbestand> optioneel sleutelbestand voor de nieuwe sleutel voor de "
-"luksAddKey-actie\n"
+"<sleutelbestand> optioneel sleutelbestand voor de nieuwe sleutel voor de luksAddKey-actie\n"
 
 #: src/cryptsetup.c:1433
 #, c-format
 msgid ""
 "\n"
 "Default compiled-in key and passphrase parameters:\n"
-"\tMaximum keyfile size: %dkB, Maximum interactive passphrase length %d "
-"(characters)\n"
+"\tMaximum keyfile size: %dkB, Maximum interactive passphrase length %d (characters)\n"
 "Default PBKDF2 iteration time for LUKS: %d (ms)\n"
 msgstr ""
 "\n"
 "Standaard meegecompileerde sleutel- en wachtwoordparameters:\n"
-"\tMaximum sleutelplaatsgrootte: %dkB, maximum lengte interactief wachtwoord "
-"%d (karakters)\n"
+"\tMaximum sleutelplaatsgrootte: %dkB, maximum lengte interactief wachtwoord %d (karakters)\n"
 "Standaard PBKDF2-herhalingstijd voor LUKS: %d (ms)\n"
 
 #: src/cryptsetup.c:1440
@@ -1189,57 +1105,53 @@ msgid ""
 "\tLUKS1: %s, Key: %d bits, LUKS header hashing: %s, RNG: %s\n"
 msgstr ""
 "\n"
-"Standaard meegecompileerde parameters van het "
-"apparaatsversleutelingsalgoritme:\n"
+"Standaard meegecompileerde parameters van het apparaatsversleutelingsalgoritme:\n"
 "\tloop-AES: %s, Sleutel: %d bits\n"
 "\tplain: %s, Sleutel: %d bits, Wachtwoordhashing: %s\n"
 "\tLUKS1: %s, Sleutel: %d bits, LUKS-kopteksthashing: %s, RNG: %s\n"
 
-#: src/cryptsetup.c:1457 src/veritysetup.c:481
+#: src/cryptsetup.c:1457 src/veritysetup.c:460
 #, c-format
 msgid "%s: requires %s as arguments"
 msgstr "%s: vereist %s als argumenten"
 
-#: src/cryptsetup.c:1490 src/veritysetup.c:386 src/cryptsetup_reencrypt.c:1301
+#: src/cryptsetup.c:1490 src/veritysetup.c:368 src/cryptsetup_reencrypt.c:1274
 msgid "Show this help message"
 msgstr "Deze hulptekst tonen"
 
-#: src/cryptsetup.c:1491 src/veritysetup.c:387 src/cryptsetup_reencrypt.c:1302
+#: src/cryptsetup.c:1491 src/veritysetup.c:369 src/cryptsetup_reencrypt.c:1275
 msgid "Display brief usage"
 msgstr "Korte gebruikssamenvatting tonen"
 
-#: src/cryptsetup.c:1495 src/veritysetup.c:391 src/cryptsetup_reencrypt.c:1306
+#: src/cryptsetup.c:1495 src/veritysetup.c:373 src/cryptsetup_reencrypt.c:1279
 msgid "Help options:"
 msgstr "Hulpopties:"
 
-#: src/cryptsetup.c:1496 src/veritysetup.c:392 src/cryptsetup_reencrypt.c:1307
+#: src/cryptsetup.c:1496 src/veritysetup.c:374 src/cryptsetup_reencrypt.c:1280
 msgid "Print package version"
 msgstr "Pakketversie tonen"
 
-#: src/cryptsetup.c:1497 src/veritysetup.c:393 src/cryptsetup_reencrypt.c:1308
+#: src/cryptsetup.c:1497 src/veritysetup.c:375 src/cryptsetup_reencrypt.c:1281
 msgid "Shows more detailed error messages"
 msgstr "Gedetailleerdere foutboodschappen tonen"
 
-#: src/cryptsetup.c:1498 src/veritysetup.c:394 src/cryptsetup_reencrypt.c:1309
+#: src/cryptsetup.c:1498 src/veritysetup.c:376 src/cryptsetup_reencrypt.c:1282
 msgid "Show debug messages"
 msgstr "Debug-boodschappen tonen"
 
-#: src/cryptsetup.c:1499 src/cryptsetup_reencrypt.c:1311
+#: src/cryptsetup.c:1499 src/cryptsetup_reencrypt.c:1284
 msgid "The cipher used to encrypt the disk (see /proc/crypto)"
-msgstr ""
-"Het gebruikte versleutelalgoritme om de schijf te versleutelen (zie /proc/"
-"crypto)"
+msgstr "Het gebruikte versleutelalgoritme om de schijf te versleutelen (zie /proc/crypto)"
 
-#: src/cryptsetup.c:1500 src/cryptsetup_reencrypt.c:1313
+#: src/cryptsetup.c:1500 src/cryptsetup_reencrypt.c:1286
 msgid "The hash used to create the encryption key from the passphrase"
-msgstr ""
-"De gebruikte hash om de encryptiesleutel uit het wachtwoord aan te maken"
+msgstr "De gebruikte hash om de encryptiesleutel uit het wachtwoord aan te maken"
 
 #: src/cryptsetup.c:1501
 msgid "Verifies the passphrase by asking for it twice"
 msgstr "Het wachtwoord controleren door het twee keer te vragen"
 
-#: src/cryptsetup.c:1502 src/cryptsetup_reencrypt.c:1315
+#: src/cryptsetup.c:1502 src/cryptsetup_reencrypt.c:1288
 msgid "Read the key from a file."
 msgstr "De sleutel uit een bestand lezen."
 
@@ -1249,31 +1161,29 @@ msgstr "De (hoofd)sleutel tot het opslagmedium uit een bestand lezen."
 
 #: src/cryptsetup.c:1504
 msgid "Dump volume (master) key instead of keyslots info."
-msgstr ""
-"Dump (hoofd)sleutel tot het opslagmedium in plaats van de "
-"sleutelplaatsinformatie."
+msgstr "Dump (hoofd)sleutel tot het opslagmedium in plaats van de sleutelplaatsinformatie."
 
-#: src/cryptsetup.c:1505 src/cryptsetup_reencrypt.c:1312
+#: src/cryptsetup.c:1505 src/cryptsetup_reencrypt.c:1285
 msgid "The size of the encryption key"
 msgstr "De grootte van de encryptiesleutel"
 
-#: src/cryptsetup.c:1505 src/cryptsetup_reencrypt.c:1312
+#: src/cryptsetup.c:1505 src/cryptsetup_reencrypt.c:1285
 msgid "BITS"
 msgstr "BITS"
 
-#: src/cryptsetup.c:1506 src/cryptsetup_reencrypt.c:1326
+#: src/cryptsetup.c:1506 src/cryptsetup_reencrypt.c:1299
 msgid "Limits the read from keyfile"
 msgstr "Beperkt de lezing uit sleutelbestand"
 
 #: src/cryptsetup.c:1506 src/cryptsetup.c:1507 src/cryptsetup.c:1508
-#: src/cryptsetup.c:1509 src/veritysetup.c:397 src/veritysetup.c:398
-#: src/veritysetup.c:400 src/cryptsetup_reencrypt.c:1325
-#: src/cryptsetup_reencrypt.c:1326 src/cryptsetup_reencrypt.c:1327
-#: src/cryptsetup_reencrypt.c:1328
+#: src/cryptsetup.c:1509 src/veritysetup.c:379 src/veritysetup.c:380
+#: src/veritysetup.c:382 src/cryptsetup_reencrypt.c:1298
+#: src/cryptsetup_reencrypt.c:1299 src/cryptsetup_reencrypt.c:1300
+#: src/cryptsetup_reencrypt.c:1301
 msgid "bytes"
 msgstr "bytes"
 
-#: src/cryptsetup.c:1507 src/cryptsetup_reencrypt.c:1325
+#: src/cryptsetup.c:1507 src/cryptsetup_reencrypt.c:1298
 msgid "Number of bytes to skip in keyfile"
 msgstr "Aantal bytes over te slaan in sleutelbestand"
 
@@ -1304,22 +1214,21 @@ msgstr "De startplaats in het backend-apparaat"
 
 #: src/cryptsetup.c:1513
 msgid "How many sectors of the encrypted data to skip at the beginning"
-msgstr ""
-"Hoeveel sectoren van de versleutelde gegevens aan het begin over te slaan"
+msgstr "Hoeveel sectoren van de versleutelde gegevens aan het begin over te slaan"
 
 #: src/cryptsetup.c:1514
 msgid "Create a readonly mapping"
 msgstr "Een alleen-lezen toewijzing aanmaken"
 
-#: src/cryptsetup.c:1515 src/cryptsetup_reencrypt.c:1316
+#: src/cryptsetup.c:1515 src/cryptsetup_reencrypt.c:1289
 msgid "PBKDF2 iteration time for LUKS (in ms)"
 msgstr "PBKDF2 herhalingstijd voor LUKS (in ms)"
 
-#: src/cryptsetup.c:1515 src/cryptsetup_reencrypt.c:1316
+#: src/cryptsetup.c:1515 src/cryptsetup_reencrypt.c:1289
 msgid "msecs"
 msgstr "milliseconden"
 
-#: src/cryptsetup.c:1516 src/cryptsetup_reencrypt.c:1317
+#: src/cryptsetup.c:1516 src/cryptsetup_reencrypt.c:1290
 msgid "Do not ask for confirmation"
 msgstr "Niet om bevestiging vragen"
 
@@ -1331,7 +1240,7 @@ msgstr "Timeout voor interactieve wachtwoordprompt (in seconden)"
 msgid "secs"
 msgstr "seconden"
 
-#: src/cryptsetup.c:1518 src/cryptsetup_reencrypt.c:1318
+#: src/cryptsetup.c:1518 src/cryptsetup_reencrypt.c:1291
 msgid "How often the input of the passphrase can be retried"
 msgstr "Hoe vaak de invoering van het wachtwoord opnieuw geprobeerd kan worden"
 
@@ -1343,11 +1252,11 @@ msgstr "Payload uitlijnen op meervouden van <n> sectoren – voor luksFormat"
 msgid "File with LUKS header and keyslots backup."
 msgstr "Bestand met reservekopie van LUKS-koptekst en -sleutelplaatsen."
 
-#: src/cryptsetup.c:1521 src/cryptsetup_reencrypt.c:1319
+#: src/cryptsetup.c:1521 src/cryptsetup_reencrypt.c:1292
 msgid "Use /dev/random for generating volume key."
 msgstr "Gebruik /dev/random om de sleutel tot het opslagmedium te genereren."
 
-#: src/cryptsetup.c:1522 src/cryptsetup_reencrypt.c:1320
+#: src/cryptsetup.c:1522 src/cryptsetup_reencrypt.c:1293
 msgid "Use /dev/urandom for generating volume key."
 msgstr "Gebruik /dev/urandom om de sleutel tot het opslagmedium te genereren."
 
@@ -1355,7 +1264,7 @@ msgstr "Gebruik /dev/urandom om de sleutel tot het opslagmedium te genereren."
 msgid "Share device with another non-overlapping crypt segment."
 msgstr "Apparaat met een ander, niet-overlappend cryptsegment delen."
 
-#: src/cryptsetup.c:1524 src/veritysetup.c:403
+#: src/cryptsetup.c:1524 src/veritysetup.c:385
 msgid "UUID for device to use."
 msgstr "UUID van het te gebruiken apparaat."
 
@@ -1401,25 +1310,23 @@ msgstr "dm-crypt same_cpu_crypt prestatie-compatibiliteitsoptie gebruiken."
 
 #: src/cryptsetup.c:1535
 msgid "Use dm-crypt submit_from_crypt_cpus performance compatibility option."
-msgstr ""
-"dm-crypt submit_from_crypt_cpus prestatie-compatibiliteitsoptie gebruiken."
+msgstr "dm-crypt submit_from_crypt_cpus prestatie-compatibiliteitsoptie gebruiken."
 
-#: src/cryptsetup.c:1551 src/veritysetup.c:423
+#: src/cryptsetup.c:1551 src/veritysetup.c:402
 msgid "[OPTION...] <action> <action-specific>"
 msgstr "[OPTIE…] <actie> <actie-specifiek>"
 
-#: src/cryptsetup.c:1602 src/veritysetup.c:460
+#: src/cryptsetup.c:1602 src/veritysetup.c:439
 msgid "Argument <action> missing."
 msgstr "Argument <actie> ontbreekt."
 
-#: src/cryptsetup.c:1655 src/veritysetup.c:466
+#: src/cryptsetup.c:1655 src/veritysetup.c:445
 msgid "Unknown action."
 msgstr "Onbekende actie."
 
 #: src/cryptsetup.c:1665
 msgid "Option --shared is allowed only for open of plain device.\n"
-msgstr ""
-"Optie --shared wordt enkel toegestaan voor open-opdracht op plain-apparaat.\n"
+msgstr "Optie --shared wordt enkel toegestaan voor open-opdracht op plain-apparaat.\n"
 
 #: src/cryptsetup.c:1670
 msgid "Option --allow-discards is allowed only for open operation.\n"
@@ -1431,32 +1338,25 @@ msgid ""
 "To limit read from keyfile use --keyfile-size=(bytes)."
 msgstr ""
 "Optie --key-size is enkel toegestaan bij luksFormat, open en benchmark.\n"
-"Om de lezing uit een sleutelbestand te beperken, gebruik --keyfile-"
-"size=(bytes)."
+"Om de lezing uit een sleutelbestand te beperken, gebruik --keyfile-size=(bytes)."
 
 #: src/cryptsetup.c:1685
-msgid ""
-"Option --test-passphrase is allowed only for open of LUKS and TCRYPT "
-"devices.\n"
-msgstr ""
-"Optie --test-passphrase is enkel toegestaan bij open van LUKS- en TCRYPT-"
-"apparaten.\n"
+msgid "Option --test-passphrase is allowed only for open of LUKS and TCRYPT devices.\n"
+msgstr "Optie --test-passphrase is enkel toegestaan bij open van LUKS- en TCRYPT-apparaten.\n"
 
-#: src/cryptsetup.c:1690 src/cryptsetup_reencrypt.c:1388
+#: src/cryptsetup.c:1690 src/cryptsetup_reencrypt.c:1360
 msgid "Key size must be a multiple of 8 bits"
 msgstr "Sleutelgrootte moet een meervoud zijn van 8 bits"
 
-#: src/cryptsetup.c:1697 src/cryptsetup_reencrypt.c:1393
+#: src/cryptsetup.c:1697 src/cryptsetup_reencrypt.c:1365
 msgid "Key slot is invalid."
 msgstr "Sleutelplaats is ongeldig."
 
 #: src/cryptsetup.c:1704
 msgid "Option --key-file takes precedence over specified key file argument.\n"
-msgstr ""
-"Optie --key-file krijgt voorrang over het gespecificeerde "
-"sleutelbestandsargument.\n"
+msgstr "Optie --key-file krijgt voorrang over het gespecificeerde sleutelbestandsargument.\n"
 
-#: src/cryptsetup.c:1712 src/veritysetup.c:488 src/cryptsetup_reencrypt.c:1377
+#: src/cryptsetup.c:1712 src/veritysetup.c:467 src/cryptsetup_reencrypt.c:1349
 msgid "Negative number for option not permitted."
 msgstr "Een negatief getal wordt niet toegestaan voor deze optie."
 
@@ -1464,8 +1364,8 @@ msgstr "Een negatief getal wordt niet toegestaan voor deze optie."
 msgid "Only one --key-file argument is allowed."
 msgstr "Slechts een enkel gebruik van het --key-file argument is toegestaan."
 
-#: src/cryptsetup.c:1720 src/cryptsetup_reencrypt.c:1371
-#: src/cryptsetup_reencrypt.c:1397
+#: src/cryptsetup.c:1720 src/cryptsetup_reencrypt.c:1343
+#: src/cryptsetup_reencrypt.c:1369
 msgid "Only one of --use-[u]random options is allowed."
 msgstr "Slechts een enkel gebruik van de opties --use-[u]random is toegestaan."
 
@@ -1482,90 +1382,79 @@ msgid "Option --align-payload is allowed only for luksFormat."
 msgstr "Optie --align-payload is enkel toegestaan voor luksFormat."
 
 #: src/cryptsetup.c:1738
-msgid ""
-"Option --skip is supported only for open of plain and loopaes devices.\n"
-msgstr ""
-"Optie --skip wordt enkel ondersteund voor open-opdracht op plain- en loopaes-"
-"apparaten.\n"
+msgid "Option --skip is supported only for open of plain and loopaes devices.\n"
+msgstr "Optie --skip wordt enkel ondersteund voor open-opdracht op plain- en loopaes-apparaten.\n"
 
 #: src/cryptsetup.c:1744
-msgid ""
-"Option --offset is supported only for open of plain and loopaes devices.\n"
-msgstr ""
-"Optie --offset wordt enkel ondersteund voor open-opdracht op plain- en "
-"loopaes-apparaten.\n"
+msgid "Option --offset is supported only for open of plain and loopaes devices.\n"
+msgstr "Optie --offset wordt enkel ondersteund voor open-opdracht op plain- en loopaes-apparaten.\n"
 
 #: src/cryptsetup.c:1750
-msgid ""
-"Option --tcrypt-hidden, --tcrypt-system or --tcrypt-backup is supported only "
-"for TCRYPT device.\n"
-msgstr ""
-"Optie --tcrypt-hidden, --tcrypt-system of --tcrypt-backup wordt enkel "
-"ondersteund voor TCRYPT-apparaten.\n"
+msgid "Option --tcrypt-hidden, --tcrypt-system or --tcrypt-backup is supported only for TCRYPT device.\n"
+msgstr "Optie --tcrypt-hidden, --tcrypt-system of --tcrypt-backup wordt enkel ondersteund voor TCRYPT-apparaten.\n"
 
 #: src/cryptsetup.c:1755
 msgid "Option --tcrypt-hidden cannot be combined with --allow-discards.\n"
-msgstr ""
-"Optie --tcrypt-hidden kan niet met --allow-discards gecombineerd worden.\n"
+msgstr "Optie --tcrypt-hidden kan niet met --allow-discards gecombineerd worden.\n"
 
 #: src/cryptsetup.c:1760
 msgid "Option --veracrypt is supported only for TCRYPT device type.\n"
 msgstr "Optie --veracrypt wordt enkel ondersteund voor TCRYPT-apparaatstype.\n"
 
-#: src/veritysetup.c:61
+#: src/veritysetup.c:58
 msgid "Invalid salt string specified.\n"
 msgstr "Ongeldige salt-tekenreeks opgegeven.\n"
 
-#: src/veritysetup.c:91
+#: src/veritysetup.c:88
 #, c-format
 msgid "Cannot create hash image %s for writing.\n"
 msgstr "Kan hashafbeeling %s niet aanmaken voor beschrijving.\n"
 
-#: src/veritysetup.c:158
+#: src/veritysetup.c:148
 msgid "Invalid root hash string specified.\n"
 msgstr "Ongeldige root-hash tekenreeks opgegeven.\n"
 
-#: src/veritysetup.c:326
+#: src/veritysetup.c:308
 msgid "<data_device> <hash_device>"
 msgstr "<gegevensapparaat> <hash-apparaat>"
 
-#: src/veritysetup.c:326
+#: src/veritysetup.c:308
 msgid "format device"
 msgstr "apparaat formateren"
 
-#: src/veritysetup.c:327
+#: src/veritysetup.c:309
 msgid "<data_device> <hash_device> <root_hash>"
 msgstr "<gegevensapparaat> <hash-apparaat> <root-hash>"
 
-#: src/veritysetup.c:327
+#: src/veritysetup.c:309
 msgid "verify device"
 msgstr "apparaat controleren"
 
-#: src/veritysetup.c:328
+#: src/veritysetup.c:310
 msgid "<name> <data_device> <hash_device> <root_hash>"
 msgstr "<naam> <gegevensapparaat> <hash-apparaat> <root-hash>"
 
-#: src/veritysetup.c:328
+#: src/veritysetup.c:310
 msgid "create active device"
 msgstr "actief apparaat aanmaken"
 
-#: src/veritysetup.c:329
+#: src/veritysetup.c:311
 msgid "remove (deactivate) device"
 msgstr "apparaat verwijderen (deactiveren)"
 
-#: src/veritysetup.c:330
+#: src/veritysetup.c:312
 msgid "show active device status"
 msgstr "status van actief apparaat tonen"
 
-#: src/veritysetup.c:331
+#: src/veritysetup.c:313
 msgid "<hash_device>"
 msgstr "<hash-apparaat>"
 
-#: src/veritysetup.c:331
+#: src/veritysetup.c:313
 msgid "show on-disk information"
 msgstr "on-disk informatie tonen"
 
-#: src/veritysetup.c:350
+#: src/veritysetup.c:332
 #, c-format
 msgid ""
 "\n"
@@ -1577,116 +1466,98 @@ msgstr ""
 "\n"
 "<naam> is de naam van het onder %s te creëren apparaat\n"
 "<gegevensapparaat> is het de naam van het gegevensapparaat\n"
-"<hash-apparaat> is de naam van het apparaat dat de verificatiegegevens "
-"bevat\n"
+"<hash-apparaat> is de naam van het apparaat dat de verificatiegegevens bevat\n"
 "<root-hash> is de hash van de rootnode op <hash-apparaat>\n"
 
-#: src/veritysetup.c:357
+#: src/veritysetup.c:339
 #, c-format
 msgid ""
 "\n"
 "Default compiled-in dm-verity parameters:\n"
-"\tHash: %s, Data block (bytes): %u, Hash block (bytes): %u, Salt size: %u, "
-"Hash format: %u\n"
+"\tHash: %s, Data block (bytes): %u, Hash block (bytes): %u, Salt size: %u, Hash format: %u\n"
 msgstr ""
 "\n"
 "Standaard meegecompileerde dm-verity parameters:\n"
-"\tHash: %s, Datablok (bytes): %u, Hashblock (bytes): %u, Saltgrootte: %u, "
-"Hashformaat: %u\n"
+"\tHash: %s, Datablok (bytes): %u, Hashblock (bytes): %u, Saltgrootte: %u, Hashformaat: %u\n"
 
-#: src/veritysetup.c:395
+#: src/veritysetup.c:377
 msgid "Do not use verity superblock"
 msgstr "VERITY-superblok niet gebruiken"
 
-#: src/veritysetup.c:396
+#: src/veritysetup.c:378
 msgid "Format type (1 - normal, 0 - original Chrome OS)"
 msgstr "Formaatstype (1 - normaal, 0 - origineel Chrome OS)"
 
-#: src/veritysetup.c:396
+#: src/veritysetup.c:378
 msgid "number"
 msgstr "nummer"
 
-#: src/veritysetup.c:397
+#: src/veritysetup.c:379
 msgid "Block size on the data device"
 msgstr "Blokgrootte op het gegevensapparaat"
 
-#: src/veritysetup.c:398
+#: src/veritysetup.c:380
 msgid "Block size on the hash device"
 msgstr "Blokgrootte op het hash-apparaat"
 
-#: src/veritysetup.c:399
+#: src/veritysetup.c:381
 msgid "The number of blocks in the data file"
 msgstr "Aantal blokken in het gegevensbestand"
 
-#: src/veritysetup.c:399
+#: src/veritysetup.c:381
 msgid "blocks"
 msgstr "blokken"
 
-#: src/veritysetup.c:400
+#: src/veritysetup.c:382
 msgid "Starting offset on the hash device"
 msgstr "De startplaats op het hash-apparaat"
 
-#: src/veritysetup.c:401
+#: src/veritysetup.c:383
 msgid "Hash algorithm"
 msgstr "Hash-algoritme"
 
-#: src/veritysetup.c:401
+#: src/veritysetup.c:383
 msgid "string"
 msgstr "tekenreeks"
 
-#: src/veritysetup.c:402
+#: src/veritysetup.c:384
 msgid "Salt"
 msgstr "Salt"
 
-#: src/veritysetup.c:402
+#: src/veritysetup.c:384
 msgid "hex string"
 msgstr "hex-tekenreeks"
 
-#: src/veritysetup.c:404
-msgid "Restart kernel if corruption is detected"
-msgstr ""
-
-#: src/veritysetup.c:405
-msgid "Ignore corruption, log it only"
-msgstr ""
-
-#: src/veritysetup.c:406
-#, fuzzy
-msgid "Do not verify zeroed blocks"
-msgstr "VERITY-superblok niet gebruiken"
-
-#: src/veritysetup.c:494
-msgid ""
-"Option --ignore-corruption, --restart-on-corruption or --ignore-zero-blocks "
-"is allowed only for create operation.\n"
-msgstr ""
-
-#: src/veritysetup.c:499
-msgid ""
-"Option --ignore-corruption and --restart-on-corruption cannot be used "
-"together.\n"
-msgstr ""
-
-#: src/cryptsetup_reencrypt.c:150
+#: src/cryptsetup_reencrypt.c:147
 #, c-format
 msgid "Cannot exclusively open %s, device in use.\n"
 msgstr "Kan %s niet exclusief openen, apparaat wordt gebruikt.\n"
 
-#: src/cryptsetup_reencrypt.c:164 src/cryptsetup_reencrypt.c:920
+#: src/cryptsetup_reencrypt.c:151
+#, c-format
+msgid "Cannot open device %s\n"
+msgstr "Kan apparaat %s niet openen.\n"
+
+#: src/cryptsetup_reencrypt.c:161 src/cryptsetup_reencrypt.c:914
 msgid "Allocation of aligned memory failed.\n"
 msgstr "Reservering van uitgelijnd geheugen gefaald.\n"
 
-#: src/cryptsetup_reencrypt.c:171
+#: src/cryptsetup_reencrypt.c:168
 #, c-format
 msgid "Cannot read device %s.\n"
 msgstr "Kan apparaat niet lezen: %s.\n"
 
-#: src/cryptsetup_reencrypt.c:182
+#: src/cryptsetup_reencrypt.c:179
 #, c-format
 msgid "Marking LUKS device %s unusable.\n"
 msgstr "LUKS-apparaat %s wordt als onbruikbaar gemarkeerd.\n"
 
-#: src/cryptsetup_reencrypt.c:198
+#: src/cryptsetup_reencrypt.c:184
+#, c-format
+msgid "Marking LUKS device %s usable.\n"
+msgstr "LUKS-apparaat %s wordt als bruikbaar gemarkeerd.\n"
+
+#: src/cryptsetup_reencrypt.c:200
 #, c-format
 msgid "Cannot write device %s.\n"
 msgstr "Kan apparaat %s niet beschrijven.\n"
@@ -1699,222 +1570,187 @@ msgstr "Kan herencryptie-logbestand niet schrijven.\n"
 msgid "Cannot read reencryption log file.\n"
 msgstr "Kan herencryptie-logbestand niet lezen.\n"
 
-#: src/cryptsetup_reencrypt.c:375
+#: src/cryptsetup_reencrypt.c:374
 #, c-format
 msgid "Log file %s exists, resuming reencryption.\n"
 msgstr "Logbestand %s bestaat reeds, herencryptie wordt herstart.\n"
 
-#: src/cryptsetup_reencrypt.c:425
+#: src/cryptsetup_reencrypt.c:424
 msgid "Activating temporary device using old LUKS header.\n"
 msgstr "Activatie van tijdelijke apparaat met oude LUKS-koptekst.\n"
 
-#: src/cryptsetup_reencrypt.c:436
+#: src/cryptsetup_reencrypt.c:435
 msgid "Activating temporary device using new LUKS header.\n"
 msgstr "Activatie van tijdelijke apparaat met nieuwe LUKS-koptekst.\n"
 
-#: src/cryptsetup_reencrypt.c:446
+#: src/cryptsetup_reencrypt.c:445
 msgid "Activation of temporary devices failed.\n"
 msgstr "Activatie van tijdelijke apparaten gefaald.\n"
 
-#: src/cryptsetup_reencrypt.c:472
+#: src/cryptsetup_reencrypt.c:471
 #, c-format
 msgid "New LUKS header for device %s created.\n"
 msgstr "Nieuwe LUKS-koptekst voor apparaat %s aangemaakt.\n"
 
-#: src/cryptsetup_reencrypt.c:480
+#: src/cryptsetup_reencrypt.c:479
 #, c-format
 msgid "Activated keyslot %i.\n"
 msgstr "Sleutelplaats %d geactiveerd.\n"
 
-#: src/cryptsetup_reencrypt.c:506
+#: src/cryptsetup_reencrypt.c:505
 #, c-format
 msgid "LUKS header backup of device %s created.\n"
 msgstr "Reservekopie van LUKS-koptekst op apparaat %s aangemaakt .\n"
 
-#: src/cryptsetup_reencrypt.c:554
+#: src/cryptsetup_reencrypt.c:553
 msgid "Creation of LUKS backup headers failed.\n"
 msgstr "Creatie van LUKS-reservekopteksten gefaald.\n"
 
-#: src/cryptsetup_reencrypt.c:656
+#: src/cryptsetup_reencrypt.c:655
 #, c-format
 msgid "Cannot restore LUKS header on device %s.\n"
 msgstr "Kan koptekst op apparaat %s niet herstellen.\n"
 
-#: src/cryptsetup_reencrypt.c:658
+#: src/cryptsetup_reencrypt.c:657
 #, c-format
 msgid "LUKS header on device %s restored.\n"
 msgstr "LUKS-koptekst op apparaat %s hersteld.\n"
 
-#: src/cryptsetup_reencrypt.c:693
+#: src/cryptsetup_reencrypt.c:690
 #, c-format
-msgid ""
-"Progress: %5.1f%%, ETA %02llu:%02llu, %4llu MiB written, speed %5.1f MiB/s%s"
-msgstr ""
-"Vooruitgang: %5.1f%%, geschatte voltooiïngstijd %02llu:%02llu, %4llu MB "
-"geschreven, snelheid %5.1f MiB/s%s"
+msgid "Progress: %5.1f%%, ETA %02llu:%02llu, %4llu MiB written, speed %5.1f MiB/s%s"
+msgstr "Vooruitgang: %5.1f%%, geschatte voltooiïngstijd %02llu:%02llu, %4llu MB geschreven, snelheid %5.1f MiB/s%s"
 
-#: src/cryptsetup_reencrypt.c:732 src/cryptsetup_reencrypt.c:811
-#: src/cryptsetup_reencrypt.c:853
+#: src/cryptsetup_reencrypt.c:729 src/cryptsetup_reencrypt.c:805
+#: src/cryptsetup_reencrypt.c:847
 msgid "Cannot seek to device offset.\n"
 msgstr "Onmogelijk te zoeken tot startplaats van apparaat.\n"
 
-#: src/cryptsetup_reencrypt.c:892 src/cryptsetup_reencrypt.c:898
+#: src/cryptsetup_reencrypt.c:886 src/cryptsetup_reencrypt.c:892
 msgid "Cannot open temporary LUKS device.\n"
 msgstr "Kan tijdelijk LUKS-apparaat niet openen.\n"
 
-#: src/cryptsetup_reencrypt.c:903 src/cryptsetup_reencrypt.c:908
+#: src/cryptsetup_reencrypt.c:897 src/cryptsetup_reencrypt.c:902
 msgid "Cannot get device size.\n"
 msgstr "Kan apparaatgrootte niet lezen.\n"
 
-#: src/cryptsetup_reencrypt.c:946
+#: src/cryptsetup_reencrypt.c:940
 msgid "Interrupted by a signal.\n"
 msgstr "Onderbroken door een signaal.\n"
 
-#: src/cryptsetup_reencrypt.c:948
+#: src/cryptsetup_reencrypt.c:942
 msgid "IO error during reencryption.\n"
 msgstr "Invoer/uitvoerfout tijdens herencryptie.\n"
 
-#: src/cryptsetup_reencrypt.c:978
-#, fuzzy
-msgid "Passed UUID is invalid.\n"
-msgstr "Sleutelplaats is ongeldig."
+#: src/cryptsetup_reencrypt.c:1049
+msgid "Key file can be used only with --key-slot or with exactly one key slot active.\n"
+msgstr "Sleutelbestand kan enkel gebruikt worden met optie --key-slot of met enkel één actieve sleutelplaats.\n"
 
-#: src/cryptsetup_reencrypt.c:1070
-msgid ""
-"Key file can be used only with --key-slot or with exactly one key slot "
-"active.\n"
-msgstr ""
-"Sleutelbestand kan enkel gebruikt worden met optie --key-slot of met enkel "
-"één actieve sleutelplaats.\n"
-
-#: src/cryptsetup_reencrypt.c:1114 src/cryptsetup_reencrypt.c:1129
+#: src/cryptsetup_reencrypt.c:1093 src/cryptsetup_reencrypt.c:1108
 #, c-format
 msgid "Enter passphrase for key slot %u: "
 msgstr "Voer wachtwoord voor sleutelplaats %u in: "
 
-#: src/cryptsetup_reencrypt.c:1178
+#: src/cryptsetup_reencrypt.c:1157
 msgid "Cannot open reencryption log file.\n"
 msgstr "Kan herencryptie-logbestand niet openen.\n"
 
-#: src/cryptsetup_reencrypt.c:1184
-#, fuzzy
-msgid "Cannot use passed UUID unless decryption in progress.\n"
-msgstr "Kan herencryptie-logbestand niet lezen.\n"
-
-#: src/cryptsetup_reencrypt.c:1310
+#: src/cryptsetup_reencrypt.c:1283
 msgid "Reencryption block size"
 msgstr "Blokgrootte herencryptie"
 
-#: src/cryptsetup_reencrypt.c:1310
+#: src/cryptsetup_reencrypt.c:1283
 msgid "MiB"
 msgstr "MB"
 
-#: src/cryptsetup_reencrypt.c:1314
+#: src/cryptsetup_reencrypt.c:1287
 msgid "Do not change key, no data area reencryption."
 msgstr "Sleutel niet wijzigen; gegevensgebied wordt niet opnieuw versleuteld."
 
-#: src/cryptsetup_reencrypt.c:1321
+#: src/cryptsetup_reencrypt.c:1294
 msgid "Use direct-io when accessing devices."
 msgstr "direct-io gebruiken bij het lezen van apparaten."
 
-#: src/cryptsetup_reencrypt.c:1322
+#: src/cryptsetup_reencrypt.c:1295
 msgid "Use fsync after each block."
 msgstr "fsync na elk blok gebruiken."
 
-#: src/cryptsetup_reencrypt.c:1323
+#: src/cryptsetup_reencrypt.c:1296
 msgid "Update log file after every block."
 msgstr "Na elk blok het logbestand bijwerken."
 
-#: src/cryptsetup_reencrypt.c:1324
+#: src/cryptsetup_reencrypt.c:1297
 msgid "Use only this slot (others will be disabled)."
 msgstr "Enkel deze plaats gebruiken (anderen worden uitgeschakeld)."
 
-#: src/cryptsetup_reencrypt.c:1327
+#: src/cryptsetup_reencrypt.c:1300
 msgid "Reduce data device size (move data offset). DANGEROUS!"
-msgstr ""
-"Grootte van gegevensapparaat wijzigen (gegevenspositie wijzigen). GEVAARLIJK!"
+msgstr "Grootte van gegevensapparaat wijzigen (gegevenspositie wijzigen). GEVAARLIJK!"
 
-#: src/cryptsetup_reencrypt.c:1328
+#: src/cryptsetup_reencrypt.c:1301
 msgid "Use only specified device size (ignore rest of device). DANGEROUS!"
-msgstr ""
-"Enkel ingegeven apparaatsgrootte gebruiken (rest van apparaat wordt "
-"genegeerd). GEVAARLIJK!"
+msgstr "Enkel ingegeven apparaatsgrootte gebruiken (rest van apparaat wordt genegeerd). GEVAARLIJK!"
 
-#: src/cryptsetup_reencrypt.c:1329
+#: src/cryptsetup_reencrypt.c:1302
 msgid "Create new header on not encrypted device."
 msgstr "Nieuwe koptekst op niet-versleuteld apparaat invoeren."
 
-#: src/cryptsetup_reencrypt.c:1330
+#: src/cryptsetup_reencrypt.c:1303
 msgid "Permanently decrypt device (remove encryption)."
 msgstr "Apparaat permanent ontsleutelen (encryptie verwijderen)."
 
-#: src/cryptsetup_reencrypt.c:1331
-#, fuzzy
-msgid "The uuid used to resume decryption."
-msgstr "De grootte van de encryptiesleutel"
-
-#: src/cryptsetup_reencrypt.c:1347
+#: src/cryptsetup_reencrypt.c:1319
 msgid "[OPTION...] <device>"
 msgstr "[OPTIE...] <apparaat>"
 
-#: src/cryptsetup_reencrypt.c:1361
+#: src/cryptsetup_reencrypt.c:1333
 #, c-format
 msgid "Reencryption will change: volume key%s%s%s%s.\n"
 msgstr "Herencryptie zal sleutel tot het opslagmedium %s%s%s%s wijzigen.\n"
 
-#: src/cryptsetup_reencrypt.c:1362
+#: src/cryptsetup_reencrypt.c:1334
 msgid ", set hash to "
 msgstr ", stel hash in op "
 
-#: src/cryptsetup_reencrypt.c:1363
+#: src/cryptsetup_reencrypt.c:1335
 msgid ", set cipher to "
 msgstr ", stel sleutelalgoritme in op "
 
-#: src/cryptsetup_reencrypt.c:1367
+#: src/cryptsetup_reencrypt.c:1339
 msgid "Argument required."
 msgstr "Argument is vereist."
 
-#: src/cryptsetup_reencrypt.c:1383
-msgid ""
-"Only values between 1 MiB and 64 MiB allowed for reencryption block size."
-msgstr ""
-"Enkel waarden tussen 1 MB en 64 MB zijn toegestaan als "
-"herencryptieblokgrootte."
+#: src/cryptsetup_reencrypt.c:1355
+msgid "Only values between 1 MiB and 64 MiB allowed for reencryption block size."
+msgstr "Enkel waarden tussen 1 MB en 64 MB zijn toegestaan als herencryptieblokgrootte."
 
-#: src/cryptsetup_reencrypt.c:1402 src/cryptsetup_reencrypt.c:1407
+#: src/cryptsetup_reencrypt.c:1374 src/cryptsetup_reencrypt.c:1379
 msgid "Invalid device size specification."
 msgstr "Ongeldig apparaatsgrootte ingegeven."
 
-#: src/cryptsetup_reencrypt.c:1410
+#: src/cryptsetup_reencrypt.c:1382
 msgid "Maximum device reduce size is 64 MiB."
 msgstr "Maximum apparaatsverkleiningsgrootte is 64 MB."
 
-#: src/cryptsetup_reencrypt.c:1413
+#: src/cryptsetup_reencrypt.c:1385
 msgid "Reduce size must be multiple of 512 bytes sector."
-msgstr ""
-"Verkleiningsgrootte moet een meervoud zijn van de 512 bytes-grote sector."
+msgstr "Verkleiningsgrootte moet een meervoud zijn van de 512 bytes-grote sector."
 
-#: src/cryptsetup_reencrypt.c:1417
+#: src/cryptsetup_reencrypt.c:1389
 msgid "Option --new must be used together with --reduce-device-size."
 msgstr "Optie --new moet samen met --reduce-device-size gebruikt worden."
 
-#: src/cryptsetup_reencrypt.c:1421
+#: src/cryptsetup_reencrypt.c:1393
 msgid "Option --keep-key can be used only with --hash or --iter-time."
-msgstr ""
-"Optie -- keep-key kan enkel samen met --hash of --iter-time gebruikt worden."
+msgstr "Optie -- keep-key kan enkel samen met --hash of --iter-time gebruikt worden."
 
-#: src/cryptsetup_reencrypt.c:1425
+#: src/cryptsetup_reencrypt.c:1397
 msgid "Option --new cannot be used together with --decrypt."
 msgstr "Optie --new kan niet samen met --decrypt gebruikt worden."
 
-#: src/cryptsetup_reencrypt.c:1429
+#: src/cryptsetup_reencrypt.c:1401
 msgid "Option --decrypt is incompatible with specified parameters."
 msgstr "Optie --decrypt is niet verenigbaar met de verschafte parameters."
-
-#: src/cryptsetup_reencrypt.c:1433
-#, fuzzy
-msgid "Option --uuid is allowed only together with --decrypt."
-msgstr "Optie --new kan niet samen met --decrypt gebruikt worden."
 
 #: src/utils_tools.c:151
 msgid "Error reading response from terminal.\n"
@@ -1946,32 +1782,16 @@ msgstr ""
 #: src/utils_password.c:82
 #, c-format
 msgid "Password quality check failed: Bad passphrase (%s)\n"
-msgstr ""
-"Wachtwoordkwaliteitscontrole gefaald: Wachtwoord is van slechte kwaliteit "
-"(%s)\n"
+msgstr "Wachtwoordkwaliteitscontrole gefaald: Wachtwoord is van slechte kwaliteit (%s)\n"
 
-#~ msgid "Cannot open device %s\n"
-#~ msgstr "Kan apparaat %s niet openen.\n"
-
-#~ msgid "Marking LUKS device %s usable.\n"
-#~ msgstr "LUKS-apparaat %s wordt als bruikbaar gemarkeerd.\n"
-
-#~ msgid ""
-#~ "WARNING: this is experimental code, it can completely break your data.\n"
-#~ msgstr ""
-#~ "Waarschuwing: deze code is nog experimenteel, het kan al uw data volledig "
-#~ "vernielen.\n"
+#~ msgid "WARNING: this is experimental code, it can completely break your data.\n"
+#~ msgstr "Waarschuwing: deze code is nog experimenteel, het kan al uw data volledig vernielen.\n"
 
 #~ msgid "FIPS checksum verification failed.\n"
 #~ msgstr "Verificatie van FIPS-controlesom gefaald.\n"
 
-#~ msgid ""
-#~ "WARNING: device %s is a partition, for TCRYPT system encryption you "
-#~ "usually need to use whole block device path.\n"
-#~ msgstr ""
-#~ "WAARSCHUWING: apparaat %s is een partitie; bij TCRYPT-"
-#~ "systeemversleuteling moet u doorgaans het volledige pad naar het blok-"
-#~ "apparaat gebruiken.\n"
+#~ msgid "WARNING: device %s is a partition, for TCRYPT system encryption you usually need to use whole block device path.\n"
+#~ msgstr "WAARSCHUWING: apparaat %s is een partitie; bij TCRYPT-systeemversleuteling moet u doorgaans het volledige pad naar het blok-apparaat gebruiken.\n"
 
 #~ msgid "Kernel doesn't support plain64 IV.\n"
 #~ msgstr "Kernel ondersteunt plain64 IV niet.\n"
@@ -2036,19 +1856,11 @@ msgstr ""
 #~ msgid "remove loop-AES mapping"
 #~ msgstr "loop-AES-toewijzing verwijderen"
 
-#~ msgid ""
-#~ "Option --allow-discards is allowed only for luksOpen, loopaesOpen and "
-#~ "create operation.\n"
-#~ msgstr ""
-#~ "Optie --allow-discards wordt enkel ondersteund voor de luksOpen-, "
-#~ "loopaesOpen- en create-opdrachten.\n"
+#~ msgid "Option --allow-discards is allowed only for luksOpen, loopaesOpen and create operation.\n"
+#~ msgstr "Optie --allow-discards wordt enkel ondersteund voor de luksOpen-, loopaesOpen- en create-opdrachten.\n"
 
-#~ msgid ""
-#~ "Cannot use device %s (crypt segments overlaps or in use by another "
-#~ "device).\n"
-#~ msgstr ""
-#~ "Kan apparaat %s niet gebruiken (cryptsegmenten overlappen of worden door "
-#~ "een ander apparaat gebruikt).\n"
+#~ msgid "Cannot use device %s (crypt segments overlaps or in use by another device).\n"
+#~ msgstr "Kan apparaat %s niet gebruiken (cryptsegmenten overlappen of worden door een ander apparaat gebruikt).\n"
 
 #~ msgid "Key slot %d verified.\n"
 #~ msgstr "Sleutelplaats %d is geverifieerd.\n"
@@ -2068,16 +1880,11 @@ msgstr ""
 #~ msgid "Negative keyfile size not permitted.\n"
 #~ msgstr "Een negatieve sleutelbestandsgrootte is niet toegestaan.\n"
 
-#~ msgid ""
-#~ "Warning: exhausting read requested, but key file is not a regular file, "
-#~ "function might never return.\n"
-#~ msgstr ""
-#~ "Waarschuwing: volledige lezing aangevraagd, maar sleutelbestand is geen "
-#~ "regulier bestand, functie zal misschien nooit terugkeren.\n"
+#~ msgid "Warning: exhausting read requested, but key file is not a regular file, function might never return.\n"
+#~ msgstr "Waarschuwing: volledige lezing aangevraagd, maar sleutelbestand is geen regulier bestand, functie zal misschien nooit terugkeren.\n"
 
 #~ msgid "Cannot find compatible device-mapper kernel modules.\n"
-#~ msgstr ""
-#~ "Kan geen compatibele kernelmodules voor apparaatstoewijzer vinden.\n"
+#~ msgstr "Kan geen compatibele kernelmodules voor apparaatstoewijzer vinden.\n"
 
 #~ msgid "Cannot open device: %s\n"
 #~ msgstr "Kan apparaat niet openen: %s\n"
@@ -2095,15 +1902,11 @@ msgstr ""
 #~ msgstr "actief apparaat wijzigen - VEROUDERD - zie man-pagina"
 
 #~ msgid ""
-#~ "The reload action is deprecated. Please use \"dmsetup reload\" in case "
-#~ "you really need this functionality.\n"
-#~ "WARNING: do not use reload to touch LUKS devices. If that is the case, "
-#~ "hit Ctrl-C now.\n"
+#~ "The reload action is deprecated. Please use \"dmsetup reload\" in case you really need this functionality.\n"
+#~ "WARNING: do not use reload to touch LUKS devices. If that is the case, hit Ctrl-C now.\n"
 #~ msgstr ""
-#~ "De herlaadactie is verouderd. Gebruik “dmsetup reload” indien u deze "
-#~ "functionaliteit echt nodig hebt.\n"
-#~ "WAARSCHUWING: gebruik de herlaadactie niet om LUKS-apparaten te "
-#~ "“touchen”. Indien u dat wilt doen, typ nu Ctrl-C.\n"
+#~ "De herlaadactie is verouderd. Gebruik “dmsetup reload” indien u deze functionaliteit echt nodig hebt.\n"
+#~ "WAARSCHUWING: gebruik de herlaadactie niet om LUKS-apparaten te “touchen”. Indien u dat wilt doen, typ nu Ctrl-C.\n"
 
 #~ msgid "Obsolete option --non-exclusive is ignored.\n"
 #~ msgstr "Verouderde optie --non-exclusive wordt genegeerd.\n"

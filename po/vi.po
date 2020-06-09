@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cryptsetup 1.7.2\n"
 "Report-Msgid-Bugs-To: dm-crypt@saout.de\n"
-"POT-Creation-Date: 2016-06-04 13:16+0200\n"
+"POT-Creation-Date: 2016-05-19 13:14+0200\n"
 "PO-Revision-Date: 2016-05-20 08:23+0700\n"
 "Last-Translator: Trần Ngọc Quân <vnwildman@gmail.com>\n"
 "Language-Team: Vietnamese <translation-team-vi@lists.sourceforge.net>\n"
@@ -22,9 +22,7 @@ msgstr ""
 
 #: lib/libdevmapper.c:262
 msgid "Cannot initialize device-mapper, running as non-root user.\n"
-msgstr ""
-"Không thể khởi tạo ánh-xạ-thiết-bị (device-mapper), do không chạy dưới quyền "
-"siêu người dùng.\n"
+msgstr "Không thể khởi tạo ánh-xạ-thiết-bị (device-mapper), do không chạy dưới quyền siêu người dùng.\n"
 
 #: lib/libdevmapper.c:265
 msgid "Cannot initialize device-mapper. Is dm_mod kernel module loaded?\n"
@@ -42,19 +40,16 @@ msgid "Requested dm-crypt performance options are not supported.\n"
 msgstr "Không hỗ trợ tùy chọn hiệu năng dm-crypt đã yêu cầu.\n"
 
 #: lib/libdevmapper.c:735
-msgid ""
-"Requested dm-verity data corruption handling options are not supported.\n"
+msgid "Requested dm-verity data corruption handling options are not supported.\n"
 msgstr "Không hỗ trợ tùy chọn xử lý dữ liệu sai hỏng dm-verity đã yêu cầu.\n"
 
 #: lib/random.c:76
 msgid ""
 "System is out of entropy while generating volume key.\n"
-"Please move mouse or type some text in another window to gather some random "
-"events.\n"
+"Please move mouse or type some text in another window to gather some random events.\n"
 msgstr ""
 "Hệ thống bị nằm ngoài en-trô-pi trong khi tạo khóa vùng chứa.\n"
-"Xin hãy di chuyển con chuột hay gõ vài chữ trong cửa sổ khác để thu thập sự "
-"kiện ngẫu nhiên.\n"
+"Xin hãy di chuyển con chuột hay gõ vài chữ trong cửa sổ khác để thu thập sự kiện ngẫu nhiên.\n"
 
 #: lib/random.c:80
 #, c-format
@@ -98,9 +93,7 @@ msgstr "Lỗi xử lý khóa (dùng mã băm %s).\n"
 
 #: lib/setup.c:285
 msgid "Cannot determine device type. Incompatible activation of device?\n"
-msgstr ""
-"Không thể dò tìm kiểu thiết bị. Phần hoạt hóa của thiết bị không tương thích "
-"à?\n"
+msgstr "Không thể dò tìm kiểu thiết bị. Phần hoạt hóa của thiết bị không tương thích à?\n"
 
 #: lib/setup.c:289 lib/setup.c:1546
 msgid "This operation is supported only for LUKS device.\n"
@@ -113,8 +106,7 @@ msgstr "Mọi khe khóa đều đã đầy.\n"
 #: lib/setup.c:328
 #, c-format
 msgid "Key slot %d is invalid, please select between 0 and %d.\n"
-msgstr ""
-"Khe khóa %d không đúng, hãy chọn một giá trị trong phạm vi từ 0 đến %d.\n"
+msgstr "Khe khóa %d không đúng, hãy chọn một giá trị trong phạm vi từ 0 đến %d.\n"
 
 #: lib/setup.c:334
 #, c-format
@@ -252,9 +244,7 @@ msgstr "Gõ cụm từ mật khẩu: "
 
 #: lib/setup.c:1716 lib/setup.c:1852
 msgid "Cannot add key slot, all slots disabled and no volume key provided.\n"
-msgstr ""
-"Không thể thêm khe khóa vì mọi khe đều bị tắt và không cung cấp khóa khối "
-"tin.\n"
+msgstr "Không thể thêm khe khóa vì mọi khe đều bị tắt và không cung cấp khóa khối tin.\n"
 
 #: lib/setup.c:1725 lib/setup.c:1858 lib/setup.c:1862
 msgid "Enter any passphrase: "
@@ -380,9 +370,7 @@ msgstr "Gặp lỗi khi lấy thông tin tập tin khóa.\n"
 
 #: lib/utils_crypt.c:386 lib/utils_crypt.c:407
 msgid "Cannot seek to requested keyfile offset.\n"
-msgstr ""
-"Không thể di chuyển vị trí đầu đọc tới vị trí tương đối (offset) tập tin "
-"khóa đã yêu cầu.\n"
+msgstr "Không thể di chuyển vị trí đầu đọc tới vị trí tương đối (offset) tập tin khóa đã yêu cầu.\n"
 
 #: lib/utils_crypt.c:424
 msgid "Error reading passphrase.\n"
@@ -403,28 +391,20 @@ msgstr "Thiết bị %s không tồn tại hoặc không đủ quyền truy cậ
 
 #: lib/utils_device.c:432
 msgid "Cannot use a loopback device, running as non-root user.\n"
-msgstr ""
-"Không thể sử dụng thiết-bị vòng ngược (loopback), do không chạy dưới quyền "
-"siêu người dùng.\n"
+msgstr "Không thể sử dụng thiết-bị vòng ngược (loopback), do không chạy dưới quyền siêu người dùng.\n"
 
 #: lib/utils_device.c:435
 msgid "Cannot find a free loopback device.\n"
 msgstr "Không tìm thấy thiết bị vòng ngược (loopback) nào còn rảnh.\n"
 
 #: lib/utils_device.c:442
-msgid ""
-"Attaching loopback device failed (loop device with autoclear flag is "
-"required).\n"
-msgstr ""
-"Gặp lỗi khi gắn thiết bị vòng ngược (loopback) (thiết bị lặp với cờ "
-"autoclear là bắt buộc).\n"
+msgid "Attaching loopback device failed (loop device with autoclear flag is required).\n"
+msgstr "Gặp lỗi khi gắn thiết bị vòng ngược (loopback) (thiết bị lặp với cờ autoclear là bắt buộc).\n"
 
 #: lib/utils_device.c:486
 #, c-format
 msgid "Cannot use device %s which is in use (already mapped or mounted).\n"
-msgstr ""
-"Không thể sử dụng thiết bị %s mà nó lại đang được sử dụng (đang được ánh xạ "
-"hoặc gắn).\n"
+msgstr "Không thể sử dụng thiết bị %s mà nó lại đang được sử dụng (đang được ánh xạ hoặc gắn).\n"
 
 #: lib/utils_device.c:490
 #, c-format
@@ -434,8 +414,7 @@ msgstr "Không thể lấy thông tin về thiết bị %s.\n"
 #: lib/utils_device.c:496
 #, c-format
 msgid "Requested offset is beyond real size of device %s.\n"
-msgstr ""
-"Khoảng bù (offset) đã yêu cầu nằm ngoài kích thước thật của thiết bị %s.\n"
+msgstr "Khoảng bù (offset) đã yêu cầu nằm ngoài kích thước thật của thiết bị %s.\n"
 
 #: lib/utils_device.c:504
 #, c-format
@@ -454,8 +433,7 @@ msgid ""
 "Check that kernel supports %s cipher (check syslog for more info).\n"
 msgstr ""
 "Gặp lỗi khi cài đặt ánh xạ khóa dm-crypt cho thiết bị %s.\n"
-"Kiểm tra lại hạt nhân hỗ trợ mật mã %s (kiểu tra sổ theo dõi hệ thống để tìm "
-"thêm thông tin.)\n"
+"Kiểm tra lại hạt nhân hỗ trợ mật mã %s (kiểu tra sổ theo dõi hệ thống để tìm thêm thông tin.)\n"
 
 #: lib/luks1/keyencryption.c:42
 msgid "Key size in XTS mode must be 256 or 512 bits.\n"
@@ -489,7 +467,7 @@ msgid "Device %s is too small. (LUKS requires at least %<PRIu64> bytes.)\n"
 msgstr "Thiết bị %s quá nhỏ. (LUKS cần ít nhất %<PRIu64> byte.)\n"
 
 #: lib/luks1/keymanage.c:180 lib/luks1/keymanage.c:419
-#: src/cryptsetup_reencrypt.c:1152
+#: src/cryptsetup_reencrypt.c:1148
 #, c-format
 msgid "Device %s is not a valid LUKS device.\n"
 msgstr "Thiết bị %s không phải là một thiết bị kiểu LUKS đúng.\n"
@@ -525,9 +503,7 @@ msgstr "Không đọc được tập tin sao lưu phần đầu %s.\n"
 
 #: lib/luks1/keymanage.c:269
 msgid "Data offset or key size differs on device and backup, restore failed.\n"
-msgstr ""
-"Khoảng bù dữ liệu hoặc kích cỡ khóa vẫn khác nhau trên thiết bị và bản sao "
-"lưu thì chức năng phục hồi bị lỗi.\n"
+msgstr "Khoảng bù dữ liệu hoặc kích cỡ khóa vẫn khác nhau trên thiết bị và bản sao lưu thì chức năng phục hồi bị lỗi.\n"
 
 #: lib/luks1/keymanage.c:277
 #, c-format
@@ -535,19 +511,12 @@ msgid "Device %s %s%s"
 msgstr "Thiết bị %s %s%s"
 
 #: lib/luks1/keymanage.c:278
-msgid ""
-"does not contain LUKS header. Replacing header can destroy data on that "
-"device."
-msgstr ""
-"không chứa phần đầu LUKS. Thay thế phần đầu thì cũng có thể hủy dữ liệu trên "
-"thiết bị đó."
+msgid "does not contain LUKS header. Replacing header can destroy data on that device."
+msgstr "không chứa phần đầu LUKS. Thay thế phần đầu thì cũng có thể hủy dữ liệu trên thiết bị đó."
 
 #: lib/luks1/keymanage.c:279
-msgid ""
-"already contains LUKS header. Replacing header will destroy existing "
-"keyslots."
-msgstr ""
-"đã chứa phần đầu LUKS. Thay thế phần đầu thì cũng hủy các khe khóa đã có."
+msgid "already contains LUKS header. Replacing header will destroy existing keyslots."
+msgstr "đã chứa phần đầu LUKS. Thay thế phần đầu thì cũng hủy các khe khóa đã có."
 
 #: lib/luks1/keymanage.c:280
 msgid ""
@@ -561,7 +530,6 @@ msgstr ""
 #: lib/luks1/keymanage.c:586 lib/tcrypt/tcrypt.c:625 lib/verity/verity.c:82
 #: lib/verity/verity.c:180 lib/verity/verity_hash.c:292
 #: lib/verity/verity_hash.c:303 lib/verity/verity_hash.c:323
-#: src/cryptsetup_reencrypt.c:154
 #, c-format
 msgid "Cannot open device %s.\n"
 msgstr "Không thể mở thiết bị %s.\n"
@@ -572,9 +540,7 @@ msgstr "Kích thước khóa không tiêu chuẩn, yêu cầu sửa chữa bằn
 
 #: lib/luks1/keymanage.c:335
 msgid "Non standard keyslots alignment, manual repair required.\n"
-msgstr ""
-"Không thể đồng chỉnh các khe khóa (keyslot) tiêu chuẩn, yêu cầu sửa chữa "
-"bằng tay.\n"
+msgstr "Không thể đồng chỉnh các khe khóa (keyslot) tiêu chuẩn, yêu cầu sửa chữa bằng tay.\n"
 
 #: lib/luks1/keymanage.c:341
 msgid "Repairing keyslots.\n"
@@ -635,17 +601,12 @@ msgstr "Gặp lỗi trong khi cập nhật phần đầu LUKS trên thiết bị
 #: lib/luks1/keymanage.c:614
 #, c-format
 msgid "Error re-reading LUKS header after update on device %s.\n"
-msgstr ""
-"Gặp lỗi trong khi đọc lại phần đầu LUKS sau khi cập nhật trên thiết bị %s.\n"
+msgstr "Gặp lỗi trong khi đọc lại phần đầu LUKS sau khi cập nhật trên thiết bị %s.\n"
 
 #: lib/luks1/keymanage.c:665
 #, c-format
-msgid ""
-"Data offset for detached LUKS header must be either 0 or higher than header "
-"size (%d sectors).\n"
-msgstr ""
-"Khoảng bù dữ liệu cho phần đầu LUKS tách rời phải hoặc là 0 hoặc là lớn hơn "
-"kích thước phần đầu (%d cung từ).\n"
+msgid "Data offset for detached LUKS header must be either 0 or higher than header size (%d sectors).\n"
+msgstr "Khoảng bù dữ liệu cho phần đầu LUKS tách rời phải hoặc là 0 hoặc là lớn hơn kích thước phần đầu (%d cung từ).\n"
 
 #: lib/luks1/keymanage.c:677 lib/luks1/keymanage.c:768
 msgid "Wrong LUKS UUID format provided.\n"
@@ -658,15 +619,12 @@ msgstr "Không thể tạo phần đầu LUKS: lỗi đọc salt ngẫu nhiên.\
 #: lib/luks1/keymanage.c:713 lib/luks1/keymanage.c:809
 #, c-format
 msgid "Not compatible PBKDF2 options (using hash algorithm %s).\n"
-msgstr ""
-"Gặp các tùy chọn PBKDF2 không tương thích (dùng thuật toán chuỗi duy nhất "
-"%s).\n"
+msgstr "Gặp các tùy chọn PBKDF2 không tương thích (dùng thuật toán chuỗi duy nhất %s).\n"
 
 #: lib/luks1/keymanage.c:728
 #, c-format
 msgid "Cannot create LUKS header: header digest failed (using hash %s).\n"
-msgstr ""
-"Không thể tạo phần đầu LUKS: lỗi tạo bản tóm tắt (dùng chuỗi duy nhất %s).\n"
+msgstr "Không thể tạo phần đầu LUKS: lỗi tạo bản tóm tắt (dùng chuỗi duy nhất %s).\n"
 
 #: lib/luks1/keymanage.c:793
 #, c-format
@@ -676,8 +634,7 @@ msgstr "Khe khóa %d vẫn hoạt động: cần tẩy trước.\n"
 #: lib/luks1/keymanage.c:799
 #, c-format
 msgid "Key slot %d material includes too few stripes. Header manipulation?\n"
-msgstr ""
-"Nguyên liệu khe khóa %d gồm có quá ít sọc. Có nên thao tác phần đầu không?\n"
+msgstr "Nguyên liệu khe khóa %d gồm có quá ít sọc. Có nên thao tác phần đầu không?\n"
 
 #: lib/luks1/keymanage.c:966
 #, c-format
@@ -685,7 +642,7 @@ msgid "Key slot %d unlocked.\n"
 msgstr "Khe khóa %d được mở khóa.\n"
 
 #: lib/luks1/keymanage.c:1001 src/cryptsetup.c:867
-#: src/cryptsetup_reencrypt.c:1041 src/cryptsetup_reencrypt.c:1078
+#: src/cryptsetup_reencrypt.c:1037 src/cryptsetup_reencrypt.c:1074
 msgid "No key available with this passphrase.\n"
 msgstr "Không có khóa sẵn sàng dùng với cụm từ mật khẩu này.\n"
 
@@ -838,12 +795,8 @@ msgstr "Việc tạo vùng dữ liệu băm gặp lỗi.\n"
 
 #: lib/verity/verity_hash.c:414
 #, c-format
-msgid ""
-"WARNING: Kernel cannot activate device if data block size exceeds page size "
-"(%u).\n"
-msgstr ""
-"CẢNH BÁO: Nhân (kernel) không thể kích hoạt thiết bị nếu kích thước khối dữ "
-"liệu vượt quá kích cỡ trang (%u).\n"
+msgid "WARNING: Kernel cannot activate device if data block size exceeds page size (%u).\n"
+msgstr "CẢNH BÁO: Nhân (kernel) không thể kích hoạt thiết bị nếu kích thước khối dữ liệu vượt quá kích cỡ trang (%u).\n"
 
 #: src/cryptsetup.c:92
 msgid "Can't do passphrase verification on non-tty inputs.\n"
@@ -855,20 +808,12 @@ msgid "No known cipher specification pattern detected.\n"
 msgstr "Không phát hiện mẫu đặc tả mã hóa đã biết.\n"
 
 #: src/cryptsetup.c:141
-msgid ""
-"WARNING: The --hash parameter is being ignored in plain mode with keyfile "
-"specified.\n"
-msgstr ""
-"CẢNH BÁO: Tham số --hash bị bỏ qua trong chế độ thường với tập tin khóa đã "
-"cho.\n"
+msgid "WARNING: The --hash parameter is being ignored in plain mode with keyfile specified.\n"
+msgstr "CẢNH BÁO: Tham số --hash bị bỏ qua trong chế độ thường với tập tin khóa đã cho.\n"
 
 #: src/cryptsetup.c:149
-msgid ""
-"WARNING: The --keyfile-size option is being ignored, the read size is the "
-"same as the encryption key size.\n"
-msgstr ""
-"CẢNH BÁO: Đang bỏ qua các tùy chọn kích thước tập-tin-khóa --keyfile-size "
-"--, kích thước đọc giống với kích thước khóa mã hóa.\n"
+msgid "WARNING: The --keyfile-size option is being ignored, the read size is the same as the encryption key size.\n"
+msgstr "CẢNH BÁO: Đang bỏ qua các tùy chọn kích thước tập-tin-khóa --keyfile-size --, kích thước đọc giống với kích thước khóa mã hóa.\n"
 
 #: src/cryptsetup.c:215
 msgid "Option --key-file is required.\n"
@@ -894,8 +839,7 @@ msgstr "Kết quả đo kiểm không đáng tin cậy.\n"
 
 #: src/cryptsetup.c:558
 msgid "# Tests are approximate using memory only (no storage IO).\n"
-msgstr ""
-"# Các kiểm tra là chỉ ước lượng việc sử dụng bộ nhớ (không tính IO ổ đĩa).\n"
+msgstr "# Các kiểm tra là chỉ ước lượng việc sử dụng bộ nhớ (không tính IO ổ đĩa).\n"
 
 #: src/cryptsetup.c:583 src/cryptsetup.c:605
 msgid "#  Algorithm | Key |  Encryption |  Decryption\n"
@@ -927,9 +871,7 @@ msgstr "Bạn có thực sự muốn thử sửa chữa phần đầu thiết b�
 #: src/cryptsetup.c:697
 #, c-format
 msgid "This will overwrite data on %s irrevocably."
-msgstr ""
-"Thao tác này sẽ ghi đè lên dữ liệu trên thiết bị %s một cách không phục hồi "
-"được."
+msgstr "Thao tác này sẽ ghi đè lên dữ liệu trên thiết bị %s một cách không phục hồi được."
 
 #: src/cryptsetup.c:699
 msgid "memory allocation error in action_luksFormat"
@@ -942,9 +884,7 @@ msgstr "Không thể sử dụng %s như là phần đầu on-disk.\n"
 
 #: src/cryptsetup.c:788
 msgid "Reduced data offset is allowed only for detached LUKS header.\n"
-msgstr ""
-"Giảm khoảng bù (offset) dữ liệu chỉ cho phép khi phần đầu LUKS được tách "
-"rời.\n"
+msgstr "Giảm khoảng bù (offset) dữ liệu chỉ cho phép khi phần đầu LUKS được tách rời.\n"
 
 #: src/cryptsetup.c:890 src/cryptsetup.c:946
 #, c-format
@@ -957,10 +897,8 @@ msgid "Key %d not active. Can't wipe.\n"
 msgstr "Khóa %d không hoạt động thì không xóa được.\n"
 
 #: src/cryptsetup.c:901 src/cryptsetup.c:949
-msgid ""
-"This is the last keyslot. Device will become unusable after purging this key."
-msgstr ""
-"Đây là khe khóa cuối cùng. Sau khi tẩy khóa này thì thiết bị không dùng được."
+msgid "This is the last keyslot. Device will become unusable after purging this key."
+msgstr "Đây là khe khóa cuối cùng. Sau khi tẩy khóa này thì thiết bị không dùng được."
 
 #: src/cryptsetup.c:902
 msgid "Enter any remaining passphrase: "
@@ -970,7 +908,7 @@ msgstr "Gõ cụm từ mật khẩu bất kỳ còn lại: "
 msgid "Enter passphrase to be deleted: "
 msgstr "Gõ cụm từ mật khẩu cần xóa: "
 
-#: src/cryptsetup.c:1017 src/cryptsetup_reencrypt.c:1116
+#: src/cryptsetup.c:1017 src/cryptsetup_reencrypt.c:1112
 #, c-format
 msgid "Enter any existing passphrase: "
 msgstr "Hãy nhập mật khẩu bất kỳ sẵn có: "
@@ -979,7 +917,7 @@ msgstr "Hãy nhập mật khẩu bất kỳ sẵn có: "
 msgid "Enter passphrase to be changed: "
 msgstr "Gõ cụm từ mật khẩu cần được thay đổi: "
 
-#: src/cryptsetup.c:1086 src/cryptsetup_reencrypt.c:1101
+#: src/cryptsetup.c:1086 src/cryptsetup_reencrypt.c:1097
 msgid "Enter new passphrase: "
 msgstr "Gõ cụm từ mật khẩu mới: "
 
@@ -1154,22 +1092,19 @@ msgstr ""
 "<tên> là thiết bị cần tạo dưới %s\n"
 "<thiết_bị> là thiết bị đã mã hóa\n"
 "<khe_khóa> là số thứ tự khe khóa LUKS cần sửa đổi\n"
-"<tập_tin_khóa> là tập tin khóa tùy chọn cho khóa mới trong thao tác "
-"luksAddKey\n"
+"<tập_tin_khóa> là tập tin khóa tùy chọn cho khóa mới trong thao tác luksAddKey\n"
 
 #: src/cryptsetup.c:1433
 #, c-format
 msgid ""
 "\n"
 "Default compiled-in key and passphrase parameters:\n"
-"\tMaximum keyfile size: %dkB, Maximum interactive passphrase length %d "
-"(characters)\n"
+"\tMaximum keyfile size: %dkB, Maximum interactive passphrase length %d (characters)\n"
 "Default PBKDF2 iteration time for LUKS: %d (ms)\n"
 msgstr ""
 "\n"
 "Các tham số mặc định liên quan đến khóa và mật khẩu được biên dịch sẵn:\n"
-"\tĐộ dài tập tin khóa tối đa: %dkB, Độ dài mật khẩu tương tác tối đa %d (ký "
-"tự)\n"
+"\tĐộ dài tập tin khóa tối đa: %dkB, Độ dài mật khẩu tương tác tối đa %d (ký tự)\n"
 "Thời gian tương tác PBKDF2 mặc định cho LUKS: %d (ms)\n"
 
 #: src/cryptsetup.c:1440
@@ -1192,35 +1127,35 @@ msgstr ""
 msgid "%s: requires %s as arguments"
 msgstr "%s: cần thiết %s làm đối số"
 
-#: src/cryptsetup.c:1490 src/veritysetup.c:386 src/cryptsetup_reencrypt.c:1301
+#: src/cryptsetup.c:1490 src/veritysetup.c:386 src/cryptsetup_reencrypt.c:1297
 msgid "Show this help message"
 msgstr "Hiển thị trợ giúp này"
 
-#: src/cryptsetup.c:1491 src/veritysetup.c:387 src/cryptsetup_reencrypt.c:1302
+#: src/cryptsetup.c:1491 src/veritysetup.c:387 src/cryptsetup_reencrypt.c:1298
 msgid "Display brief usage"
 msgstr "Hiển thị thông tin ngắn về cách sử dụng"
 
-#: src/cryptsetup.c:1495 src/veritysetup.c:391 src/cryptsetup_reencrypt.c:1306
+#: src/cryptsetup.c:1495 src/veritysetup.c:391 src/cryptsetup_reencrypt.c:1302
 msgid "Help options:"
 msgstr "Tùy chọn trợ giúp:"
 
-#: src/cryptsetup.c:1496 src/veritysetup.c:392 src/cryptsetup_reencrypt.c:1307
+#: src/cryptsetup.c:1496 src/veritysetup.c:392 src/cryptsetup_reencrypt.c:1303
 msgid "Print package version"
 msgstr "Hiển thị phiên bản của gói"
 
-#: src/cryptsetup.c:1497 src/veritysetup.c:393 src/cryptsetup_reencrypt.c:1308
+#: src/cryptsetup.c:1497 src/veritysetup.c:393 src/cryptsetup_reencrypt.c:1304
 msgid "Shows more detailed error messages"
 msgstr "Hiển thị các thông điệp lỗi chi tiết hơn"
 
-#: src/cryptsetup.c:1498 src/veritysetup.c:394 src/cryptsetup_reencrypt.c:1309
+#: src/cryptsetup.c:1498 src/veritysetup.c:394 src/cryptsetup_reencrypt.c:1305
 msgid "Show debug messages"
 msgstr "Hiển thị thông điệp gỡ lỗi"
 
-#: src/cryptsetup.c:1499 src/cryptsetup_reencrypt.c:1311
+#: src/cryptsetup.c:1499 src/cryptsetup_reencrypt.c:1307
 msgid "The cipher used to encrypt the disk (see /proc/crypto)"
 msgstr "Mật mã dùng để bảo vệ đĩa (xem “/proc/crypto”)"
 
-#: src/cryptsetup.c:1500 src/cryptsetup_reencrypt.c:1313
+#: src/cryptsetup.c:1500 src/cryptsetup_reencrypt.c:1309
 msgid "The hash used to create the encryption key from the passphrase"
 msgstr "Chuỗi duy nhất dùng để tạo khóa mã hóa từ cụm từ mật khẩu"
 
@@ -1228,7 +1163,7 @@ msgstr "Chuỗi duy nhất dùng để tạo khóa mã hóa từ cụm từ mậ
 msgid "Verifies the passphrase by asking for it twice"
 msgstr "Thẩm tra cụm từ mật khẩu bằng cách yêu cầu nó hai lần"
 
-#: src/cryptsetup.c:1502 src/cryptsetup_reencrypt.c:1315
+#: src/cryptsetup.c:1502 src/cryptsetup_reencrypt.c:1311
 msgid "Read the key from a file."
 msgstr "Đọc khóa từ một tập tin."
 
@@ -1238,30 +1173,29 @@ msgstr "Đọc khóa khối tin (chủ) từ tập tin."
 
 #: src/cryptsetup.c:1504
 msgid "Dump volume (master) key instead of keyslots info."
-msgstr ""
-"Dump (đổ thành đống) khóa vùng chứa (master) thay vì thông tin khe-khóa."
+msgstr "Dump (đổ thành đống) khóa vùng chứa (master) thay vì thông tin khe-khóa."
 
-#: src/cryptsetup.c:1505 src/cryptsetup_reencrypt.c:1312
+#: src/cryptsetup.c:1505 src/cryptsetup_reencrypt.c:1308
 msgid "The size of the encryption key"
 msgstr "Kích cỡ của khóa mã hóa"
 
-#: src/cryptsetup.c:1505 src/cryptsetup_reencrypt.c:1312
+#: src/cryptsetup.c:1505 src/cryptsetup_reencrypt.c:1308
 msgid "BITS"
 msgstr "BIT"
 
-#: src/cryptsetup.c:1506 src/cryptsetup_reencrypt.c:1326
+#: src/cryptsetup.c:1506 src/cryptsetup_reencrypt.c:1322
 msgid "Limits the read from keyfile"
 msgstr "Giới hạn việc đọc từ tập-tin-khóa"
 
 #: src/cryptsetup.c:1506 src/cryptsetup.c:1507 src/cryptsetup.c:1508
 #: src/cryptsetup.c:1509 src/veritysetup.c:397 src/veritysetup.c:398
-#: src/veritysetup.c:400 src/cryptsetup_reencrypt.c:1325
-#: src/cryptsetup_reencrypt.c:1326 src/cryptsetup_reencrypt.c:1327
-#: src/cryptsetup_reencrypt.c:1328
+#: src/veritysetup.c:400 src/cryptsetup_reencrypt.c:1321
+#: src/cryptsetup_reencrypt.c:1322 src/cryptsetup_reencrypt.c:1323
+#: src/cryptsetup_reencrypt.c:1324
 msgid "bytes"
 msgstr "byte"
 
-#: src/cryptsetup.c:1507 src/cryptsetup_reencrypt.c:1325
+#: src/cryptsetup.c:1507 src/cryptsetup_reencrypt.c:1321
 msgid "Number of bytes to skip in keyfile"
 msgstr "Số lượng byte nhảy qua trong tập tin khóa"
 
@@ -1298,15 +1232,15 @@ msgstr "Bao nhiêu cung từ dữ liệu mã hóa cần bỏ qua ở đầu"
 msgid "Create a readonly mapping"
 msgstr "Tạo một sự ánh xạ chỉ cho đọc"
 
-#: src/cryptsetup.c:1515 src/cryptsetup_reencrypt.c:1316
+#: src/cryptsetup.c:1515 src/cryptsetup_reencrypt.c:1312
 msgid "PBKDF2 iteration time for LUKS (in ms)"
 msgstr "Thời gian lặp lại PBKDF2 cho LUKS (theo mili-giây)"
 
-#: src/cryptsetup.c:1515 src/cryptsetup_reencrypt.c:1316
+#: src/cryptsetup.c:1515 src/cryptsetup_reencrypt.c:1312
 msgid "msecs"
 msgstr "mili-giây"
 
-#: src/cryptsetup.c:1516 src/cryptsetup_reencrypt.c:1317
+#: src/cryptsetup.c:1516 src/cryptsetup_reencrypt.c:1313
 msgid "Do not ask for confirmation"
 msgstr "Không cần xác nhận"
 
@@ -1318,24 +1252,23 @@ msgstr "Thời gian chờ gõ cụm từ mật khẩu tối đa (theo giây)"
 msgid "secs"
 msgstr "giây"
 
-#: src/cryptsetup.c:1518 src/cryptsetup_reencrypt.c:1318
+#: src/cryptsetup.c:1518 src/cryptsetup_reencrypt.c:1314
 msgid "How often the input of the passphrase can be retried"
 msgstr "Số các lần có cho phép thử gõ lại cụm từ mật khẩu"
 
 #: src/cryptsetup.c:1519
 msgid "Align payload at <n> sector boundaries - for luksFormat"
-msgstr ""
-"Căn chỉnh trọng tải ở <n> biên giới cung từ — cho định dạng “luksFormat”"
+msgstr "Căn chỉnh trọng tải ở <n> biên giới cung từ — cho định dạng “luksFormat”"
 
 #: src/cryptsetup.c:1520
 msgid "File with LUKS header and keyslots backup."
 msgstr "Tập tin chứa bản sao lưu phần đầu và các khe khóa của thiết bị LUKS."
 
-#: src/cryptsetup.c:1521 src/cryptsetup_reencrypt.c:1319
+#: src/cryptsetup.c:1521 src/cryptsetup_reencrypt.c:1315
 msgid "Use /dev/random for generating volume key."
 msgstr "Dùng /dev/random để tạo khóa volume."
 
-#: src/cryptsetup.c:1522 src/cryptsetup_reencrypt.c:1320
+#: src/cryptsetup.c:1522 src/cryptsetup_reencrypt.c:1316
 msgid "Use /dev/urandom for generating volume key."
 msgstr "Dùng /dev/urandom để tạo khóa vùng."
 
@@ -1405,8 +1338,7 @@ msgstr "Không hiểu thao-tác."
 
 #: src/cryptsetup.c:1665
 msgid "Option --shared is allowed only for open of plain device.\n"
-msgstr ""
-"Tùy chọn “--shared” chỉ cho phép với thao tác tạo mở của thiết bị thường.\n"
+msgstr "Tùy chọn “--shared” chỉ cho phép với thao tác tạo mở của thiết bị thường.\n"
 
 #: src/cryptsetup.c:1670
 msgid "Option --allow-discards is allowed only for open operation.\n"
@@ -1417,33 +1349,26 @@ msgid ""
 "Option --key-size is allowed only for luksFormat, open and benchmark.\n"
 "To limit read from keyfile use --keyfile-size=(bytes)."
 msgstr ""
-"Tùy chọn --key-size thì chỉ cho phép với các thao tác luksFormat, mở và đo "
-"kiểm.\n"
+"Tùy chọn --key-size thì chỉ cho phép với các thao tác luksFormat, mở và đo kiểm.\n"
 "Để giới hạn đọc từ tập-tin-khóa, hãy sử dụng tùy chọn --keyfile-size=(bytes)."
 
 #: src/cryptsetup.c:1685
-msgid ""
-"Option --test-passphrase is allowed only for open of LUKS and TCRYPT "
-"devices.\n"
-msgstr ""
-"Tùy chọn “--test-passphrase” chỉ được phép cho lệnh mở thiết bị LUKS và "
-"TCRYPT.\n"
+msgid "Option --test-passphrase is allowed only for open of LUKS and TCRYPT devices.\n"
+msgstr "Tùy chọn “--test-passphrase” chỉ được phép cho lệnh mở thiết bị LUKS và TCRYPT.\n"
 
-#: src/cryptsetup.c:1690 src/cryptsetup_reencrypt.c:1388
+#: src/cryptsetup.c:1690 src/cryptsetup_reencrypt.c:1384
 msgid "Key size must be a multiple of 8 bits"
 msgstr "Kích cỡ khóa phải là bội số của 8 bít"
 
-#: src/cryptsetup.c:1697 src/cryptsetup_reencrypt.c:1393
+#: src/cryptsetup.c:1697 src/cryptsetup_reencrypt.c:1389
 msgid "Key slot is invalid."
 msgstr "Khe khóa không đúng."
 
 #: src/cryptsetup.c:1704
 msgid "Option --key-file takes precedence over specified key file argument.\n"
-msgstr ""
-"Tùy chọn --key-file giữ quyền ưu tiên cao hơn tham số tập tin khóa đã chỉ "
-"định.\n"
+msgstr "Tùy chọn --key-file giữ quyền ưu tiên cao hơn tham số tập tin khóa đã chỉ định.\n"
 
-#: src/cryptsetup.c:1712 src/veritysetup.c:488 src/cryptsetup_reencrypt.c:1377
+#: src/cryptsetup.c:1712 src/veritysetup.c:488 src/cryptsetup_reencrypt.c:1373
 msgid "Negative number for option not permitted."
 msgstr "Tùy chọn không chấp nhận giá trị là số âm."
 
@@ -1451,8 +1376,8 @@ msgstr "Tùy chọn không chấp nhận giá trị là số âm."
 msgid "Only one --key-file argument is allowed."
 msgstr "Chỉ cho phép một tùy chọn --key-file."
 
-#: src/cryptsetup.c:1720 src/cryptsetup_reencrypt.c:1371
-#: src/cryptsetup_reencrypt.c:1397
+#: src/cryptsetup.c:1720 src/cryptsetup_reencrypt.c:1367
+#: src/cryptsetup_reencrypt.c:1393
 msgid "Only one of --use-[u]random options is allowed."
 msgstr "Chỉ cho phép một tùy chọn “--use-[u]random”."
 
@@ -1469,31 +1394,20 @@ msgid "Option --align-payload is allowed only for luksFormat."
 msgstr "Tùy chọn “--align-payload” chỉ được phép cho “luksFormat”."
 
 #: src/cryptsetup.c:1738
-msgid ""
-"Option --skip is supported only for open of plain and loopaes devices.\n"
-msgstr ""
-"Tùy chọn “--skip” chỉ hỗ trợ cho lệnh mở (open) của thiết bị thường và "
-"“loopaes”.\n"
+msgid "Option --skip is supported only for open of plain and loopaes devices.\n"
+msgstr "Tùy chọn “--skip” chỉ hỗ trợ cho lệnh mở (open) của thiết bị thường và “loopaes”.\n"
 
 #: src/cryptsetup.c:1744
-msgid ""
-"Option --offset is supported only for open of plain and loopaes devices.\n"
-msgstr ""
-"Tùy chọn “--offset” chỉ hỗ trợ cho lệnh mở (open) của thiết bị thường và "
-"“loopaes”.\n"
+msgid "Option --offset is supported only for open of plain and loopaes devices.\n"
+msgstr "Tùy chọn “--offset” chỉ hỗ trợ cho lệnh mở (open) của thiết bị thường và “loopaes”.\n"
 
 #: src/cryptsetup.c:1750
-msgid ""
-"Option --tcrypt-hidden, --tcrypt-system or --tcrypt-backup is supported only "
-"for TCRYPT device.\n"
-msgstr ""
-"Tùy chọn --tcrypt-hidden, --tcrypt-system hay --tcrypt-backup chỉ được hỗ "
-"trợ trên thiết bị TCRYPT.\n"
+msgid "Option --tcrypt-hidden, --tcrypt-system or --tcrypt-backup is supported only for TCRYPT device.\n"
+msgstr "Tùy chọn --tcrypt-hidden, --tcrypt-system hay --tcrypt-backup chỉ được hỗ trợ trên thiết bị TCRYPT.\n"
 
 #: src/cryptsetup.c:1755
 msgid "Option --tcrypt-hidden cannot be combined with --allow-discards.\n"
-msgstr ""
-"Tùy chọn --tcrypt-hidden không thể được tổ hợp cùng với --allow-discards.\n"
+msgstr "Tùy chọn --tcrypt-hidden không thể được tổ hợp cùng với --allow-discards.\n"
 
 #: src/cryptsetup.c:1760
 msgid "Option --veracrypt is supported only for TCRYPT device type.\n"
@@ -1572,13 +1486,11 @@ msgstr ""
 msgid ""
 "\n"
 "Default compiled-in dm-verity parameters:\n"
-"\tHash: %s, Data block (bytes): %u, Hash block (bytes): %u, Salt size: %u, "
-"Hash format: %u\n"
+"\tHash: %s, Data block (bytes): %u, Hash block (bytes): %u, Salt size: %u, Hash format: %u\n"
 msgstr ""
 "\n"
 "Các tham số dm-verity dựng sẵn mặc định:\n"
-"\tBăm: %s, Khối dữ liệu (bytes): %u, Khối băm (bytes): %u, Kích thước muối: "
-"%u, Định dạng băm: %u\n"
+"\tBăm: %s, Khối dữ liệu (bytes): %u, Khối băm (bytes): %u, Kích thước muối: %u, Định dạng băm: %u\n"
 
 #: src/veritysetup.c:395
 msgid "Do not use verity superblock"
@@ -1641,25 +1553,22 @@ msgid "Do not verify zeroed blocks"
 msgstr "Không thẩm tra các khối không"
 
 #: src/veritysetup.c:494
-msgid ""
-"Option --ignore-corruption, --restart-on-corruption or --ignore-zero-blocks "
-"is allowed only for create operation.\n"
-msgstr ""
-"Tùy chọn --ignore-corruption, --restart-on-corruption hay --ignore-zero-"
-"blocks chỉ được phép dùng cho thao tác tạo.\n"
+msgid "Option --ignore-corruption, --restart-on-corruption or --ignore-zero-blocks is allowed only for create operation.\n"
+msgstr "Tùy chọn --ignore-corruption, --restart-on-corruption hay --ignore-zero-blocks chỉ được phép dùng cho thao tác tạo.\n"
 
 #: src/veritysetup.c:499
-msgid ""
-"Option --ignore-corruption and --restart-on-corruption cannot be used "
-"together.\n"
-msgstr ""
-"Không được dùng các tùy chọn --ignore-corruption và --restart-on-corruption "
-"cùng một lúc.\n"
+msgid "Option --ignore-corruption and --restart-on-corruption cannot be used together.\n"
+msgstr "Không được dùng các tùy chọn --ignore-corruption và --restart-on-corruption cùng một lúc.\n"
 
 #: src/cryptsetup_reencrypt.c:150
 #, c-format
 msgid "Cannot exclusively open %s, device in use.\n"
 msgstr "Không thể mở %s một cách đệ qui, thiết bị vẫn đang được sử dụng.\n"
+
+#: src/cryptsetup_reencrypt.c:154
+#, c-format
+msgid "Cannot open device %s\n"
+msgstr "Không thể mở thiết bị %s\n"
 
 #: src/cryptsetup_reencrypt.c:164 src/cryptsetup_reencrypt.c:920
 msgid "Allocation of aligned memory failed.\n"
@@ -1691,8 +1600,7 @@ msgstr "Không đọc được tập tin nhật ký reencryption.\n"
 #: src/cryptsetup_reencrypt.c:375
 #, c-format
 msgid "Log file %s exists, resuming reencryption.\n"
-msgstr ""
-"Tập tin nhật ký %s đã có sẵn rồi, giả định là reencryption (mã hóa lại).\n"
+msgstr "Tập tin nhật ký %s đã có sẵn rồi, giả định là reencryption (mã hóa lại).\n"
 
 #: src/cryptsetup_reencrypt.c:425
 msgid "Activating temporary device using old LUKS header.\n"
@@ -1737,10 +1645,8 @@ msgstr "Phần đầu LUKS trên thiết bị %s đã được phục hồi.\n"
 
 #: src/cryptsetup_reencrypt.c:693
 #, c-format
-msgid ""
-"Progress: %5.1f%%, ETA %02llu:%02llu, %4llu MiB written, speed %5.1f MiB/s%s"
-msgstr ""
-"Diễn biến: %5.1f%%, ETA %02llu:%02llu, đã ghi %4llu MiB, tốc độ %5.1f MiB/s%s"
+msgid "Progress: %5.1f%%, ETA %02llu:%02llu, %4llu MiB written, speed %5.1f MiB/s%s"
+msgstr "Diễn biến: %5.1f%%, ETA %02llu:%02llu, đã ghi %4llu MiB, tốc độ %5.1f MiB/s%s"
 
 #: src/cryptsetup_reencrypt.c:732 src/cryptsetup_reencrypt.c:811
 #: src/cryptsetup_reencrypt.c:853
@@ -1767,136 +1673,125 @@ msgstr "Lỗi IO (vào/ra) trong quá trình mã hóa lại.\n"
 msgid "Passed UUID is invalid.\n"
 msgstr "UUID đã chuyển qua không hợp lệ.\n"
 
-#: src/cryptsetup_reencrypt.c:1070
-msgid ""
-"Key file can be used only with --key-slot or with exactly one key slot "
-"active.\n"
-msgstr ""
-"Tập tin khóa có thể sử dụng với tùy chọn --key-slot hoặc với chính xác một "
-"khe khóa hoạt động.\n"
+#: src/cryptsetup_reencrypt.c:1066
+msgid "Key file can be used only with --key-slot or with exactly one key slot active.\n"
+msgstr "Tập tin khóa có thể sử dụng với tùy chọn --key-slot hoặc với chính xác một khe khóa hoạt động.\n"
 
-#: src/cryptsetup_reencrypt.c:1114 src/cryptsetup_reencrypt.c:1129
+#: src/cryptsetup_reencrypt.c:1110 src/cryptsetup_reencrypt.c:1125
 #, c-format
 msgid "Enter passphrase for key slot %u: "
 msgstr "Gõ cụm từ mật khẩu cho khe khóa %u: "
 
-#: src/cryptsetup_reencrypt.c:1178
+#: src/cryptsetup_reencrypt.c:1174
 msgid "Cannot open reencryption log file.\n"
 msgstr "Không mở được tập tin nhật ký reencryption.\n"
 
-#: src/cryptsetup_reencrypt.c:1184
+#: src/cryptsetup_reencrypt.c:1180
 msgid "Cannot use passed UUID unless decryption in progress.\n"
-msgstr ""
-"Không thể dùng UUID chuyển qua trừ khi việc giải mã đang được thực hiện.\n"
+msgstr "Không thể dùng UUID chuyển qua trừ khi việc giải mã đang được thực hiện.\n"
 
-#: src/cryptsetup_reencrypt.c:1310
+#: src/cryptsetup_reencrypt.c:1306
 msgid "Reencryption block size"
 msgstr "Kích thước khối mã hóa lại"
 
-#: src/cryptsetup_reencrypt.c:1310
+#: src/cryptsetup_reencrypt.c:1306
 msgid "MiB"
 msgstr "MiB"
 
-#: src/cryptsetup_reencrypt.c:1314
+#: src/cryptsetup_reencrypt.c:1310
 msgid "Do not change key, no data area reencryption."
 msgstr "Khôngười thay đổi khóa, không có mã hóa lại vùng dữ liệu."
 
-#: src/cryptsetup_reencrypt.c:1321
+#: src/cryptsetup_reencrypt.c:1317
 msgid "Use direct-io when accessing devices."
 msgstr "Sử dụng vào ra trực tiếp khi truy cập các thiết bị."
 
-#: src/cryptsetup_reencrypt.c:1322
+#: src/cryptsetup_reencrypt.c:1318
 msgid "Use fsync after each block."
 msgstr "Sử dụng fsync sau mỗi khối."
 
-#: src/cryptsetup_reencrypt.c:1323
+#: src/cryptsetup_reencrypt.c:1319
 msgid "Update log file after every block."
 msgstr "Cập nhật tập tin nhật ký sau mỗi khối."
 
-#: src/cryptsetup_reencrypt.c:1324
+#: src/cryptsetup_reencrypt.c:1320
 msgid "Use only this slot (others will be disabled)."
 msgstr "Chỉ sử dụng khe này (những cái khác sẽ bị tắt đi)."
 
-#: src/cryptsetup_reencrypt.c:1327
+#: src/cryptsetup_reencrypt.c:1323
 msgid "Reduce data device size (move data offset). DANGEROUS!"
-msgstr ""
-"Giảm kích thước dữ liệu thiết bị (di chuyển offset dữ liệu). NGUY HIỂM!"
+msgstr "Giảm kích thước dữ liệu thiết bị (di chuyển offset dữ liệu). NGUY HIỂM!"
 
-#: src/cryptsetup_reencrypt.c:1328
+#: src/cryptsetup_reencrypt.c:1324
 msgid "Use only specified device size (ignore rest of device). DANGEROUS!"
-msgstr ""
-"Chỉ sử dụng kích thước dữ liệu thiết bị (bỏ qua phần còn lại của thiết bị). "
-"NGUY HIỂM!"
+msgstr "Chỉ sử dụng kích thước dữ liệu thiết bị (bỏ qua phần còn lại của thiết bị). NGUY HIỂM!"
 
-#: src/cryptsetup_reencrypt.c:1329
+#: src/cryptsetup_reencrypt.c:1325
 msgid "Create new header on not encrypted device."
 msgstr "Tạo phần đầu mới không trên thiết bị được mã hóa."
 
-#: src/cryptsetup_reencrypt.c:1330
+#: src/cryptsetup_reencrypt.c:1326
 msgid "Permanently decrypt device (remove encryption)."
 msgstr "Thiết bị mã hóa cố định (gỡ bỏ mã hóa)."
 
-#: src/cryptsetup_reencrypt.c:1331
+#: src/cryptsetup_reencrypt.c:1327
 msgid "The uuid used to resume decryption."
 msgstr "uuid được dùng để khôi phục việc giải mã."
 
-#: src/cryptsetup_reencrypt.c:1347
+#: src/cryptsetup_reencrypt.c:1343
 msgid "[OPTION...] <device>"
 msgstr "[TÙY_CHỌN…] <thiết-bị>"
 
-#: src/cryptsetup_reencrypt.c:1361
+#: src/cryptsetup_reencrypt.c:1357
 #, c-format
 msgid "Reencryption will change: volume key%s%s%s%s.\n"
 msgstr "Reencryption sẽ thay đổi: khóa dung lượng%s%s%s%s.\n"
 
-#: src/cryptsetup_reencrypt.c:1362
+#: src/cryptsetup_reencrypt.c:1358
 msgid ", set hash to "
 msgstr ", đặt kiểu băm thành "
 
-#: src/cryptsetup_reencrypt.c:1363
+#: src/cryptsetup_reencrypt.c:1359
 msgid ", set cipher to "
 msgstr ", đặt kiểu mã hóa thành "
 
-#: src/cryptsetup_reencrypt.c:1367
+#: src/cryptsetup_reencrypt.c:1363
 msgid "Argument required."
 msgstr "Cần đối số."
 
-#: src/cryptsetup_reencrypt.c:1383
-msgid ""
-"Only values between 1 MiB and 64 MiB allowed for reencryption block size."
-msgstr ""
-"Chỉ những giá trị nằm giữa 1MiB và 64 MiB là cho phép đối với kích thước "
-"khối reencryption (mã hóa lại)."
+#: src/cryptsetup_reencrypt.c:1379
+msgid "Only values between 1 MiB and 64 MiB allowed for reencryption block size."
+msgstr "Chỉ những giá trị nằm giữa 1MiB và 64 MiB là cho phép đối với kích thước khối reencryption (mã hóa lại)."
 
-#: src/cryptsetup_reencrypt.c:1402 src/cryptsetup_reencrypt.c:1407
+#: src/cryptsetup_reencrypt.c:1398 src/cryptsetup_reencrypt.c:1403
 msgid "Invalid device size specification."
 msgstr "Đặc tả kích thước thiết bị không đúng."
 
-#: src/cryptsetup_reencrypt.c:1410
+#: src/cryptsetup_reencrypt.c:1406
 msgid "Maximum device reduce size is 64 MiB."
 msgstr "Kích thước thu nhỏ thiết bị tối đa là 64 MiB."
 
-#: src/cryptsetup_reencrypt.c:1413
+#: src/cryptsetup_reencrypt.c:1409
 msgid "Reduce size must be multiple of 512 bytes sector."
 msgstr "Kích cỡ giảm phải là bội số cung từ (sector) 512 byte"
 
-#: src/cryptsetup_reencrypt.c:1417
+#: src/cryptsetup_reencrypt.c:1413
 msgid "Option --new must be used together with --reduce-device-size."
 msgstr "Tùy chọn “--new” phải được sử dụng cùng với “--reduce-device-size”."
 
-#: src/cryptsetup_reencrypt.c:1421
+#: src/cryptsetup_reencrypt.c:1417
 msgid "Option --keep-key can be used only with --hash or --iter-time."
 msgstr "Tùy chọn “--keep-key” có thể dùng với “--hash” hoặc “--iter-time”."
 
-#: src/cryptsetup_reencrypt.c:1425
+#: src/cryptsetup_reencrypt.c:1421
 msgid "Option --new cannot be used together with --decrypt."
 msgstr "Tùy chọn “--new” không được sử dụng cùng với “ --decrypt”."
 
-#: src/cryptsetup_reencrypt.c:1429
+#: src/cryptsetup_reencrypt.c:1425
 msgid "Option --decrypt is incompatible with specified parameters."
 msgstr "Tùy chọn --decrypt không tương thích với các đối số đã cho."
 
-#: src/cryptsetup_reencrypt.c:1433
+#: src/cryptsetup_reencrypt.c:1429
 msgid "Option --uuid is allowed only together with --decrypt."
 msgstr "Tùy chọn “--uuid” chỉ được sử dụng cùng với “ --decrypt”."
 
@@ -1932,26 +1827,17 @@ msgstr ""
 msgid "Password quality check failed: Bad passphrase (%s)\n"
 msgstr "Gặp lỗi khi kiểm tra chất lượng mật khẩu: mật khẩu sai (%s)\n"
 
-#~ msgid "Cannot open device %s\n"
-#~ msgstr "Không thể mở thiết bị %s\n"
-
 #~ msgid "Marking LUKS device %s usable.\n"
 #~ msgstr "Đánh dấu thiết bị LUKS %s là có thể dùng.\n"
 
-#~ msgid ""
-#~ "WARNING: this is experimental code, it can completely break your data.\n"
-#~ msgstr ""
-#~ "CẢNH BÁO: đây chỉ là mã thử nghiệm, nó có thể phá hoại dữ liệu của bạn.\n"
+#~ msgid "WARNING: this is experimental code, it can completely break your data.\n"
+#~ msgstr "CẢNH BÁO: đây chỉ là mã thử nghiệm, nó có thể phá hoại dữ liệu của bạn.\n"
 
 #~ msgid "FIPS checksum verification failed.\n"
 #~ msgstr "Thẩm tra mã băm FIPS không đạt.\n"
 
-#~ msgid ""
-#~ "WARNING: device %s is a partition, for TCRYPT system encryption you "
-#~ "usually need to use whole block device path.\n"
-#~ msgstr ""
-#~ "CẢNH BÁO: thiết-bị %s là một phân vùng, với mã hóa hệ thống TCRYPT bạn "
-#~ "thường cần phải sử dụng toàn bộ đường dẫn thiết-bị khối.\n"
+#~ msgid "WARNING: device %s is a partition, for TCRYPT system encryption you usually need to use whole block device path.\n"
+#~ msgstr "CẢNH BÁO: thiết-bị %s là một phân vùng, với mã hóa hệ thống TCRYPT bạn thường cần phải sử dụng toàn bộ đường dẫn thiết-bị khối.\n"
 
 #~ msgid "Kernel doesn't support plain64 IV.\n"
 #~ msgstr "Nhân không hỗ trợ plain64 IV.\n"
@@ -1992,12 +1878,8 @@ msgstr "Gặp lỗi khi kiểm tra chất lượng mật khẩu: mật khẩu sa
 #~ msgid "remove loop-AES mapping"
 #~ msgstr "gỡ bỏ ánh xạ loop-AES"
 
-#~ msgid ""
-#~ "Option --allow-discards is allowed only for luksOpen, loopaesOpen and "
-#~ "create operation.\n"
-#~ msgstr ""
-#~ "Tùy chọn “--allow-discards” thì chỉ cho phép với thao tác “luksOpen”, "
-#~ "“loopaesOpen” và tạo (create).\n"
+#~ msgid "Option --allow-discards is allowed only for luksOpen, loopaesOpen and create operation.\n"
+#~ msgstr "Tùy chọn “--allow-discards” thì chỉ cho phép với thao tác “luksOpen”, “loopaesOpen” và tạo (create).\n"
 
 #~ msgid "Cannot open device %s for %s%s access.\n"
 #~ msgstr "Không thể mở thiết bị %s cho truy cập %s%s.\n"
@@ -2012,9 +1894,7 @@ msgstr "Gặp lỗi khi kiểm tra chất lượng mật khẩu: mật khẩu sa
 #~ msgstr "chỉ đọc"
 
 #~ msgid "WARNING!!! Possibly insecure memory. Are you root?\n"
-#~ msgstr ""
-#~ "CẢNH BÁO!!! Có thể là vùng nhớ không an toàn. Bạn có đang chạy dưới quyền "
-#~ "siêu người dùng (root) không?\n"
+#~ msgstr "CẢNH BÁO!!! Có thể là vùng nhớ không an toàn. Bạn có đang chạy dưới quyền siêu người dùng (root) không?\n"
 
 #~ msgid "Unable to obtain sector size for %s"
 #~ msgstr "Không thể lấy kích cỡ cung từ cho %s"
@@ -2025,12 +1905,8 @@ msgstr "Gặp lỗi khi kiểm tra chất lượng mật khẩu: mật khẩu sa
 #~ msgid "Failed to read from key storage.\n"
 #~ msgstr "Lỗi đọc từ kho lưu khóa.\n"
 
-#~ msgid ""
-#~ "Cannot use device %s (crypt segments overlaps or in use by another "
-#~ "device).\n"
-#~ msgstr ""
-#~ "Không thể sử dụng thiết bị %s (các đoạn crypt chồng lên nhau hay đang sử "
-#~ "dụng bởi thiết bị khác).\n"
+#~ msgid "Cannot use device %s (crypt segments overlaps or in use by another device).\n"
+#~ msgstr "Không thể sử dụng thiết bị %s (các đoạn crypt chồng lên nhau hay đang sử dụng bởi thiết bị khác).\n"
 
 #~ msgid "Cannot find compatible device-mapper kernel modules.\n"
 #~ msgstr "Không tìm thấy mô-đun hạt nhân ánh xạ thiết bị tương thích.\n"
@@ -2041,12 +1917,8 @@ msgstr "Gặp lỗi khi kiểm tra chất lượng mật khẩu: mật khẩu sa
 #~ msgid "Invalid key size %d.\n"
 #~ msgstr "Kích cỡ khóa không đúng %d.\n"
 
-#~ msgid ""
-#~ "Warning: exhausting read requested, but key file %s is not a regular "
-#~ "file, function might never return.\n"
-#~ msgstr ""
-#~ "Cảnh báo: yêu cầu một hàm đọc vét kiệt mà tập tin khóa %s không phải là "
-#~ "một tập tin thông thường thì có thể là hàm chưa bao giờ trả lại.\n"
+#~ msgid "Warning: exhausting read requested, but key file %s is not a regular file, function might never return.\n"
+#~ msgstr "Cảnh báo: yêu cầu một hàm đọc vét kiệt mà tập tin khóa %s không phải là một tập tin thông thường thì có thể là hàm chưa bao giờ trả lại.\n"
 
 #~ msgid "Cannot open device: %s\n"
 #~ msgstr "Không thể mở thiết bị: %s\n"
@@ -2064,15 +1936,11 @@ msgstr "Gặp lỗi khi kiểm tra chất lượng mật khẩu: mật khẩu sa
 #~ msgstr "sửa đổi thiết bị hoạt động - BỊ PHẢN ĐỐI - xem trang hướng dẫn"
 
 #~ msgid ""
-#~ "The reload action is deprecated. Please use`dmsetup reload' in case you "
-#~ "really need this functionality.\n"
-#~ "WARNING: do not use reload to touch LUKS devices. If that is the case, "
-#~ "hit Ctrl-C now.\n"
+#~ "The reload action is deprecated. Please use`dmsetup reload' in case you really need this functionality.\n"
+#~ "WARNING: do not use reload to touch LUKS devices. If that is the case, hit Ctrl-C now.\n"
 #~ msgstr ""
-#~ "Thao tác nạp lại bị phản đối. Hãy sử dụng“dmsetup reload” trong trường "
-#~ "hợp bạn thực sự yêu cầu chức năng này.\n"
-#~ "CẢNH BÁO: đừng sử dụng chức năng nạp lại để thao tác thiết bị kiểu LUKS. "
-#~ "Trong trường hợp đó, bấm tổ hợp phím Ctrl-C ngay bây giờ.\n"
+#~ "Thao tác nạp lại bị phản đối. Hãy sử dụng“dmsetup reload” trong trường hợp bạn thực sự yêu cầu chức năng này.\n"
+#~ "CẢNH BÁO: đừng sử dụng chức năng nạp lại để thao tác thiết bị kiểu LUKS. Trong trường hợp đó, bấm tổ hợp phím Ctrl-C ngay bây giờ.\n"
 
 #~ msgid "Obsolete option --non-exclusive is ignored.\n"
 #~ msgstr "Tùy chọn cũ“--non-exclusive” bị bỏ qua.\n"

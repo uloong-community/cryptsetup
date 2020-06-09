@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cryptsetup 1.7.2\n"
 "Report-Msgid-Bugs-To: dm-crypt@saout.de\n"
-"POT-Creation-Date: 2016-06-04 13:16+0200\n"
+"POT-Creation-Date: 2016-05-19 13:14+0200\n"
 "PO-Revision-Date: 2016-05-19 21:10+02:00\n"
 "Last-Translator: Petr Pisar <petr.pisar@atlas.cz>\n"
 "Language-Team: Czech <translation-team-cs@lists.sourceforge.net>\n"
@@ -43,17 +43,13 @@ msgid "Requested dm-crypt performance options are not supported.\n"
 msgstr "Požadované výkonnostní volby dm-cryptu nejsou podporovány.\n"
 
 #: lib/libdevmapper.c:735
-msgid ""
-"Requested dm-verity data corruption handling options are not supported.\n"
-msgstr ""
-"Požadované volby, jak zacházet s poškozením dat dm-verity, nejsou "
-"podporovány.\n"
+msgid "Requested dm-verity data corruption handling options are not supported.\n"
+msgstr "Požadované volby, jak zacházet s poškozením dat dm-verity, nejsou podporovány.\n"
 
 #: lib/random.c:76
 msgid ""
 "System is out of entropy while generating volume key.\n"
-"Please move mouse or type some text in another window to gather some random "
-"events.\n"
+"Please move mouse or type some text in another window to gather some random events.\n"
 msgstr ""
 "Během vytváření klíče svazku došla systému entropie.\n"
 "Aby bylo možné nasbírat náhodné události, žádáme uživatele, aby pohyboval\n"
@@ -83,8 +79,7 @@ msgstr "Chyba %d při čtení z generátoru náhodných čísel: %s\n"
 
 #: lib/setup.c:200
 msgid "Cannot initialize crypto RNG backend.\n"
-msgstr ""
-"Implementaci šifrovacího generátoru náhodných čísel nelze inicializovat.\n"
+msgstr "Implementaci šifrovacího generátoru náhodných čísel nelze inicializovat.\n"
 
 #: lib/setup.c:206
 msgid "Cannot initialize crypto backend.\n"
@@ -409,9 +404,7 @@ msgid "Cannot find a free loopback device.\n"
 msgstr "Nelze najít volné zařízení zpětné smyčky.\n"
 
 #: lib/utils_device.c:442
-msgid ""
-"Attaching loopback device failed (loop device with autoclear flag is "
-"required).\n"
+msgid "Attaching loopback device failed (loop device with autoclear flag is required).\n"
 msgstr ""
 "Připojení zařízení zpětné smyčky selhalo (požadováno zařízení s příznakem\n"
 "autoclear).\n"
@@ -484,7 +477,7 @@ msgid "Device %s is too small. (LUKS requires at least %<PRIu64> bytes.)\n"
 msgstr "Zařízení %s je příliš malé. (LUKS vyžaduje alespoň %<PRIu64> bajtů.)\n"
 
 #: lib/luks1/keymanage.c:180 lib/luks1/keymanage.c:419
-#: src/cryptsetup_reencrypt.c:1152
+#: src/cryptsetup_reencrypt.c:1148
 #, c-format
 msgid "Device %s is not a valid LUKS device.\n"
 msgstr "Zařízení %s není platným zařízením LUKS.\n"
@@ -520,9 +513,7 @@ msgstr "Soubor se zálohou hlavičky %s nelze načíst.\n"
 
 #: lib/luks1/keymanage.c:269
 msgid "Data offset or key size differs on device and backup, restore failed.\n"
-msgstr ""
-"Počátek dat nebo velikost klíče se liší mezi zařízením a zálohou, obnova se "
-"nezdařila.\n"
+msgstr "Počátek dat nebo velikost klíče se liší mezi zařízením a zálohou, obnova se nezdařila.\n"
 
 #: lib/luks1/keymanage.c:277
 #, c-format
@@ -530,20 +521,12 @@ msgid "Device %s %s%s"
 msgstr "Zařízení %s %s%s"
 
 #: lib/luks1/keymanage.c:278
-msgid ""
-"does not contain LUKS header. Replacing header can destroy data on that "
-"device."
-msgstr ""
-"neobsahuje hlavičku LUKS. Nahrazení hlavičky může zničit data na daném "
-"zařízení."
+msgid "does not contain LUKS header. Replacing header can destroy data on that device."
+msgstr "neobsahuje hlavičku LUKS. Nahrazení hlavičky může zničit data na daném zařízení."
 
 #: lib/luks1/keymanage.c:279
-msgid ""
-"already contains LUKS header. Replacing header will destroy existing "
-"keyslots."
-msgstr ""
-"již obsahuje hlavičku LUKS. Nahrazení hlavičky zničí existující pozice "
-"s klíči."
+msgid "already contains LUKS header. Replacing header will destroy existing keyslots."
+msgstr "již obsahuje hlavičku LUKS. Nahrazení hlavičky zničí existující pozice s klíči."
 
 #: lib/luks1/keymanage.c:280
 msgid ""
@@ -557,7 +540,6 @@ msgstr ""
 #: lib/luks1/keymanage.c:586 lib/tcrypt/tcrypt.c:625 lib/verity/verity.c:82
 #: lib/verity/verity.c:180 lib/verity/verity_hash.c:292
 #: lib/verity/verity_hash.c:303 lib/verity/verity_hash.c:323
-#: src/cryptsetup_reencrypt.c:154
 #, c-format
 msgid "Cannot open device %s.\n"
 msgstr "Zařízení %s nelze otevřít.\n"
@@ -634,12 +616,8 @@ msgstr "Chyba při opakovaném čtení hlavičky LUKS po aktualizaci zařízení
 # TODO: Pluralize
 #: lib/luks1/keymanage.c:665
 #, c-format
-msgid ""
-"Data offset for detached LUKS header must be either 0 or higher than header "
-"size (%d sectors).\n"
-msgstr ""
-"Poloha dat u oddělené hlavičky LUKS musí být buď 0, nebo více než velikost "
-"hlavičky (sektorů: %d).\n"
+msgid "Data offset for detached LUKS header must be either 0 or higher than header size (%d sectors).\n"
+msgstr "Poloha dat u oddělené hlavičky LUKS musí být buď 0, nebo více než velikost hlavičky (sektorů: %d).\n"
 
 #: lib/luks1/keymanage.c:677 lib/luks1/keymanage.c:768
 msgid "Wrong LUKS UUID format provided.\n"
@@ -657,8 +635,7 @@ msgstr "Neslučitelné volby PBKDF2 (při použití hašovacího algoritmu %s).\
 #: lib/luks1/keymanage.c:728
 #, c-format
 msgid "Cannot create LUKS header: header digest failed (using hash %s).\n"
-msgstr ""
-"Hlavičku LUKS nelze vytvořit: výpočet otisku hlavičky (haš %s) selhal.\n"
+msgstr "Hlavičku LUKS nelze vytvořit: výpočet otisku hlavičky (haš %s) selhal.\n"
 
 #: lib/luks1/keymanage.c:793
 #, c-format
@@ -676,7 +653,7 @@ msgid "Key slot %d unlocked.\n"
 msgstr "Pozice klíče %d odemknuta.\n"
 
 #: lib/luks1/keymanage.c:1001 src/cryptsetup.c:867
-#: src/cryptsetup_reencrypt.c:1041 src/cryptsetup_reencrypt.c:1078
+#: src/cryptsetup_reencrypt.c:1037 src/cryptsetup_reencrypt.c:1074
 msgid "No key available with this passphrase.\n"
 msgstr "S tímto heslem není dostupný žádný klíč.\n"
 
@@ -696,8 +673,7 @@ msgstr "Zjištěn dosud nepodporovaný soubor s klíčem šifrovaný pomocí GP
 
 #: lib/loopaes/loopaes.c:147
 msgid "Please use gpg --decrypt <KEYFILE> | cryptsetup --keyfile=- ...\n"
-msgstr ""
-"Prosím, použijte gpg --decrypt SOUBOR_S_KLÍČEM | cryptsetup --keyfile=- …\n"
+msgstr "Prosím, použijte gpg --decrypt SOUBOR_S_KLÍČEM | cryptsetup --keyfile=- …\n"
 
 #: lib/loopaes/loopaes.c:168 lib/loopaes/loopaes.c:188
 msgid "Incompatible loop-AES keyfile detected.\n"
@@ -830,12 +806,8 @@ msgstr "Oblast haší se nepodařilo vytvořit.\n"
 
 #: lib/verity/verity_hash.c:414
 #, c-format
-msgid ""
-"WARNING: Kernel cannot activate device if data block size exceeds page size "
-"(%u).\n"
-msgstr ""
-"POZOR: Jádro nemůže aktivovat zařízení, pokud velikost datového bloku "
-"přesahuje velikost stránky (%u).\n"
+msgid "WARNING: Kernel cannot activate device if data block size exceeds page size (%u).\n"
+msgstr "POZOR: Jádro nemůže aktivovat zařízení, pokud velikost datového bloku přesahuje velikost stránky (%u).\n"
 
 #: src/cryptsetup.c:92
 msgid "Can't do passphrase verification on non-tty inputs.\n"
@@ -847,20 +819,12 @@ msgid "No known cipher specification pattern detected.\n"
 msgstr "Nelze určit žádnou známou specifikaci šifry.\n"
 
 #: src/cryptsetup.c:141
-msgid ""
-"WARNING: The --hash parameter is being ignored in plain mode with keyfile "
-"specified.\n"
-msgstr ""
-"POZOR: Jedná-li se o režim plain a je-li určen soubor s klíčem, parametr --"
-"hash se ignoruje.\n"
+msgid "WARNING: The --hash parameter is being ignored in plain mode with keyfile specified.\n"
+msgstr "POZOR: Jedná-li se o režim plain a je-li určen soubor s klíčem, parametr --hash se ignoruje.\n"
 
 #: src/cryptsetup.c:149
-msgid ""
-"WARNING: The --keyfile-size option is being ignored, the read size is the "
-"same as the encryption key size.\n"
-msgstr ""
-"POZOR: Přepínač --keyfile-size se ignoruje, velikost pro čtení je stejná "
-"jako velikosti šifrovacího klíče.\n"
+msgid "WARNING: The --keyfile-size option is being ignored, the read size is the same as the encryption key size.\n"
+msgstr "POZOR: Přepínač --keyfile-size se ignoruje, velikost pro čtení je stejná jako velikosti šifrovacího klíče.\n"
 
 #: src/cryptsetup.c:215
 msgid "Option --key-file is required.\n"
@@ -946,8 +910,7 @@ msgid "Key %d not active. Can't wipe.\n"
 msgstr "Klíč %d není aktivní. Nelze jej odstranit.\n"
 
 #: src/cryptsetup.c:901 src/cryptsetup.c:949
-msgid ""
-"This is the last keyslot. Device will become unusable after purging this key."
+msgid "This is the last keyslot. Device will become unusable after purging this key."
 msgstr ""
 "Toto je poslední pozice klíče. Smazáním tohoto klíče přijdete o možnost\n"
 "zařízení použít."
@@ -960,7 +923,7 @@ msgstr "Zadejte jakékoliv jiné heslo: "
 msgid "Enter passphrase to be deleted: "
 msgstr "Zadejte heslo, které se má smazat: "
 
-#: src/cryptsetup.c:1017 src/cryptsetup_reencrypt.c:1116
+#: src/cryptsetup.c:1017 src/cryptsetup_reencrypt.c:1112
 #, c-format
 msgid "Enter any existing passphrase: "
 msgstr "Zadejte jakékoliv existující heslo: "
@@ -969,7 +932,7 @@ msgstr "Zadejte jakékoliv existující heslo: "
 msgid "Enter passphrase to be changed: "
 msgstr "Zadejte heslo, které má být změněno: "
 
-#: src/cryptsetup.c:1086 src/cryptsetup_reencrypt.c:1101
+#: src/cryptsetup.c:1086 src/cryptsetup_reencrypt.c:1097
 msgid "Enter new passphrase: "
 msgstr "Zadejte nové heslo: "
 
@@ -1155,14 +1118,12 @@ msgstr ""
 msgid ""
 "\n"
 "Default compiled-in key and passphrase parameters:\n"
-"\tMaximum keyfile size: %dkB, Maximum interactive passphrase length %d "
-"(characters)\n"
+"\tMaximum keyfile size: %dkB, Maximum interactive passphrase length %d (characters)\n"
 "Default PBKDF2 iteration time for LUKS: %d (ms)\n"
 msgstr ""
 "\n"
 "Výchozí zakompilované parametry klíče a hesla:\n"
-"\tMaximální velikost souboru s klíčem: %d kB, Maximální délka interaktivního "
-"hesla %d (znaků)\n"
+"\tMaximální velikost souboru s klíčem: %d kB, Maximální délka interaktivního hesla %d (znaků)\n"
 "Výchozí čas opakování PBKDF2 pro LUKS: %d (ms)\n"
 
 #: src/cryptsetup.c:1440
@@ -1185,35 +1146,35 @@ msgstr ""
 msgid "%s: requires %s as arguments"
 msgstr "%s: vyžaduje %s jako argumenty"
 
-#: src/cryptsetup.c:1490 src/veritysetup.c:386 src/cryptsetup_reencrypt.c:1301
+#: src/cryptsetup.c:1490 src/veritysetup.c:386 src/cryptsetup_reencrypt.c:1297
 msgid "Show this help message"
 msgstr "Zobrazí tuto nápovědu"
 
-#: src/cryptsetup.c:1491 src/veritysetup.c:387 src/cryptsetup_reencrypt.c:1302
+#: src/cryptsetup.c:1491 src/veritysetup.c:387 src/cryptsetup_reencrypt.c:1298
 msgid "Display brief usage"
 msgstr "Zobrazí stručný návod na použití"
 
-#: src/cryptsetup.c:1495 src/veritysetup.c:391 src/cryptsetup_reencrypt.c:1306
+#: src/cryptsetup.c:1495 src/veritysetup.c:391 src/cryptsetup_reencrypt.c:1302
 msgid "Help options:"
 msgstr "Přepínače nápovědy:"
 
-#: src/cryptsetup.c:1496 src/veritysetup.c:392 src/cryptsetup_reencrypt.c:1307
+#: src/cryptsetup.c:1496 src/veritysetup.c:392 src/cryptsetup_reencrypt.c:1303
 msgid "Print package version"
 msgstr "Vypíše verzi balíku"
 
-#: src/cryptsetup.c:1497 src/veritysetup.c:393 src/cryptsetup_reencrypt.c:1308
+#: src/cryptsetup.c:1497 src/veritysetup.c:393 src/cryptsetup_reencrypt.c:1304
 msgid "Shows more detailed error messages"
 msgstr "Zobrazuje podrobnější chybové hlášky"
 
-#: src/cryptsetup.c:1498 src/veritysetup.c:394 src/cryptsetup_reencrypt.c:1309
+#: src/cryptsetup.c:1498 src/veritysetup.c:394 src/cryptsetup_reencrypt.c:1305
 msgid "Show debug messages"
 msgstr "Zobrazuje ladicí hlášky"
 
-#: src/cryptsetup.c:1499 src/cryptsetup_reencrypt.c:1311
+#: src/cryptsetup.c:1499 src/cryptsetup_reencrypt.c:1307
 msgid "The cipher used to encrypt the disk (see /proc/crypto)"
 msgstr "Šifra použita k zašifrování disku (vizte /proc/crypto)"
 
-#: src/cryptsetup.c:1500 src/cryptsetup_reencrypt.c:1313
+#: src/cryptsetup.c:1500 src/cryptsetup_reencrypt.c:1309
 msgid "The hash used to create the encryption key from the passphrase"
 msgstr "Haš použit k vytvoření šifrovacího klíče z hesla"
 
@@ -1222,7 +1183,7 @@ msgid "Verifies the passphrase by asking for it twice"
 msgstr "Ověřuje heslo dvojitým dotazem"
 
 # TODO: Remove period
-#: src/cryptsetup.c:1502 src/cryptsetup_reencrypt.c:1315
+#: src/cryptsetup.c:1502 src/cryptsetup_reencrypt.c:1311
 msgid "Read the key from a file."
 msgstr "Klíč načte ze souboru"
 
@@ -1236,27 +1197,27 @@ msgstr "(Hlavní) klíč svazku načte ze souboru"
 msgid "Dump volume (master) key instead of keyslots info."
 msgstr "Vypíše (hlavní) klíč svazku namísto údajů o pozicích klíčů"
 
-#: src/cryptsetup.c:1505 src/cryptsetup_reencrypt.c:1312
+#: src/cryptsetup.c:1505 src/cryptsetup_reencrypt.c:1308
 msgid "The size of the encryption key"
 msgstr "Velikost šifrovacího klíče"
 
-#: src/cryptsetup.c:1505 src/cryptsetup_reencrypt.c:1312
+#: src/cryptsetup.c:1505 src/cryptsetup_reencrypt.c:1308
 msgid "BITS"
 msgstr "BITY"
 
-#: src/cryptsetup.c:1506 src/cryptsetup_reencrypt.c:1326
+#: src/cryptsetup.c:1506 src/cryptsetup_reencrypt.c:1322
 msgid "Limits the read from keyfile"
 msgstr "Omezí čtení ze souboru s klíčem"
 
 #: src/cryptsetup.c:1506 src/cryptsetup.c:1507 src/cryptsetup.c:1508
 #: src/cryptsetup.c:1509 src/veritysetup.c:397 src/veritysetup.c:398
-#: src/veritysetup.c:400 src/cryptsetup_reencrypt.c:1325
-#: src/cryptsetup_reencrypt.c:1326 src/cryptsetup_reencrypt.c:1327
-#: src/cryptsetup_reencrypt.c:1328
+#: src/veritysetup.c:400 src/cryptsetup_reencrypt.c:1321
+#: src/cryptsetup_reencrypt.c:1322 src/cryptsetup_reencrypt.c:1323
+#: src/cryptsetup_reencrypt.c:1324
 msgid "bytes"
 msgstr "bajty"
 
-#: src/cryptsetup.c:1507 src/cryptsetup_reencrypt.c:1325
+#: src/cryptsetup.c:1507 src/cryptsetup_reencrypt.c:1321
 msgid "Number of bytes to skip in keyfile"
 msgstr "Přeskočí daný počet bajtů na začátku souboru s klíčem"
 
@@ -1293,15 +1254,15 @@ msgstr "Kolik sektorů šifrovaných dat se má na začátku přeskočit"
 msgid "Create a readonly mapping"
 msgstr "Vytvoří mapování určené jen pro čtení"
 
-#: src/cryptsetup.c:1515 src/cryptsetup_reencrypt.c:1316
+#: src/cryptsetup.c:1515 src/cryptsetup_reencrypt.c:1312
 msgid "PBKDF2 iteration time for LUKS (in ms)"
 msgstr "Doba opakování PBKDF2 pro LUKS (v ms)"
 
-#: src/cryptsetup.c:1515 src/cryptsetup_reencrypt.c:1316
+#: src/cryptsetup.c:1515 src/cryptsetup_reencrypt.c:1312
 msgid "msecs"
 msgstr "milisekundy"
 
-#: src/cryptsetup.c:1516 src/cryptsetup_reencrypt.c:1317
+#: src/cryptsetup.c:1516 src/cryptsetup_reencrypt.c:1313
 msgid "Do not ask for confirmation"
 msgstr "Nevyžaduje potvrzení"
 
@@ -1313,7 +1274,7 @@ msgstr "Časový limit pro interaktivní dotaz na heslo (v sekundách)"
 msgid "secs"
 msgstr "sekundy"
 
-#: src/cryptsetup.c:1518 src/cryptsetup_reencrypt.c:1318
+#: src/cryptsetup.c:1518 src/cryptsetup_reencrypt.c:1314
 msgid "How often the input of the passphrase can be retried"
 msgstr "Kolikrát se lze zeptat na heslo"
 
@@ -1325,11 +1286,11 @@ msgstr "Zarovnává data na hranici <n> sektorů – pro luksFormat"
 msgid "File with LUKS header and keyslots backup."
 msgstr "Soubor se zálohou hlavičky LUKS a jejích pozic s klíči"
 
-#: src/cryptsetup.c:1521 src/cryptsetup_reencrypt.c:1319
+#: src/cryptsetup.c:1521 src/cryptsetup_reencrypt.c:1315
 msgid "Use /dev/random for generating volume key."
 msgstr "Klíče svazku vytvoří z /dev/random."
 
-#: src/cryptsetup.c:1522 src/cryptsetup_reencrypt.c:1320
+#: src/cryptsetup.c:1522 src/cryptsetup_reencrypt.c:1316
 msgid "Use /dev/urandom for generating volume key."
 msgstr "Klíč svazku vytvoří z /dev/urandom."
 
@@ -1383,8 +1344,7 @@ msgstr "Použije výkonnostně kompatibilní přepínač dmcryptu same_cpu_crypt
 
 #: src/cryptsetup.c:1535
 msgid "Use dm-crypt submit_from_crypt_cpus performance compatibility option."
-msgstr ""
-"Použije výkonnostně kompatibilní přepínač dmcryptu submit_from_crypt_cpus."
+msgstr "Použije výkonnostně kompatibilní přepínač dmcryptu submit_from_crypt_cpus."
 
 #: src/cryptsetup.c:1551 src/veritysetup.c:423
 msgid "[OPTION...] <action> <action-specific>"
@@ -1415,27 +1375,22 @@ msgstr ""
 "Čtení ze souboru s klíčem lze omezit pomocí --keyfile-size=(bajty)."
 
 #: src/cryptsetup.c:1685
-msgid ""
-"Option --test-passphrase is allowed only for open of LUKS and TCRYPT "
-"devices.\n"
-msgstr ""
-"Přepínač --test-passphrase je dovolen pouze při otevírání zařízení LUKS a "
-"TCRYPT.\n"
+msgid "Option --test-passphrase is allowed only for open of LUKS and TCRYPT devices.\n"
+msgstr "Přepínač --test-passphrase je dovolen pouze při otevírání zařízení LUKS a TCRYPT.\n"
 
-#: src/cryptsetup.c:1690 src/cryptsetup_reencrypt.c:1388
+#: src/cryptsetup.c:1690 src/cryptsetup_reencrypt.c:1384
 msgid "Key size must be a multiple of 8 bits"
 msgstr "Velikost klíče musí být násobkem 8 bitů."
 
-#: src/cryptsetup.c:1697 src/cryptsetup_reencrypt.c:1393
+#: src/cryptsetup.c:1697 src/cryptsetup_reencrypt.c:1389
 msgid "Key slot is invalid."
 msgstr "Pozice klíče není platná."
 
 #: src/cryptsetup.c:1704
 msgid "Option --key-file takes precedence over specified key file argument.\n"
-msgstr ""
-"Přepínač --key-file má přednost před zadaným argumentem souboru s klíčem.\n"
+msgstr "Přepínač --key-file má přednost před zadaným argumentem souboru s klíčem.\n"
 
-#: src/cryptsetup.c:1712 src/veritysetup.c:488 src/cryptsetup_reencrypt.c:1377
+#: src/cryptsetup.c:1712 src/veritysetup.c:488 src/cryptsetup_reencrypt.c:1373
 msgid "Negative number for option not permitted."
 msgstr "U přepínače není záporné číslo dovoleno."
 
@@ -1443,8 +1398,8 @@ msgstr "U přepínače není záporné číslo dovoleno."
 msgid "Only one --key-file argument is allowed."
 msgstr "Je dovolen pouze jeden argument přepínače --key-file."
 
-#: src/cryptsetup.c:1720 src/cryptsetup_reencrypt.c:1371
-#: src/cryptsetup_reencrypt.c:1397
+#: src/cryptsetup.c:1720 src/cryptsetup_reencrypt.c:1367
+#: src/cryptsetup_reencrypt.c:1393
 msgid "Only one of --use-[u]random options is allowed."
 msgstr "Je dovolen pouze jeden z přepínačů --use-[u]random."
 
@@ -1461,24 +1416,16 @@ msgid "Option --align-payload is allowed only for luksFormat."
 msgstr "Přepínač --align-payload je dovolen pouze u luksFormat."
 
 #: src/cryptsetup.c:1738
-msgid ""
-"Option --skip is supported only for open of plain and loopaes devices.\n"
-msgstr ""
-"Přepínač --skip je podporován jen při otevírání zařízení plain a loopaes.\n"
+msgid "Option --skip is supported only for open of plain and loopaes devices.\n"
+msgstr "Přepínač --skip je podporován jen při otevírání zařízení plain a loopaes.\n"
 
 #: src/cryptsetup.c:1744
-msgid ""
-"Option --offset is supported only for open of plain and loopaes devices.\n"
-msgstr ""
-"Přepínač --offset je podporován jen při otevírání zařízení plain a loopaes.\n"
+msgid "Option --offset is supported only for open of plain and loopaes devices.\n"
+msgstr "Přepínač --offset je podporován jen při otevírání zařízení plain a loopaes.\n"
 
 #: src/cryptsetup.c:1750
-msgid ""
-"Option --tcrypt-hidden, --tcrypt-system or --tcrypt-backup is supported only "
-"for TCRYPT device.\n"
-msgstr ""
-"Přepínač --tcrypt-hidden, --tcrypt-system nebo --tcrypt-backup je podporován "
-"jen u zařízení TCRYPT.\n"
+msgid "Option --tcrypt-hidden, --tcrypt-system or --tcrypt-backup is supported only for TCRYPT device.\n"
+msgstr "Přepínač --tcrypt-hidden, --tcrypt-system nebo --tcrypt-backup je podporován jen u zařízení TCRYPT.\n"
 
 #: src/cryptsetup.c:1755
 msgid "Option --tcrypt-hidden cannot be combined with --allow-discards.\n"
@@ -1561,13 +1508,11 @@ msgstr ""
 msgid ""
 "\n"
 "Default compiled-in dm-verity parameters:\n"
-"\tHash: %s, Data block (bytes): %u, Hash block (bytes): %u, Salt size: %u, "
-"Hash format: %u\n"
+"\tHash: %s, Data block (bytes): %u, Hash block (bytes): %u, Salt size: %u, Hash format: %u\n"
 msgstr ""
 "\n"
 "Výchozí zakompilované parametry dm-verity:\n"
-"\tHaš: %s, Datový blok (bajty): %u, Blok hašů (bajty): %u, Velikost soli: "
-"%u, Formát haše: %u\n"
+"\tHaš: %s, Datový blok (bajty): %u, Blok hašů (bajty): %u, Velikost soli: %u, Formát haše: %u\n"
 
 #: src/veritysetup.c:395
 msgid "Do not use verity superblock"
@@ -1630,25 +1575,22 @@ msgid "Do not verify zeroed blocks"
 msgstr "Neověřuje vynulované bloky"
 
 #: src/veritysetup.c:494
-msgid ""
-"Option --ignore-corruption, --restart-on-corruption or --ignore-zero-blocks "
-"is allowed only for create operation.\n"
-msgstr ""
-"Přepínače --ignore-corruption, --restart-on-corruption nebo --ignore-zero-"
-"blocks jsou dovoleny jen při operaci vytváření.\n"
+msgid "Option --ignore-corruption, --restart-on-corruption or --ignore-zero-blocks is allowed only for create operation.\n"
+msgstr "Přepínače --ignore-corruption, --restart-on-corruption nebo --ignore-zero-blocks jsou dovoleny jen při operaci vytváření.\n"
 
 #: src/veritysetup.c:499
-msgid ""
-"Option --ignore-corruption and --restart-on-corruption cannot be used "
-"together.\n"
-msgstr ""
-"Přepínače --ignore-corruption a --restart-on-corruption nelze použít "
-"najednou.\n"
+msgid "Option --ignore-corruption and --restart-on-corruption cannot be used together.\n"
+msgstr "Přepínače --ignore-corruption a --restart-on-corruption nelze použít najednou.\n"
 
 #: src/cryptsetup_reencrypt.c:150
 #, c-format
 msgid "Cannot exclusively open %s, device in use.\n"
 msgstr "Zařízení %s nelze výlučně otevřít. Zařízení se používá.\n"
+
+#: src/cryptsetup_reencrypt.c:154
+#, c-format
+msgid "Cannot open device %s\n"
+msgstr "Zařízení %s nelze otevřít\n"
 
 #: src/cryptsetup_reencrypt.c:164 src/cryptsetup_reencrypt.c:920
 msgid "Allocation of aligned memory failed.\n"
@@ -1680,8 +1622,7 @@ msgstr "Soubor s protokolem přešifrování nelze načíst.\n"
 #: src/cryptsetup_reencrypt.c:375
 #, c-format
 msgid "Log file %s exists, resuming reencryption.\n"
-msgstr ""
-"Soubor s protokolem %s existuje, pokračuje se v přerušeném přešifrování.\n"
+msgstr "Soubor s protokolem %s existuje, pokračuje se v přerušeném přešifrování.\n"
 
 #: src/cryptsetup_reencrypt.c:425
 msgid "Activating temporary device using old LUKS header.\n"
@@ -1726,11 +1667,8 @@ msgstr "Hlavička LUKS na zařízení %s byla obnovena.\n"
 
 #: src/cryptsetup_reencrypt.c:693
 #, c-format
-msgid ""
-"Progress: %5.1f%%, ETA %02llu:%02llu, %4llu MiB written, speed %5.1f MiB/s%s"
-msgstr ""
-"Průběh: %5.1f %%, ETA %02llu:%02llu, zapsáno %'4llu MiB, rychlost %'5.1f MiB/"
-"s%s"
+msgid "Progress: %5.1f%%, ETA %02llu:%02llu, %4llu MiB written, speed %5.1f MiB/s%s"
+msgstr "Průběh: %5.1f %%, ETA %02llu:%02llu, zapsáno %'4llu MiB, rychlost %'5.1f MiB/s%s"
 
 #: src/cryptsetup_reencrypt.c:732 src/cryptsetup_reencrypt.c:811
 #: src/cryptsetup_reencrypt.c:853
@@ -1757,133 +1695,127 @@ msgstr "Chyba vstupu/výstupu během přešifrování.\n"
 msgid "Passed UUID is invalid.\n"
 msgstr "Předaný UUID není platný.\n"
 
-#: src/cryptsetup_reencrypt.c:1070
-msgid ""
-"Key file can be used only with --key-slot or with exactly one key slot "
-"active.\n"
+#: src/cryptsetup_reencrypt.c:1066
+msgid "Key file can be used only with --key-slot or with exactly one key slot active.\n"
 msgstr ""
 "Soubor s klíčem lze použít jen s přepínačem --key-slot nebo s právě jednou\n"
 "aktivní pozicí klíče.\n"
 
-#: src/cryptsetup_reencrypt.c:1114 src/cryptsetup_reencrypt.c:1129
+#: src/cryptsetup_reencrypt.c:1110 src/cryptsetup_reencrypt.c:1125
 #, c-format
 msgid "Enter passphrase for key slot %u: "
 msgstr "Zadejte heslo pro pozici klíče %u: "
 
-#: src/cryptsetup_reencrypt.c:1178
+#: src/cryptsetup_reencrypt.c:1174
 msgid "Cannot open reencryption log file.\n"
 msgstr "Nelze otevřít soubor s protokolem přešifrování.\n"
 
-#: src/cryptsetup_reencrypt.c:1184
+#: src/cryptsetup_reencrypt.c:1180
 msgid "Cannot use passed UUID unless decryption in progress.\n"
 msgstr "Dokud probíhá dešifrování, předaný UUID nelze použít.\n"
 
-#: src/cryptsetup_reencrypt.c:1310
+#: src/cryptsetup_reencrypt.c:1306
 msgid "Reencryption block size"
 msgstr "Velikost bloku přešifrování"
 
-#: src/cryptsetup_reencrypt.c:1310
+#: src/cryptsetup_reencrypt.c:1306
 msgid "MiB"
 msgstr "MiB"
 
-#: src/cryptsetup_reencrypt.c:1314
+#: src/cryptsetup_reencrypt.c:1310
 msgid "Do not change key, no data area reencryption."
 msgstr "Nezmění klíč, oblast s daty se nebude přešifrovávat."
 
-#: src/cryptsetup_reencrypt.c:1321
+#: src/cryptsetup_reencrypt.c:1317
 msgid "Use direct-io when accessing devices."
 msgstr "K zařízením se bude přistupovat pomocí přímého I/O."
 
-#: src/cryptsetup_reencrypt.c:1322
+#: src/cryptsetup_reencrypt.c:1318
 msgid "Use fsync after each block."
 msgstr "Po každém bloku se zavolá fsync."
 
-#: src/cryptsetup_reencrypt.c:1323
+#: src/cryptsetup_reencrypt.c:1319
 msgid "Update log file after every block."
 msgstr "Po každém bloku se aktualizuje soubor s protokolem."
 
-#: src/cryptsetup_reencrypt.c:1324
+#: src/cryptsetup_reencrypt.c:1320
 msgid "Use only this slot (others will be disabled)."
 msgstr "Použije se pouze tato pozice (ostatní budou zakázány)."
 
-#: src/cryptsetup_reencrypt.c:1327
+#: src/cryptsetup_reencrypt.c:1323
 msgid "Reduce data device size (move data offset). DANGEROUS!"
 msgstr "Zmenší velikost datového zařízení (posune začátek dat). NEBEZPEČNÉ!"
 
-#: src/cryptsetup_reencrypt.c:1328
+#: src/cryptsetup_reencrypt.c:1324
 msgid "Use only specified device size (ignore rest of device). DANGEROUS!"
-msgstr ""
-"Použije zadanou velikost zařízení (ignoruje zbytek zařízení). NEBEZPEČNÉ!"
+msgstr "Použije zadanou velikost zařízení (ignoruje zbytek zařízení). NEBEZPEČNÉ!"
 
-#: src/cryptsetup_reencrypt.c:1329
+#: src/cryptsetup_reencrypt.c:1325
 msgid "Create new header on not encrypted device."
 msgstr "Vytvoří novou hlavičku na nešifrovaném zařízení."
 
-#: src/cryptsetup_reencrypt.c:1330
+#: src/cryptsetup_reencrypt.c:1326
 msgid "Permanently decrypt device (remove encryption)."
 msgstr "Natrvalo dešifruje zařízení (odstraní šifrování)."
 
-#: src/cryptsetup_reencrypt.c:1331
+#: src/cryptsetup_reencrypt.c:1327
 msgid "The uuid used to resume decryption."
 msgstr "UUID, které se použije pro obnovení dešifrování."
 
-#: src/cryptsetup_reencrypt.c:1347
+#: src/cryptsetup_reencrypt.c:1343
 msgid "[OPTION...] <device>"
 msgstr "[PŘEPÍNAČ…] <zařízení>"
 
-#: src/cryptsetup_reencrypt.c:1361
+#: src/cryptsetup_reencrypt.c:1357
 #, c-format
 msgid "Reencryption will change: volume key%s%s%s%s.\n"
 msgstr "Přešifrování změní: klíč svazku%s%s%s%s.\n"
 
-#: src/cryptsetup_reencrypt.c:1362
+#: src/cryptsetup_reencrypt.c:1358
 msgid ", set hash to "
 msgstr ", nastaví haš na "
 
-#: src/cryptsetup_reencrypt.c:1363
+#: src/cryptsetup_reencrypt.c:1359
 msgid ", set cipher to "
 msgstr ", nastaví šifru na "
 
-#: src/cryptsetup_reencrypt.c:1367
+#: src/cryptsetup_reencrypt.c:1363
 msgid "Argument required."
 msgstr "Vyžadován argument."
 
-#: src/cryptsetup_reencrypt.c:1383
-msgid ""
-"Only values between 1 MiB and 64 MiB allowed for reencryption block size."
-msgstr ""
-"Velikost bloku při přešifrování může nabývat hodnot pouze mezi 1 a 64 MiB."
+#: src/cryptsetup_reencrypt.c:1379
+msgid "Only values between 1 MiB and 64 MiB allowed for reencryption block size."
+msgstr "Velikost bloku při přešifrování může nabývat hodnot pouze mezi 1 a 64 MiB."
 
-#: src/cryptsetup_reencrypt.c:1402 src/cryptsetup_reencrypt.c:1407
+#: src/cryptsetup_reencrypt.c:1398 src/cryptsetup_reencrypt.c:1403
 msgid "Invalid device size specification."
 msgstr "Zadána neplatná velikost zařízení."
 
-#: src/cryptsetup_reencrypt.c:1410
+#: src/cryptsetup_reencrypt.c:1406
 msgid "Maximum device reduce size is 64 MiB."
 msgstr "Maximální velikost zmenšení zařízení je 64 MiB."
 
-#: src/cryptsetup_reencrypt.c:1413
+#: src/cryptsetup_reencrypt.c:1409
 msgid "Reduce size must be multiple of 512 bytes sector."
 msgstr "Velikost zmenšení musí být násobkem 512bajtových sektorů."
 
-#: src/cryptsetup_reencrypt.c:1417
+#: src/cryptsetup_reencrypt.c:1413
 msgid "Option --new must be used together with --reduce-device-size."
 msgstr "Přepínač --new musí být použit spolu s --reduce-device-size."
 
-#: src/cryptsetup_reencrypt.c:1421
+#: src/cryptsetup_reencrypt.c:1417
 msgid "Option --keep-key can be used only with --hash or --iter-time."
-msgstr ""
-"Přepínač --keep-key lze použít jen s přepínači --hash nebo --iter-time."
+msgstr "Přepínač --keep-key lze použít jen s přepínači --hash nebo --iter-time."
 
-#: src/cryptsetup_reencrypt.c:1425
+#: src/cryptsetup_reencrypt.c:1421
 msgid "Option --new cannot be used together with --decrypt."
 msgstr "Přepínač --new nelze být použit spolu s --decrypt."
 
-#: src/cryptsetup_reencrypt.c:1429
+#: src/cryptsetup_reencrypt.c:1425
 msgid "Option --decrypt is incompatible with specified parameters."
 msgstr "Přepínač --decrypt se neslučuje se zadanými parametry."
 
-#: src/cryptsetup_reencrypt.c:1433
+#: src/cryptsetup_reencrypt.c:1429
 msgid "Option --uuid is allowed only together with --decrypt."
 msgstr "Přepínač --uuid lze použít jen spolu s přepínačem --decrypt."
 
@@ -1919,25 +1851,17 @@ msgstr ""
 msgid "Password quality check failed: Bad passphrase (%s)\n"
 msgstr "Kontrola odolnosti hesla selhala: Špatné heslo (%s)\n"
 
-#~ msgid "Cannot open device %s\n"
-#~ msgstr "Zařízení %s nelze otevřít\n"
-
 #~ msgid "Marking LUKS device %s usable.\n"
 #~ msgstr "LUKS zařízení %s se označuje za použitelné.\n"
 
-#~ msgid ""
-#~ "WARNING: this is experimental code, it can completely break your data.\n"
+#~ msgid "WARNING: this is experimental code, it can completely break your data.\n"
 #~ msgstr "POZOR: toto je pokusný kód, může zničit vaše data.\n"
 
 #~ msgid "FIPS checksum verification failed.\n"
 #~ msgstr "Ověření kontrolního součtu FIPS selhalo.\n"
 
-#~ msgid ""
-#~ "WARNING: device %s is a partition, for TCRYPT system encryption you "
-#~ "usually need to use whole block device path.\n"
-#~ msgstr ""
-#~ "POZOR: zařízení %s je oddíl. U systémového šifrování TCRYPT je obvykle "
-#~ "třeba použít cestu k celému blokovému zařízení.\n"
+#~ msgid "WARNING: device %s is a partition, for TCRYPT system encryption you usually need to use whole block device path.\n"
+#~ msgstr "POZOR: zařízení %s je oddíl. U systémového šifrování TCRYPT je obvykle třeba použít cestu k celému blokovému zařízení.\n"
 
 #~ msgid "Kernel doesn't support plain64 IV.\n"
 #~ msgstr "Jádro nepodporuje inicializační vektor plain64.\n"
@@ -1978,12 +1902,8 @@ msgstr "Kontrola odolnosti hesla selhala: Špatné heslo (%s)\n"
 #~ msgid "remove loop-AES mapping"
 #~ msgstr "odstraní mapování loop-AES"
 
-#~ msgid ""
-#~ "Option --allow-discards is allowed only for luksOpen, loopaesOpen and "
-#~ "create operation.\n"
-#~ msgstr ""
-#~ "Přepínač --allow-discards je dovolen jen při úkonech luksOpen, "
-#~ "loopaesOpen a create.\n"
+#~ msgid "Option --allow-discards is allowed only for luksOpen, loopaesOpen and create operation.\n"
+#~ msgstr "Přepínač --allow-discards je dovolen jen při úkonech luksOpen, loopaesOpen a create.\n"
 
 #~ msgid "Cannot open device %s for %s%s access.\n"
 #~ msgstr "Zařízení %s nelze otevřít pro %s%s přístup.\n"
@@ -2009,12 +1929,8 @@ msgstr "Kontrola odolnosti hesla selhala: Špatné heslo (%s)\n"
 #~ msgid "Failed to read from key storage.\n"
 #~ msgstr "Čtení z úložiště klíče selhalo.\n"
 
-#~ msgid ""
-#~ "Cannot use device %s (crypt segments overlaps or in use by another "
-#~ "device).\n"
-#~ msgstr ""
-#~ "Zařízení %s nelze použít (šifrované segmenty se překrývají nebo jsou "
-#~ "používány jiným zařízením).\n"
+#~ msgid "Cannot use device %s (crypt segments overlaps or in use by another device).\n"
+#~ msgstr "Zařízení %s nelze použít (šifrované segmenty se překrývají nebo jsou používány jiným zařízením).\n"
 
 #~ msgid "Key slot %d verified.\n"
 #~ msgstr "Pozice klíče %d ověřena.\n"
@@ -2034,9 +1950,5 @@ msgstr "Kontrola odolnosti hesla selhala: Špatné heslo (%s)\n"
 #~ msgid "Negative keyfile size not permitted.\n"
 #~ msgstr "Záporná velikost souboru s klíčen není dovolena.\n"
 
-#~ msgid ""
-#~ "Warning: exhausting read requested, but key file is not a regular file, "
-#~ "function might never return.\n"
-#~ msgstr ""
-#~ "Pozor: požadováno úplné čtení, avšak soubor s klíčem není běžný soubor. "
-#~ "Funkce se možná nikdy nevrátí.\n"
+#~ msgid "Warning: exhausting read requested, but key file is not a regular file, function might never return.\n"
+#~ msgstr "Pozor: požadováno úplné čtení, avšak soubor s klíčem není běžný soubor. Funkce se možná nikdy nevrátí.\n"

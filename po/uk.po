@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cryptsetup 1.7.2\n"
 "Report-Msgid-Bugs-To: dm-crypt@saout.de\n"
-"POT-Creation-Date: 2016-06-04 13:16+0200\n"
+"POT-Creation-Date: 2016-05-19 13:14+0200\n"
 "PO-Revision-Date: 2016-05-19 19:24+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <translation-team-uk@lists.sourceforge.net>\n"
@@ -20,14 +20,11 @@ msgstr ""
 
 #: lib/libdevmapper.c:262
 msgid "Cannot initialize device-mapper, running as non-root user.\n"
-msgstr ""
-"Не можна ініціалізувати device-mapper, якщо програму запущено не від імені "
-"адміністратора (root).\n"
+msgstr "Не можна ініціалізувати device-mapper, якщо програму запущено не від імені адміністратора (root).\n"
 
 #: lib/libdevmapper.c:265
 msgid "Cannot initialize device-mapper. Is dm_mod kernel module loaded?\n"
-msgstr ""
-"Не вдалося ініціалізувати device-mapper. Чи завантажено модуль ядра dm_mod?\n"
+msgstr "Не вдалося ініціалізувати device-mapper. Чи завантажено модуль ядра dm_mod?\n"
 
 #: lib/libdevmapper.c:581
 #, c-format
@@ -39,21 +36,16 @@ msgid "Requested dm-crypt performance options are not supported.\n"
 msgstr "Підтримки вказаних параметрів швидкодії dm-crypt не передбачено.\n"
 
 #: lib/libdevmapper.c:735
-msgid ""
-"Requested dm-verity data corruption handling options are not supported.\n"
-msgstr ""
-"Підтримки вказаних параметрів обробки пошкоджених даних за допомогою dm-"
-"verity не передбачено.\n"
+msgid "Requested dm-verity data corruption handling options are not supported.\n"
+msgstr "Підтримки вказаних параметрів обробки пошкоджених даних за допомогою dm-verity не передбачено.\n"
 
 #: lib/random.c:76
 msgid ""
 "System is out of entropy while generating volume key.\n"
-"Please move mouse or type some text in another window to gather some random "
-"events.\n"
+"Please move mouse or type some text in another window to gather some random events.\n"
 msgstr ""
 "Під час створення ключа тому було вичерпано буфер ентропії системи.\n"
-"Будь ласка, пересуньте вказівник миші або наберіть якийсь текст у іншому "
-"вікні, щоб зібрати додаткові дані на основі випадкових подій.\n"
+"Будь ласка, пересуньте вказівник миші або наберіть якийсь текст у іншому вікні, щоб зібрати додаткові дані на основі випадкових подій.\n"
 
 #: lib/random.c:80
 #, c-format
@@ -97,8 +89,7 @@ msgstr "Помилка під час обробки ключа (на основ�
 
 #: lib/setup.c:285
 msgid "Cannot determine device type. Incompatible activation of device?\n"
-msgstr ""
-"Не вдалося визначити тип пристрою. Несумісна дія з активації пристрою?\n"
+msgstr "Не вдалося визначити тип пристрою. Несумісна дія з активації пристрою?\n"
 
 #: lib/setup.c:289 lib/setup.c:1546
 msgid "This operation is supported only for LUKS device.\n"
@@ -249,8 +240,7 @@ msgstr "Введіть пароль: "
 
 #: lib/setup.c:1716 lib/setup.c:1852
 msgid "Cannot add key slot, all slots disabled and no volume key provided.\n"
-msgstr ""
-"Не вдалося додати слот ключа, всі слоти вимкнено і не вказано ключа тому.\n"
+msgstr "Не вдалося додати слот ключа, всі слоти вимкнено і не вказано ключа тому.\n"
 
 #: lib/setup.c:1725 lib/setup.c:1858 lib/setup.c:1862
 msgid "Enter any passphrase: "
@@ -335,8 +325,7 @@ msgstr "Підтримки цієї дії для шифрованого при�
 
 #: lib/setup.c:2515
 msgid "Dump operation is not supported for this device type.\n"
-msgstr ""
-"Підтримки дії зі створення дампу для цього типу пристроїв не передбачено.\n"
+msgstr "Підтримки дії зі створення дампу для цього типу пристроїв не передбачено.\n"
 
 #: lib/utils.c:244
 msgid "Cannot get process priority.\n"
@@ -398,28 +387,20 @@ msgstr "Пристрою %s не існує або доступ до цього 
 
 #: lib/utils_device.c:432
 msgid "Cannot use a loopback device, running as non-root user.\n"
-msgstr ""
-"Не можна використовувати петльовий пристрій, програму запущено не від імені "
-"адміністративного користувача (root).\n"
+msgstr "Не можна використовувати петльовий пристрій, програму запущено не від імені адміністративного користувача (root).\n"
 
 #: lib/utils_device.c:435
 msgid "Cannot find a free loopback device.\n"
 msgstr "Не вдалося знайти вільний петльовий пристрій.\n"
 
 #: lib/utils_device.c:442
-msgid ""
-"Attaching loopback device failed (loop device with autoclear flag is "
-"required).\n"
-msgstr ""
-"Спроба долучення петльового пристрою зазнала невдачі (потрібен петльовий "
-"пристрій з встановленим прапорцем автоматичного спорожнення).\n"
+msgid "Attaching loopback device failed (loop device with autoclear flag is required).\n"
+msgstr "Спроба долучення петльового пристрою зазнала невдачі (потрібен петльовий пристрій з встановленим прапорцем автоматичного спорожнення).\n"
 
 #: lib/utils_device.c:486
 #, c-format
 msgid "Cannot use device %s which is in use (already mapped or mounted).\n"
-msgstr ""
-"Не можна використовувати пристрій %s, оскільки його вже використано "
-"(призначено або змонтовано).\n"
+msgstr "Не можна використовувати пристрій %s, оскільки його вже використано (призначено або змонтовано).\n"
 
 #: lib/utils_device.c:490
 #, c-format
@@ -448,8 +429,7 @@ msgid ""
 "Check that kernel supports %s cipher (check syslog for more info).\n"
 msgstr ""
 "Не вдалося визначити призначення ключа dm-crypt для пристрою %s.\n"
-"Перевірте, чи передбачено у ядрі підтримку шифрування %s (докладніші дані "
-"можна знайти у журналі системи (syslog)).\n"
+"Перевірте, чи передбачено у ядрі підтримку шифрування %s (докладніші дані можна знайти у журналі системи (syslog)).\n"
 
 #: lib/luks1/keyencryption.c:42
 msgid "Key size in XTS mode must be 256 or 512 bits.\n"
@@ -480,12 +460,10 @@ msgstr "Помилка введення-виведення під час роз�
 #: lib/luks1/keymanage.c:90
 #, c-format
 msgid "Device %s is too small. (LUKS requires at least %<PRIu64> bytes.)\n"
-msgstr ""
-"Обсяг пристрою %s є надто малим. (LUKS потрібно принаймні %<PRIu64> "
-"байтів.)\n"
+msgstr "Обсяг пристрою %s є надто малим. (LUKS потрібно принаймні %<PRIu64> байтів.)\n"
 
 #: lib/luks1/keymanage.c:180 lib/luks1/keymanage.c:419
-#: src/cryptsetup_reencrypt.c:1152
+#: src/cryptsetup_reencrypt.c:1148
 #, c-format
 msgid "Device %s is not a valid LUKS device.\n"
 msgstr "Пристрій %s не є коректним пристроєм LUKS.\n"
@@ -521,9 +499,7 @@ msgstr "Не вдалося прочитати дані з файла резер
 
 #: lib/luks1/keymanage.c:269
 msgid "Data offset or key size differs on device and backup, restore failed.\n"
-msgstr ""
-"Відступ у даних або розмір ключа на пристрої і у резервній копії є різними. "
-"Відновлення неможливе.\n"
+msgstr "Відступ у даних або розмір ключа на пристрої і у резервній копії є різними. Відновлення неможливе.\n"
 
 #: lib/luks1/keymanage.c:277
 #, c-format
@@ -531,20 +507,12 @@ msgid "Device %s %s%s"
 msgstr "Пристрій %s %s%s"
 
 #: lib/luks1/keymanage.c:278
-msgid ""
-"does not contain LUKS header. Replacing header can destroy data on that "
-"device."
-msgstr ""
-"не містить заголовка LUKS. Заміна заголовка може зруйнувати дані, що "
-"зберігаються на пристрої."
+msgid "does not contain LUKS header. Replacing header can destroy data on that device."
+msgstr "не містить заголовка LUKS. Заміна заголовка може зруйнувати дані, що зберігаються на пристрої."
 
 #: lib/luks1/keymanage.c:279
-msgid ""
-"already contains LUKS header. Replacing header will destroy existing "
-"keyslots."
-msgstr ""
-"вже містить заголовок LUKS. Заміна заголовка призведе до руйнування вже "
-"створених слотів ключів."
+msgid "already contains LUKS header. Replacing header will destroy existing keyslots."
+msgstr "вже містить заголовок LUKS. Заміна заголовка призведе до руйнування вже створених слотів ключів."
 
 #: lib/luks1/keymanage.c:280
 msgid ""
@@ -552,14 +520,12 @@ msgid ""
 "WARNING: real device header has different UUID than backup!"
 msgstr ""
 "\n"
-"ПОПЕРЕДЖЕННЯ: заголовок, що зберігається на пристрої, має інший UUID, ніж "
-"заголовок у резервній копії!"
+"ПОПЕРЕДЖЕННЯ: заголовок, що зберігається на пристрої, має інший UUID, ніж заголовок у резервній копії!"
 
 #: lib/luks1/keymanage.c:299 lib/luks1/keymanage.c:536
 #: lib/luks1/keymanage.c:586 lib/tcrypt/tcrypt.c:625 lib/verity/verity.c:82
 #: lib/verity/verity.c:180 lib/verity/verity_hash.c:292
 #: lib/verity/verity_hash.c:303 lib/verity/verity_hash.c:323
-#: src/cryptsetup_reencrypt.c:154
 #, c-format
 msgid "Cannot open device %s.\n"
 msgstr "Не вдалося відкрити пристрій %s.\n"
@@ -631,18 +597,12 @@ msgstr "Помилка під час оновлення заголовка LUKS 
 #: lib/luks1/keymanage.c:614
 #, c-format
 msgid "Error re-reading LUKS header after update on device %s.\n"
-msgstr ""
-"Помилка під час спроби повторного читання заголовка LUKS після оновлення на "
-"пристрої %s.\n"
+msgstr "Помилка під час спроби повторного читання заголовка LUKS після оновлення на пристрої %s.\n"
 
 #: lib/luks1/keymanage.c:665
 #, c-format
-msgid ""
-"Data offset for detached LUKS header must be either 0 or higher than header "
-"size (%d sectors).\n"
-msgstr ""
-"Відступ даних для від’єднаного заголовка LUKS має бути або рівним нулеві, "
-"або перевищувати розмір заголовка (%d секторів).\n"
+msgid "Data offset for detached LUKS header must be either 0 or higher than header size (%d sectors).\n"
+msgstr "Відступ даних для від’єднаного заголовка LUKS має бути або рівним нулеві, або перевищувати розмір заголовка (%d секторів).\n"
 
 #: lib/luks1/keymanage.c:677 lib/luks1/keymanage.c:768
 msgid "Wrong LUKS UUID format provided.\n"
@@ -650,9 +610,7 @@ msgstr "Вказано UUID LUKS у помилковому форматі.\n"
 
 #: lib/luks1/keymanage.c:706
 msgid "Cannot create LUKS header: reading random salt failed.\n"
-msgstr ""
-"Не вдалося створити заголовок LUKS: помилка читання випадкових даних для "
-"ініціалізації.\n"
+msgstr "Не вдалося створити заголовок LUKS: помилка читання випадкових даних для ініціалізації.\n"
 
 #: lib/luks1/keymanage.c:713 lib/luks1/keymanage.c:809
 #, c-format
@@ -662,9 +620,7 @@ msgstr "Несумісні параметри PBKDF2 (з використанн�
 #: lib/luks1/keymanage.c:728
 #, c-format
 msgid "Cannot create LUKS header: header digest failed (using hash %s).\n"
-msgstr ""
-"Не вдалося створити заголовок LUKS: помилка під час обчислення контрольної "
-"суми заголовка (з використанням хешу %s).\n"
+msgstr "Не вдалося створити заголовок LUKS: помилка під час обчислення контрольної суми заголовка (з використанням хешу %s).\n"
 
 #: lib/luks1/keymanage.c:793
 #, c-format
@@ -674,8 +630,7 @@ msgstr "Слот ключа %d є активним. Його слід споча
 #: lib/luks1/keymanage.c:799
 #, c-format
 msgid "Key slot %d material includes too few stripes. Header manipulation?\n"
-msgstr ""
-"Ентропія даних слота ключа %d є надто низькою. Маніпуляції з заголовком?\n"
+msgstr "Ентропія даних слота ключа %d є надто низькою. Маніпуляції з заголовком?\n"
 
 #: lib/luks1/keymanage.c:966
 #, c-format
@@ -683,16 +638,14 @@ msgid "Key slot %d unlocked.\n"
 msgstr "Слот ключа %d розблоковано.\n"
 
 #: lib/luks1/keymanage.c:1001 src/cryptsetup.c:867
-#: src/cryptsetup_reencrypt.c:1041 src/cryptsetup_reencrypt.c:1078
+#: src/cryptsetup_reencrypt.c:1037 src/cryptsetup_reencrypt.c:1074
 msgid "No key available with this passphrase.\n"
 msgstr "Для цього пароля немає відповідного ключа.\n"
 
 #: lib/luks1/keymanage.c:1019
 #, c-format
 msgid "Key slot %d is invalid, please select keyslot between 0 and %d.\n"
-msgstr ""
-"Слот ключа %d є некоректним, будь ласка, виберіть слот ключа з номером від 0 "
-"до %d.\n"
+msgstr "Слот ключа %d є некоректним, будь ласка, виберіть слот ключа з номером від 0 до %d.\n"
 
 #: lib/luks1/keymanage.c:1037
 #, c-format
@@ -701,14 +654,11 @@ msgstr "Не вдалося витерти пристрій %s.\n"
 
 #: lib/loopaes/loopaes.c:146
 msgid "Detected not yet supported GPG encrypted keyfile.\n"
-msgstr ""
-"Виявлено файл ключа, підтримки шифрування GPG у якому ще не передбачено.\n"
+msgstr "Виявлено файл ключа, підтримки шифрування GPG у якому ще не передбачено.\n"
 
 #: lib/loopaes/loopaes.c:147
 msgid "Please use gpg --decrypt <KEYFILE> | cryptsetup --keyfile=- ...\n"
-msgstr ""
-"Будь ласка, скористайтеся командою gpg --decrypt <ФАЙЛ_КЛЮЧА> | cryptsetup --"
-"keyfile=- ...\n"
+msgstr "Будь ласка, скористайтеся командою gpg --decrypt <ФАЙЛ_КЛЮЧА> | cryptsetup --keyfile=- ...\n"
 
 #: lib/loopaes/loopaes.c:168 lib/loopaes/loopaes.c:188
 msgid "Incompatible loop-AES keyfile detected.\n"
@@ -731,8 +681,7 @@ msgstr "Перевищено максимальну можливу довжин�
 #: lib/tcrypt/tcrypt.c:544
 #, c-format
 msgid "PBKDF2 hash algorithm %s not available, skipping.\n"
-msgstr ""
-"Засіб створення хешів PBKDF2 за алгоритмом %s недоступний, пропускаємо.\n"
+msgstr "Засіб створення хешів PBKDF2 за алгоритмом %s недоступний, пропускаємо.\n"
 
 #: lib/tcrypt/tcrypt.c:562 src/cryptsetup.c:621
 msgid "Required kernel crypto interface not available.\n"
@@ -749,8 +698,7 @@ msgstr "Підтримки активації для розміру сектор
 
 #: lib/tcrypt/tcrypt.c:714
 msgid "Kernel doesn't support activation for this TCRYPT legacy mode.\n"
-msgstr ""
-"У ядрі не передбачено підтримки вмикання цього застарілого режиму TCRYPT.\n"
+msgstr "У ядрі не передбачено підтримки вмикання цього застарілого режиму TCRYPT.\n"
 
 #: lib/tcrypt/tcrypt.c:748
 #, c-format
@@ -835,9 +783,7 @@ msgstr "Не вдалося перевірити кореневий хеш.\n"
 
 #: lib/verity/verity_hash.c:365
 msgid "Input/output error while creating hash area.\n"
-msgstr ""
-"Під час створення області хешу сталася помилка введення або виведення "
-"даних.\n"
+msgstr "Під час створення області хешу сталася помилка введення або виведення даних.\n"
 
 #: lib/verity/verity_hash.c:367
 msgid "Creation of hash area failed.\n"
@@ -845,18 +791,12 @@ msgstr "Не вдалося створити область хешу.\n"
 
 #: lib/verity/verity_hash.c:414
 #, c-format
-msgid ""
-"WARNING: Kernel cannot activate device if data block size exceeds page size "
-"(%u).\n"
-msgstr ""
-"Попередження: ядро не зможе задіяти пристрій, якщо розмір блоку "
-"перевищуватиме розмір сторінки (%u).\n"
+msgid "WARNING: Kernel cannot activate device if data block size exceeds page size (%u).\n"
+msgstr "Попередження: ядро не зможе задіяти пристрій, якщо розмір блоку перевищуватиме розмір сторінки (%u).\n"
 
 #: src/cryptsetup.c:92
 msgid "Can't do passphrase verification on non-tty inputs.\n"
-msgstr ""
-"Перевірку паролів не можна виконувати на основі вхідних даних, які надходять "
-"не з tty.\n"
+msgstr "Перевірку паролів не можна виконувати на основі вхідних даних, які надходять не з tty.\n"
 
 #: src/cryptsetup.c:133 src/cryptsetup.c:564 src/cryptsetup.c:711
 #: src/cryptsetup_reencrypt.c:524 src/cryptsetup_reencrypt.c:578
@@ -864,20 +804,12 @@ msgid "No known cipher specification pattern detected.\n"
 msgstr "Не виявлено жодного відомого зразка специфікації шифрування.\n"
 
 #: src/cryptsetup.c:141
-msgid ""
-"WARNING: The --hash parameter is being ignored in plain mode with keyfile "
-"specified.\n"
-msgstr ""
-"Попередження: параметр --hash у простому режимі із вказаним файлом ключа "
-"ігнорується.\n"
+msgid "WARNING: The --hash parameter is being ignored in plain mode with keyfile specified.\n"
+msgstr "Попередження: параметр --hash у простому режимі із вказаним файлом ключа ігнорується.\n"
 
 #: src/cryptsetup.c:149
-msgid ""
-"WARNING: The --keyfile-size option is being ignored, the read size is the "
-"same as the encryption key size.\n"
-msgstr ""
-"Попередження: параметр --keyfile-size проігноровано, розмір прочитаних даних "
-"збігається із розміром ключа шифрування.\n"
+msgid "WARNING: The --keyfile-size option is being ignored, the read size is the same as the encryption key size.\n"
+msgstr "Попередження: параметр --keyfile-size проігноровано, розмір прочитаних даних збігається із розміром ключа шифрування.\n"
 
 #: src/cryptsetup.c:215
 msgid "Option --key-file is required.\n"
@@ -904,9 +836,7 @@ msgstr "Результат тестування є ненадійним.\n"
 
 #: src/cryptsetup.c:558
 msgid "# Tests are approximate using memory only (no storage IO).\n"
-msgstr ""
-"# Наближені значення під час перевірки визначаються лише за допомогою "
-"оперативної пам’яті (без запису на диск).\n"
+msgstr "# Наближені значення під час перевірки визначаються лише за допомогою оперативної пам’яті (без запису на диск).\n"
 
 #: src/cryptsetup.c:583 src/cryptsetup.c:605
 msgid "#  Algorithm | Key |  Encryption |  Decryption\n"
@@ -951,9 +881,7 @@ msgstr "Не можна використовувати %s як заголово�
 
 #: src/cryptsetup.c:788
 msgid "Reduced data offset is allowed only for detached LUKS header.\n"
-msgstr ""
-"Зменшений відступ даних можна використовувати лише для від’єднаних "
-"заголовків LUKS.\n"
+msgstr "Зменшений відступ даних можна використовувати лише для від’єднаних заголовків LUKS.\n"
 
 #: src/cryptsetup.c:890 src/cryptsetup.c:946
 #, c-format
@@ -966,11 +894,8 @@ msgid "Key %d not active. Can't wipe.\n"
 msgstr "Ключ %d не є активним. Його не можна витерти.\n"
 
 #: src/cryptsetup.c:901 src/cryptsetup.c:949
-msgid ""
-"This is the last keyslot. Device will become unusable after purging this key."
-msgstr ""
-"Це останній слот ключа. Пристрій стане непридатним для використання після "
-"спорожнення цього ключа."
+msgid "This is the last keyslot. Device will become unusable after purging this key."
+msgstr "Це останній слот ключа. Пристрій стане непридатним для використання після спорожнення цього ключа."
 
 #: src/cryptsetup.c:902
 msgid "Enter any remaining passphrase: "
@@ -980,7 +905,7 @@ msgstr "Введіть будь-який інший пароль: "
 msgid "Enter passphrase to be deleted: "
 msgstr "Введіть пароль, який слід вилучити: "
 
-#: src/cryptsetup.c:1017 src/cryptsetup_reencrypt.c:1116
+#: src/cryptsetup.c:1017 src/cryptsetup_reencrypt.c:1112
 #, c-format
 msgid "Enter any existing passphrase: "
 msgstr "Введіть будь-який пароль: "
@@ -989,14 +914,13 @@ msgstr "Введіть будь-який пароль: "
 msgid "Enter passphrase to be changed: "
 msgstr "Введіть пароль, який слід змінити: "
 
-#: src/cryptsetup.c:1086 src/cryptsetup_reencrypt.c:1101
+#: src/cryptsetup.c:1086 src/cryptsetup_reencrypt.c:1097
 msgid "Enter new passphrase: "
 msgstr "Введіть новий пароль: "
 
 #: src/cryptsetup.c:1110
 msgid "Only one device argument for isLuks operation is supported.\n"
-msgstr ""
-"У команді isLuks можна використовувати лише один аргумент назви пристрою.\n"
+msgstr "У команді isLuks можна використовувати лише один аргумент назви пристрою.\n"
 
 #: src/cryptsetup.c:1266 src/cryptsetup.c:1287
 msgid "Option --header-backup-file is required.\n"
@@ -1009,8 +933,7 @@ msgstr "Нерозпізнаний тип пристрою метаданих, %
 
 #: src/cryptsetup.c:1327
 msgid "Command requires device and mapped name as arguments.\n"
-msgstr ""
-"Аргументами команди мають бути назва пристрою та призначена до нього назва.\n"
+msgstr "Аргументами команди мають бути назва пристрою та призначена до нього назва.\n"
 
 #: src/cryptsetup.c:1346
 #, c-format
@@ -1018,8 +941,7 @@ msgid ""
 "This operation will erase all keyslots on device %s.\n"
 "Device will become unusable after this operation."
 msgstr ""
-"У результаті виконання цієї операції буде витерто усі слоти ключів на "
-"пристрої %s.\n"
+"У результаті виконання цієї операції буде витерто усі слоти ключів на пристрої %s.\n"
 "Після виконання цієї дії пристроєм не можна буде скористатися."
 
 #: src/cryptsetup.c:1380
@@ -1108,8 +1030,7 @@ msgstr "вивести UUID пристрою LUKS"
 
 #: src/cryptsetup.c:1393
 msgid "tests <device> for LUKS partition header"
-msgstr ""
-"виконати спробу виявлення заголовка розділу LUKS на пристрої <пристрій>"
+msgstr "виконати спробу виявлення заголовка розділу LUKS на пристрої <пристрій>"
 
 #: src/cryptsetup.c:1394
 msgid "dump LUKS partition information"
@@ -1121,9 +1042,7 @@ msgstr "створити дамп даних пристрою TCRYPT"
 
 #: src/cryptsetup.c:1396
 msgid "Suspend LUKS device and wipe key (all IOs are frozen)."
-msgstr ""
-"Приспати пристрій LUKS і витерти ключ (роботу всіх каналів введення-"
-"виведення буде заморожено)."
+msgstr "Приспати пристрій LUKS і витерти ключ (роботу всіх каналів введення-виведення буде заморожено)."
 
 #: src/cryptsetup.c:1397
 msgid "Resume suspended LUKS device."
@@ -1171,22 +1090,19 @@ msgstr ""
 "<назва> — пристрій для створення у %s\n"
 "<пристрій> — зашифрований пристрій\n"
 "<слот ключа> — номер слота ключа LUKS, який слід змінити\n"
-"<файл ключа> — необов’язковий файл ключа для нового ключа для дії "
-"luksAddKey\n"
+"<файл ключа> — необов’язковий файл ключа для нового ключа для дії luksAddKey\n"
 
 #: src/cryptsetup.c:1433
 #, c-format
 msgid ""
 "\n"
 "Default compiled-in key and passphrase parameters:\n"
-"\tMaximum keyfile size: %dkB, Maximum interactive passphrase length %d "
-"(characters)\n"
+"\tMaximum keyfile size: %dkB, Maximum interactive passphrase length %d (characters)\n"
 "Default PBKDF2 iteration time for LUKS: %d (ms)\n"
 msgstr ""
 "\n"
 "Типові вбудовані параметри ключа і пароля:\n"
-"\tМаксимальний розмір файла ключа: %d кБ, максимальна довжина інтерактивного "
-"пароля: %d (символів)\n"
+"\tМаксимальний розмір файла ключа: %d кБ, максимальна довжина інтерактивного пароля: %d (символів)\n"
 "Типовий час ітерації PBKDF2 для LUKS: %d мс\n"
 
 #: src/cryptsetup.c:1440
@@ -1209,35 +1125,35 @@ msgstr ""
 msgid "%s: requires %s as arguments"
 msgstr "%s: слід вказати у параметрах %s"
 
-#: src/cryptsetup.c:1490 src/veritysetup.c:386 src/cryptsetup_reencrypt.c:1301
+#: src/cryptsetup.c:1490 src/veritysetup.c:386 src/cryptsetup_reencrypt.c:1297
 msgid "Show this help message"
 msgstr "Показати цю довідку"
 
-#: src/cryptsetup.c:1491 src/veritysetup.c:387 src/cryptsetup_reencrypt.c:1302
+#: src/cryptsetup.c:1491 src/veritysetup.c:387 src/cryptsetup_reencrypt.c:1298
 msgid "Display brief usage"
 msgstr "Показати короткі настанови щодо користування"
 
-#: src/cryptsetup.c:1495 src/veritysetup.c:391 src/cryptsetup_reencrypt.c:1306
+#: src/cryptsetup.c:1495 src/veritysetup.c:391 src/cryptsetup_reencrypt.c:1302
 msgid "Help options:"
 msgstr "Пункти довідки:"
 
-#: src/cryptsetup.c:1496 src/veritysetup.c:392 src/cryptsetup_reencrypt.c:1307
+#: src/cryptsetup.c:1496 src/veritysetup.c:392 src/cryptsetup_reencrypt.c:1303
 msgid "Print package version"
 msgstr "Вивести дані щодо версії пакунка"
 
-#: src/cryptsetup.c:1497 src/veritysetup.c:393 src/cryptsetup_reencrypt.c:1308
+#: src/cryptsetup.c:1497 src/veritysetup.c:393 src/cryptsetup_reencrypt.c:1304
 msgid "Shows more detailed error messages"
 msgstr "Показувати докладні повідомлення про помилки"
 
-#: src/cryptsetup.c:1498 src/veritysetup.c:394 src/cryptsetup_reencrypt.c:1309
+#: src/cryptsetup.c:1498 src/veritysetup.c:394 src/cryptsetup_reencrypt.c:1305
 msgid "Show debug messages"
 msgstr "Показувати повідомлення зневадження"
 
-#: src/cryptsetup.c:1499 src/cryptsetup_reencrypt.c:1311
+#: src/cryptsetup.c:1499 src/cryptsetup_reencrypt.c:1307
 msgid "The cipher used to encrypt the disk (see /proc/crypto)"
 msgstr "Шифр, який використано для шифрування даних диска (див. /proc/crypto)"
 
-#: src/cryptsetup.c:1500 src/cryptsetup_reencrypt.c:1313
+#: src/cryptsetup.c:1500 src/cryptsetup_reencrypt.c:1309
 msgid "The hash used to create the encryption key from the passphrase"
 msgstr "Хеш, використаний для створення ключа шифрування на основі пароля"
 
@@ -1245,7 +1161,7 @@ msgstr "Хеш, використаний для створення ключа ш
 msgid "Verifies the passphrase by asking for it twice"
 msgstr "Перевіряє пароль повторним запитом щодо нього"
 
-#: src/cryptsetup.c:1502 src/cryptsetup_reencrypt.c:1315
+#: src/cryptsetup.c:1502 src/cryptsetup_reencrypt.c:1311
 msgid "Read the key from a file."
 msgstr "Прочитати ключ з файла."
 
@@ -1255,31 +1171,29 @@ msgstr "Прочитати ключ тому (основний ключ) з фа
 
 #: src/cryptsetup.c:1504
 msgid "Dump volume (master) key instead of keyslots info."
-msgstr ""
-"Створити дамп ключа тому (основного ключа) замість показу даних щодо слотів "
-"ключів."
+msgstr "Створити дамп ключа тому (основного ключа) замість показу даних щодо слотів ключів."
 
-#: src/cryptsetup.c:1505 src/cryptsetup_reencrypt.c:1312
+#: src/cryptsetup.c:1505 src/cryptsetup_reencrypt.c:1308
 msgid "The size of the encryption key"
 msgstr "Розмір ключа шифрування"
 
-#: src/cryptsetup.c:1505 src/cryptsetup_reencrypt.c:1312
+#: src/cryptsetup.c:1505 src/cryptsetup_reencrypt.c:1308
 msgid "BITS"
 msgstr "БІТИ"
 
-#: src/cryptsetup.c:1506 src/cryptsetup_reencrypt.c:1326
+#: src/cryptsetup.c:1506 src/cryptsetup_reencrypt.c:1322
 msgid "Limits the read from keyfile"
 msgstr "Обмежує читання з файла ключа"
 
 #: src/cryptsetup.c:1506 src/cryptsetup.c:1507 src/cryptsetup.c:1508
 #: src/cryptsetup.c:1509 src/veritysetup.c:397 src/veritysetup.c:398
-#: src/veritysetup.c:400 src/cryptsetup_reencrypt.c:1325
-#: src/cryptsetup_reencrypt.c:1326 src/cryptsetup_reencrypt.c:1327
-#: src/cryptsetup_reencrypt.c:1328
+#: src/veritysetup.c:400 src/cryptsetup_reencrypt.c:1321
+#: src/cryptsetup_reencrypt.c:1322 src/cryptsetup_reencrypt.c:1323
+#: src/cryptsetup_reencrypt.c:1324
 msgid "bytes"
 msgstr "байти"
 
-#: src/cryptsetup.c:1507 src/cryptsetup_reencrypt.c:1325
+#: src/cryptsetup.c:1507 src/cryptsetup_reencrypt.c:1321
 msgid "Number of bytes to skip in keyfile"
 msgstr "Кількість байтів, які слід пропустити у файлі ключа"
 
@@ -1316,15 +1230,15 @@ msgstr "Кількість секторів зашифрованих даних,
 msgid "Create a readonly mapping"
 msgstr "Створити призначення у режимі лише читання"
 
-#: src/cryptsetup.c:1515 src/cryptsetup_reencrypt.c:1316
+#: src/cryptsetup.c:1515 src/cryptsetup_reencrypt.c:1312
 msgid "PBKDF2 iteration time for LUKS (in ms)"
 msgstr "Тривалість ітерації PBKDF2 для LUKS (у мс)"
 
-#: src/cryptsetup.c:1515 src/cryptsetup_reencrypt.c:1316
+#: src/cryptsetup.c:1515 src/cryptsetup_reencrypt.c:1312
 msgid "msecs"
 msgstr "мс"
 
-#: src/cryptsetup.c:1516 src/cryptsetup_reencrypt.c:1317
+#: src/cryptsetup.c:1516 src/cryptsetup_reencrypt.c:1313
 msgid "Do not ask for confirmation"
 msgstr "Не питати про підтвердження"
 
@@ -1336,7 +1250,7 @@ msgstr "Час очікування у інтерактивному запиті
 msgid "secs"
 msgstr "секунди"
 
-#: src/cryptsetup.c:1518 src/cryptsetup_reencrypt.c:1318
+#: src/cryptsetup.c:1518 src/cryptsetup_reencrypt.c:1314
 msgid "How often the input of the passphrase can be retried"
 msgstr "Частота повторень спроб отримання вхідних даних пароля"
 
@@ -1348,19 +1262,17 @@ msgstr "Вирівняти дані за областями у <n> сектор�
 msgid "File with LUKS header and keyslots backup."
 msgstr "Файл з заголовком LUKS та резервною копію слотів ключів."
 
-#: src/cryptsetup.c:1521 src/cryptsetup_reencrypt.c:1319
+#: src/cryptsetup.c:1521 src/cryptsetup_reencrypt.c:1315
 msgid "Use /dev/random for generating volume key."
 msgstr "Використовувати для створення ключа тому /dev/random."
 
-#: src/cryptsetup.c:1522 src/cryptsetup_reencrypt.c:1320
+#: src/cryptsetup.c:1522 src/cryptsetup_reencrypt.c:1316
 msgid "Use /dev/urandom for generating volume key."
 msgstr "Використовувати для створення ключа тому /dev/urandom."
 
 #: src/cryptsetup.c:1523
 msgid "Share device with another non-overlapping crypt segment."
-msgstr ""
-"Використовувати пристрій спільно з іншим сегментом шифрування, без "
-"перекриття."
+msgstr "Використовувати пристрій спільно з іншим сегментом шифрування, без перекриття."
 
 #: src/cryptsetup.c:1524 src/veritysetup.c:403
 msgid "UUID for device to use."
@@ -1408,8 +1320,7 @@ msgstr "Скористатися параметром сумісності шв�
 
 #: src/cryptsetup.c:1535
 msgid "Use dm-crypt submit_from_crypt_cpus performance compatibility option."
-msgstr ""
-"Скористатися параметром сумісності швидкодії dm-crypt submit_from_crypt_cpus."
+msgstr "Скористатися параметром сумісності швидкодії dm-crypt submit_from_crypt_cpus."
 
 #: src/cryptsetup.c:1551 src/veritysetup.c:423
 msgid "[OPTION...] <action> <action-specific>"
@@ -1425,9 +1336,7 @@ msgstr "Невідома дія."
 
 #: src/cryptsetup.c:1665
 msgid "Option --shared is allowed only for open of plain device.\n"
-msgstr ""
-"Параметр --shared можна використовувати лише для відкриття незашифрованого "
-"пристрою.\n"
+msgstr "Параметр --shared можна використовувати лише для відкриття незашифрованого пристрою.\n"
 
 #: src/cryptsetup.c:1670
 msgid "Option --allow-discards is allowed only for open operation.\n"
@@ -1438,33 +1347,26 @@ msgid ""
 "Option --key-size is allowed only for luksFormat, open and benchmark.\n"
 "To limit read from keyfile use --keyfile-size=(bytes)."
 msgstr ""
-"Параметр --key-size можна використовувати лише для дій luksFormat, open і "
-"benchmark.\n"
-"Щоб обмежити читання з файла ключа, скористайтеся параметром --keyfile-"
-"size=(об’єм у байтах)."
+"Параметр --key-size можна використовувати лише для дій luksFormat, open і benchmark.\n"
+"Щоб обмежити читання з файла ключа, скористайтеся параметром --keyfile-size=(об’єм у байтах)."
 
 #: src/cryptsetup.c:1685
-msgid ""
-"Option --test-passphrase is allowed only for open of LUKS and TCRYPT "
-"devices.\n"
-msgstr ""
-"Параметр --test-passphrase можна використовувати лише для відкриття "
-"пристроїв LUKS та TCRYPT.\n"
+msgid "Option --test-passphrase is allowed only for open of LUKS and TCRYPT devices.\n"
+msgstr "Параметр --test-passphrase можна використовувати лише для відкриття пристроїв LUKS та TCRYPT.\n"
 
-#: src/cryptsetup.c:1690 src/cryptsetup_reencrypt.c:1388
+#: src/cryptsetup.c:1690 src/cryptsetup_reencrypt.c:1384
 msgid "Key size must be a multiple of 8 bits"
 msgstr "Розмір ключа має бути кратним 8 бітам"
 
-#: src/cryptsetup.c:1697 src/cryptsetup_reencrypt.c:1393
+#: src/cryptsetup.c:1697 src/cryptsetup_reencrypt.c:1389
 msgid "Key slot is invalid."
 msgstr "Некоректний слот ключа."
 
 #: src/cryptsetup.c:1704
 msgid "Option --key-file takes precedence over specified key file argument.\n"
-msgstr ""
-"Параметр --key-file має пріоритет над вказаним параметром файла ключа.\n"
+msgstr "Параметр --key-file має пріоритет над вказаним параметром файла ключа.\n"
 
-#: src/cryptsetup.c:1712 src/veritysetup.c:488 src/cryptsetup_reencrypt.c:1377
+#: src/cryptsetup.c:1712 src/veritysetup.c:488 src/cryptsetup_reencrypt.c:1373
 msgid "Negative number for option not permitted."
 msgstr "Не можна використовувати від’ємні значення для параметра."
 
@@ -1472,47 +1374,34 @@ msgstr "Не можна використовувати від’ємні зна�
 msgid "Only one --key-file argument is allowed."
 msgstr "Можна використовувати лише один аргумент --key-file."
 
-#: src/cryptsetup.c:1720 src/cryptsetup_reencrypt.c:1371
-#: src/cryptsetup_reencrypt.c:1397
+#: src/cryptsetup.c:1720 src/cryptsetup_reencrypt.c:1367
+#: src/cryptsetup_reencrypt.c:1393
 msgid "Only one of --use-[u]random options is allowed."
 msgstr "Можна використовувати лише один з параметрів --use-[u]random."
 
 #: src/cryptsetup.c:1724
 msgid "Option --use-[u]random is allowed only for luksFormat."
-msgstr ""
-"Параметр --use-[u]random можна використовувати лише для дії luksFormat."
+msgstr "Параметр --use-[u]random можна використовувати лише для дії luksFormat."
 
 #: src/cryptsetup.c:1728
 msgid "Option --uuid is allowed only for luksFormat and luksUUID."
-msgstr ""
-"Параметр --uuid можна використовувати лише для дій luksFormat і luksUUID."
+msgstr "Параметр --uuid можна використовувати лише для дій luksFormat і luksUUID."
 
 #: src/cryptsetup.c:1732
 msgid "Option --align-payload is allowed only for luksFormat."
-msgstr ""
-"Параметр --align-payload можна використовувати лише для дії luksFormat."
+msgstr "Параметр --align-payload можна використовувати лише для дії luksFormat."
 
 #: src/cryptsetup.c:1738
-msgid ""
-"Option --skip is supported only for open of plain and loopaes devices.\n"
-msgstr ""
-"Підтримку параметра --skip передбачено лише для відкриття незашифрованих "
-"пристроїв та пристроїв loopaes.\n"
+msgid "Option --skip is supported only for open of plain and loopaes devices.\n"
+msgstr "Підтримку параметра --skip передбачено лише для відкриття незашифрованих пристроїв та пристроїв loopaes.\n"
 
 #: src/cryptsetup.c:1744
-msgid ""
-"Option --offset is supported only for open of plain and loopaes devices.\n"
-msgstr ""
-"Підтримку параметра --offset передбачено лише для відкриття незашифрованих "
-"пристроїв та пристроїв loopaes.\n"
+msgid "Option --offset is supported only for open of plain and loopaes devices.\n"
+msgstr "Підтримку параметра --offset передбачено лише для відкриття незашифрованих пристроїв та пристроїв loopaes.\n"
 
 #: src/cryptsetup.c:1750
-msgid ""
-"Option --tcrypt-hidden, --tcrypt-system or --tcrypt-backup is supported only "
-"for TCRYPT device.\n"
-msgstr ""
-"Підтримку параметрів --tcrypt-hidden, --tcrypt-system і --tcrypt-backup "
-"передбачено лише для пристроїв TCRYPT.\n"
+msgid "Option --tcrypt-hidden, --tcrypt-system or --tcrypt-backup is supported only for TCRYPT device.\n"
+msgstr "Підтримку параметрів --tcrypt-hidden, --tcrypt-system і --tcrypt-backup передбачено лише для пристроїв TCRYPT.\n"
 
 #: src/cryptsetup.c:1755
 msgid "Option --tcrypt-hidden cannot be combined with --allow-discards.\n"
@@ -1520,8 +1409,7 @@ msgstr "Параметр --tcrypt-hidden не можна поєднувати з
 
 #: src/cryptsetup.c:1760
 msgid "Option --veracrypt is supported only for TCRYPT device type.\n"
-msgstr ""
-"Підтримку параметра --veracrypt передбачено лише для пристроїв TCRYPT.\n"
+msgstr "Підтримку параметра --veracrypt передбачено лише для пристроїв TCRYPT.\n"
 
 #: src/veritysetup.c:61
 msgid "Invalid salt string specified.\n"
@@ -1596,13 +1484,11 @@ msgstr ""
 msgid ""
 "\n"
 "Default compiled-in dm-verity parameters:\n"
-"\tHash: %s, Data block (bytes): %u, Hash block (bytes): %u, Salt size: %u, "
-"Hash format: %u\n"
+"\tHash: %s, Data block (bytes): %u, Hash block (bytes): %u, Salt size: %u, Hash format: %u\n"
 msgstr ""
 "\n"
 "Типові вбудовані параметри dm-verity:\n"
-"\tхеш: %s, блок даних (у байтах): %u, блок хешу (у байтах): %u, розмір солі: "
-"%u, формат хешування: %u\n"
+"\tхеш: %s, блок даних (у байтах): %u, блок хешу (у байтах): %u, розмір солі: %u, формат хешування: %u\n"
 
 #: src/veritysetup.c:395
 msgid "Do not use verity superblock"
@@ -1665,26 +1551,22 @@ msgid "Do not verify zeroed blocks"
 msgstr "Не перевіряти занулені блоки"
 
 #: src/veritysetup.c:494
-msgid ""
-"Option --ignore-corruption, --restart-on-corruption or --ignore-zero-blocks "
-"is allowed only for create operation.\n"
-msgstr ""
-"Параметри --ignore-corruption, --restart-on-corruption та --ignore-zero-"
-"blocks можна використовувати лише для дії зі створення (create).\n"
+msgid "Option --ignore-corruption, --restart-on-corruption or --ignore-zero-blocks is allowed only for create operation.\n"
+msgstr "Параметри --ignore-corruption, --restart-on-corruption та --ignore-zero-blocks можна використовувати лише для дії зі створення (create).\n"
 
 #: src/veritysetup.c:499
-msgid ""
-"Option --ignore-corruption and --restart-on-corruption cannot be used "
-"together.\n"
-msgstr ""
-"Параметри --ignore-corruption і --restart-on-corruption не можна "
-"використовувати одночасно.\n"
+msgid "Option --ignore-corruption and --restart-on-corruption cannot be used together.\n"
+msgstr "Параметри --ignore-corruption і --restart-on-corruption не можна використовувати одночасно.\n"
 
 #: src/cryptsetup_reencrypt.c:150
 #, c-format
 msgid "Cannot exclusively open %s, device in use.\n"
-msgstr ""
-"Не можна відкрити %s у виключному режимі, пристрій вже використовується.\n"
+msgstr "Не можна відкрити %s у виключному режимі, пристрій вже використовується.\n"
+
+#: src/cryptsetup_reencrypt.c:154
+#, c-format
+msgid "Cannot open device %s\n"
+msgstr "Не вдалося відкрити пристрій %s\n"
 
 #: src/cryptsetup_reencrypt.c:164 src/cryptsetup_reencrypt.c:920
 msgid "Allocation of aligned memory failed.\n"
@@ -1720,13 +1602,11 @@ msgstr "Файл журналу %s вже існує, поновлюємо по�
 
 #: src/cryptsetup_reencrypt.c:425
 msgid "Activating temporary device using old LUKS header.\n"
-msgstr ""
-"Спроба задіяти тимчасовий пристрій за допомогою старого заголовка LUKS.\n"
+msgstr "Спроба задіяти тимчасовий пристрій за допомогою старого заголовка LUKS.\n"
 
 #: src/cryptsetup_reencrypt.c:436
 msgid "Activating temporary device using new LUKS header.\n"
-msgstr ""
-"Спроба задіяти тимчасовий пристрій за допомогою нового заголовка LUKS.\n"
+msgstr "Спроба задіяти тимчасовий пристрій за допомогою нового заголовка LUKS.\n"
 
 #: src/cryptsetup_reencrypt.c:446
 msgid "Activation of temporary devices failed.\n"
@@ -1763,11 +1643,8 @@ msgstr "Відновлено заголовок LUKS на пристрої %s.\n
 
 #: src/cryptsetup_reencrypt.c:693
 #, c-format
-msgid ""
-"Progress: %5.1f%%, ETA %02llu:%02llu, %4llu MiB written, speed %5.1f MiB/s%s"
-msgstr ""
-"Поступ: %5.1f%%, час до завершення: %02llu:%02llu, записано %4llu МіБ, "
-"швидкість %5.1f МіБ/с%s"
+msgid "Progress: %5.1f%%, ETA %02llu:%02llu, %4llu MiB written, speed %5.1f MiB/s%s"
+msgstr "Поступ: %5.1f%%, час до завершення: %02llu:%02llu, записано %4llu МіБ, швидкість %5.1f МіБ/с%s"
 
 #: src/cryptsetup_reencrypt.c:732 src/cryptsetup_reencrypt.c:811
 #: src/cryptsetup_reencrypt.c:853
@@ -1794,141 +1671,125 @@ msgstr "Помилка введення-виведення під час пов�
 msgid "Passed UUID is invalid.\n"
 msgstr "Переданий UUID є некоректним.\n"
 
-#: src/cryptsetup_reencrypt.c:1070
-msgid ""
-"Key file can be used only with --key-slot or with exactly one key slot "
-"active.\n"
-msgstr ""
-"Файлом ключа можна користуватися лише з --key-slot, або якщо активним є лише "
-"один слот ключа.\n"
+#: src/cryptsetup_reencrypt.c:1066
+msgid "Key file can be used only with --key-slot or with exactly one key slot active.\n"
+msgstr "Файлом ключа можна користуватися лише з --key-slot, або якщо активним є лише один слот ключа.\n"
 
-#: src/cryptsetup_reencrypt.c:1114 src/cryptsetup_reencrypt.c:1129
+#: src/cryptsetup_reencrypt.c:1110 src/cryptsetup_reencrypt.c:1125
 #, c-format
 msgid "Enter passphrase for key slot %u: "
 msgstr "Вкажіть пароль для слоту ключа %u: "
 
-#: src/cryptsetup_reencrypt.c:1178
+#: src/cryptsetup_reencrypt.c:1174
 msgid "Cannot open reencryption log file.\n"
 msgstr "Не вдалося відкрити файл журналу повторного шифрування.\n"
 
-#: src/cryptsetup_reencrypt.c:1184
+#: src/cryptsetup_reencrypt.c:1180
 msgid "Cannot use passed UUID unless decryption in progress.\n"
-msgstr ""
-"Не можна використовувати переданий UUID, якщо не виконується дія з "
-"розшифровування.\n"
+msgstr "Не можна використовувати переданий UUID, якщо не виконується дія з розшифровування.\n"
 
-#: src/cryptsetup_reencrypt.c:1310
+#: src/cryptsetup_reencrypt.c:1306
 msgid "Reencryption block size"
 msgstr "Розмір блоку повторного шифрування"
 
-#: src/cryptsetup_reencrypt.c:1310
+#: src/cryptsetup_reencrypt.c:1306
 msgid "MiB"
 msgstr "МіБ"
 
-#: src/cryptsetup_reencrypt.c:1314
+#: src/cryptsetup_reencrypt.c:1310
 msgid "Do not change key, no data area reencryption."
 msgstr "Не змінювати ключ, не виконувати повторного шифрування області даних."
 
-#: src/cryptsetup_reencrypt.c:1321
+#: src/cryptsetup_reencrypt.c:1317
 msgid "Use direct-io when accessing devices."
-msgstr ""
-"Використовувати безпосереднє введення-виведення під час доступу до пристроїв."
+msgstr "Використовувати безпосереднє введення-виведення під час доступу до пристроїв."
 
-#: src/cryptsetup_reencrypt.c:1322
+#: src/cryptsetup_reencrypt.c:1318
 msgid "Use fsync after each block."
 msgstr "Використовувати fsync після кожного блоку."
 
-#: src/cryptsetup_reencrypt.c:1323
+#: src/cryptsetup_reencrypt.c:1319
 msgid "Update log file after every block."
 msgstr "Оновлювати файл журналу після кожного блоку."
 
-#: src/cryptsetup_reencrypt.c:1324
+#: src/cryptsetup_reencrypt.c:1320
 msgid "Use only this slot (others will be disabled)."
 msgstr "Використовувати лише цей слот (інші буде вимкнено)."
 
-#: src/cryptsetup_reencrypt.c:1327
+#: src/cryptsetup_reencrypt.c:1323
 msgid "Reduce data device size (move data offset). DANGEROUS!"
-msgstr ""
-"Зменшити розмір пристрою зберігання даних (змістити відступ даних). "
-"НЕБЕЗПЕЧНО!"
+msgstr "Зменшити розмір пристрою зберігання даних (змістити відступ даних). НЕБЕЗПЕЧНО!"
 
-#: src/cryptsetup_reencrypt.c:1328
+#: src/cryptsetup_reencrypt.c:1324
 msgid "Use only specified device size (ignore rest of device). DANGEROUS!"
-msgstr ""
-"Використовувати лише вказаний розмір пристрою (ігнорувати решту об’єму). "
-"НЕБЕЗПЕЧНО!"
+msgstr "Використовувати лише вказаний розмір пристрою (ігнорувати решту об’єму). НЕБЕЗПЕЧНО!"
 
-#: src/cryptsetup_reencrypt.c:1329
+#: src/cryptsetup_reencrypt.c:1325
 msgid "Create new header on not encrypted device."
 msgstr "Створити новий заголовок на незашифрованому пристрої."
 
-#: src/cryptsetup_reencrypt.c:1330
+#: src/cryptsetup_reencrypt.c:1326
 msgid "Permanently decrypt device (remove encryption)."
 msgstr "Остаточно розшифрувати пристрій (скасувати шифрування)"
 
-#: src/cryptsetup_reencrypt.c:1331
+#: src/cryptsetup_reencrypt.c:1327
 msgid "The uuid used to resume decryption."
 msgstr "UUID, що використовується для відновлення розшифровування."
 
-#: src/cryptsetup_reencrypt.c:1347
+#: src/cryptsetup_reencrypt.c:1343
 msgid "[OPTION...] <device>"
 msgstr "[ПАРАМЕТР...] <пристрій>"
 
-#: src/cryptsetup_reencrypt.c:1361
+#: src/cryptsetup_reencrypt.c:1357
 #, c-format
 msgid "Reencryption will change: volume key%s%s%s%s.\n"
 msgstr "Повторне шифрування призведе до зміни: ключа тому%s%s%s%s.\n"
 
-#: src/cryptsetup_reencrypt.c:1362
+#: src/cryptsetup_reencrypt.c:1358
 msgid ", set hash to "
 msgstr ", встановити хеш у значення "
 
-#: src/cryptsetup_reencrypt.c:1363
+#: src/cryptsetup_reencrypt.c:1359
 msgid ", set cipher to "
 msgstr ", встановити шифрування "
 
-#: src/cryptsetup_reencrypt.c:1367
+#: src/cryptsetup_reencrypt.c:1363
 msgid "Argument required."
 msgstr "Слід вказати аргумент."
 
-#: src/cryptsetup_reencrypt.c:1383
-msgid ""
-"Only values between 1 MiB and 64 MiB allowed for reencryption block size."
-msgstr ""
-"Розмір блоку повторного шифрування повинен належати діапазону від 1 МіБ до "
-"64 МІБ."
+#: src/cryptsetup_reencrypt.c:1379
+msgid "Only values between 1 MiB and 64 MiB allowed for reencryption block size."
+msgstr "Розмір блоку повторного шифрування повинен належати діапазону від 1 МіБ до 64 МІБ."
 
-#: src/cryptsetup_reencrypt.c:1402 src/cryptsetup_reencrypt.c:1407
+#: src/cryptsetup_reencrypt.c:1398 src/cryptsetup_reencrypt.c:1403
 msgid "Invalid device size specification."
 msgstr "Некоректна специфікація розміру пристрою."
 
-#: src/cryptsetup_reencrypt.c:1410
+#: src/cryptsetup_reencrypt.c:1406
 msgid "Maximum device reduce size is 64 MiB."
 msgstr "Максимальний розмір зменшення розміру пристрою дорівнює 64 МіБ."
 
-#: src/cryptsetup_reencrypt.c:1413
+#: src/cryptsetup_reencrypt.c:1409
 msgid "Reduce size must be multiple of 512 bytes sector."
 msgstr "Розмір зменшення має бути кратним до 512-байтового сектора."
 
-#: src/cryptsetup_reencrypt.c:1417
+#: src/cryptsetup_reencrypt.c:1413
 msgid "Option --new must be used together with --reduce-device-size."
 msgstr "Параметр --new слід використовувати разом з --reduce-device-size."
 
-#: src/cryptsetup_reencrypt.c:1421
+#: src/cryptsetup_reencrypt.c:1417
 msgid "Option --keep-key can be used only with --hash or --iter-time."
-msgstr ""
-"Параметр --keep-key можна використовувати лише разом з параметром --hash або "
-"--iter-time."
+msgstr "Параметр --keep-key можна використовувати лише разом з параметром --hash або --iter-time."
 
-#: src/cryptsetup_reencrypt.c:1425
+#: src/cryptsetup_reencrypt.c:1421
 msgid "Option --new cannot be used together with --decrypt."
 msgstr "Параметр --new не можна використовувати разом з --decrypt."
 
-#: src/cryptsetup_reencrypt.c:1429
+#: src/cryptsetup_reencrypt.c:1425
 msgid "Option --decrypt is incompatible with specified parameters."
 msgstr "Параметр --decrypt є несумісним із вказаними параметрами."
 
-#: src/cryptsetup_reencrypt.c:1433
+#: src/cryptsetup_reencrypt.c:1429
 msgid "Option --uuid is allowed only together with --decrypt."
 msgstr "Параметр --uuid можна використовувати лише разом із --decrypt."
 
@@ -1943,8 +1804,7 @@ msgstr "Команду виконано успішно.\n"
 #: src/utils_tools.c:191
 #, c-format
 msgid "Command failed with code %i"
-msgstr ""
-"Спроба виконання команди завершилася повідомленням про помилку з кодом %i"
+msgstr "Спроба виконання команди завершилася повідомленням про помилку з кодом %i"
 
 #: src/utils_password.c:42 src/utils_password.c:74
 #, c-format
@@ -1963,31 +1823,19 @@ msgstr ""
 #: src/utils_password.c:82
 #, c-format
 msgid "Password quality check failed: Bad passphrase (%s)\n"
-msgstr ""
-"Помилка під час спроби оцінити якість пароля: некоректний пароль (%s)\n"
-
-#~ msgid "Cannot open device %s\n"
-#~ msgstr "Не вдалося відкрити пристрій %s\n"
+msgstr "Помилка під час спроби оцінити якість пароля: некоректний пароль (%s)\n"
 
 #~ msgid "Marking LUKS device %s usable.\n"
 #~ msgstr "Позначаємо пристрій LUKS %s як придатний\n"
 
-#~ msgid ""
-#~ "WARNING: this is experimental code, it can completely break your data.\n"
-#~ msgstr ""
-#~ "ПОПЕРЕДЖЕННЯ: цей код не перевірено достатнім чином, його використання "
-#~ "може призвести до незворотного пошкодження даних.\n"
+#~ msgid "WARNING: this is experimental code, it can completely break your data.\n"
+#~ msgstr "ПОПЕРЕДЖЕННЯ: цей код не перевірено достатнім чином, його використання може призвести до незворотного пошкодження даних.\n"
 
 #~ msgid "FIPS checksum verification failed.\n"
 #~ msgstr "Контрольні суми FIPS не збігаються.\n"
 
-#~ msgid ""
-#~ "WARNING: device %s is a partition, for TCRYPT system encryption you "
-#~ "usually need to use whole block device path.\n"
-#~ msgstr ""
-#~ "Попередження: пристрій %s є розділом; для шифрування системи за допомогою "
-#~ "TCRYPT, зазвичай, вам слід використовувати шлях до цілого блокового "
-#~ "пристрою.\n"
+#~ msgid "WARNING: device %s is a partition, for TCRYPT system encryption you usually need to use whole block device path.\n"
+#~ msgstr "Попередження: пристрій %s є розділом; для шифрування системи за допомогою TCRYPT, зазвичай, вам слід використовувати шлях до цілого блокового пристрою.\n"
 
 #~ msgid "Kernel doesn't support plain64 IV.\n"
 #~ msgstr "У ядрі не передбачено підтримки plain64 IV.\n"
@@ -2028,12 +1876,8 @@ msgstr ""
 #~ msgid "remove loop-AES mapping"
 #~ msgstr "вилучити призначення loop-AES"
 
-#~ msgid ""
-#~ "Option --allow-discards is allowed only for luksOpen, loopaesOpen and "
-#~ "create operation.\n"
-#~ msgstr ""
-#~ "Параметр --allow-discards можна використовувати лише для дій luksOpen, "
-#~ "loopaesOpen і create.\n"
+#~ msgid "Option --allow-discards is allowed only for luksOpen, loopaesOpen and create operation.\n"
+#~ msgstr "Параметр --allow-discards можна використовувати лише для дій luksOpen, loopaesOpen і create.\n"
 
 #~ msgid "Cannot open device %s for %s%s access.\n"
 #~ msgstr "Не вдалося відкрити пристрій %s для доступу %s%s.\n"
@@ -2048,9 +1892,7 @@ msgstr ""
 #~ msgstr "тільки читання"
 
 #~ msgid "WARNING!!! Possibly insecure memory. Are you root?\n"
-#~ msgstr ""
-#~ "УВАГА!!! Небезпека доступу до даних у пам’яті. Працюєте від імені "
-#~ "адміністратора?\n"
+#~ msgstr "УВАГА!!! Небезпека доступу до даних у пам’яті. Працюєте від імені адміністратора?\n"
 
 #~ msgid "Unable to obtain sector size for %s"
 #~ msgstr "Не вдалося отримати розмір сектора %s"
@@ -2061,9 +1903,5 @@ msgstr ""
 #~ msgid "Failed to read from key storage.\n"
 #~ msgstr "Не вдалося виконати читання даних зі сховища ключів.\n"
 
-#~ msgid ""
-#~ "Cannot use device %s (crypt segments overlaps or in use by another "
-#~ "device).\n"
-#~ msgstr ""
-#~ "Використання пристрою %s неможливе (сегменти шифрування перекриваються "
-#~ "або використовуються іншим пристроєм).\n"
+#~ msgid "Cannot use device %s (crypt segments overlaps or in use by another device).\n"
+#~ msgstr "Використання пристрою %s неможливе (сегменти шифрування перекриваються або використовуються іншим пристроєм).\n"

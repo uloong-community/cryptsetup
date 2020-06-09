@@ -16,11 +16,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cryptsetup 1.7.2\n"
 "Report-Msgid-Bugs-To: dm-crypt@saout.de\n"
-"POT-Creation-Date: 2016-06-04 13:16+0200\n"
+"POT-Creation-Date: 2016-05-19 13:14+0200\n"
 "PO-Revision-Date: 2016-05-20 05:11-0200\n"
 "Last-Translator: Rafael Fontenelle <rffontenelle@gmail.com>\n"
-"Language-Team: Brazilian Portuguese <ldpbr-translation@lists.sourceforge."
-"net>\n"
+"Language-Team: Brazilian Portuguese <ldpbr-translation@lists.sourceforge.net>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -30,15 +29,11 @@ msgstr ""
 
 #: lib/libdevmapper.c:262
 msgid "Cannot initialize device-mapper, running as non-root user.\n"
-msgstr ""
-"Não foi possível inicializar o mapeador de dispositivo, executando como "
-"usuário não-root.\n"
+msgstr "Não foi possível inicializar o mapeador de dispositivo, executando como usuário não-root.\n"
 
 #: lib/libdevmapper.c:265
 msgid "Cannot initialize device-mapper. Is dm_mod kernel module loaded?\n"
-msgstr ""
-"Não foi possível inicializar o mapeador de dispositivo. O módulo de kernel "
-"dm_mod está carregado?\n"
+msgstr "Não foi possível inicializar o mapeador de dispositivo. O módulo de kernel dm_mod está carregado?\n"
 
 #: lib/libdevmapper.c:581
 #, c-format
@@ -50,21 +45,16 @@ msgid "Requested dm-crypt performance options are not supported.\n"
 msgstr "Não há suporte às opções de desempenho de dm-crypt requisitadas.\n"
 
 #: lib/libdevmapper.c:735
-msgid ""
-"Requested dm-verity data corruption handling options are not supported.\n"
-msgstr ""
-"Não há suporte à tratamento de corrompimento de dados de dm-verify "
-"requisitada.\n"
+msgid "Requested dm-verity data corruption handling options are not supported.\n"
+msgstr "Não há suporte à tratamento de corrompimento de dados de dm-verify requisitada.\n"
 
 #: lib/random.c:76
 msgid ""
 "System is out of entropy while generating volume key.\n"
-"Please move mouse or type some text in another window to gather some random "
-"events.\n"
+"Please move mouse or type some text in another window to gather some random events.\n"
 msgstr ""
 "O sistema sem entropia suficiente enquanto gera chave de volume.\n"
-"Por favor mova o mouse ou digite algum texto em outra janela para obter "
-"alguns eventos aleatórios.\n"
+"Por favor mova o mouse ou digite algum texto em outra janela para obter alguns eventos aleatórios.\n"
 
 #: lib/random.c:80
 #, c-format
@@ -108,9 +98,7 @@ msgstr "Erro de processamento de chave (usando hash %s).\n"
 
 #: lib/setup.c:285
 msgid "Cannot determine device type. Incompatible activation of device?\n"
-msgstr ""
-"Não foi possível determinar o tipo do dispositivo. Ativação de dispositivo "
-"incompatível?\n"
+msgstr "Não foi possível determinar o tipo do dispositivo. Ativação de dispositivo incompatível?\n"
 
 #: lib/setup.c:289 lib/setup.c:1546
 msgid "This operation is supported only for LUKS device.\n"
@@ -152,8 +140,7 @@ msgstr "O dispositivo \"%s\" não está ativado.\n"
 #: lib/setup.c:926
 #, c-format
 msgid "Underlying device for crypt device %s disappeared.\n"
-msgstr ""
-"O dispositivo subjacente para o dispositivo de criptografia %s desapareceu.\n"
+msgstr "O dispositivo subjacente para o dispositivo de criptografia %s desapareceu.\n"
 
 #: lib/setup.c:995
 msgid "Invalid plain crypt parameters.\n"
@@ -174,8 +161,7 @@ msgstr "Não é possível formatar LUKS sem dispositivo.\n"
 #: lib/setup.c:1090
 #, c-format
 msgid "Cannot format device %s which is still in use.\n"
-msgstr ""
-"Não foi possível formatar o dispositivo %s, o qual ainda está em uso.\n"
+msgstr "Não foi possível formatar o dispositivo %s, o qual ainda está em uso.\n"
 
 #: lib/setup.c:1093
 #, c-format
@@ -263,9 +249,7 @@ msgstr "Digite a senha: "
 
 #: lib/setup.c:1716 lib/setup.c:1852
 msgid "Cannot add key slot, all slots disabled and no volume key provided.\n"
-msgstr ""
-"Não foi possível adicionar slot de chave, todos slots desabilitados ou "
-"nenhuma chave de volume fornecida.\n"
+msgstr "Não foi possível adicionar slot de chave, todos slots desabilitados ou nenhuma chave de volume fornecida.\n"
 
 #: lib/setup.c:1725 lib/setup.c:1858 lib/setup.c:1862
 msgid "Enter any passphrase: "
@@ -346,8 +330,7 @@ msgstr "Não foi possível obter chave de volume para dispositivo claro.\n"
 #: lib/setup.c:2319
 #, c-format
 msgid "This operation is not supported for %s crypt device.\n"
-msgstr ""
-"Não há suporte a esta operação para o dispositivo de criptografia %s.\n"
+msgstr "Não há suporte a esta operação para o dispositivo de criptografia %s.\n"
 
 #: lib/setup.c:2515
 msgid "Dump operation is not supported for this device type.\n"
@@ -413,28 +396,20 @@ msgstr "O dispositivo %s não existe ou acesso negado.\n"
 
 #: lib/utils_device.c:432
 msgid "Cannot use a loopback device, running as non-root user.\n"
-msgstr ""
-"Não foi possível usar um dispositivo de loopback, executando como usuário "
-"não-root.\n"
+msgstr "Não foi possível usar um dispositivo de loopback, executando como usuário não-root.\n"
 
 #: lib/utils_device.c:435
 msgid "Cannot find a free loopback device.\n"
 msgstr "Não foi possível localizar um dispositivo de loop livre.\n"
 
 #: lib/utils_device.c:442
-msgid ""
-"Attaching loopback device failed (loop device with autoclear flag is "
-"required).\n"
-msgstr ""
-"Anexamento de dispositivo loopback falhou (dispositivo de loop com "
-"sinalizador autoclear é necessário).\n"
+msgid "Attaching loopback device failed (loop device with autoclear flag is required).\n"
+msgstr "Anexamento de dispositivo loopback falhou (dispositivo de loop com sinalizador autoclear é necessário).\n"
 
 #: lib/utils_device.c:486
 #, c-format
 msgid "Cannot use device %s which is in use (already mapped or mounted).\n"
-msgstr ""
-"Não foi possível usar o dispositivo %s, o qual está em uso (já mapeado ou "
-"montado).\n"
+msgstr "Não foi possível usar o dispositivo %s, o qual está em uso (já mapeado ou montado).\n"
 
 #: lib/utils_device.c:490
 #, c-format
@@ -463,8 +438,7 @@ msgid ""
 "Check that kernel supports %s cipher (check syslog for more info).\n"
 msgstr ""
 "Falha ao configurar mapeamento de chave dm-crypt para o dispositivo %s.\n"
-"Certifique-se de que o kernel oferece suporte cifra de %s (verifique o "
-"syslog para mais informação).\n"
+"Certifique-se de que o kernel oferece suporte cifra de %s (verifique o syslog para mais informação).\n"
 
 #: lib/luks1/keyencryption.c:42
 msgid "Key size in XTS mode must be 256 or 512 bits.\n"
@@ -495,12 +469,10 @@ msgstr "Erro de E/S ao descriptografar slot de chave.\n"
 #: lib/luks1/keymanage.c:90
 #, c-format
 msgid "Device %s is too small. (LUKS requires at least %<PRIu64> bytes.)\n"
-msgstr ""
-"Dispositivo %s é muito pequeno. (LUKS precisa de pelo menos %<PRIu64> "
-"bytes.)\n"
+msgstr "Dispositivo %s é muito pequeno. (LUKS precisa de pelo menos %<PRIu64> bytes.)\n"
 
 #: lib/luks1/keymanage.c:180 lib/luks1/keymanage.c:419
-#: src/cryptsetup_reencrypt.c:1152
+#: src/cryptsetup_reencrypt.c:1148
 #, c-format
 msgid "Device %s is not a valid LUKS device.\n"
 msgstr "O dispositivo %s não é um dispositivo LUKS válido.\n"
@@ -508,20 +480,17 @@ msgstr "O dispositivo %s não é um dispositivo LUKS válido.\n"
 #: lib/luks1/keymanage.c:198
 #, c-format
 msgid "Requested header backup file %s already exists.\n"
-msgstr ""
-"O arquivo de cópia de segurança de cabeçalho requisitado %s já existe.\n"
+msgstr "O arquivo de cópia de segurança de cabeçalho requisitado %s já existe.\n"
 
 #: lib/luks1/keymanage.c:200
 #, c-format
 msgid "Cannot create header backup file %s.\n"
-msgstr ""
-"Não foi possível criar o arquivo de cópia de segurança de cabeçalho %s.\n"
+msgstr "Não foi possível criar o arquivo de cópia de segurança de cabeçalho %s.\n"
 
 #: lib/luks1/keymanage.c:205
 #, c-format
 msgid "Cannot write header backup file %s.\n"
-msgstr ""
-"Não foi possível escrever o arquivo de cópia de segurança de cabeçalho %s.\n"
+msgstr "Não foi possível escrever o arquivo de cópia de segurança de cabeçalho %s.\n"
 
 #: lib/luks1/keymanage.c:238
 msgid "Backup file doesn't contain valid LUKS header.\n"
@@ -530,20 +499,16 @@ msgstr "Arquivo de cópia de segurança não contém cabeçalho LUKS válido.\n"
 #: lib/luks1/keymanage.c:251 lib/luks1/keymanage.c:497
 #, c-format
 msgid "Cannot open header backup file %s.\n"
-msgstr ""
-"Não foi possível abrir o arquivo de cópia de segurança de cabeçalho %s.\n"
+msgstr "Não foi possível abrir o arquivo de cópia de segurança de cabeçalho %s.\n"
 
 #: lib/luks1/keymanage.c:257
 #, c-format
 msgid "Cannot read header backup file %s.\n"
-msgstr ""
-"Não foi possível ler o arquivo de cópia de segurança de cabeçalho %s.\n"
+msgstr "Não foi possível ler o arquivo de cópia de segurança de cabeçalho %s.\n"
 
 #: lib/luks1/keymanage.c:269
 msgid "Data offset or key size differs on device and backup, restore failed.\n"
-msgstr ""
-"Posição de dados ou tamanho de chave divergem entre dispositivo e cópia de "
-"segurança, restauração falhou.\n"
+msgstr "Posição de dados ou tamanho de chave divergem entre dispositivo e cópia de segurança, restauração falhou.\n"
 
 #: lib/luks1/keymanage.c:277
 #, c-format
@@ -551,20 +516,12 @@ msgid "Device %s %s%s"
 msgstr "Dispositivo %s %s%s"
 
 #: lib/luks1/keymanage.c:278
-msgid ""
-"does not contain LUKS header. Replacing header can destroy data on that "
-"device."
-msgstr ""
-"não contém cabeçalho LUKS. A substituição do cabeçalho pode destruir dados "
-"naquele dispositivo."
+msgid "does not contain LUKS header. Replacing header can destroy data on that device."
+msgstr "não contém cabeçalho LUKS. A substituição do cabeçalho pode destruir dados naquele dispositivo."
 
 #: lib/luks1/keymanage.c:279
-msgid ""
-"already contains LUKS header. Replacing header will destroy existing "
-"keyslots."
-msgstr ""
-"já contém cabeçalho LUKS. A substituição do cabeçalho vai destruir slots de "
-"chave existentes."
+msgid "already contains LUKS header. Replacing header will destroy existing keyslots."
+msgstr "já contém cabeçalho LUKS. A substituição do cabeçalho vai destruir slots de chave existentes."
 
 #: lib/luks1/keymanage.c:280
 msgid ""
@@ -572,14 +529,12 @@ msgid ""
 "WARNING: real device header has different UUID than backup!"
 msgstr ""
 "\n"
-"AVISO: o cabeçalho do dispositivo real possui um UUID diferente da cópia de "
-"segurança!"
+"AVISO: o cabeçalho do dispositivo real possui um UUID diferente da cópia de segurança!"
 
 #: lib/luks1/keymanage.c:299 lib/luks1/keymanage.c:536
 #: lib/luks1/keymanage.c:586 lib/tcrypt/tcrypt.c:625 lib/verity/verity.c:82
 #: lib/verity/verity.c:180 lib/verity/verity_hash.c:292
 #: lib/verity/verity_hash.c:303 lib/verity/verity_hash.c:323
-#: src/cryptsetup_reencrypt.c:154
 #, c-format
 msgid "Cannot open device %s.\n"
 msgstr "Não foi possível abrir o dispositivo %s.\n"
@@ -590,8 +545,7 @@ msgstr "Tamanho de chave fora do padrão, correção manual necessária.\n"
 
 #: lib/luks1/keymanage.c:335
 msgid "Non standard keyslots alignment, manual repair required.\n"
-msgstr ""
-"Alinhamento de slots de chave fora do padrão, correção manual necessária.\n"
+msgstr "Alinhamento de slots de chave fora do padrão, correção manual necessária.\n"
 
 #: lib/luks1/keymanage.c:341
 msgid "Repairing keyslots.\n"
@@ -656,12 +610,8 @@ msgstr "Erro ao reler cabeçalho LUKS após atualização no dispositivo %s.\n"
 
 #: lib/luks1/keymanage.c:665
 #, c-format
-msgid ""
-"Data offset for detached LUKS header must be either 0 or higher than header "
-"size (%d sectors).\n"
-msgstr ""
-"A posição de dados para cabeçalho LUKS desanexado deve ser 0 ou maior do que "
-"o tamanho do cabeçalho (%d setores).\n"
+msgid "Data offset for detached LUKS header must be either 0 or higher than header size (%d sectors).\n"
+msgstr "A posição de dados para cabeçalho LUKS desanexado deve ser 0 ou maior do que o tamanho do cabeçalho (%d setores).\n"
 
 #: lib/luks1/keymanage.c:677 lib/luks1/keymanage.c:768
 msgid "Wrong LUKS UUID format provided.\n"
@@ -669,8 +619,7 @@ msgstr "Formato de UUID LUKS incorreto foi fornecido.\n"
 
 #: lib/luks1/keymanage.c:706
 msgid "Cannot create LUKS header: reading random salt failed.\n"
-msgstr ""
-"Não foi possível criar cabeçalho LUKS: leitura de sal aleatório falhou.\n"
+msgstr "Não foi possível criar cabeçalho LUKS: leitura de sal aleatório falhou.\n"
 
 #: lib/luks1/keymanage.c:713 lib/luks1/keymanage.c:809
 #, c-format
@@ -680,9 +629,7 @@ msgstr "Opções PBKDF2 não compatíveis (sando algoritmo hash %s).\n"
 #: lib/luks1/keymanage.c:728
 #, c-format
 msgid "Cannot create LUKS header: header digest failed (using hash %s).\n"
-msgstr ""
-"Não foi possível criar cabeçalho LUKS: resumo de cabeçalho falhou (usando "
-"hash %s).\n"
+msgstr "Não foi possível criar cabeçalho LUKS: resumo de cabeçalho falhou (usando hash %s).\n"
 
 #: lib/luks1/keymanage.c:793
 #, c-format
@@ -692,9 +639,7 @@ msgstr "Slot de chave %d ativado, apagar primeiro.\n"
 #: lib/luks1/keymanage.c:799
 #, c-format
 msgid "Key slot %d material includes too few stripes. Header manipulation?\n"
-msgstr ""
-"O material do slot de chave %d inclui muito poucas barras. Manipulação do "
-"cabeçalho?\n"
+msgstr "O material do slot de chave %d inclui muito poucas barras. Manipulação do cabeçalho?\n"
 
 #: lib/luks1/keymanage.c:966
 #, c-format
@@ -702,16 +647,14 @@ msgid "Key slot %d unlocked.\n"
 msgstr "Slot de chave %d desbloqueado.\n"
 
 #: lib/luks1/keymanage.c:1001 src/cryptsetup.c:867
-#: src/cryptsetup_reencrypt.c:1041 src/cryptsetup_reencrypt.c:1078
+#: src/cryptsetup_reencrypt.c:1037 src/cryptsetup_reencrypt.c:1074
 msgid "No key available with this passphrase.\n"
 msgstr "Nenhuma chave disponível com esta senha.\n"
 
 #: lib/luks1/keymanage.c:1019
 #, c-format
 msgid "Key slot %d is invalid, please select keyslot between 0 and %d.\n"
-msgstr ""
-"Slot de chave %d é inválido, por favor selecione um slot de chave entre 0 e "
-"%d.\n"
+msgstr "Slot de chave %d é inválido, por favor selecione um slot de chave entre 0 e %d.\n"
 
 #: lib/luks1/keymanage.c:1037
 #, c-format
@@ -724,8 +667,7 @@ msgstr "Detectado arquivo de chave criptografado com GPG ainda sem suporte.\n"
 
 #: lib/loopaes/loopaes.c:147
 msgid "Please use gpg --decrypt <KEYFILE> | cryptsetup --keyfile=- ...\n"
-msgstr ""
-"Por favor use gpg --decrypt <ARQUIVO-CHAVE> | cryptsetup --keyfile=- ...\n"
+msgstr "Por favor use gpg --decrypt <ARQUIVO-CHAVE> | cryptsetup --keyfile=- ...\n"
 
 #: lib/loopaes/loopaes.c:168 lib/loopaes/loopaes.c:188
 msgid "Incompatible loop-AES keyfile detected.\n"
@@ -756,9 +698,7 @@ msgstr "Interface necessário de criptografia do kernel não disponível.\n"
 
 #: lib/tcrypt/tcrypt.c:564 src/cryptsetup.c:623
 msgid "Ensure you have algif_skcipher kernel module loaded.\n"
-msgstr ""
-"Certifique-se de que você tenha o módulo de kernel algif_skcipher "
-"carregado.\n"
+msgstr "Certifique-se de que você tenha o módulo de kernel algif_skcipher carregado.\n"
 
 #: lib/tcrypt/tcrypt.c:708
 #, c-format
@@ -767,8 +707,7 @@ msgstr "Não há suporte a ativação para o tamanho de setor %d.\n"
 
 #: lib/tcrypt/tcrypt.c:714
 msgid "Kernel doesn't support activation for this TCRYPT legacy mode.\n"
-msgstr ""
-"O kernel não oferece suporte a ativação para este modo legado TCRYPT.\n"
+msgstr "O kernel não oferece suporte a ativação para este modo legado TCRYPT.\n"
 
 #: lib/tcrypt/tcrypt.c:748
 #, c-format
@@ -861,17 +800,12 @@ msgstr "Criação da área de hash falhou.\n"
 
 #: lib/verity/verity_hash.c:414
 #, c-format
-msgid ""
-"WARNING: Kernel cannot activate device if data block size exceeds page size "
-"(%u).\n"
-msgstr ""
-"AVISO: O kernel não pode ativar um dispositivo se o tamanho do bloco de "
-"dados exceder o tamanho da página (%u).\n"
+msgid "WARNING: Kernel cannot activate device if data block size exceeds page size (%u).\n"
+msgstr "AVISO: O kernel não pode ativar um dispositivo se o tamanho do bloco de dados exceder o tamanho da página (%u).\n"
 
 #: src/cryptsetup.c:92
 msgid "Can't do passphrase verification on non-tty inputs.\n"
-msgstr ""
-"Não é possível fazer verificação de senha em entradas diferente de tty.\n"
+msgstr "Não é possível fazer verificação de senha em entradas diferente de tty.\n"
 
 #: src/cryptsetup.c:133 src/cryptsetup.c:564 src/cryptsetup.c:711
 #: src/cryptsetup_reencrypt.c:524 src/cryptsetup_reencrypt.c:578
@@ -879,20 +813,12 @@ msgid "No known cipher specification pattern detected.\n"
 msgstr "Nenhum padrão de especificação de cifra conhecida foi detectada.\n"
 
 #: src/cryptsetup.c:141
-msgid ""
-"WARNING: The --hash parameter is being ignored in plain mode with keyfile "
-"specified.\n"
-msgstr ""
-"AVISO: O parâmetro de --hash está sendo ignorado claro com o arquivo de "
-"chave especificado.\n"
+msgid "WARNING: The --hash parameter is being ignored in plain mode with keyfile specified.\n"
+msgstr "AVISO: O parâmetro de --hash está sendo ignorado claro com o arquivo de chave especificado.\n"
 
 #: src/cryptsetup.c:149
-msgid ""
-"WARNING: The --keyfile-size option is being ignored, the read size is the "
-"same as the encryption key size.\n"
-msgstr ""
-"AVISO: A opção --keyfile-size está sendo ignorada, o tamanho lido é o mesmo "
-"que o tamanho da chave de criptografia.\n"
+msgid "WARNING: The --keyfile-size option is being ignored, the read size is the same as the encryption key size.\n"
+msgstr "AVISO: A opção --keyfile-size está sendo ignorada, o tamanho lido é o mesmo que o tamanho da chave de criptografia.\n"
 
 #: src/cryptsetup.c:215
 msgid "Option --key-file is required.\n"
@@ -918,8 +844,7 @@ msgstr "O resultado do teste não é confiável.\n"
 
 #: src/cryptsetup.c:558
 msgid "# Tests are approximate using memory only (no storage IO).\n"
-msgstr ""
-"# Testes são aproximados usando apenas memória (sem E/S de armazenamento).\n"
+msgstr "# Testes são aproximados usando apenas memória (sem E/S de armazenamento).\n"
 
 #: src/cryptsetup.c:583 src/cryptsetup.c:605
 msgid "#  Algorithm | Key |  Encryption |  Decryption\n"
@@ -964,8 +889,7 @@ msgstr "Não foi possível usar %s como um cabeçalho em disco.\n"
 
 #: src/cryptsetup.c:788
 msgid "Reduced data offset is allowed only for detached LUKS header.\n"
-msgstr ""
-"Posição de dados reduzida é permitido apenas cabeçalho LUKS desanexado.\n"
+msgstr "Posição de dados reduzida é permitido apenas cabeçalho LUKS desanexado.\n"
 
 #: src/cryptsetup.c:890 src/cryptsetup.c:946
 #, c-format
@@ -978,11 +902,8 @@ msgid "Key %d not active. Can't wipe.\n"
 msgstr "Chave %d não ativada. Não é possível apagar.\n"
 
 #: src/cryptsetup.c:901 src/cryptsetup.c:949
-msgid ""
-"This is the last keyslot. Device will become unusable after purging this key."
-msgstr ""
-"Este é o último slot de chave. O dispositivo se tornará não usável após "
-"apagar esta chave."
+msgid "This is the last keyslot. Device will become unusable after purging this key."
+msgstr "Este é o último slot de chave. O dispositivo se tornará não usável após apagar esta chave."
 
 #: src/cryptsetup.c:902
 msgid "Enter any remaining passphrase: "
@@ -992,7 +913,7 @@ msgstr "Digite qualquer senha remanescente: "
 msgid "Enter passphrase to be deleted: "
 msgstr "Digite a palavra-passe para ser excluída: "
 
-#: src/cryptsetup.c:1017 src/cryptsetup_reencrypt.c:1116
+#: src/cryptsetup.c:1017 src/cryptsetup_reencrypt.c:1112
 #, c-format
 msgid "Enter any existing passphrase: "
 msgstr "Digite qualquer senha existente: "
@@ -1001,14 +922,13 @@ msgstr "Digite qualquer senha existente: "
 msgid "Enter passphrase to be changed: "
 msgstr "Digite a senha para ser alterada: "
 
-#: src/cryptsetup.c:1086 src/cryptsetup_reencrypt.c:1101
+#: src/cryptsetup.c:1086 src/cryptsetup_reencrypt.c:1097
 msgid "Enter new passphrase: "
 msgstr "Digite uma nova senha: "
 
 #: src/cryptsetup.c:1110
 msgid "Only one device argument for isLuks operation is supported.\n"
-msgstr ""
-"Há suporte apenas a um argumento de dispositivo para a operação isLuks.\n"
+msgstr "Há suporte apenas a um argumento de dispositivo para a operação isLuks.\n"
 
 #: src/cryptsetup.c:1266 src/cryptsetup.c:1287
 msgid "Option --header-backup-file is required.\n"
@@ -1138,8 +1058,7 @@ msgstr "Resume dispositivo LUKS suspenso."
 
 #: src/cryptsetup.c:1398
 msgid "Backup LUKS device header and keyslots"
-msgstr ""
-"Faz uma cópia de segurança de slots de chave e cabeçalho de dispositivo LUKS"
+msgstr "Faz uma cópia de segurança de slots de chave e cabeçalho de dispositivo LUKS"
 
 #: src/cryptsetup.c:1399
 msgid "Restore LUKS device header and keyslots"
@@ -1178,22 +1097,19 @@ msgstr ""
 "<nome> é o dispositivo a ser criado sob %s\n"
 "<dispositivo> é o dispositivo criptografado\n"
 "<slot de chave> é o número do slot de chave LUKS a ser modificado\n"
-"<arquivo de chave> arquivo de chave opcional para a nova chave para a ação "
-"luksAddKey\n"
+"<arquivo de chave> arquivo de chave opcional para a nova chave para a ação luksAddKey\n"
 
 #: src/cryptsetup.c:1433
 #, c-format
 msgid ""
 "\n"
 "Default compiled-in key and passphrase parameters:\n"
-"\tMaximum keyfile size: %dkB, Maximum interactive passphrase length %d "
-"(characters)\n"
+"\tMaximum keyfile size: %dkB, Maximum interactive passphrase length %d (characters)\n"
 "Default PBKDF2 iteration time for LUKS: %d (ms)\n"
 msgstr ""
 "\n"
 "Parâmetros padrões de senha e chave compilados internamente:\n"
-"\tTamanho do arquivo chave máximo: %dkB, Tamanho máximo de senha interativa "
-"%d (caracteres)\n"
+"\tTamanho do arquivo chave máximo: %dkB, Tamanho máximo de senha interativa %d (caracteres)\n"
 "Tempo padrão de iteração PBKDF2 para LUKS: %d (ms)\n"
 
 #: src/cryptsetup.c:1440
@@ -1216,35 +1132,35 @@ msgstr ""
 msgid "%s: requires %s as arguments"
 msgstr "%s: necessita %s como argumentos"
 
-#: src/cryptsetup.c:1490 src/veritysetup.c:386 src/cryptsetup_reencrypt.c:1301
+#: src/cryptsetup.c:1490 src/veritysetup.c:386 src/cryptsetup_reencrypt.c:1297
 msgid "Show this help message"
 msgstr "Mostra essa mensagem de ajuda"
 
-#: src/cryptsetup.c:1491 src/veritysetup.c:387 src/cryptsetup_reencrypt.c:1302
+#: src/cryptsetup.c:1491 src/veritysetup.c:387 src/cryptsetup_reencrypt.c:1298
 msgid "Display brief usage"
 msgstr "Exibe instrução de uso"
 
-#: src/cryptsetup.c:1495 src/veritysetup.c:391 src/cryptsetup_reencrypt.c:1306
+#: src/cryptsetup.c:1495 src/veritysetup.c:391 src/cryptsetup_reencrypt.c:1302
 msgid "Help options:"
 msgstr "Opções de ajuda:"
 
-#: src/cryptsetup.c:1496 src/veritysetup.c:392 src/cryptsetup_reencrypt.c:1307
+#: src/cryptsetup.c:1496 src/veritysetup.c:392 src/cryptsetup_reencrypt.c:1303
 msgid "Print package version"
 msgstr "Emite a versão do pacote"
 
-#: src/cryptsetup.c:1497 src/veritysetup.c:393 src/cryptsetup_reencrypt.c:1308
+#: src/cryptsetup.c:1497 src/veritysetup.c:393 src/cryptsetup_reencrypt.c:1304
 msgid "Shows more detailed error messages"
 msgstr "Mostra mensagens de erro mais detalhadas"
 
-#: src/cryptsetup.c:1498 src/veritysetup.c:394 src/cryptsetup_reencrypt.c:1309
+#: src/cryptsetup.c:1498 src/veritysetup.c:394 src/cryptsetup_reencrypt.c:1305
 msgid "Show debug messages"
 msgstr "Mostra mensagens de depuração"
 
-#: src/cryptsetup.c:1499 src/cryptsetup_reencrypt.c:1311
+#: src/cryptsetup.c:1499 src/cryptsetup_reencrypt.c:1307
 msgid "The cipher used to encrypt the disk (see /proc/crypto)"
 msgstr "A cifra usada para criptografar o disco (veja /proc/crypto)"
 
-#: src/cryptsetup.c:1500 src/cryptsetup_reencrypt.c:1313
+#: src/cryptsetup.c:1500 src/cryptsetup_reencrypt.c:1309
 msgid "The hash used to create the encryption key from the passphrase"
 msgstr "A hash usada para criar a chave de criptografia a partir da senha"
 
@@ -1252,7 +1168,7 @@ msgstr "A hash usada para criar a chave de criptografia a partir da senha"
 msgid "Verifies the passphrase by asking for it twice"
 msgstr "Verifica a senha perguntando-a duas vezes"
 
-#: src/cryptsetup.c:1502 src/cryptsetup_reencrypt.c:1315
+#: src/cryptsetup.c:1502 src/cryptsetup_reencrypt.c:1311
 msgid "Read the key from a file."
 msgstr "Lê a chave de um arquivo."
 
@@ -1262,30 +1178,29 @@ msgstr "Lê a chave do volume (mestre) a partir do arquivo."
 
 #: src/cryptsetup.c:1504
 msgid "Dump volume (master) key instead of keyslots info."
-msgstr ""
-"Despeja a chave de volume (mestre) ao invés da informação de slots de chave."
+msgstr "Despeja a chave de volume (mestre) ao invés da informação de slots de chave."
 
-#: src/cryptsetup.c:1505 src/cryptsetup_reencrypt.c:1312
+#: src/cryptsetup.c:1505 src/cryptsetup_reencrypt.c:1308
 msgid "The size of the encryption key"
 msgstr "O tamanho da chave de criptografia"
 
-#: src/cryptsetup.c:1505 src/cryptsetup_reencrypt.c:1312
+#: src/cryptsetup.c:1505 src/cryptsetup_reencrypt.c:1308
 msgid "BITS"
 msgstr "BITS"
 
-#: src/cryptsetup.c:1506 src/cryptsetup_reencrypt.c:1326
+#: src/cryptsetup.c:1506 src/cryptsetup_reencrypt.c:1322
 msgid "Limits the read from keyfile"
 msgstr "Limita a leitura do arquivo de chave"
 
 #: src/cryptsetup.c:1506 src/cryptsetup.c:1507 src/cryptsetup.c:1508
 #: src/cryptsetup.c:1509 src/veritysetup.c:397 src/veritysetup.c:398
-#: src/veritysetup.c:400 src/cryptsetup_reencrypt.c:1325
-#: src/cryptsetup_reencrypt.c:1326 src/cryptsetup_reencrypt.c:1327
-#: src/cryptsetup_reencrypt.c:1328
+#: src/veritysetup.c:400 src/cryptsetup_reencrypt.c:1321
+#: src/cryptsetup_reencrypt.c:1322 src/cryptsetup_reencrypt.c:1323
+#: src/cryptsetup_reencrypt.c:1324
 msgid "bytes"
 msgstr "bytes"
 
-#: src/cryptsetup.c:1507 src/cryptsetup_reencrypt.c:1325
+#: src/cryptsetup.c:1507 src/cryptsetup_reencrypt.c:1321
 msgid "Number of bytes to skip in keyfile"
 msgstr "Número de bytes a ignorar no arquivo de chave"
 
@@ -1322,15 +1237,15 @@ msgstr "Quantos setores dos dados criptografados ignorar no começo"
 msgid "Create a readonly mapping"
 msgstr "Cria um mapeamento somente leitura"
 
-#: src/cryptsetup.c:1515 src/cryptsetup_reencrypt.c:1316
+#: src/cryptsetup.c:1515 src/cryptsetup_reencrypt.c:1312
 msgid "PBKDF2 iteration time for LUKS (in ms)"
 msgstr "Iteração PBKDF2 para LUKS (em ms)"
 
-#: src/cryptsetup.c:1515 src/cryptsetup_reencrypt.c:1316
+#: src/cryptsetup.c:1515 src/cryptsetup_reencrypt.c:1312
 msgid "msecs"
 msgstr "ms"
 
-#: src/cryptsetup.c:1516 src/cryptsetup_reencrypt.c:1317
+#: src/cryptsetup.c:1516 src/cryptsetup_reencrypt.c:1313
 msgid "Do not ask for confirmation"
 msgstr "Não solicitar confirmação"
 
@@ -1342,7 +1257,7 @@ msgstr "Tempo limite para a solicitação interativa de senha (em segundos)"
 msgid "secs"
 msgstr "s"
 
-#: src/cryptsetup.c:1518 src/cryptsetup_reencrypt.c:1318
+#: src/cryptsetup.c:1518 src/cryptsetup_reencrypt.c:1314
 msgid "How often the input of the passphrase can be retried"
 msgstr "Com qual frequência a entrada da senha pode ser tentada novamente"
 
@@ -1354,19 +1269,17 @@ msgstr "Alinha a carga em <n> limites de setores - para luksFormat"
 msgid "File with LUKS header and keyslots backup."
 msgstr "Arquivo cópia de segurança de slots de chave e cabeçalho LUKS."
 
-#: src/cryptsetup.c:1521 src/cryptsetup_reencrypt.c:1319
+#: src/cryptsetup.c:1521 src/cryptsetup_reencrypt.c:1315
 msgid "Use /dev/random for generating volume key."
 msgstr "Usa /dev/random para gerar chave de volume."
 
-#: src/cryptsetup.c:1522 src/cryptsetup_reencrypt.c:1320
+#: src/cryptsetup.c:1522 src/cryptsetup_reencrypt.c:1316
 msgid "Use /dev/urandom for generating volume key."
 msgstr "Usa /dev/urandom para gerar chave de volume."
 
 #: src/cryptsetup.c:1523
 msgid "Share device with another non-overlapping crypt segment."
-msgstr ""
-"Compartilha o dispositivo com um outro segmento de criptografia sem "
-"sobreposição."
+msgstr "Compartilha o dispositivo com um outro segmento de criptografia sem sobreposição."
 
 #: src/cryptsetup.c:1524 src/veritysetup.c:403
 msgid "UUID for device to use."
@@ -1390,9 +1303,7 @@ msgstr "Usa cabeçalho oculto (dispositivo TCRYPT oculto)."
 
 #: src/cryptsetup.c:1529
 msgid "Device is system TCRYPT drive (with bootloader)."
-msgstr ""
-"O dispositivo é uma unidade TCRYPT de sistema (com carregador de "
-"inicialização)."
+msgstr "O dispositivo é uma unidade TCRYPT de sistema (com carregador de inicialização)."
 
 #: src/cryptsetup.c:1530
 msgid "Use backup (secondary) TCRYPT header."
@@ -1412,14 +1323,11 @@ msgstr "Desabilita a verificação de qualidade da senha (se habilitada)."
 
 #: src/cryptsetup.c:1534
 msgid "Use dm-crypt same_cpu_crypt performance compatibility option."
-msgstr ""
-"Usa a opção de compatibilidade de desempenho same_cpu_crypt do dm-crypt."
+msgstr "Usa a opção de compatibilidade de desempenho same_cpu_crypt do dm-crypt."
 
 #: src/cryptsetup.c:1535
 msgid "Use dm-crypt submit_from_crypt_cpus performance compatibility option."
-msgstr ""
-"Usa a opção de compatibilidade de desempenho submit_from_crypt_cpus do dm-"
-"crypt."
+msgstr "Usa a opção de compatibilidade de desempenho submit_from_crypt_cpus do dm-crypt."
 
 #: src/cryptsetup.c:1551 src/veritysetup.c:423
 msgid "[OPTION...] <action> <action-specific>"
@@ -1435,13 +1343,11 @@ msgstr "Ação desconhecida."
 
 #: src/cryptsetup.c:1665
 msgid "Option --shared is allowed only for open of plain device.\n"
-msgstr ""
-"A opção --shared é permitida apenas para abertura de dispositivo claro.\n"
+msgstr "A opção --shared é permitida apenas para abertura de dispositivo claro.\n"
 
 #: src/cryptsetup.c:1670
 msgid "Option --allow-discards is allowed only for open operation.\n"
-msgstr ""
-"A opção --allow-discards é permitida apenas para a operação de abertura.\n"
+msgstr "A opção --allow-discards é permitida apenas para a operação de abertura.\n"
 
 #: src/cryptsetup.c:1678
 msgid ""
@@ -1452,28 +1358,22 @@ msgstr ""
 "Para limitar a leitura do arquivo de chave, use --keyfile-size=(bytes)."
 
 #: src/cryptsetup.c:1685
-msgid ""
-"Option --test-passphrase is allowed only for open of LUKS and TCRYPT "
-"devices.\n"
-msgstr ""
-"A opção --test-passphrase é permitida apenas para abertura de dispositivos "
-"LUKS e TCRYPT.\n"
+msgid "Option --test-passphrase is allowed only for open of LUKS and TCRYPT devices.\n"
+msgstr "A opção --test-passphrase é permitida apenas para abertura de dispositivos LUKS e TCRYPT.\n"
 
-#: src/cryptsetup.c:1690 src/cryptsetup_reencrypt.c:1388
+#: src/cryptsetup.c:1690 src/cryptsetup_reencrypt.c:1384
 msgid "Key size must be a multiple of 8 bits"
 msgstr "Tamanho de chave deve ser um múltiplo de 8 bits"
 
-#: src/cryptsetup.c:1697 src/cryptsetup_reencrypt.c:1393
+#: src/cryptsetup.c:1697 src/cryptsetup_reencrypt.c:1389
 msgid "Key slot is invalid."
 msgstr "O slot de chave é inválido."
 
 #: src/cryptsetup.c:1704
 msgid "Option --key-file takes precedence over specified key file argument.\n"
-msgstr ""
-"A opção --key-file tem precedência sobre um argumento de arquivo de chave "
-"especificado.\n"
+msgstr "A opção --key-file tem precedência sobre um argumento de arquivo de chave especificado.\n"
 
-#: src/cryptsetup.c:1712 src/veritysetup.c:488 src/cryptsetup_reencrypt.c:1377
+#: src/cryptsetup.c:1712 src/veritysetup.c:488 src/cryptsetup_reencrypt.c:1373
 msgid "Negative number for option not permitted."
 msgstr "Número negativo para opção não permitido."
 
@@ -1481,8 +1381,8 @@ msgstr "Número negativo para opção não permitido."
 msgid "Only one --key-file argument is allowed."
 msgstr "Apenas um argumento de --key-file é permitido."
 
-#: src/cryptsetup.c:1720 src/cryptsetup_reencrypt.c:1371
-#: src/cryptsetup_reencrypt.c:1397
+#: src/cryptsetup.c:1720 src/cryptsetup_reencrypt.c:1367
+#: src/cryptsetup_reencrypt.c:1393
 msgid "Only one of --use-[u]random options is allowed."
 msgstr "Apenas uma das opções --use-[u]random são permitidas."
 
@@ -1499,24 +1399,16 @@ msgid "Option --align-payload is allowed only for luksFormat."
 msgstr "A opção --align-payload é permitida apenas para luksFormat."
 
 #: src/cryptsetup.c:1738
-msgid ""
-"Option --skip is supported only for open of plain and loopaes devices.\n"
-msgstr ""
-"Há suporte a --skip apenas para abertura de dispositivos claro e loopaes.\n"
+msgid "Option --skip is supported only for open of plain and loopaes devices.\n"
+msgstr "Há suporte a --skip apenas para abertura de dispositivos claro e loopaes.\n"
 
 #: src/cryptsetup.c:1744
-msgid ""
-"Option --offset is supported only for open of plain and loopaes devices.\n"
-msgstr ""
-"Há suporte a --offset apenas para abertura de dispositivos claro e loopaes.\n"
+msgid "Option --offset is supported only for open of plain and loopaes devices.\n"
+msgstr "Há suporte a --offset apenas para abertura de dispositivos claro e loopaes.\n"
 
 #: src/cryptsetup.c:1750
-msgid ""
-"Option --tcrypt-hidden, --tcrypt-system or --tcrypt-backup is supported only "
-"for TCRYPT device.\n"
-msgstr ""
-"Há suporte à opção --tcrypt-hidden, --tcrypt-system ou --tcrypt-backup "
-"apenas para dispositivo TCRYPT.\n"
+msgid "Option --tcrypt-hidden, --tcrypt-system or --tcrypt-backup is supported only for TCRYPT device.\n"
+msgstr "Há suporte à opção --tcrypt-hidden, --tcrypt-system ou --tcrypt-backup apenas para dispositivo TCRYPT.\n"
 
 #: src/cryptsetup.c:1755
 msgid "Option --tcrypt-hidden cannot be combined with --allow-discards.\n"
@@ -1524,8 +1416,7 @@ msgstr "A opção --tcrypt-hidden não pode ser combinada com --allow-discards.\
 
 #: src/cryptsetup.c:1760
 msgid "Option --veracrypt is supported only for TCRYPT device type.\n"
-msgstr ""
-"Há suporte à opção --veracrypt apenas para o tipo de dispositivo TCRYPT.\n"
+msgstr "Há suporte à opção --veracrypt apenas para o tipo de dispositivo TCRYPT.\n"
 
 #: src/veritysetup.c:61
 msgid "Invalid salt string specified.\n"
@@ -1600,13 +1491,11 @@ msgstr ""
 msgid ""
 "\n"
 "Default compiled-in dm-verity parameters:\n"
-"\tHash: %s, Data block (bytes): %u, Hash block (bytes): %u, Salt size: %u, "
-"Hash format: %u\n"
+"\tHash: %s, Data block (bytes): %u, Hash block (bytes): %u, Salt size: %u, Hash format: %u\n"
 msgstr ""
 "\n"
 "Parâmetros dm-verity pré-compilados por padrão:\n"
-"\tHash: %s, Bloco de dados (bytes): %u, Bloco de hash (bytes): %u, Tamanho "
-"salgado: %u, Formato hash: %u\n"
+"\tHash: %s, Bloco de dados (bytes): %u, Bloco de hash (bytes): %u, Tamanho salgado: %u, Formato hash: %u\n"
 
 #: src/veritysetup.c:395
 msgid "Do not use verity superblock"
@@ -1669,25 +1558,23 @@ msgid "Do not verify zeroed blocks"
 msgstr "Não verifica por blocos zerados"
 
 #: src/veritysetup.c:494
-msgid ""
-"Option --ignore-corruption, --restart-on-corruption or --ignore-zero-blocks "
-"is allowed only for create operation.\n"
-msgstr ""
-"O uso da opção --ignore-corruption, --restart-on-corruption ou --ignore-zero-"
-"blocks é permitido apenas para operação de criação.\n"
+msgid "Option --ignore-corruption, --restart-on-corruption or --ignore-zero-blocks is allowed only for create operation.\n"
+msgstr "O uso da opção --ignore-corruption, --restart-on-corruption ou --ignore-zero-blocks é permitido apenas para operação de criação.\n"
 
 #: src/veritysetup.c:499
-msgid ""
-"Option --ignore-corruption and --restart-on-corruption cannot be used "
-"together.\n"
-msgstr ""
-"As opções --ignore-corruption e --restart-on-corruption não podem ser usadas "
-"em conjunto.\n"
+msgid "Option --ignore-corruption and --restart-on-corruption cannot be used together.\n"
+msgstr "As opções --ignore-corruption e --restart-on-corruption não podem ser usadas em conjunto.\n"
 
 #: src/cryptsetup_reencrypt.c:150
 #, c-format
 msgid "Cannot exclusively open %s, device in use.\n"
 msgstr "Não foi possível abrir exclusivamente %s, dispositivo em uso.\n"
+
+# Ponto final acrescentado, pois as mensagens em volta possível, sugerindo ser necessário aqui também.
+#: src/cryptsetup_reencrypt.c:154
+#, c-format
+msgid "Cannot open device %s\n"
+msgstr "Não foi possível abrir o dispositivo %s.\n"
 
 #: src/cryptsetup_reencrypt.c:164 src/cryptsetup_reencrypt.c:920
 msgid "Allocation of aligned memory failed.\n"
@@ -1764,10 +1651,8 @@ msgstr "Cabeçalho LUKS no dispositivo %s restaurado.\n"
 
 #: src/cryptsetup_reencrypt.c:693
 #, c-format
-msgid ""
-"Progress: %5.1f%%, ETA %02llu:%02llu, %4llu MiB written, speed %5.1f MiB/s%s"
-msgstr ""
-"Progresso: %5.1f%%, ETA %02llu:%02llu, %4llu MB escrito, vel. %5.1f MB/s%s"
+msgid "Progress: %5.1f%%, ETA %02llu:%02llu, %4llu MiB written, speed %5.1f MiB/s%s"
+msgstr "Progresso: %5.1f%%, ETA %02llu:%02llu, %4llu MB escrito, vel. %5.1f MB/s%s"
 
 #: src/cryptsetup_reencrypt.c:732 src/cryptsetup_reencrypt.c:811
 #: src/cryptsetup_reencrypt.c:853
@@ -1794,137 +1679,125 @@ msgstr "Erro de E/S durante a recriptografia.\n"
 msgid "Passed UUID is invalid.\n"
 msgstr "O UUID passado é inválido.\n"
 
-#: src/cryptsetup_reencrypt.c:1070
-msgid ""
-"Key file can be used only with --key-slot or with exactly one key slot "
-"active.\n"
-msgstr ""
-"O arquivo de chave pode ser usado apenas com --key-slot ou com exatamente um "
-"slot de chave ativado.\n"
+#: src/cryptsetup_reencrypt.c:1066
+msgid "Key file can be used only with --key-slot or with exactly one key slot active.\n"
+msgstr "O arquivo de chave pode ser usado apenas com --key-slot ou com exatamente um slot de chave ativado.\n"
 
-#: src/cryptsetup_reencrypt.c:1114 src/cryptsetup_reencrypt.c:1129
+#: src/cryptsetup_reencrypt.c:1110 src/cryptsetup_reencrypt.c:1125
 #, c-format
 msgid "Enter passphrase for key slot %u: "
 msgstr "Digite uma senha para o slot de chave %u: "
 
-#: src/cryptsetup_reencrypt.c:1178
+#: src/cryptsetup_reencrypt.c:1174
 msgid "Cannot open reencryption log file.\n"
 msgstr "Não foi possível abrir o arquivo log de recriptografia.\n"
 
-#: src/cryptsetup_reencrypt.c:1184
+#: src/cryptsetup_reencrypt.c:1180
 msgid "Cannot use passed UUID unless decryption in progress.\n"
-msgstr ""
-"Não é possível usar o UUID passado a menos que descriptografia estiver em "
-"progresso.\n"
+msgstr "Não é possível usar o UUID passado a menos que descriptografia estiver em progresso.\n"
 
-#: src/cryptsetup_reencrypt.c:1310
+#: src/cryptsetup_reencrypt.c:1306
 msgid "Reencryption block size"
 msgstr "Tamanho do bloco de recriptografia"
 
-#: src/cryptsetup_reencrypt.c:1310
+#: src/cryptsetup_reencrypt.c:1306
 msgid "MiB"
 msgstr "MB"
 
-#: src/cryptsetup_reencrypt.c:1314
+#: src/cryptsetup_reencrypt.c:1310
 msgid "Do not change key, no data area reencryption."
 msgstr "Não alterar chave, nenhuma área de dados de recriptografia."
 
-#: src/cryptsetup_reencrypt.c:1321
+#: src/cryptsetup_reencrypt.c:1317
 msgid "Use direct-io when accessing devices."
 msgstr "Usa direct-io ao acessar dispositivos."
 
-#: src/cryptsetup_reencrypt.c:1322
+#: src/cryptsetup_reencrypt.c:1318
 msgid "Use fsync after each block."
 msgstr "Usa fsync após cada bloco."
 
-#: src/cryptsetup_reencrypt.c:1323
+#: src/cryptsetup_reencrypt.c:1319
 msgid "Update log file after every block."
 msgstr "Atualiza o arquivo log após todo bloco."
 
-#: src/cryptsetup_reencrypt.c:1324
+#: src/cryptsetup_reencrypt.c:1320
 msgid "Use only this slot (others will be disabled)."
 msgstr "Usa apenas este slot (outros serão desabilitados)."
 
-#: src/cryptsetup_reencrypt.c:1327
+#: src/cryptsetup_reencrypt.c:1323
 msgid "Reduce data device size (move data offset). DANGEROUS!"
-msgstr ""
-"Reduz tamanho do dispositivo de dados (move opção dos dados). PERIGOSO!"
+msgstr "Reduz tamanho do dispositivo de dados (move opção dos dados). PERIGOSO!"
 
-#: src/cryptsetup_reencrypt.c:1328
+#: src/cryptsetup_reencrypt.c:1324
 msgid "Use only specified device size (ignore rest of device). DANGEROUS!"
-msgstr ""
-"Usa apenas o tamanho de dispositivo especificado (ignora o resto do "
-"dispositivo). PERIGOSO!"
+msgstr "Usa apenas o tamanho de dispositivo especificado (ignora o resto do dispositivo). PERIGOSO!"
 
-#: src/cryptsetup_reencrypt.c:1329
+#: src/cryptsetup_reencrypt.c:1325
 msgid "Create new header on not encrypted device."
 msgstr "Cria um novo cabeçalho em dispositivo não criptografado."
 
-#: src/cryptsetup_reencrypt.c:1330
+#: src/cryptsetup_reencrypt.c:1326
 msgid "Permanently decrypt device (remove encryption)."
 msgstr "Descriptografa permanentemente o dispositivo (remove criptografia)."
 
-#: src/cryptsetup_reencrypt.c:1331
+#: src/cryptsetup_reencrypt.c:1327
 msgid "The uuid used to resume decryption."
 msgstr "A uuid usada para resumir a descriptografia."
 
-#: src/cryptsetup_reencrypt.c:1347
+#: src/cryptsetup_reencrypt.c:1343
 msgid "[OPTION...] <device>"
 msgstr "[OPÇÃO...] <dispositivo>"
 
-#: src/cryptsetup_reencrypt.c:1361
+#: src/cryptsetup_reencrypt.c:1357
 #, c-format
 msgid "Reencryption will change: volume key%s%s%s%s.\n"
 msgstr "Recriptografia vai ser alterada: volume de chave%s%s%s%s.\n"
 
-#: src/cryptsetup_reencrypt.c:1362
+#: src/cryptsetup_reencrypt.c:1358
 msgid ", set hash to "
 msgstr ", definir hash para "
 
-#: src/cryptsetup_reencrypt.c:1363
+#: src/cryptsetup_reencrypt.c:1359
 msgid ", set cipher to "
 msgstr ", definir cifra para "
 
-#: src/cryptsetup_reencrypt.c:1367
+#: src/cryptsetup_reencrypt.c:1363
 msgid "Argument required."
 msgstr "Argumento necessário."
 
-#: src/cryptsetup_reencrypt.c:1383
-msgid ""
-"Only values between 1 MiB and 64 MiB allowed for reencryption block size."
-msgstr ""
-"Apenas valores entre 1 MB e 64 MB são permitidos para tamanho de bloco de "
-"recriptografia."
+#: src/cryptsetup_reencrypt.c:1379
+msgid "Only values between 1 MiB and 64 MiB allowed for reencryption block size."
+msgstr "Apenas valores entre 1 MB e 64 MB são permitidos para tamanho de bloco de recriptografia."
 
-#: src/cryptsetup_reencrypt.c:1402 src/cryptsetup_reencrypt.c:1407
+#: src/cryptsetup_reencrypt.c:1398 src/cryptsetup_reencrypt.c:1403
 msgid "Invalid device size specification."
 msgstr "Especificação inválida de tamanho de dispositivo."
 
-#: src/cryptsetup_reencrypt.c:1410
+#: src/cryptsetup_reencrypt.c:1406
 msgid "Maximum device reduce size is 64 MiB."
 msgstr "Tamanho máximo de redução do dispositivo é 64 MB."
 
-#: src/cryptsetup_reencrypt.c:1413
+#: src/cryptsetup_reencrypt.c:1409
 msgid "Reduce size must be multiple of 512 bytes sector."
 msgstr "Tamanho da redução deve ser múltiplo de 512 bytes (setores)."
 
-#: src/cryptsetup_reencrypt.c:1417
+#: src/cryptsetup_reencrypt.c:1413
 msgid "Option --new must be used together with --reduce-device-size."
 msgstr "A opção --new deve ser usada junto de --reduce-device-size."
 
-#: src/cryptsetup_reencrypt.c:1421
+#: src/cryptsetup_reencrypt.c:1417
 msgid "Option --keep-key can be used only with --hash or --iter-time."
 msgstr "A opção --keep-key pode ser usada apenas com --hash ou --iter-time."
 
-#: src/cryptsetup_reencrypt.c:1425
+#: src/cryptsetup_reencrypt.c:1421
 msgid "Option --new cannot be used together with --decrypt."
 msgstr "A opção --new não pode ser usada junto de --decrypt."
 
-#: src/cryptsetup_reencrypt.c:1429
+#: src/cryptsetup_reencrypt.c:1425
 msgid "Option --decrypt is incompatible with specified parameters."
 msgstr "A opção --decrypt é incompatível com os parâmetros especificados."
 
-#: src/cryptsetup_reencrypt.c:1433
+#: src/cryptsetup_reencrypt.c:1429
 msgid "Option --uuid is allowed only together with --decrypt."
 msgstr "A opção --uuid é permitida apenas junto de --decrypt."
 
@@ -1959,10 +1832,6 @@ msgstr ""
 #, c-format
 msgid "Password quality check failed: Bad passphrase (%s)\n"
 msgstr "Verificação de qualidade da senha falhou: Senha incorreta (%s)\n"
-
-# Ponto final acrescentado, pois as mensagens em volta possível, sugerindo ser necessário aqui também.
-#~ msgid "Cannot open device %s\n"
-#~ msgstr "Não foi possível abrir o dispositivo %s.\n"
 
 #~ msgid "Marking LUKS device %s usable.\n"
 #~ msgstr "Marcando o dispositivo LUKS %s como usável.\n"
