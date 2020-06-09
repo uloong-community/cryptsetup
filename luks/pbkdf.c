@@ -23,6 +23,7 @@
 
 #include "hmac_sha1.h"
 #include "XORblock.h"
+#include <assert.h>
 
 static unsigned int *__PBKDF2_global_j;
 static unsigned int __PBKDF2_performance=0;
@@ -51,6 +52,7 @@ void PBKDF2_HMAC_SHA1(const char *password, size_t passwordLen,
 	/* The first hash iteration is done different, therefor 
 		we reduce iterations to conveniently use it as a loop 
 		counter */
+	assert(iterations != 0);
 	iterations--; 
 
 	while(dKeyLen > 0) {

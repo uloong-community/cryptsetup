@@ -118,7 +118,11 @@ static int LUKS_endec_template(char *src, size_t srcLength,
 
 	r = setup_mapping(dmCipherSpec,name,device,hdr->payloadOffset,key,keyLength,sector,srcLength,backend,mode);
 	if(r < 0) {
-	  fprintf(stderr,"Failed to setup dm-crypt key mapping.\nCheck kernel for support for the %s cipher spec and verify that %s contains at least %d sectors.\n",dmCipherSpec, device, sector + div_round_up(srcLength,SECTOR_SIZE));
+		fprintf(stderr,"Failed to setup dm-crypt key mapping.\nCheck kernel for support for the %s cipher spec and verify that %s contains at least %d sectors.\n",
+			dmCipherSpec, 
+			device, 
+			sector + div_round_up(srcLength,SECTOR_SIZE));
+		r = -EIO;
 		goto out1;
 	}
 
