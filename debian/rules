@@ -24,6 +24,7 @@ override_dh_auto_configure:
 		--sbindir=/sbin \
 		--enable-libargon2 \
 		--enable-shared \
+		--with-tmpfilesdir=/usr/lib/tmpfiles.d/ \
 		--enable-cryptsetup-reencrypt
 
 override_dh_auto_build:
