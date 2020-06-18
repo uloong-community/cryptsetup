@@ -1,3 +1,11 @@
+cryptsetup (2:2.3.3-1ubuntu3) groovy; urgency=medium
+
+  * debian/rules:
+    - fix FTBFS on riscv64 adding --with-tmpfilesdir to ensure all archs, even
+      without systemd knows how to ship cryptsetup.conf
+
+ -- Didier Roche <didrocks@ubuntu.com>  Thu, 18 Jun 2020 11:44:50 +0200
+
 cryptsetup (2:2.3.3-1ubuntu2) groovy; urgency=medium
 
   * debian/cryptsetup-bin.install:
