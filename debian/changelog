@@ -1,3 +1,18 @@
+cryptsetup (2:2.3.3-2) unstable; urgency=medium
+
+  [ Helmut Grohne ]
+  * d/control: Annotate Build-Depends with <!nocheck>. (Closes: #964092)
+
+  [ Guilhem Moulin ]
+  * d/rules: Build with `--with-tmpfilesdir` to force installing
+    usr/lib/tmpfiles.d/cryptsetup.conf instead of picking the source from
+    scripts/cryptsetup.conf.  This fixes FTBS in environments containing
+    systemd. (Closes: #968250)
+  * Add 'bitlk' flag in crypttab(5) to force detection of Windows BitLocker
+    volumes. (Closes: #967853)
+
+ -- Guilhem Moulin <guilhem@debian.org>  Wed, 12 Aug 2020 00:22:59 +0200
+
 cryptsetup (2:2.3.3-1) unstable; urgency=medium
 
   [ Guilhem Moulin ]
