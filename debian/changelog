@@ -1,3 +1,15 @@
+cryptsetup (2:2.3.3-3+exp3) experimental; urgency=medium
+
+  * d/control: Make cryptsetup-suspend explicitly depend on
+    initramfs-tools-core as we use unmkinitramfs(8) in the wrapper.
+  * systemd-suspend.service override: Set OOMScoreAdjust to -1000 to
+    disable OOM killing of processes of the unit.  Thanks, ಚಿರಾಗ್.
+    (Closes: #968569)
+  * d/doc/cryptsetup-suspend.xml: Document that key material included in the
+    initramfs image will remain unencrypted (see #969286).
+
+ -- Guilhem Moulin <guilhem@debian.org>  Mon, 31 Aug 2020 00:09:10 +0200
+
 cryptsetup (2:2.3.3-3+exp2) experimental; urgency=medium
 
   * d/control: Typofix in cryptsetup-suspend's long description.
@@ -13,12 +25,12 @@ cryptsetup (2:2.3.3-3+exp2) experimental; urgency=medium
       relative to the boot's loader viewpoint, which might differ from that of
       the main system.
     + run_dir(): Prefer find(1)'s -execdir option over -exec.
-    + Conditionally remove/copy firware into the initramfs image.
+    + Conditionally remove/copy firmware into the initramfs image.
       (Closes: #969270)
   * d/rules: Build our scripts with `-Wall -Werror`.
   * d/cryptsetup-suspend.{postinst,postrm}: Call `systemctl daemon-reload`,
     which appears to be needed on upgrades.  (dh_installsystemd(1) doesn't
-    support overrides so we manually copy snippet it would add.)
+    support overrides so we manually copy the snippet it would add.)
 
  -- Guilhem Moulin <guilhem@debian.org>  Sun, 30 Aug 2020 18:01:49 +0200
 
