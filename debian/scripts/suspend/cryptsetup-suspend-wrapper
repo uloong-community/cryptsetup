@@ -28,7 +28,7 @@ read_config() {
 # Run all executable scripts in directory SYSTEM_SLEEP_PATH with arguments ARGS
 # mimic systemd behavior
 run_dir() {
-    find "$SYSTEM_SLEEP_PATH" -type f -executable -exec "{}" "$@" ";"
+    find "$SYSTEM_SLEEP_PATH" -type f -executable -execdir {} "$@" \;
 }
 
 log_error() {
@@ -38,19 +38,31 @@ log_error() {
 }
 
 mount_initramfs() {
-    local INITRAMFS="$(sed -n 's/.*BOOT_IMAGE=.*vmlinuz-\([^: ]*\).*$/\/boot\/initrd.img-\1/p' /proc/cmdline)"
+    local k v u IFS MemAvailable=0 SwapFree=0
+    # update-initramfs(8) hardcodes /boot also: there is a `-b bootdir`
+    # option but no config file to put it to
+    local INITRAMFS="/boot/initrd.img-$(uname -r)" p
     if [ ! -f "$INITRAMFS" ]; then
         log_error "No initramfs found at $INITRAMFS"
         exit 1
     fi
 
     if [ ! -d "$INITRAMFS_MNT" ]; then
-        # we need at about 300 MB on ubuntu, 200 on debian
+        # we need at about 300 MiB on ubuntu, 200 on debian
         # https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=34e431b0ae398fc54ea69ff85ec700722c9da773
-        local MemAvailable="$(awk '$1 == "MemAvailable:" {print $2}' /proc/meminfo)"
-        local SwapFree="$(awk '$1 == "SwapFree:" {print $2}' /proc/meminfo)"
-        local mem=$((MemAvailable+SwapFree))
-        if [ "307200" -gt "${mem:-0}" ]; then
+        while IFS=" 	" read -r k v u; do
+            # /proc/meminfo format is documented in proc(5)
+            case "$u" in
+                MB) u=1048576;;
+                kB) u=1024;;
+                *)  u=1;;
+            esac
+            case "$k" in
+                "MemAvailable:") MemAvailable=$((v*u));;
+                "SwapFree:") SwapFree=$((v*u));;
+            esac
+        done </proc/meminfo
+        if [ $((MemAvailable+SwapFree)) -lt $((300*1024*1024)) ]; then
             log_error "Not enough memory available. Please close some programs or add swap space to suspend successfully."
             exit 1
         fi
@@ -69,8 +81,12 @@ mount_initramfs() {
 
     # copy all firmware files to ramdisk to prevent dead-lock
     # see https://salsa.debian.org/mejo/cryptsetup-suspend/issues/38)
-    rm -r "${INITRAMFS_DIR:-/nonexistent}/lib/firmware"
-    cp -r /lib/firmware "$INITRAMFS_DIR/lib/firmware"
+    # XXX we should probably identify which firmwares need to be loaded
+    # and only copy those
+    if [ -d /lib/firmware ]; then
+        rm -rf -- "$INITRAMFS_DIR/lib/firmware"
+        cp -rT -- /lib/firmware "$INITRAMFS_DIR/lib/firmware"
+    fi
 
     for p in $BIND_PATHS; do
         mkdir -p -m 0755 "$INITRAMFS_DIR$p"
