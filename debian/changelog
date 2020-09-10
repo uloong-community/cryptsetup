@@ -1,3 +1,16 @@
+cryptsetup (2:2.2.2-3ubuntu2.2) focal-security; urgency=medium
+
+  * SECURITY UPDATE: Out-of-bounds write
+    - debian/patches/CVE-2020-14382-*.patch: check segment gaps regardless of
+      heap space in lib/luks2/luks2_json_metadata.c.
+    - CVE-2020-14382
+  * debian/patches/decrease_memlock_ulimit.patch
+    Fixed FTBFS due a restrict environment in the new Bionic Builder (LP: #1891473)
+    tests/luks2-validation.test, tests/compat-test, tests/tcrypt-compat-test.
+    - Thanks Guilherme G. Piccoli.
+
+ -- Leonidas S. Barbosa <leo.barbosa@canonical.com>  Thu, 10 Sep 2020 08:47:50 -0300
+
 cryptsetup (2:2.2.2-3ubuntu2) focal; urgency=medium
 
   * Depend on cryptsetup from cryptsetup-initramfs instead of the dummy
