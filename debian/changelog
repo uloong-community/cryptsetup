@@ -1,3 +1,54 @@
+cryptsetup (2:2.3.4-1ubuntu1) hirsute; urgency=medium
+
+  * Merge with Debian unstable. Remaining changes:
+    - debian/control:
+      + Recommend plymouth.
+      + Depend on busybox-initramfs instead of busybox | busybox-static.
+    - Fix cryptroot-unlock for busybox compatibility.
+    - Fix warning and error when running on ZFS on root: (LP #1830110)
+      - d/functions: Return an empty devno for ZFS devices as they don't have
+        major:minor device numbers.
+      - d/initramfs/hooks/cryptroot: Ignore and don't print an error message when
+        devices don't have a devno.
+      Submitted to debian upstream as bug #902449.
+    - debian/patches/decrease_memlock_ulimit.patch
+      Fixed FTBFS due a restrict environment in the new Bionic Builder (LP #1891473)
+      tests/luks2-validation.test, tests/compat-test, tests/tcrypt-compat-test.
+      - Thanks Guilherme G. Piccoli.
+    - Introduce retry logic for external invocations after mdadm (LP #1879980)
+      - Currently, if an encrypted rootfs is configured on top of a MD RAID1
+        array and such array gets degraded (e.g., a member is removed/failed)
+        the cryptsetup scripts cannot mount the rootfs, and the boot fails.
+        We fix that issue here by allowing the cryptroot script to be re-run
+        by initramfs-tools/local-block stage, as mdadm can activate degraded
+        arrays at that stage.
+        There is an initramfs-tools counter-part for this fix, but alone the
+        cryptsetup portion is harmless.
+      - d/cryptsetup-initramfs.install: ship the new local-bottom script.
+      - d/functions: declare variables for local-top|block|bottom scripts
+        (flag that local-block is running and external invocation counter.)
+      - d/i/s/local-block/cryptroot: set flag that local-block is running.
+      - d/i/s/local-bottom/cryptroot: clean up the flag and counter files.
+      - d/i/s/local-top/cryptroot: change the logic from just waiting 180
+        seconds to waiting 5 seconds first, then allowing initramfs-tools
+        to run mdadm (to activate degraded arrays) and call back at least
+        30 times/seconds more.
+  * Dropped changes:
+    - Included in new upstream version:
+      - SECURITY UPDATE: Out-of-bounds write
+        - debian/patches/CVE-2020-14382-*.patch: check segment gaps regardless of
+          heap space in lib/luks2/luks2_json_metadata.c.
+        - CVE-2020-14382
+    - included in Debian:
+      - debian/cryptsetup-bin.install:
+        - Fix FTBFS due to dh_missing detecting crypsetup.conf in debian/tmp where
+          it was installed from ./scripts/crypsetup.conf.
+      - debian/rules:
+        - fix FTBFS on riscv64 adding --with-tmpfilesdir to ensure all archs, even
+          without systemd knows how to ship cryptsetup.conf
+
+ -- Michael Hudson-Doyle <michael.hudson@ubuntu.com>  Tue, 10 Nov 2020 10:37:25 +1300
+
 cryptsetup (2:2.3.4-1) unstable; urgency=high
 
   * New upstream bugfix release, including fix for CVE-2020-14382:
