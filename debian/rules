@@ -9,6 +9,10 @@ DEB_CFLAGS_MAINT_APPEND = -Wall
 include /usr/share/dpkg/architecture.mk
 -include /usr/share/dpkg/buildtools.mk
 
+ifeq (,$(filter noudeb, $(DEB_BUILD_PROFILES)))
+  with_udeb = yes
+endif
+
 CONFFLAGS =
 
 # Used e.g. for manpages (to build them in a reprodicible way)
@@ -84,8 +88,10 @@ override_dh_fixperms-arch:
 	dh_fixperms
 	chmod 0755 debian/cryptsetup/lib/cryptsetup/checks/*
 	chmod 0755 debian/cryptsetup/lib/cryptsetup/scripts/decrypt_*
+ifeq ($(with_udeb),yes)
 	chmod 0755 debian/cryptsetup-udeb/lib/cryptsetup/checks/*
 	chmod 0755 debian/cryptsetup-udeb/lib/cryptsetup/scripts/decrypt_*
+endif
 
 override_dh_fixperms-indep:
 	dh_fixperms

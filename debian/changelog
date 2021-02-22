@@ -1,3 +1,9 @@
+cryptsetup (2:2.3.4-1ubuntu3) hirsute; urgency=medium
+
+  * Stop building the udeb on request.
+
+ -- Matthias Klose <doko@ubuntu.com>  Mon, 22 Feb 2021 12:10:36 +0100
+
 cryptsetup (2:2.3.4-1ubuntu2) hirsute; urgency=medium
 
   * No-change rebuild to drop the udeb package.
