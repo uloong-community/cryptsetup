@@ -1,3 +1,18 @@
+cryptsetup (2:2.3.5-1) unstable; urgency=medium
+
+  * New upstream bugfix release.  (Closes: #985581)
+  * d/watch: Monitor upstream tags rather than tarballs.
+  * d/gbp.conf: Set 'upstream-vcs-tag' to add upstream tag as additional
+    parent.
+  * Simplify d/README.source in accordance with the above.
+  * Rename d/upstream-signing-key.asc to d/upstream/signing-key.asc as uscan
+    is now able to verify git tags.
+  * encrypted-boot.md: Clarify how to solve double password prompt for the
+    device holding /boot.
+  * d/copyright: Update copyright year.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Fri, 02 Apr 2021 23:43:41 +0200
+
 cryptsetup (2:2.3.4-2) unstable; urgency=medium
 
   [ Guilhem Moulin ]
