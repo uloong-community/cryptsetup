@@ -1,3 +1,12 @@
+cryptsetup (2:2.4.0~rc1-1+exp1) experimental; urgency=medium
+
+  * New upstream release candidate.
+  * d/copyright: update file.
+  * d/cryptsetup.docs: Add upstream's README.md.
+  * d/TODO.md: Remove implemented `luksSuspend` integration.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Fri, 30 Jul 2021 02:37:32 +0200
+
 cryptsetup (2:2.4.0~rc0-1+exp1) experimental; urgency=medium
 
   * New upstream release candidate 2.4.0.  Highlights include:
