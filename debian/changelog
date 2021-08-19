@@ -1,9 +1,30 @@
+cryptsetup (2:2.4.0-1) unstable; urgency=low
+
+  [ Guilhem Moulin ]
+  * New upstream release.
+  * Salsa CI: Set SALSA_CI_BLHC_ARGS to avoid failing when *test* files are
+    built without the "right" LDFLAGS.
+  * Remove obsolete upstart configuration files on upgrade and purge.
+    (Closes: #990490)
+  * d/*.{pre,post}*: Explicitly exit with status code 0.
+  * d/copyright: Set field Upstream-Name.
+  * d/control: Bump Standards-Version to 4.5.1 (no changes necessary).
+  * d/control: Remove cryptsetup-run from cryptsetup's Recommends.
+    (Closes: #987769)
+  * d/control: Demote cryptsetup-initramfs from cryptsetup's Recommends to
+    Suggests.  This concludes the package split started in 2:2.0.3-1 during
+    the Buster release cycle.
+
+  [ Ayla Ounce ]
+  * Add support for --perf_* flags to initramfs.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Thu, 19 Aug 2021 03:11:11 +0200
+
 cryptsetup (2:2.4.0~rc1-1+exp1) experimental; urgency=medium
 
   * New upstream release candidate.
-  * d/copyright: update file.
+  * d/copyright: Update file.
   * d/cryptsetup.docs: Add upstream's README.md.
-  * d/TODO.md: Remove implemented `luksSuspend` integration.
 
  -- Guilhem Moulin <guilhem@debian.org>  Fri, 30 Jul 2021 02:37:32 +0200
 
@@ -31,12 +52,6 @@ cryptsetup (2:2.3.6-1+exp1) experimental; urgency=medium
 
  -- Guilhem Moulin <guilhem@debian.org>  Fri, 28 May 2021 22:54:20 +0200
 
-cryptsetup (2:2.3.5-1+exp1) experimental; urgency=medium
-
-  * Upload to experimental.
-
- -- Guilhem Moulin <guilhem@debian.org>  Thu, 11 Mar 2021 23:36:01 +0100
-
 cryptsetup (2:2.3.5-1) unstable; urgency=medium
 
   * New upstream bugfix release.  (Closes: #985581)
@@ -51,12 +66,6 @@ cryptsetup (2:2.3.5-1) unstable; urgency=medium
   * d/copyright: Update copyright year.
 
  -- Guilhem Moulin <guilhem@debian.org>  Fri, 02 Apr 2021 23:43:41 +0200
-
-cryptsetup (2:2.3.4-2+exp1) experimental; urgency=medium
-
-  * Upload to experimental.
-
- -- Guilhem Moulin <guilhem@debian.org>  Thu, 14 Jan 2021 19:55:25 +0100
 
 cryptsetup (2:2.3.4-2) unstable; urgency=medium
 
@@ -97,12 +106,6 @@ cryptsetup (2:2.3.4-2) unstable; urgency=medium
 
  -- Guilhem Moulin <guilhem@debian.org>  Thu, 14 Jan 2021 19:16:40 +0100
 
-cryptsetup (2:2.3.4-1+exp1) experimental; urgency=medium
-
-  * Upload to experimental.
-
- -- Guilhem Moulin <guilhem@debian.org>  Fri, 04 Sep 2020 00:55:41 +0200
-
 cryptsetup (2:2.3.4-1) unstable; urgency=high
 
   * New upstream bugfix release, including fix for CVE-2020-14382:
@@ -110,50 +113,6 @@ cryptsetup (2:2.3.4-1) unstable; urgency=high
     segments metadata on 32-bits platforms. (Closes: #969471)
 
  -- Guilhem Moulin <guilhem@debian.org>  Fri, 04 Sep 2020 00:30:40 +0200
-
-cryptsetup (2:2.3.3-3+exp3) experimental; urgency=medium
-
-  * d/control: Make cryptsetup-suspend explicitly depend on
-    initramfs-tools-core as we use unmkinitramfs(8) in the wrapper.
-  * systemd-suspend.service override: Set OOMScoreAdjust to -1000 to
-    disable OOM killing of processes of the unit.  Thanks, ಚಿರಾಗ್.
-    (Closes: #968569)
-  * d/doc/cryptsetup-suspend.xml: Document that key material included in the
-    initramfs image will remain unencrypted (see #969286).
-
- -- Guilhem Moulin <guilhem@debian.org>  Mon, 31 Aug 2020 00:09:10 +0200
-
-cryptsetup (2:2.3.3-3+exp2) experimental; urgency=medium
-
-  * d/control: Typofix in cryptsetup-suspend's long description.
-    (Closes: #968455)
-  * d/control: Make cryptsetup-suspend explicitly depend on kbd as we use
-    openvt(1) in the systemd-suspend.service override. (Closes: #969226)
-  * d/*: Run wrap-and-sort(1).
-  * d/scripts/suspend/cryptsetup-suspend-wrapper:
-    + Parse /proc/meminfo in a single pass using shell builtins rather than
-      calling awk(1).
-    + Use "/boot/initrd.img-$(uname -r)" as path to the initrd instead of
-      deriving it from the kernel command line.  BOOT_IMAGE's value is
-      relative to the boot's loader viewpoint, which might differ from that of
-      the main system.
-    + run_dir(): Prefer find(1)'s -execdir option over -exec.
-    + Conditionally remove/copy firmware into the initramfs image.
-      (Closes: #969270)
-  * d/rules: Build our scripts with `-Wall -Werror`.
-  * d/cryptsetup-suspend.{postinst,postrm}: Call `systemctl daemon-reload`,
-    which appears to be needed on upgrades.  (dh_installsystemd(1) doesn't
-    support overrides so we manually copy the snippet it would add.)
-
- -- Guilhem Moulin <guilhem@debian.org>  Sun, 30 Aug 2020 18:01:49 +0200
-
-cryptsetup (2:2.3.3-3+exp1) experimental; urgency=medium
-
-  * Add new binary package 'crypsetup-suspend', which implements support
-    to luksSuspend LUKS devices before ACPI S3 system suspend.
-    + See the cryptsetup-suspend(7) manpage for further information.
-
- -- Jonas Meurer <jonas@freesources.org>  Wed, 12 Aug 2020 21:29:31 +0200
 
 cryptsetup (2:2.3.3-2) unstable; urgency=medium
 
@@ -2240,7 +2199,7 @@ cryptsetup (2:1.0.6-5) unstable; urgency=high
   * Remove duplicated configuration of --key-file in $PARAMS at do_noluks().
     (closes: #493848).
   * Invoke mount_fs() and umount_fs() in cryptdisks_start, add
-    log_action_begin_msg() and log_action_end_msg() to both cryptdisk_start
+    log_action_begin_msg() and log_action_end_msg() to both cryptdisks_start
     and cryptdisks_stop.
   * Copy fd 3 code from do_start and do_stop to cryptdisks_start and
     cryptdisks_stop  to fix "keyscript | cryptsetup". (closes: #493622)
