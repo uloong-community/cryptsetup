@@ -2,4 +2,3 @@ debian/askpass
 debian/doc/*.[0-9]
 debian/doc/variables.xml
 debian/scripts/passdev
-debian/scripts/suspend/cryptsetup-suspend

@@ -30,7 +30,7 @@ Build-Depends: autoconf,
                uuid-dev,
                xsltproc,
                xxd <!nocheck>
-Standards-Version: 4.5.1
+Standards-Version: 4.6.0
 Homepage: https://gitlab.com/cryptsetup/cryptsetup
 Vcs-Browser: https://salsa.debian.org/cryptsetup-team/cryptsetup
 Vcs-Git: https://salsa.debian.org/cryptsetup-team/cryptsetup.git -b debian/latest
@@ -42,9 +42,8 @@ Depends: cryptsetup-bin (>= 2:1.6.0),
          dmsetup,
          ${misc:Depends},
          ${shlibs:Depends}
-Suggests: dosfstools, keyutils, liblocale-gettext-perl
+Suggests: cryptsetup-initramfs, dosfstools, keyutils, liblocale-gettext-perl
 Replaces: cryptsetup-run (<< 2:2.1.0-6)
-Recommends: cryptsetup-initramfs, cryptsetup-run
 Breaks: cryptsetup-run (<< 2:2.1.0-6)
 Description: disk encryption support - startup scripts
  Cryptsetup provides an interface for configuring encryption on block
@@ -58,7 +57,7 @@ Description: disk encryption support - startup scripts
  file /etc/crypttab. Additional features are cryptoroot support through
  initramfs-tools and several supported ways to read a passphrase or key.
  .
- This package provides the cryptdisk_start and stop wrappers and
+ This package provides the cryptdisks_start and _stop wrappers, as well as
  luksformat.
 
 Package: cryptsetup-bin
@@ -90,27 +89,6 @@ Description: disk encryption support - initramfs integration
  Setup (LUKS) support.
  .
  This package provides initramfs integration for cryptsetup.
-
-Package: cryptsetup-suspend
-Architecture: linux-any
-Multi-Arch: foreign
-Depends: cryptsetup-initramfs (>= 2:2.3.3-1~),
-         initramfs-tools-core,
-         kbd,
-         systemd,
-         ${misc:Depends},
-         ${shlibs:Depends}
-Description: disk encryption support - suspend mode integration
- Cryptsetup provides an interface for configuring encryption on block
- devices (such as /home or swap partitions), using the Linux kernel
- device mapper target dm-crypt. It features integrated Linux Unified Key
- Setup (LUKS) support.
- .
- This package provides suspend mode integration for cryptsetup. It takes
- care of removing LUKS master key from memory before system suspend.
- .
- Please note that the suspend mode integration is limited to LUKS devices
- and requires systemd.
 
 Package: cryptsetup-run
 Section: oldlibs
