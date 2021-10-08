@@ -1,3 +1,44 @@
+cryptsetup (2:2.4.1-1) unstable; urgency=medium
+
+  [ Guilhem Moulin ]
+  * New upstream bugfix release 2.4.1.
+  * d/rules:
+    + Use execute_after_dh_* from Debhelper compatibility level 13 when
+      relevant.
+    + Skip documentation generation under nodoc profile.
+    + Add new target execute_before_dh_auto_test so blhc ignores compilations
+      of tests/*.c.
+  * d/cryptsetup-initramfs.lintian-overrides: Refresh for lintian 2.107.0.
+  * crypttab(5):
+    + Improve documentation about escape sequences.
+    + Document that keyscript= can also take an absolute path.
+      (Closes: #994219)
+    + Document that keyscript's exit status is ignored.
+    + Various typo fixes and manpages improvements.
+  * initramfs: Add new hook configuration option ASKPASS=[Yn] to opt out from
+    askpass inclusion. (Closes: #994486)
+  * d/cryptsetup-initramfs.post*: Replace `which` with `command -v`.
+  * Merge debian/experimental branch and bring cryptsetup-suspend to sid.
+  * d/bash_completion: s/mawk/awk/.  We're only using the POSIX subset so any
+    implementation should work. (Closes: #993374)
+  * Add DEP-8 tests for cryptdisks_start and cryptdisks_stop covering most of
+    d/functions and d/cryptdisks-functions.  The testbed requires
+    'isolation-machine' restriction since we need to load kernel modules and
+    create loop devices.
+  * d/gbp.conf, d/watch: Explicitly use gzip compression.
+
+  [ Christoph Anton Mitterer ]
+  * d/functions: Export _CRYPTTAB_* to the keyscript's environment.
+
+  [ Lukas Schwaighofer ]
+  * initramfs: Honor activation/auto_activation_volume_list setting.
+    (Closes: #993725)
+
+  [ Thorsten Glaser ]
+  * blkid/un_blkid checks: Honor offset= option. (Closes: #994056)
+
+ -- Guilhem Moulin <guilhem@debian.org>  Fri, 08 Oct 2021 14:27:03 +0200
+
 cryptsetup (2:2.4.0-1+exp1) experimental; urgency=medium
 
   * Upload to experimental.
@@ -16,7 +57,7 @@ cryptsetup (2:2.4.0-1) unstable; urgency=low
     (Closes: #990490)
   * d/*.{pre,post}*: Explicitly exit with status code 0.
   * d/copyright: Set field Upstream-Name.
-  * d/control: Bump Standards-Version to 4.5.1 (no changes necessary).
+  * d/control: Bump Standards-Version to 4.6.0 (no changes necessary).
   * d/control: Remove cryptsetup-run from cryptsetup's Recommends.
     (Closes: #987769)
   * d/control: Demote cryptsetup-initramfs from cryptsetup's Recommends to
