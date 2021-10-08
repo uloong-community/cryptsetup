@@ -160,7 +160,7 @@ setup_mapping() {
             unlock_mapping "$CRYPTTAB_KEY"
         else
             # unlock interactively or via keyscript
-            run_keyscript "$CRYPTTAB_KEY" "$count" | unlock_mapping
+            run_keyscript "$count" | unlock_mapping
         fi
         rv=$?
         count=$(( $count + 1 ))
@@ -189,7 +189,7 @@ setup_mapping() {
                 return 1
             elif vg="$(lvm pvs --noheadings -o vg_name --config 'log{prefix=""}' -- "$dev")"; then
                 # activate the VG held by the PV we just unlocked
-                lvm lvchange -a y --sysinit -- "$vg"
+                lvm lvchange -a ay --sysinit -- "$vg"
             fi
         fi
 

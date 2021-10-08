@@ -10,8 +10,8 @@ Build-Depends: autoconf,
                autopoint,
                debhelper-compat (= 13),
                dh-strip-nondeterminism,
-               docbook-xml,
-               docbook-xsl,
+               docbook-xml <!nodoc>,
+               docbook-xsl <!nodoc>,
                gettext,
                jq <!nocheck>,
                libargon2-dev,
@@ -28,7 +28,7 @@ Build-Depends: autoconf,
                po-debconf,
                procps <!nocheck>,
                uuid-dev,
-               xsltproc,
+               xsltproc <!nodoc>,
                xxd <!nocheck>
 Standards-Version: 4.6.0
 Homepage: https://gitlab.com/cryptsetup/cryptsetup
@@ -93,7 +93,7 @@ Description: disk encryption support - initramfs integration
 Package: cryptsetup-suspend
 Architecture: linux-any
 Multi-Arch: foreign
-Depends: cryptsetup-initramfs (>= 2:2.3.3-1~),
+Depends: cryptsetup-initramfs (>= ${source:Version}),
          initramfs-tools-core,
          kbd,
          systemd,
@@ -109,7 +109,8 @@ Description: disk encryption support - suspend mode integration
  care of removing LUKS master key from memory before system suspend.
  .
  Please note that the suspend mode integration is limited to LUKS devices
- and requires systemd.
+ and requires systemd.  Moreover, this is an early implementation and may not
+ be as mature as the other cryptsetup-* packages yet.
 
 Package: cryptsetup-run
 Section: oldlibs

@@ -24,17 +24,22 @@
   <title>DESCRIPTION</title>
   <simpara>
    The file <filename>/etc/crypttab</filename> contains descriptive
-   information about encrypted filesystems. <filename>crypttab</filename>
+   information about encrypted devices. <filename>crypttab</filename>
    is only read by programs (e.g.
    <command moreinfo="refentry">cryptdisks_start</command> and
    <command moreinfo="refentry">cryptdisks_stop</command>),
    and not written; it is the duty of the system
-   administrator to properly create and maintain this file. Each filesystem is
-   described on a separate line; fields on each line are separated by tabs or
-   spaces. Lines starting with <quote>#</quote> are comments, empty lines are
-   ignored. The order of records in <filename>crypttab</filename> is important
-   because the init scripts sequentially iterate through
-   <filename>crypttab</filename> doing their thing.
+   administrator to properly create and maintain this file.
+   <filename>crypttab</filename> entries are treated sequentially, so their
+   order matters (dependencies need to listed first).
+  </simpara>
+  <simpara>
+   Each encrypted device is described on a separate line. Fields on each line
+   are separated by tabs or spaces. Lines starting with '#' are comments, and blank
+   lines are ignored.
+   Octal sequences <code>\0</code><emphasis>num</emphasis> within a field are
+   decoded, which can be used for values containing spaces or special characters.
+   A backslash which doesn't start an octal sequence yields undefined behavior.
   </simpara>
   <simpara>
    The first field, <emphasis>target</emphasis>, describes the mapped
@@ -56,9 +61,7 @@
    The third field, <emphasis>key file</emphasis>, describes the file to use
    as a key for decrypting the data of the <emphasis>source device</emphasis>.
    In case of a <emphasis>keyscript</emphasis>, the value of this field is
-   given as argument to the keyscript. Values with spaces and special
-   characters need to be escaped using octal sequences, like for
-   <citerefentry><refentrytitle>fstab</refentrytitle><manvolnum>5</manvolnum></citerefentry>.
+   given as argument to the keyscript.
    Note that the <emphasis>entire</emphasis> key file will be used as the
    passphrase; the passphrase must <emphasis>not</emphasis> be followed by a
    newline character.
@@ -365,11 +368,11 @@
    </varlistentry>
 
    <varlistentry>
-    <term><emphasis>tmp</emphasis>=&lt;tmpfs&gt;</term>
+    <term><emphasis>tmp</emphasis>[=&lt;tmpfs&gt;]</term>
     <listitem>
      <simpara>
       Run <command moreinfo="refentry">mkfs</command> with filesystem type
-      &lt;tmpfs&gt; on the created device. Default is ext4.
+      &lt;tmpfs&gt; (or ext4 if omitted) on the created device.
      </simpara>
      <simpara>
       This option is ignored for <emphasis>initramfs</emphasis> devices.
@@ -378,19 +381,19 @@
    </varlistentry>
 
    <varlistentry>
-    <term><emphasis>check</emphasis>=&lt;check&gt;</term>
+    <term><emphasis>check</emphasis>[=&lt;check&gt;]</term>
     <listitem>
      <simpara>Check the content of the target device by a suitable program; if
-      the check fails, the device is removed. If a program is provided as an
-      argument, it is run, giving the decrypted volume (target device) as
-      first argument, and the value of the checkargs option as second argument.
-      Cryptdisks/cryptroot searches for the given program in
-      <filename class="directory">/lib/cryptsetup/checks/</filename> first, but
-      full path to program is supported as well.
+      the check fails, the device is closed immediately.  The program is being
+      run with decrypted volume (target device) as first positional argument and,
+      if the <emphasis>checkargs</emphasis> option is used, its value as second
+      argument.  See the CHECKSCRIPTS section for more information.
      </simpara>
-     <simpara>
-      Default is set in <filename>/etc/default/cryptdisks</filename>
-      (<filename>blkid</filename>).
+     <simpara>The program is either specified by full path or relative to
+      <filename class="directory">/lib/cryptsetup/checks/</filename>.
+      If omitted, then the value of $CRYPTDISKS_CHECK set in
+      <filename>/etc/default/cryptdisks</filename> is used
+      (<filename>blkid</filename> by default).
      </simpara>
      <simpara>
       This option is specific to the Debian <emphasis>crypttab</emphasis>
@@ -462,7 +465,7 @@
     <term><emphasis>loud</emphasis></term>
     <listitem>
      <simpara>Be loud. Print warnings if a device does not exist.
-     This option overwrites the option <emphasis>loud</emphasis>.</simpara>
+     This option overrides the option <emphasis>quiet</emphasis>.</simpara>
      <simpara>
       This option is ignored for <emphasis>initramfs</emphasis> devices and
       specific to the Debian <emphasis>crypttab</emphasis> format. It's not
@@ -475,7 +478,7 @@
     <term><emphasis>quiet</emphasis></term>
     <listitem>
      <simpara>Be quiet. Don't print warnings if a device does not exist.
-     This option overwrites the option <emphasis>loud</emphasis>.</simpara>
+     This option overrides the option <emphasis>loud</emphasis>.</simpara>
      <simpara>
       This option is ignored for <emphasis>initramfs</emphasis> devices and
       specific to the Debian <emphasis>crypttab</emphasis> format. It's not
@@ -489,12 +492,15 @@
     <listitem>
      <simpara>
       The executable at the indicated path is executed with the value of the
-      <emphasis>third field</emphasis> as only argument. The keyscript output
-      is passed to cryptsetup as decyption key.
+      <emphasis>third field</emphasis> as only argument. The keyscript's standard
+      output is passed to cryptsetup as decyption key.  Its exit status is currently
+      ignored, but no assumption should be made in that regard.
       When used in initramfs, the executable either needs to be self-contained
-      (i.e. does'nt rely on any external program which is not present in the
+      (i.e. doesn't rely on any external program which is not present in the
       initramfs environment) or the dependencies have to added to the initramfs
       image by other means.
+      The program is either specified by full path or relative to
+      <filename class="directory">/lib/cryptsetup/scripts/</filename>.
      </simpara>
      <simpara>
       LIMITATIONS: All binaries and files on which the keyscript depends must
@@ -520,27 +526,27 @@
       <variablelist>
 
        <varlistentry>
-        <term>CRYPTTAB_NAME</term>
+        <term>CRYPTTAB_NAME</term>, <term>_CRYPTTAB_NAME</term>
         <listitem><para>
-         The target name
+         The target name (after resp. before octal sequence decoding).
         </para></listitem>
        </varlistentry>
        <varlistentry>
-        <term>CRYPTTAB_SOURCE</term>
+        <term>CRYPTTAB_SOURCE</term>, <term>_CRYPTTAB_SOURCE</term>
         <listitem><para>
-         The source device
+         The source device (after resp. before octal sequence decoding and device resolution).
         </para></listitem>
        </varlistentry>
        <varlistentry>
-        <term>CRYPTTAB_KEY</term>
+        <term>CRYPTTAB_KEY</term>, <term>_CRYPTTAB_KEY</term>
         <listitem><para>
-         The key file
+         The value of the third field (after resp. before octal sequence decoding).
         </para></listitem>
        </varlistentry>
        <varlistentry>
-        <term>CRYPTTAB_OPTIONS</term>
+        <term>CRYPTTAB_OPTIONS</term>, <term>_CRYPTTAB_OPTIONS</term>
         <listitem><para>
-         A list of exported crypttab options
+         A list of exported crypttab options (after resp. before octal sequence decoding).
         </para></listitem>
        </varlistentry>
        <varlistentry>
@@ -625,7 +631,7 @@
   <para>
    <screen>
 # Encrypted swap device
-cswap /dev/sda6 /dev/urandom cipher=aes-xts-plain64,size=256,hash=sha1,swap
+cswap /dev/sda6 /dev/urandom plain,cipher=aes-xts-plain64,size=256,hash=sha1,swap
 
 # Encrypted LUKS disk with interactive password, identified by its UUID, discard enabled
 cdisk0 UUID=12345678-9abc-def012345-6789abcdef01 none luks,discard
@@ -635,16 +641,16 @@ tdisk0 /dev/sr0 none tcrypt,discard
 
 # Encrypted ext4 disk with interactive password, discard enabled
 # - retry 5 times if the check fails
-cdisk1 /dev/sda2 none discard,cipher=aes-xts-plain64,size=256,hash=sha1,checkargs=ext4,tries=5
+cdisk1 /dev/sda2 none plain,cipher=aes-xts-plain64,size=256,hash=sha1,check,checkargs=ext4,tries=5,discard
 
 # Encrypted disk with interactive password, discard enabled
 # - use a nondefault check script
 # - no retries
-cdisk2 /dev/sdc1 none discard,cipher=aes-xts-plain64,size=256,hash=sha1,check=customscript,tries=1
+cdisk2 /dev/sdc1 none plain,cipher=aes-xts-plain64,size=256,hash=sha1,check=customscript,tries=1,discard
 
 # Encrypted disk with interactive password, discard enabled
 # - Twofish as the cipher, RIPEMD-160 as the hash
-cdisk3 /dev/sda3 none dscard,cipher=twofish,size=256,hash=ripemd160
+cdisk3 /dev/sda3 none plain,cipher=twofish,size=256,hash=ripemd160,discard
    </screen>
   </para>
  </refsect1>
