@@ -1,3 +1,9 @@
+cryptsetup (2:2.3.6-0ubuntu2) jammy; urgency=medium
+
+  * No-change rebuild against openssl3
+
+ -- Simon Chopin <simon.chopin@canonical.com>  Thu, 25 Nov 2021 14:22:07 +0200
+
 cryptsetup (2:2.3.6-0ubuntu1) impish; urgency=medium
 
   * New upstream release.
