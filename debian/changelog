@@ -1,3 +1,9 @@
+cryptsetup (2:2.4.2-1ubuntu2) jammy; urgency=medium
+
+  * Do not build new cryptsetup-suspend binary package on i386.
+
+ -- Michael Hudson-Doyle <michael.hudson@ubuntu.com>  Tue, 07 Dec 2021 11:47:55 +1300
+
 cryptsetup (2:2.4.2-1ubuntu1) jammy; urgency=medium
 
   * Merge from Debian unstable. Remaining changes:
