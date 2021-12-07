@@ -1,3 +1,9 @@
+cryptsetup (2:2.4.2-1ubuntu3) jammy; urgency=medium
+
+  * Fix build on i386.
+
+ -- Michael Hudson-Doyle <michael.hudson@ubuntu.com>  Tue, 07 Dec 2021 13:17:48 +1300
+
 cryptsetup (2:2.4.2-1ubuntu2) jammy; urgency=medium
 
   * Do not build new cryptsetup-suspend binary package on i386.
