@@ -1,3 +1,9 @@
+cryptsetup (2:2.4.2-1ubuntu4) jammy; urgency=medium
+
+  * Move cryptsetup-initramfs back to cryptsetup's Recommends (from Suggests).
+
+ -- Michael Hudson-Doyle <michael.hudson@ubuntu.com>  Thu, 09 Dec 2021 12:53:00 +1300
+
 cryptsetup (2:2.4.2-1ubuntu3) jammy; urgency=medium
 
   * Fix build on i386.
