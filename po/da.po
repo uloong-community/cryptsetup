@@ -19,7 +19,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cryptsetup-2.3.1-rc0\n"
 "Report-Msgid-Bugs-To: dm-crypt@saout.de\n"
-"POT-Creation-Date: 2021-05-28 12:09+0200\n"
+"POT-Creation-Date: 2022-01-13 10:34+0100\n"
 "PO-Revision-Date: 2020-03-08 22:35+0200\n"
 "Last-Translator: Joe Hansen <joedalton2@yahoo.dk>\n"
 "Language-Team: Danish <dansk@dansk-gruppen.dk>\n"
@@ -76,7 +76,7 @@ msgid "Requested automatic recalculation of integrity tags is not supported."
 msgstr "Forespurgte automatiske genberegning af integritetsmærker er ikke understøttet."
 
 #: lib/libdevmapper.c:1736 lib/libdevmapper.c:1772 lib/libdevmapper.c:1775
-#: lib/luks2/luks2_json_metadata.c:2170
+#: lib/luks2/luks2_json_metadata.c:2347
 msgid "Discard/TRIM is not supported."
 msgstr "Discard/TRIM %s er ikke understøttet."
 
@@ -148,7 +148,7 @@ msgstr "Denne operation er kun understøttet for LUKS-enhed."
 msgid "This operation is supported only for LUKS2 device."
 msgstr "Denne operation er kun understøttet for LUKS2-enhed."
 
-#: lib/setup.c:423 lib/luks2/luks2_reencrypt.c:2347
+#: lib/setup.c:423 lib/luks2/luks2_reencrypt.c:2457
 msgid "All key slots full."
 msgstr "Alle nøglepladser er udfyldt."
 
@@ -171,7 +171,8 @@ msgstr "Enhedsstørrelsen er ikke justeret til logisk blokstørrelse for enhed."
 msgid "Header detected but device %s is too small."
 msgstr "Teksthoved registreret men enheden %s er for lille."
 
-#: lib/setup.c:661 lib/setup.c:2777
+#: lib/setup.c:661 lib/setup.c:2777 lib/setup.c:4114
+#: lib/luks2/luks2_reencrypt.c:3154 lib/luks2/luks2_reencrypt.c:3520
 msgid "This operation is not supported for this device type."
 msgstr "Denne operation er ikke understøttet for denne enhedstype."
 
@@ -185,7 +186,7 @@ msgid "Unsupported LUKS version %d."
 msgstr "LUKS-version %d er ikke understøttet."
 
 #: lib/setup.c:1427 lib/setup.c:2547 lib/setup.c:2619 lib/setup.c:2631
-#: lib/setup.c:2785 lib/setup.c:4532
+#: lib/setup.c:2785 lib/setup.c:4570
 #, c-format
 msgid "Device %s is not active."
 msgstr "Enheden %s er ikke aktiv."
@@ -211,8 +212,8 @@ msgstr "UUID er ikke understøttet for denne crypttype."
 msgid "Detached metadata device is not supported for this crypt type."
 msgstr "Frakoblet metadataenhed er ikke understøttet for denne crypttype."
 
-#: lib/setup.c:1549 lib/setup.c:1739 lib/luks2/luks2_reencrypt.c:2308
-#: src/cryptsetup.c:1296 src/cryptsetup.c:4037
+#: lib/setup.c:1549 lib/setup.c:1739 lib/luks2/luks2_reencrypt.c:2418
+#: src/cryptsetup.c:1346 src/cryptsetup.c:4087
 msgid "Unsupported encryption sector size."
 msgstr "Sektorstørrelsen på krypteringen er ikke understøttet."
 
@@ -261,7 +262,7 @@ msgid "WARNING: LUKS2 keyslots area size changed to %<PRIu64> bytes.\n"
 msgstr "ADVARSEL: LUKS2-nøglepladsens områdestørrelse er ændret til %<PRIu64> byte.\n"
 
 #: lib/setup.c:1882 lib/utils_device.c:852 lib/luks1/keyencryption.c:255
-#: lib/luks2/luks2_reencrypt.c:2358 lib/luks2/luks2_reencrypt.c:3383
+#: lib/luks2/luks2_reencrypt.c:2468 lib/luks2/luks2_reencrypt.c:3609
 #, c-format
 msgid "Device %s is too small."
 msgstr "Enheden %s er for lille."
@@ -338,8 +339,8 @@ msgstr "Der blev anmodt om ukendt crypt-enhedstype %s."
 msgid "Unsupported parameters on device %s."
 msgstr "Ikke understøttede parametre på enheden %s."
 
-#: lib/setup.c:2559 lib/setup.c:2644 lib/luks2/luks2_reencrypt.c:2410
-#: lib/luks2/luks2_reencrypt.c:2753
+#: lib/setup.c:2559 lib/setup.c:2644 lib/luks2/luks2_reencrypt.c:2524
+#: lib/luks2/luks2_reencrypt.c:2876
 #, c-format
 msgid "Mismatching parameters on device %s."
 msgstr "Parametre matcher ikke på enheden %s."
@@ -348,20 +349,20 @@ msgstr "Parametre matcher ikke på enheden %s."
 msgid "Crypt devices mismatch."
 msgstr "Crypt-enheder er forskellige."
 
-#: lib/setup.c:2701 lib/setup.c:2706 lib/luks2/luks2_reencrypt.c:2054
-#: lib/luks2/luks2_reencrypt.c:3161
+#: lib/setup.c:2701 lib/setup.c:2706 lib/luks2/luks2_reencrypt.c:2164
+#: lib/luks2/luks2_reencrypt.c:3366
 #, c-format
 msgid "Failed to reload device %s."
 msgstr "Kunne ikke genindlæse enheden %s."
 
-#: lib/setup.c:2711 lib/setup.c:2716 lib/luks2/luks2_reencrypt.c:2025
-#: lib/luks2/luks2_reencrypt.c:2032
+#: lib/setup.c:2711 lib/setup.c:2716 lib/luks2/luks2_reencrypt.c:2135
+#: lib/luks2/luks2_reencrypt.c:2142
 #, c-format
 msgid "Failed to suspend device %s."
 msgstr "Kunne ikke placere enheden %s i dvale."
 
-#: lib/setup.c:2721 lib/luks2/luks2_reencrypt.c:2039
-#: lib/luks2/luks2_reencrypt.c:3096 lib/luks2/luks2_reencrypt.c:3165
+#: lib/setup.c:2721 lib/luks2/luks2_reencrypt.c:2149
+#: lib/luks2/luks2_reencrypt.c:3301 lib/luks2/luks2_reencrypt.c:3370
 #, c-format
 msgid "Failed to resume device %s."
 msgstr "Kunne ikke genoptage enheden %s."
@@ -423,8 +424,8 @@ msgstr "Fejl under genoptagelse af enheden %s."
 msgid "Volume %s is not suspended."
 msgstr "Diskenheden %s er ikke suspenderet."
 
-#: lib/setup.c:3297 lib/setup.c:3652 lib/setup.c:4325 lib/setup.c:4338
-#: lib/setup.c:4346 lib/setup.c:4359 lib/setup.c:4713 lib/setup.c:5862
+#: lib/setup.c:3297 lib/setup.c:3652 lib/setup.c:4363 lib/setup.c:4376
+#: lib/setup.c:4384 lib/setup.c:4397 lib/setup.c:4751 lib/setup.c:5900
 msgid "Volume key does not match the volume."
 msgstr "Diskenhedsnøgle matcher ikke diskenheden."
 
@@ -441,7 +442,7 @@ msgstr "Kunne ikke swappe ny nøgleplads."
 msgid "Key slot %d is invalid."
 msgstr "Nøglepladsen %d er ugyldig."
 
-#: lib/setup.c:3679 src/cryptsetup.c:1634 src/cryptsetup.c:1979
+#: lib/setup.c:3679 src/cryptsetup.c:1684 src/cryptsetup.c:2029
 #, c-format
 msgid "Keyslot %d is not active."
 msgstr "Nøglepladsen %d er ikke aktiv."
@@ -450,119 +451,119 @@ msgstr "Nøglepladsen %d er ikke aktiv."
 msgid "Device header overlaps with data area."
 msgstr "Enhedsteksthoved overlapper med dataområde."
 
-#: lib/setup.c:3991
+#: lib/setup.c:3992
 msgid "Reencryption in-progress. Cannot activate device."
 msgstr "Omkryptering er i gang. Kan ikke aktivere enhed."
 
-#: lib/setup.c:3993 lib/luks2/luks2_json_metadata.c:2253
-#: lib/luks2/luks2_reencrypt.c:2852
+#: lib/setup.c:3994 lib/luks2/luks2_json_metadata.c:2430
+#: lib/luks2/luks2_reencrypt.c:2975
 msgid "Failed to get reencryption lock."
 msgstr "Kunne ikke indhente omkrypteringslås."
 
-#: lib/setup.c:4006 lib/luks2/luks2_reencrypt.c:2871
+#: lib/setup.c:4007 lib/luks2/luks2_reencrypt.c:2994
 msgid "LUKS2 reencryption recovery failed."
 msgstr "LUKS2-omkrypteringsgendannelse mislykkedes."
 
-#: lib/setup.c:4137 lib/setup.c:4399
+#: lib/setup.c:4175 lib/setup.c:4437
 msgid "Device type is not properly initialized."
 msgstr "Enhedstypen er ikke ordentlig initialiseret."
 
-#: lib/setup.c:4185
+#: lib/setup.c:4223
 #, c-format
 msgid "Device %s already exists."
 msgstr "Enheden %s findes allerede."
 
-#: lib/setup.c:4192
+#: lib/setup.c:4230
 #, c-format
 msgid "Cannot use device %s, name is invalid or still in use."
 msgstr "Kan ikke bruge enheden %s, navnet er ugyldigt eller stadig i brug."
 
-#: lib/setup.c:4312
+#: lib/setup.c:4350
 msgid "Incorrect volume key specified for plain device."
 msgstr "Ukorrekt diskenhedsnøgle specificeret for ren enhed."
 
-#: lib/setup.c:4425
+#: lib/setup.c:4463
 msgid "Incorrect root hash specified for verity device."
 msgstr "Ukorrekt roothash specificeret for verity-enhed."
 
-#: lib/setup.c:4432
+#: lib/setup.c:4470
 msgid "Root hash signature required."
 msgstr "Roothash-signatur er krævet."
 
-#: lib/setup.c:4441
+#: lib/setup.c:4479
 msgid "Kernel keyring missing: required for passing signature to kernel."
 msgstr "Kernenøglering mangler: krævet for at sende signatur til kernen."
 
-#: lib/setup.c:4458 lib/setup.c:5938
+#: lib/setup.c:4496 lib/setup.c:5976
 msgid "Failed to load key in kernel keyring."
 msgstr "Kunne ikke indlæse nøgle i kernenøglefil."
 
-#: lib/setup.c:4511 lib/setup.c:4527 lib/luks2/luks2_json_metadata.c:2306
-#: src/cryptsetup.c:2744
+#: lib/setup.c:4549 lib/setup.c:4565 lib/luks2/luks2_json_metadata.c:2483
+#: src/cryptsetup.c:2794
 #, c-format
 msgid "Device %s is still in use."
 msgstr "Enheden %s er stadig i brug."
 
-#: lib/setup.c:4536
+#: lib/setup.c:4574
 #, c-format
 msgid "Invalid device %s."
 msgstr "Ugyldig enhed %s."
 
-#: lib/setup.c:4652
+#: lib/setup.c:4690
 msgid "Volume key buffer too small."
 msgstr "Diskenhedsnøglebuffer er for lille."
 
-#: lib/setup.c:4660
+#: lib/setup.c:4698
 msgid "Cannot retrieve volume key for plain device."
 msgstr "Kan ikke indhente diskenhedsnøgle for ren enhed."
 
-#: lib/setup.c:4677
+#: lib/setup.c:4715
 msgid "Cannot retrieve root hash for verity device."
 msgstr "Kan ikke hente roothash for verity-enhed."
 
-#: lib/setup.c:4679
+#: lib/setup.c:4717
 #, c-format
 msgid "This operation is not supported for %s crypt device."
 msgstr "Denne operation er ikke understøttet for %s crypt-enhed."
 
-#: lib/setup.c:4885
+#: lib/setup.c:4923
 msgid "Dump operation is not supported for this device type."
 msgstr "Dump-operation er ikke understøttet for denne enhedstype."
 
-#: lib/setup.c:5213
+#: lib/setup.c:5251
 #, c-format
 msgid "Data offset is not multiple of %u bytes."
 msgstr "Dataforskydning er ikke et multiplum af %u byte."
 
-#: lib/setup.c:5498
+#: lib/setup.c:5536
 #, c-format
 msgid "Cannot convert device %s which is still in use."
 msgstr "Kan ikke konvertere enheden %s som stadig er i brug."
 
-#: lib/setup.c:5795
+#: lib/setup.c:5833
 #, c-format
 msgid "Failed to assign keyslot %u as the new volume key."
 msgstr "Kunne ikke tildele nøglepladsen %u som den nye diskenhedsnøgle."
 
-#: lib/setup.c:5868
+#: lib/setup.c:5906
 msgid "Failed to initialize default LUKS2 keyslot parameters."
 msgstr "Kunne ikke initialisere standardparametre for LUKS2-nøgleplads."
 
-#: lib/setup.c:5874
+#: lib/setup.c:5912
 #, c-format
 msgid "Failed to assign keyslot %d to digest."
 msgstr "Kunne ikke tildele nøglepladsen %d til sammendrag."
 
-#: lib/setup.c:6005
+#: lib/setup.c:6043
 msgid "Kernel keyring is not supported by the kernel."
 msgstr "Kernenøglering er ikke understøttet af kernen."
 
-#: lib/setup.c:6015 lib/luks2/luks2_reencrypt.c:2968
+#: lib/setup.c:6053 lib/luks2/luks2_reencrypt.c:3179
 #, c-format
 msgid "Failed to read passphrase from keyring (error %d)."
 msgstr "Kunne ikke læse adgangsfrase fra nøglering (fejl %d)."
 
-#: lib/setup.c:6039
+#: lib/setup.c:6077
 msgid "Failed to acquire global memory-hard access serialization lock."
 msgstr "Kunne ikke indhente global adgangsserialiseringslås for memory-hard."
 
@@ -771,7 +772,7 @@ msgstr "Specifikation for krypteringsalgoritme skal være i [cipher]-[mode]-[iv]
 
 #: lib/luks1/keyencryption.c:97 lib/luks1/keymanage.c:344
 #: lib/luks1/keymanage.c:642 lib/luks1/keymanage.c:1094
-#: lib/luks2/luks2_json_metadata.c:1260 lib/luks2/luks2_keyslot.c:734
+#: lib/luks2/luks2_json_metadata.c:1347 lib/luks2/luks2_keyslot.c:740
 #, c-format
 msgid "Cannot write to device %s, permission denied."
 msgstr "Kan ikke skrive til enheden %s, tilladelse nægtet."
@@ -794,7 +795,7 @@ msgstr "IO-fejl under kryptering af nøgleplads."
 #: lib/verity/verity.c:81 lib/verity/verity.c:194 lib/verity/verity_hash.c:286
 #: lib/verity/verity_hash.c:295 lib/verity/verity_hash.c:315
 #: lib/verity/verity_fec.c:250 lib/verity/verity_fec.c:262
-#: lib/verity/verity_fec.c:267 lib/luks2/luks2_json_metadata.c:1263
+#: lib/verity/verity_fec.c:267 lib/luks2/luks2_json_metadata.c:1350
 #: src/cryptsetup_reencrypt.c:218 src/cryptsetup_reencrypt.c:230
 #, c-format
 msgid "Cannot open device %s."
@@ -817,42 +818,42 @@ msgid "LUKS keyslot %u is invalid."
 msgstr "LUKS-nøgleplads %u er ugyldig."
 
 #: lib/luks1/keymanage.c:228 lib/luks1/keymanage.c:479
-#: lib/luks2/luks2_json_metadata.c:1091 src/cryptsetup.c:1495
-#: src/cryptsetup.c:1621 src/cryptsetup.c:1678 src/cryptsetup.c:1734
-#: src/cryptsetup.c:1801 src/cryptsetup.c:1904 src/cryptsetup.c:1968
-#: src/cryptsetup.c:2198 src/cryptsetup.c:2409 src/cryptsetup.c:2471
-#: src/cryptsetup.c:2537 src/cryptsetup.c:2701 src/cryptsetup.c:3377
-#: src/cryptsetup.c:3386 src/cryptsetup_reencrypt.c:1406
+#: lib/luks2/luks2_json_metadata.c:1193 src/cryptsetup.c:1545
+#: src/cryptsetup.c:1671 src/cryptsetup.c:1728 src/cryptsetup.c:1784
+#: src/cryptsetup.c:1851 src/cryptsetup.c:1954 src/cryptsetup.c:2018
+#: src/cryptsetup.c:2248 src/cryptsetup.c:2459 src/cryptsetup.c:2521
+#: src/cryptsetup.c:2587 src/cryptsetup.c:2751 src/cryptsetup.c:3427
+#: src/cryptsetup.c:3436 src/cryptsetup_reencrypt.c:1406
 #, c-format
 msgid "Device %s is not a valid LUKS device."
 msgstr "Enheden %s er ikke en gyldig LUKS-enhed."
 
-#: lib/luks1/keymanage.c:246 lib/luks2/luks2_json_metadata.c:1108
+#: lib/luks1/keymanage.c:246 lib/luks2/luks2_json_metadata.c:1210
 #, c-format
 msgid "Requested header backup file %s already exists."
 msgstr "Den anmodede sikkerhedskopifil %s for teksthoveder findes allerede."
 
-#: lib/luks1/keymanage.c:248 lib/luks2/luks2_json_metadata.c:1110
+#: lib/luks1/keymanage.c:248 lib/luks2/luks2_json_metadata.c:1212
 #, c-format
 msgid "Cannot create header backup file %s."
 msgstr "Kan ikke oprette sikkerhedskopifilen %s for teksthoveder."
 
-#: lib/luks1/keymanage.c:255 lib/luks2/luks2_json_metadata.c:1117
+#: lib/luks1/keymanage.c:255 lib/luks2/luks2_json_metadata.c:1219
 #, c-format
 msgid "Cannot write header backup file %s."
 msgstr "Kan ikke skrive sikkerhedskopifilen %sf for teksthoveder."
 
-#: lib/luks1/keymanage.c:286 lib/luks2/luks2_json_metadata.c:1169
+#: lib/luks1/keymanage.c:286 lib/luks2/luks2_json_metadata.c:1256
 msgid "Backup file does not contain valid LUKS header."
 msgstr "Sikkerhedskopifilen indeholder ikke gyldige LUKS-teksthoveder."
 
 #: lib/luks1/keymanage.c:299 lib/luks1/keymanage.c:556
-#: lib/luks2/luks2_json_metadata.c:1190
+#: lib/luks2/luks2_json_metadata.c:1277
 #, c-format
 msgid "Cannot open header backup file %s."
 msgstr "Kan ikke åbne sikkerhedskopifilen %s for teksthoveder."
 
-#: lib/luks1/keymanage.c:307 lib/luks2/luks2_json_metadata.c:1198
+#: lib/luks1/keymanage.c:307 lib/luks2/luks2_json_metadata.c:1285
 #, c-format
 msgid "Cannot read header backup file %s."
 msgstr "Kan ikke læse sikkerhedskopifilen %s for teksthoveder."
@@ -874,7 +875,7 @@ msgstr "indeholder ikke LUKS-teksthoveder. Erstatning af teksthoved kan ødelæg
 msgid "already contains LUKS header. Replacing header will destroy existing keyslots."
 msgstr "indeholder allerede LUKS-teksthoveder. Erstatning af teksthoveder vil ødelægge eksisterende nøglepladser."
 
-#: lib/luks1/keymanage.c:328 lib/luks2/luks2_json_metadata.c:1232
+#: lib/luks1/keymanage.c:328 lib/luks2/luks2_json_metadata.c:1319
 msgid ""
 "\n"
 "WARNING: real device header has different UUID than backup!"
@@ -927,7 +928,7 @@ msgstr "Reparation mislykkedes."
 msgid "Requested LUKS hash %s is not supported."
 msgstr "Den anmodede LUKS-hash %s er ikke understøttet."
 
-#: lib/luks1/keymanage.c:516 src/cryptsetup.c:1188
+#: lib/luks1/keymanage.c:516 src/cryptsetup.c:1237
 msgid "No known problems detected for LUKS header."
 msgstr "Ingen kendte problemer registreret for LUKS-teksthoved."
 
@@ -946,8 +947,8 @@ msgid "Data offset for LUKS header must be either 0 or higher than header size."
 msgstr "Dataforskydning for LUKS-teksthoved skal være enten 0 eller større end teksthovedstørrelse."
 
 #: lib/luks1/keymanage.c:762 lib/luks1/keymanage.c:832
-#: lib/luks2/luks2_json_format.c:284 lib/luks2/luks2_json_metadata.c:1009
-#: src/cryptsetup.c:2864
+#: lib/luks2/luks2_json_format.c:284 lib/luks2/luks2_json_metadata.c:1101
+#: src/cryptsetup.c:2914
 msgid "Wrong LUKS UUID format provided."
 msgstr "Forkert LUKS UUID-format anført."
 
@@ -980,7 +981,7 @@ msgstr "Kan ikke åbne nøgleplads (der bruger hash %s)."
 msgid "Key slot %d is invalid, please select keyslot between 0 and %d."
 msgstr "Nøgleplads %d er ugyldig, vælg nøgleplads mellem 0 og %d."
 
-#: lib/luks1/keymanage.c:1098 lib/luks2/luks2_keyslot.c:738
+#: lib/luks1/keymanage.c:1098 lib/luks2/luks2_keyslot.c:744
 #, c-format
 msgid "Cannot wipe device %s."
 msgstr "Kan ikke rydde enheden %s."
@@ -1302,8 +1303,8 @@ msgstr "Kerne understøtter ikke dm-integrity fast metadatajustering."
 msgid "Kernel refuses to activate insecure recalculate option (see legacy activation options to override)."
 msgstr ""
 
-#: lib/luks2/luks2_disk_metadata.c:383 lib/luks2/luks2_json_metadata.c:967
-#: lib/luks2/luks2_json_metadata.c:1252
+#: lib/luks2/luks2_disk_metadata.c:383 lib/luks2/luks2_json_metadata.c:1059
+#: lib/luks2/luks2_json_metadata.c:1339
 #, c-format
 msgid "Failed to acquire write lock on device %s."
 msgstr "Kunne ikke indhente skrivelås på enheden %s."
@@ -1329,40 +1330,40 @@ msgstr "Forespurgte dataforskydning er for lille."
 msgid "WARNING: keyslots area (%<PRIu64> bytes) is very small, available LUKS2 keyslot count is very limited.\n"
 msgstr "ADVARSEL: nøglepladsområde (%<PRIu64> byte) er meget lille, tilgængelige LUKS2-nøglepladsantal er meget begrænset.\n"
 
-#: lib/luks2/luks2_json_metadata.c:954 lib/luks2/luks2_json_metadata.c:1082
-#: lib/luks2/luks2_json_metadata.c:1158 lib/luks2/luks2_keyslot_luks2.c:92
+#: lib/luks2/luks2_json_metadata.c:1046 lib/luks2/luks2_json_metadata.c:1184
+#: lib/luks2/luks2_json_metadata.c:1245 lib/luks2/luks2_keyslot_luks2.c:92
 #: lib/luks2/luks2_keyslot_luks2.c:114
 #, c-format
 msgid "Failed to acquire read lock on device %s."
 msgstr "Kunne ikke indhente læselås på enheden %s."
 
-#: lib/luks2/luks2_json_metadata.c:1175
+#: lib/luks2/luks2_json_metadata.c:1262
 #, c-format
 msgid "Forbidden LUKS2 requirements detected in backup %s."
 msgstr "Forbudt LUKS2-krav registreret i sikkerhedskopien %s."
 
-#: lib/luks2/luks2_json_metadata.c:1216
+#: lib/luks2/luks2_json_metadata.c:1303
 msgid "Data offset differ on device and backup, restore failed."
 msgstr "Dataforskydning er forskellig på enhed eller sikkerhedskopi, gendannelse mislykkedes."
 
-#: lib/luks2/luks2_json_metadata.c:1222
+#: lib/luks2/luks2_json_metadata.c:1309
 msgid "Binary header with keyslot areas size differ on device and backup, restore failed."
 msgstr "Binær teksthoved med nøglepladsområdestørrelse er forskellige på enhed eller sikkerhedskopi, gendannelse mislykkedes."
 
-#: lib/luks2/luks2_json_metadata.c:1229
+#: lib/luks2/luks2_json_metadata.c:1316
 #, c-format
 msgid "Device %s %s%s%s%s"
 msgstr "Enheden %s %s%s%s%s"
 
-#: lib/luks2/luks2_json_metadata.c:1230
+#: lib/luks2/luks2_json_metadata.c:1317
 msgid "does not contain LUKS2 header. Replacing header can destroy data on that device."
 msgstr "indeholder ikke LUKS2-teksthoveder. Erstatning af teksthoved kan ødelægge data på den enhed."
 
-#: lib/luks2/luks2_json_metadata.c:1231
+#: lib/luks2/luks2_json_metadata.c:1318
 msgid "already contains LUKS2 header. Replacing header will destroy existing keyslots."
 msgstr "indeholder allerede LUKS2-teksthoveder. Erstatning af teksthoveder vil ødelægge eksisterende nøglepladser."
 
-#: lib/luks2/luks2_json_metadata.c:1233
+#: lib/luks2/luks2_json_metadata.c:1320
 msgid ""
 "\n"
 "WARNING: unknown LUKS2 requirements detected in real device header!\n"
@@ -1372,7 +1373,7 @@ msgstr ""
 "ADVARSEL: Ukendte LUKS2-krav registreret i reel enhedsteksthoved!\n"
 "Erstatning af teksthoved med sikkerhedskopi kan ødelægge data på den enhed!"
 
-#: lib/luks2/luks2_json_metadata.c:1235
+#: lib/luks2/luks2_json_metadata.c:1322
 msgid ""
 "\n"
 "WARNING: Unfinished offline reencryption detected on the device!\n"
@@ -1382,58 +1383,58 @@ msgstr ""
 "ADVARSEL: Ufærdig frakoblet omkryptering registreret på enheden!\n"
 "Erstatning af teksthoved med sikkerhedskopi kan ødelægge data."
 
-#: lib/luks2/luks2_json_metadata.c:1333
+#: lib/luks2/luks2_json_metadata.c:1420
 #, c-format
 msgid "Ignored unknown flag %s."
 msgstr "Ignorerede ukendt flag %s."
 
-#: lib/luks2/luks2_json_metadata.c:2020 lib/luks2/luks2_reencrypt.c:1746
+#: lib/luks2/luks2_json_metadata.c:2197 lib/luks2/luks2_reencrypt.c:1856
 #, c-format
 msgid "Missing key for dm-crypt segment %u"
 msgstr "Manglende nøgle for dm-crypt-segmentet %u"
 
-#: lib/luks2/luks2_json_metadata.c:2032 lib/luks2/luks2_reencrypt.c:1764
+#: lib/luks2/luks2_json_metadata.c:2209 lib/luks2/luks2_reencrypt.c:1874
 msgid "Failed to set dm-crypt segment."
 msgstr "Kunne ikke angive dm-crypt-segmentet."
 
-#: lib/luks2/luks2_json_metadata.c:2038 lib/luks2/luks2_reencrypt.c:1770
+#: lib/luks2/luks2_json_metadata.c:2215 lib/luks2/luks2_reencrypt.c:1880
 msgid "Failed to set dm-linear segment."
 msgstr "Kunne ikke angive dm-linear-segmentet."
 
-#: lib/luks2/luks2_json_metadata.c:2165
+#: lib/luks2/luks2_json_metadata.c:2342
 msgid "Unsupported device integrity configuration."
 msgstr "Ikke understøttet konfiguration for enhedsintegritet."
 
-#: lib/luks2/luks2_json_metadata.c:2251
+#: lib/luks2/luks2_json_metadata.c:2428
 msgid "Reencryption in-progress. Cannot deactivate device."
 msgstr "Omkryptering i gang. Kan ikke deaktivere enhed."
 
-#: lib/luks2/luks2_json_metadata.c:2262 lib/luks2/luks2_reencrypt.c:3206
+#: lib/luks2/luks2_json_metadata.c:2439 lib/luks2/luks2_reencrypt.c:3416
 #, c-format
 msgid "Failed to replace suspended device %s with dm-error target."
 msgstr "Kunne ikke erstatte enheden %s i dvale med dm-error-mål."
 
-#: lib/luks2/luks2_json_metadata.c:2342
+#: lib/luks2/luks2_json_metadata.c:2519
 msgid "Failed to read LUKS2 requirements."
 msgstr "Kunne ikke læse LUKS2-krav."
 
-#: lib/luks2/luks2_json_metadata.c:2349
+#: lib/luks2/luks2_json_metadata.c:2526
 msgid "Unmet LUKS2 requirements detected."
 msgstr "Uopfyldte LUKS2-krav registreret."
 
-#: lib/luks2/luks2_json_metadata.c:2357
+#: lib/luks2/luks2_json_metadata.c:2534
 msgid "Operation incompatible with device marked for legacy reencryption. Aborting."
 msgstr "Operation er ikke kompatibel med enhed markeret for forældet omkryptering. Afbryder."
 
-#: lib/luks2/luks2_json_metadata.c:2359
+#: lib/luks2/luks2_json_metadata.c:2536
 msgid "Operation incompatible with device marked for LUKS2 reencryption. Aborting."
 msgstr "Operation er ikke kompatibel med enhed markeret for LUKS2-omkryptering. Afbryder."
 
-#: lib/luks2/luks2_keyslot.c:547 lib/luks2/luks2_keyslot.c:584
+#: lib/luks2/luks2_keyslot.c:556 lib/luks2/luks2_keyslot.c:593
 msgid "Not enough available memory to open a keyslot."
 msgstr "Ikke nok hukommelse tilgængelig til at åbne en nøgleplads."
 
-#: lib/luks2/luks2_keyslot.c:549 lib/luks2/luks2_keyslot.c:586
+#: lib/luks2/luks2_keyslot.c:558 lib/luks2/luks2_keyslot.c:595
 msgid "Keyslot open failed."
 msgstr "Åbning af nøgleplads mislykkedes."
 
@@ -1508,208 +1509,219 @@ msgstr ""
 "Kan ikke konvertere til LUKS1-format - nøglepladsen %u er ikke\n"
 "LUKS1-kompatibel."
 
-#: lib/luks2/luks2_reencrypt.c:892
+#: lib/luks2/luks2_reencrypt.c:1002
 #, c-format
 msgid "Hotzone size must be multiple of calculated zone alignment (%zu bytes)."
 msgstr "Hotzonestørrelsen skal være et multiplum af beregnet zonejustering (%zu byte)."
 
-#: lib/luks2/luks2_reencrypt.c:897
+#: lib/luks2/luks2_reencrypt.c:1007
 #, c-format
 msgid "Device size must be multiple of calculated zone alignment (%zu bytes)."
 msgstr "Enhedsstørrelsen skal være et multiplum af beregnet zonejustering (%zu byte)."
 
-#: lib/luks2/luks2_reencrypt.c:941
+#: lib/luks2/luks2_reencrypt.c:1051
 #, c-format
 msgid "Unsupported resilience mode %s"
 msgstr "Resilience-tilstanden %s er ikke understøttet"
 
-#: lib/luks2/luks2_reencrypt.c:1158 lib/luks2/luks2_reencrypt.c:1313
-#: lib/luks2/luks2_reencrypt.c:1396 lib/luks2/luks2_reencrypt.c:1430
-#: lib/luks2/luks2_reencrypt.c:3046
+#: lib/luks2/luks2_reencrypt.c:1268 lib/luks2/luks2_reencrypt.c:1423
+#: lib/luks2/luks2_reencrypt.c:1506 lib/luks2/luks2_reencrypt.c:1540
+#: lib/luks2/luks2_reencrypt.c:3251
 msgid "Failed to initialize old segment storage wrapper."
 msgstr "Kunne ikke initialisere gammelt lageromslag for segmentet."
 
-#: lib/luks2/luks2_reencrypt.c:1172 lib/luks2/luks2_reencrypt.c:1291
+#: lib/luks2/luks2_reencrypt.c:1282 lib/luks2/luks2_reencrypt.c:1401
 msgid "Failed to initialize new segment storage wrapper."
 msgstr "Kunne ikke initialisere nyt lageromslag for segmentet."
 
-#: lib/luks2/luks2_reencrypt.c:1340
+#: lib/luks2/luks2_reencrypt.c:1450
 msgid "Failed to read checksums for current hotzone."
 msgstr "Kunne ikke læse kontrolsummer for nuværende hotzone."
 
-#: lib/luks2/luks2_reencrypt.c:1347 lib/luks2/luks2_reencrypt.c:3054
+#: lib/luks2/luks2_reencrypt.c:1457 lib/luks2/luks2_reencrypt.c:3259
 #, c-format
 msgid "Failed to read hotzone area starting at %<PRIu64>."
 msgstr "Kunne ikke læse hotzone-område startende på %<PRIu64>."
 
-#: lib/luks2/luks2_reencrypt.c:1366
+#: lib/luks2/luks2_reencrypt.c:1476
 #, c-format
 msgid "Failed to decrypt sector %zu."
 msgstr "Kunne ikke dekryptere sektor %zu."
 
-#: lib/luks2/luks2_reencrypt.c:1372
+#: lib/luks2/luks2_reencrypt.c:1482
 #, c-format
 msgid "Failed to recover sector %zu."
 msgstr "Kunne ikke gendanne sektor %zu."
 
-#: lib/luks2/luks2_reencrypt.c:1867
+#: lib/luks2/luks2_reencrypt.c:1977
 #, c-format
 msgid "Source and target device sizes don't match. Source %<PRIu64>, target: %<PRIu64>."
 msgstr "Størrelsen på kilde- og målenhed er forskellig. Kilde %<PRIu64>, mål: %<PRIu64>."
 
-#: lib/luks2/luks2_reencrypt.c:1965
+#: lib/luks2/luks2_reencrypt.c:2075
 #, c-format
 msgid "Failed to activate hotzone device %s."
 msgstr "Kunne ikke køre aktivere hotzone-enheden %s."
 
-#: lib/luks2/luks2_reencrypt.c:1982
+#: lib/luks2/luks2_reencrypt.c:2092
 #, c-format
 msgid "Failed to activate overlay device %s with actual origin table."
 msgstr "Kunne ikke aktivere overlagsenheden %s med faktiske origin-tabel."
 
-#: lib/luks2/luks2_reencrypt.c:1989
+#: lib/luks2/luks2_reencrypt.c:2099
 #, c-format
 msgid "Failed to load new mapping for device %s."
 msgstr "Kunne ikke indlæse ny oversættelse for enheden %s."
 
-#: lib/luks2/luks2_reencrypt.c:2060
+#: lib/luks2/luks2_reencrypt.c:2170
 msgid "Failed to refresh reencryption devices stack."
 msgstr "Kunne ikke opdatere omkrypteringsenhedsstakken."
 
-#: lib/luks2/luks2_reencrypt.c:2216
+#: lib/luks2/luks2_reencrypt.c:2326
 msgid "Failed to set new keyslots area size."
 msgstr "Kunne ikke angive områdestørrelse for nye nøglepladser."
 
-#: lib/luks2/luks2_reencrypt.c:2320
+#: lib/luks2/luks2_reencrypt.c:2430
 #, c-format
 msgid "Data shift is not aligned to requested encryption sector size (%<PRIu32> bytes)."
 msgstr "Dataflytning er ikke justeret til den anmodede krypteringssektorstørrelse (%<PRIu32> byte)."
 
-#: lib/luks2/luks2_reencrypt.c:2341
+#: lib/luks2/luks2_reencrypt.c:2451
 #, c-format
 msgid "Data device is not aligned to requested encryption sector size (%<PRIu32> bytes)."
 msgstr "Datanhed er ikke justeret til den anmodede krypteringssektorstørrelse (%<PRIu32> byte)."
 
-#: lib/luks2/luks2_reencrypt.c:2362
+#: lib/luks2/luks2_reencrypt.c:2472
 #, c-format
 msgid "Data shift (%<PRIu64> sectors) is less than future data offset (%<PRIu64> sectors)."
 msgstr "Dataskift (%<PRIu64> sektorer) er mindre end fremtidig dataforskydning (%<PRIu64> sektorer)."
 
-#: lib/luks2/luks2_reencrypt.c:2368 lib/luks2/luks2_reencrypt.c:2795
-#: lib/luks2/luks2_reencrypt.c:2816
+#: lib/luks2/luks2_reencrypt.c:2478 lib/luks2/luks2_reencrypt.c:2918
+#: lib/luks2/luks2_reencrypt.c:2939
 #, c-format
 msgid "Failed to open %s in exclusive mode (already mapped or mounted)."
 msgstr "Kan ikke åbne %s i eksklusiv tilstand (allerede kortlagt eller monteret)."
 
-#: lib/luks2/luks2_reencrypt.c:2536
+#: lib/luks2/luks2_reencrypt.c:2647
 msgid "Device not marked for LUKS2 reencryption."
 msgstr "Enhed er ikke markeret for LUKS2-omkryptering."
 
-#: lib/luks2/luks2_reencrypt.c:2542 lib/luks2/luks2_reencrypt.c:3311
+#: lib/luks2/luks2_reencrypt.c:2664 lib/luks2/luks2_reencrypt.c:3536
 msgid "Failed to load LUKS2 reencryption context."
 msgstr "Kunne ikke indlæse LUKS2-omkrypteringskontekst."
 
-#: lib/luks2/luks2_reencrypt.c:2621
+#: lib/luks2/luks2_reencrypt.c:2744
 msgid "Failed to get reencryption state."
 msgstr "Kunne ikke indhente omkrypteringstilstand."
 
-#: lib/luks2/luks2_reencrypt.c:2625
+#: lib/luks2/luks2_reencrypt.c:2748 lib/luks2/luks2_reencrypt.c:3032
 msgid "Device is not in reencryption."
 msgstr "Enheden er ikke under omkryptering."
 
-#: lib/luks2/luks2_reencrypt.c:2632
+#: lib/luks2/luks2_reencrypt.c:2755 lib/luks2/luks2_reencrypt.c:3039
 msgid "Reencryption process is already running."
 msgstr "Omkrypteringsproces er allerede i gang."
 
-#: lib/luks2/luks2_reencrypt.c:2634
+#: lib/luks2/luks2_reencrypt.c:2757 lib/luks2/luks2_reencrypt.c:3041
 msgid "Failed to acquire reencryption lock."
 msgstr "Kunne ikke indhente omkrypteringslås."
 
-#: lib/luks2/luks2_reencrypt.c:2652
+#: lib/luks2/luks2_reencrypt.c:2775
 msgid "Cannot proceed with reencryption. Run reencryption recovery first."
 msgstr "Kan ikke fortsætte med omkryptering. Kør omkrypteringsgendannelse først."
 
-#: lib/luks2/luks2_reencrypt.c:2766
+#: lib/luks2/luks2_reencrypt.c:2889
 msgid "Active device size and requested reencryption size don't match."
 msgstr "Aktiv enhedsstørrelse og anmodet sektorstørrelse er forskellige."
 
-#: lib/luks2/luks2_reencrypt.c:2780
+#: lib/luks2/luks2_reencrypt.c:2903
 msgid "Illegal device size requested in reencryption parameters."
 msgstr "Ugyldig enhedsstørrelse i omkrypteringsparametrene."
 
-#: lib/luks2/luks2_reencrypt.c:2850
+#: lib/luks2/luks2_reencrypt.c:2973
 msgid "Reencryption in-progress. Cannot perform recovery."
 msgstr "Omkryptering er i gang. Kan ikke udføre gendannelse."
 
-#: lib/luks2/luks2_reencrypt.c:2922
+#: lib/luks2/luks2_reencrypt.c:3129
 msgid "LUKS2 reencryption already initialized in metadata."
 msgstr "LUKS2-omkryptering er allerede initialiseret i metadata."
 
-#: lib/luks2/luks2_reencrypt.c:2929
+#: lib/luks2/luks2_reencrypt.c:3136
 msgid "Failed to initialize LUKS2 reencryption in metadata."
 msgstr "Kunne ikke initialisere LUKS2-omkryptering i metadata."
 
-#: lib/luks2/luks2_reencrypt.c:3020
+#: lib/luks2/luks2_reencrypt.c:3225
 msgid "Failed to set device segments for next reencryption hotzone."
 msgstr "Kunne ikke angive enhedssegmenter for næste omkrypteringshotzone."
 
-#: lib/luks2/luks2_reencrypt.c:3062
+#: lib/luks2/luks2_reencrypt.c:3267
 msgid "Failed to write reencryption resilience metadata."
 msgstr "Kunne ikke skrive resilience-metadata for omkryptering."
 
-#: lib/luks2/luks2_reencrypt.c:3069
+#: lib/luks2/luks2_reencrypt.c:3274
 msgid "Decryption failed."
 msgstr "Dekryptering mislykkedes."
 
-#: lib/luks2/luks2_reencrypt.c:3074
+#: lib/luks2/luks2_reencrypt.c:3279
 #, c-format
 msgid "Failed to write hotzone area starting at %<PRIu64>."
 msgstr "Kunne ikke skrive hotzoneområde startende på %<PRIu64>."
 
-#: lib/luks2/luks2_reencrypt.c:3079
+#: lib/luks2/luks2_reencrypt.c:3284
 msgid "Failed to sync data."
 msgstr "Kunne ikke synkronisere data."
 
-#: lib/luks2/luks2_reencrypt.c:3087
+#: lib/luks2/luks2_reencrypt.c:3292
 msgid "Failed to update metadata after current reencryption hotzone completed."
 msgstr "Kunne ikke opdatere metadata efter nuværende omkrypteringshotzone var fuldført."
 
-#: lib/luks2/luks2_reencrypt.c:3154
+#: lib/luks2/luks2_reencrypt.c:3359
 msgid "Failed to write LUKS2 metadata."
 msgstr "Kunne ikke skrive LUKS2-metadata."
 
-#: lib/luks2/luks2_reencrypt.c:3177
+#: lib/luks2/luks2_reencrypt.c:3382
 msgid "Failed to wipe backup segment data."
 msgstr "Kunne ikke rydde segmentdata for sikkerhedskopien."
 
-#: lib/luks2/luks2_reencrypt.c:3190
-msgid "Failed to disable reencryption requirement flag."
-msgstr "Kunne ikke deaktivere kravflag for omkrypteringen."
+#: lib/luks2/luks2_reencrypt.c:3388
+#, fuzzy, c-format
+msgid "Failed to remove unused (unbound) keyslot %d."
+msgstr "Kunne ikke tildele symbolet %d til nøglepladsen %d."
 
-#: lib/luks2/luks2_reencrypt.c:3198
+#: lib/luks2/luks2_reencrypt.c:3398
+#, fuzzy
+msgid "Failed to remove reencryption keyslot."
+msgstr "Kunne ikke indhente omkrypteringslås."
+
+#: lib/luks2/luks2_reencrypt.c:3408
 #, c-format
 msgid "Fatal error while reencrypting chunk starting at %<PRIu64>, %<PRIu64> sectors long."
 msgstr "Der opstod en fatal fejl under omkryptering af kodestump startende på %<PRIu64>, %<PRIu64> sektorer i alt."
 
-#: lib/luks2/luks2_reencrypt.c:3207
+#: lib/luks2/luks2_reencrypt.c:3417
 msgid "Do not resume the device unless replaced with error target manually."
 msgstr "Genaktiver ikke enheden med mindre erstattet med fejlmål manuelt."
 
-#: lib/luks2/luks2_reencrypt.c:3256
+#: lib/luks2/luks2_reencrypt.c:3467
 msgid "Cannot proceed with reencryption. Unexpected reencryption status."
 msgstr "Kan ikke fortsætte med omkryptering. Uventet omkrypteringsstatus."
 
-#: lib/luks2/luks2_reencrypt.c:3262
+#: lib/luks2/luks2_reencrypt.c:3473
 msgid "Missing or invalid reencrypt context."
 msgstr "Manglende eller ugyldig omkrypteringskontekst."
 
-#: lib/luks2/luks2_reencrypt.c:3269
+#: lib/luks2/luks2_reencrypt.c:3480
 msgid "Failed to initialize reencryption device stack."
 msgstr "Kunne ikke initialisere enhedsstak for omkryptering."
 
-#: lib/luks2/luks2_reencrypt.c:3288 lib/luks2/luks2_reencrypt.c:3324
+#: lib/luks2/luks2_reencrypt.c:3508 lib/luks2/luks2_reencrypt.c:3549
 msgid "Failed to update reencryption context."
 msgstr "Kunne ikke opdatere omkrypteringskontekst."
+
+#: lib/luks2/luks2_reencrypt_digest.c:376
+#, fuzzy
+msgid "Reencryption metadata is invalid."
+msgstr "Nøglepladsen %d er ugyldig."
 
 #: lib/luks2/luks2_token.c:263
 msgid "No free token slot."
@@ -1728,8 +1740,8 @@ msgstr "Kan ikke udføre verificering af adgangsfrase på ikke-tty-inddata."
 msgid "Keyslot encryption parameters can be set only for LUKS2 device."
 msgstr "Parametre til kryptering af nøgleplads kan kun angives for LUKS2-enhed."
 
-#: src/cryptsetup.c:291 src/cryptsetup.c:1006 src/cryptsetup.c:1339
-#: src/cryptsetup.c:3245 src/cryptsetup_reencrypt.c:741
+#: src/cryptsetup.c:291 src/cryptsetup.c:1006 src/cryptsetup.c:1389
+#: src/cryptsetup.c:3295 src/cryptsetup_reencrypt.c:741
 #: src/cryptsetup_reencrypt.c:811
 msgid "No known cipher specification pattern detected."
 msgstr "Ikke kendt specifikationsmønster for krypteringsalgoritme registreret."
@@ -1747,9 +1759,10 @@ msgstr "ADVARSEL: Tilvalget --keyfile-size bliver ignoreret, læsestørrelsen er
 msgid "Detected device signature(s) on %s. Proceeding further may damage existing data."
 msgstr "Registrerede enhedssignaturer på %s. Videre behandling kan beskadige eksisterende data."
 
-#: src/cryptsetup.c:353 src/cryptsetup.c:1145 src/cryptsetup.c:1197
-#: src/cryptsetup.c:1316 src/cryptsetup.c:1389 src/cryptsetup.c:2036
-#: src/cryptsetup.c:2762 src/cryptsetup.c:2886 src/integritysetup.c:242
+#: src/cryptsetup.c:353 src/cryptsetup.c:1137 src/cryptsetup.c:1184
+#: src/cryptsetup.c:1246 src/cryptsetup.c:1366 src/cryptsetup.c:1439
+#: src/cryptsetup.c:2086 src/cryptsetup.c:2812 src/cryptsetup.c:2936
+#: src/integritysetup.c:242
 msgid "Operation aborted.\n"
 msgstr "Operation afbrudt.\n"
 
@@ -1853,27 +1866,35 @@ msgstr "#     Algoritme |       Nøgle |    Kryptering |    Dekryptering\n"
 msgid "N/A"
 msgstr "-"
 
-#: src/cryptsetup.c:1138
+#: src/cryptsetup.c:1134
 msgid ""
-"Seems device does not require reencryption recovery.\n"
-"Do you want to proceed anyway?"
+"Unprotected LUKS2 reencryption metadata detected. Please verify the reencryption operation is desirable (see luksDump output)\n"
+"and continue (upgrade metadata) only if you acknowledge the operation as genuine."
 msgstr ""
-"Ser ud til at enheden ikke kræver omkrypteringsgendannelse.\n"
-"Ønsker du at fortsætte alligevel?"
 
-#: src/cryptsetup.c:1144
+#: src/cryptsetup.c:1140
+#, fuzzy
+msgid "Enter passphrase to protect and uppgrade reencryption metadata: "
+msgstr "Indtast adgangsfrase for omkrypteringsgendannelse: "
+
+#: src/cryptsetup.c:1183
 msgid "Really proceed with LUKS2 reencryption recovery?"
 msgstr "Fortsæt med LUKS2-omkrypteringsgendannelse?"
 
-#: src/cryptsetup.c:1153
+#: src/cryptsetup.c:1193
+#, fuzzy
+msgid "Enter passphrase to verify reencryption metadata digest: "
+msgstr "Indtast adgangsfrase for omkrypteringsgendannelse: "
+
+#: src/cryptsetup.c:1195
 msgid "Enter passphrase for reencryption recovery: "
 msgstr "Indtast adgangsfrase for omkrypteringsgendannelse: "
 
-#: src/cryptsetup.c:1196
+#: src/cryptsetup.c:1245
 msgid "Really try to repair LUKS device header?"
 msgstr "Skal LUKS-enhedsteksthovedet forsøges repareres?"
 
-#: src/cryptsetup.c:1215 src/integritysetup.c:157
+#: src/cryptsetup.c:1265 src/integritysetup.c:157
 msgid ""
 "Wiping device to initialize integrity checksum.\n"
 "You can interrupt this by pressing CTRL+c (rest of not wiped device will contain invalid checksum).\n"
@@ -1881,108 +1902,108 @@ msgstr ""
 "Rydder enhed for at initialisere integritetskontrolsum.\n"
 "Du kan afbryde dette ved at trykke på CTRL+c (resten af ikke ryddet enhed vil indeholder ugyldig kontrolsum).\n"
 
-#: src/cryptsetup.c:1237 src/integritysetup.c:179
+#: src/cryptsetup.c:1287 src/integritysetup.c:179
 #, c-format
 msgid "Cannot deactivate temporary device %s."
 msgstr "Kan ikke deaktivere midlertidig enhed %s."
 
-#: src/cryptsetup.c:1301
+#: src/cryptsetup.c:1351
 msgid "Integrity option can be used only for LUKS2 format."
 msgstr "Integritetstilvalg kan kun bruges for LUKS2-format."
 
-#: src/cryptsetup.c:1306 src/cryptsetup.c:1366
+#: src/cryptsetup.c:1356 src/cryptsetup.c:1416
 msgid "Unsupported LUKS2 metadata size options."
 msgstr "Indstillinger for LUKS2-metadatastørrelse er ikke understøttet."
 
-#: src/cryptsetup.c:1315
+#: src/cryptsetup.c:1365
 msgid "Header file does not exist, do you want to create it?"
 msgstr ""
 
-#: src/cryptsetup.c:1323
+#: src/cryptsetup.c:1373
 #, c-format
 msgid "Cannot create header file %s."
 msgstr "Kan ikke oprette teksthovedfilen %s."
 
-#: src/cryptsetup.c:1346 src/integritysetup.c:205 src/integritysetup.c:213
+#: src/cryptsetup.c:1396 src/integritysetup.c:205 src/integritysetup.c:213
 #: src/integritysetup.c:222 src/integritysetup.c:295 src/integritysetup.c:303
 #: src/integritysetup.c:313
 msgid "No known integrity specification pattern detected."
 msgstr "Ikke kendt specifikationsmønster for krypteringsalgoritme registreret."
 
-#: src/cryptsetup.c:1359
+#: src/cryptsetup.c:1409
 #, c-format
 msgid "Cannot use %s as on-disk header."
 msgstr "Kan ikke bruge %s på on-disk-teksthoved."
 
-#: src/cryptsetup.c:1383 src/integritysetup.c:236
+#: src/cryptsetup.c:1433 src/integritysetup.c:236
 #, c-format
 msgid "This will overwrite data on %s irrevocably."
 msgstr "Dette vil uigenkaldeligt overskrive data på %s."
 
-#: src/cryptsetup.c:1416 src/cryptsetup.c:1750 src/cryptsetup.c:1817
-#: src/cryptsetup.c:1919 src/cryptsetup.c:1985 src/cryptsetup_reencrypt.c:571
+#: src/cryptsetup.c:1466 src/cryptsetup.c:1800 src/cryptsetup.c:1867
+#: src/cryptsetup.c:1969 src/cryptsetup.c:2035 src/cryptsetup_reencrypt.c:571
 msgid "Failed to set pbkdf parameters."
 msgstr "Kunne ikke angive pbkdf-parametre."
 
-#: src/cryptsetup.c:1501
+#: src/cryptsetup.c:1551
 msgid "Reduced data offset is allowed only for detached LUKS header."
 msgstr "Reduceret dataforskydning er kun tilladt for frakoblet LUKS-teksthoved."
 
-#: src/cryptsetup.c:1512 src/cryptsetup.c:1823
+#: src/cryptsetup.c:1562 src/cryptsetup.c:1873
 msgid "Cannot determine volume key size for LUKS without keyslots, please use --key-size option."
 msgstr "Kan ikke bestemme nøglestørrelsen på diskenheden for LUKS uden nøglepladser, brug venligst tilvalget --key-size."
 
-#: src/cryptsetup.c:1550
+#: src/cryptsetup.c:1600
 msgid "Device activated but cannot make flags persistent."
 msgstr "Enhed aktiveret men kan ikke gøre flag vedvarende."
 
-#: src/cryptsetup.c:1631 src/cryptsetup.c:1701
+#: src/cryptsetup.c:1681 src/cryptsetup.c:1751
 #, c-format
 msgid "Keyslot %d is selected for deletion."
 msgstr "Nøgleplads %d valgt for sletning."
 
-#: src/cryptsetup.c:1643 src/cryptsetup.c:1704
+#: src/cryptsetup.c:1693 src/cryptsetup.c:1754
 msgid "This is the last keyslot. Device will become unusable after purging this key."
 msgstr "Dette er den sidste nøgleplads. Enheden vil blive ubrugelig efter fjernelse af denne nøgle."
 
-#: src/cryptsetup.c:1644
+#: src/cryptsetup.c:1694
 msgid "Enter any remaining passphrase: "
 msgstr "Indtast en eventuel tilbageværende adgangsfrase: "
 
-#: src/cryptsetup.c:1645 src/cryptsetup.c:1706
+#: src/cryptsetup.c:1695 src/cryptsetup.c:1756
 msgid "Operation aborted, the keyslot was NOT wiped.\n"
 msgstr "Operation afbrudt, nøglepladsen var IKKE ryddet.\n"
 
-#: src/cryptsetup.c:1683
+#: src/cryptsetup.c:1733
 msgid "Enter passphrase to be deleted: "
 msgstr "Indtast adgangsfrase som skal slettes: "
 
-#: src/cryptsetup.c:1764 src/cryptsetup.c:1838 src/cryptsetup.c:1872
+#: src/cryptsetup.c:1814 src/cryptsetup.c:1888 src/cryptsetup.c:1922
 msgid "Enter new passphrase for key slot: "
 msgstr "Indtast ny adgangsfrase for nøgleplads: "
 
-#: src/cryptsetup.c:1855 src/cryptsetup_reencrypt.c:1361
+#: src/cryptsetup.c:1905 src/cryptsetup_reencrypt.c:1361
 #, c-format
 msgid "Enter any existing passphrase: "
 msgstr "Indtast en eventuel eksisterende adgangsfrase: "
 
-#: src/cryptsetup.c:1923
+#: src/cryptsetup.c:1973
 msgid "Enter passphrase to be changed: "
 msgstr "Indtast adgangsfrase som skal ændres: "
 
-#: src/cryptsetup.c:1939 src/cryptsetup_reencrypt.c:1347
+#: src/cryptsetup.c:1989 src/cryptsetup_reencrypt.c:1347
 msgid "Enter new passphrase: "
 msgstr "Indtast ny adgangsfrase: "
 
-#: src/cryptsetup.c:1989
+#: src/cryptsetup.c:2039
 msgid "Enter passphrase for keyslot to be converted: "
 msgstr "Indtast adgangsfrase for nøgleplads til konvertering: "
 
-#: src/cryptsetup.c:2013
+#: src/cryptsetup.c:2063
 msgid "Only one device argument for isLuks operation is supported."
 msgstr "Kun et enhedsargument for isLuks-operation er understøttet."
 
-#: src/cryptsetup.c:2063
+#: src/cryptsetup.c:2113
 #, fuzzy
 msgid ""
 "The header dump with volume key is sensitive information\n"
@@ -1993,12 +2014,12 @@ msgstr ""
 "som giver adgang til krypteret partition uden adgangsfrase.\n"
 "Dette dump bør altid lagres krypteret et sikkert sted."
 
-#: src/cryptsetup.c:2128
+#: src/cryptsetup.c:2178
 #, fuzzy, c-format
 msgid "Keyslot %d does not contain unbound key."
 msgstr "Nøglepladsen %d er ikke aktiv."
 
-#: src/cryptsetup.c:2134
+#: src/cryptsetup.c:2184
 #, fuzzy
 msgid ""
 "The header dump with unbound key is sensitive information.\n"
@@ -2008,40 +2029,40 @@ msgstr ""
 "som giver adgang til krypteret partition uden adgangsfrase.\n"
 "Dette dump bør altid lagres krypteret et sikkert sted."
 
-#: src/cryptsetup.c:2223 src/cryptsetup.c:2252
+#: src/cryptsetup.c:2273 src/cryptsetup.c:2302
 #, fuzzy, c-format
 msgid "%s is not active %s device name."
 msgstr "%s er ikke en cryptsetup-håndteret enhed."
 
-#: src/cryptsetup.c:2247
+#: src/cryptsetup.c:2297
 #, c-format
 msgid "%s is not active LUKS device name or header is missing."
 msgstr ""
 
-#: src/cryptsetup.c:2285 src/cryptsetup.c:2306
+#: src/cryptsetup.c:2335 src/cryptsetup.c:2356
 msgid "Option --header-backup-file is required."
 msgstr "Tilvalget --header-backup-file er krævet."
 
-#: src/cryptsetup.c:2336
+#: src/cryptsetup.c:2386
 #, c-format
 msgid "%s is not cryptsetup managed device."
 msgstr "%s er ikke en cryptsetup-håndteret enhed."
 
-#: src/cryptsetup.c:2347
+#: src/cryptsetup.c:2397
 #, c-format
 msgid "Refresh is not supported for device type %s"
 msgstr "Opdater er ikke understøttet for enhedstypen %s"
 
-#: src/cryptsetup.c:2389
+#: src/cryptsetup.c:2439
 #, c-format
 msgid "Unrecognized metadata device type %s."
 msgstr "Metadataenhedstypen %s blev ikke genkendt."
 
-#: src/cryptsetup.c:2392
+#: src/cryptsetup.c:2442
 msgid "Command requires device and mapped name as arguments."
 msgstr "Kommandoen kræver enhedsnavn og oversat navn som argumenter."
 
-#: src/cryptsetup.c:2414
+#: src/cryptsetup.c:2464
 #, c-format
 msgid ""
 "This operation will erase all keyslots on device %s.\n"
@@ -2050,95 +2071,95 @@ msgstr ""
 "Denne operation vil slette alle nøglepladser på enheden %s.\n"
 "Enheden vil blive ubrugelig efter denne operation."
 
-#: src/cryptsetup.c:2421
+#: src/cryptsetup.c:2471
 msgid "Operation aborted, keyslots were NOT wiped.\n"
 msgstr "Operation afbrudt, nøglepladser blev IKKE fjernet (wiped).\n"
 
-#: src/cryptsetup.c:2460
+#: src/cryptsetup.c:2510
 msgid "Invalid LUKS type, only luks1 and luks2 are supported."
 msgstr "Ugyldig LUKS-type, kun luks1 og luks2 er understøttet."
 
-#: src/cryptsetup.c:2478
+#: src/cryptsetup.c:2528
 #, c-format
 msgid "Device is already %s type."
 msgstr "Enheden er allerede %s-type."
 
-#: src/cryptsetup.c:2483
+#: src/cryptsetup.c:2533
 #, c-format
 msgid "This operation will convert %s to %s format.\n"
 msgstr "Denne operation vil konvertere %s til %s-format.\n"
 
-#: src/cryptsetup.c:2489
+#: src/cryptsetup.c:2539
 msgid "Operation aborted, device was NOT converted.\n"
 msgstr "Operation afbrudt, enheden blev IKKE konverteret.\n"
 
-#: src/cryptsetup.c:2529
+#: src/cryptsetup.c:2579
 msgid "Option --priority, --label or --subsystem is missing."
 msgstr "Tilvalget --priority, --label eller --subsystem mangler."
 
-#: src/cryptsetup.c:2563 src/cryptsetup.c:2596 src/cryptsetup.c:2619
+#: src/cryptsetup.c:2613 src/cryptsetup.c:2646 src/cryptsetup.c:2669
 #, c-format
 msgid "Token %d is invalid."
 msgstr "Symbolet %d er ugyldigt."
 
-#: src/cryptsetup.c:2566 src/cryptsetup.c:2622
+#: src/cryptsetup.c:2616 src/cryptsetup.c:2672
 #, c-format
 msgid "Token %d in use."
 msgstr "Symbolet %d er i brug."
 
-#: src/cryptsetup.c:2573
+#: src/cryptsetup.c:2623
 #, c-format
 msgid "Failed to add luks2-keyring token %d."
 msgstr "Kunne ikke tilføje luks2-keyringsymbolet %d."
 
-#: src/cryptsetup.c:2582 src/cryptsetup.c:2644
+#: src/cryptsetup.c:2632 src/cryptsetup.c:2694
 #, c-format
 msgid "Failed to assign token %d to keyslot %d."
 msgstr "Kunne ikke tildele symbolet %d til nøglepladsen %d."
 
-#: src/cryptsetup.c:2599
+#: src/cryptsetup.c:2649
 #, c-format
 msgid "Token %d is not in use."
 msgstr "Symbolet %d er ikke i brug."
 
-#: src/cryptsetup.c:2634
+#: src/cryptsetup.c:2684
 msgid "Failed to import token from file."
 msgstr "Kunne ikke importere symbol fra fil."
 
-#: src/cryptsetup.c:2659
+#: src/cryptsetup.c:2709
 #, c-format
 msgid "Failed to get token %d for export."
 msgstr "Kunne ikke indhente symbolet %d for eksport."
 
-#: src/cryptsetup.c:2674
+#: src/cryptsetup.c:2724
 msgid "--key-description parameter is mandatory for token add action."
 msgstr "parameteren --key-description er obligatorisk for symbol tilføj-handling."
 
-#: src/cryptsetup.c:2680 src/cryptsetup.c:2688
+#: src/cryptsetup.c:2730 src/cryptsetup.c:2738
 msgid "Action requires specific token. Use --token-id parameter."
 msgstr "Handling kræver specifik symbol. Brug parameteren --token-id."
 
-#: src/cryptsetup.c:2693
+#: src/cryptsetup.c:2743
 #, c-format
 msgid "Invalid token operation %s."
 msgstr "Ugyldig symboloperation %s."
 
-#: src/cryptsetup.c:2748
+#: src/cryptsetup.c:2798
 #, c-format
 msgid "Auto-detected active dm device '%s' for data device %s.\n"
 msgstr "Automatisk registreret aktiv dm-enhed »%s« for dataenheden %s.\n"
 
-#: src/cryptsetup.c:2752
+#: src/cryptsetup.c:2802
 #, c-format
 msgid "Device %s is not a block device.\n"
 msgstr "Enheden %s er ikke en blokenhed.\n"
 
-#: src/cryptsetup.c:2754
+#: src/cryptsetup.c:2804
 #, c-format
 msgid "Failed to auto-detect device %s holders."
 msgstr "Kunne ikke automatisk registrere enheds-%s-holdere."
 
-#: src/cryptsetup.c:2756
+#: src/cryptsetup.c:2806
 #, c-format
 msgid ""
 "Unable to decide if device %s is activated or not.\n"
@@ -2153,242 +2174,242 @@ msgstr ""
 "For at afvikle omkryptering i frakoblet tilstand bruges parameteren\n"
 "--active-name.\n"
 
-#: src/cryptsetup.c:2836
+#: src/cryptsetup.c:2886
 msgid "Invalid LUKS device type."
 msgstr "Ugyldig LUKS-enhedstype."
 
-#: src/cryptsetup.c:2841
+#: src/cryptsetup.c:2891
 msgid "Encryption without detached header (--header) is not possible without data device size reduction (--reduce-device-size)."
 msgstr "Kryptering uden frakoblet teksthoved (--header) er ikke muligt uden størrelsesreduktion for dataenhed (--reduce-device-size)."
 
-#: src/cryptsetup.c:2846
+#: src/cryptsetup.c:2896
 msgid "Requested data offset must be less than or equal to half of --reduce-device-size parameter."
 msgstr "Anmodte dataforskydning skal være mindre end eller lig med halvdelen af --reduce-device-size parameter."
 
-#: src/cryptsetup.c:2855
+#: src/cryptsetup.c:2905
 #, c-format
 msgid "Adjusting --reduce-device-size value to twice the --offset %<PRIu64> (sectors).\n"
 msgstr "Justerer --reduce-device-size value til det dobbelte af --offset %<PRIu64> (sektorer).\n"
 
-#: src/cryptsetup.c:2859
+#: src/cryptsetup.c:2909
 msgid "Encryption is supported only for LUKS2 format."
 msgstr "Kryptering er kun understøttet for formatet LUKS2."
 
-#: src/cryptsetup.c:2882
+#: src/cryptsetup.c:2932
 #, c-format
 msgid "Detected LUKS device on %s. Do you want to encrypt that LUKS device again?"
 msgstr "Registrerede LUKS-enhed på %s. Ønsker du at kryptere den LUKS-enhed igen?"
 
-#: src/cryptsetup.c:2900
+#: src/cryptsetup.c:2950
 #, c-format
 msgid "Temporary header file %s already exists. Aborting."
 msgstr "Midlertidig teksthovedfil %s findes allerede. Afbryder."
 
-#: src/cryptsetup.c:2902 src/cryptsetup.c:2909
+#: src/cryptsetup.c:2952 src/cryptsetup.c:2959
 #, c-format
 msgid "Cannot create temporary header file %s."
 msgstr "Kan ikke oprette midlertidig teksthovedfil %s."
 
-#: src/cryptsetup.c:2976
+#: src/cryptsetup.c:3026
 #, c-format
 msgid "%s/%s is now active and ready for online encryption.\n"
 msgstr "%s/%s er nu aktiv og klar til kryptering via nettet.\n"
 
-#: src/cryptsetup.c:3013
+#: src/cryptsetup.c:3063
 msgid "LUKS2 decryption is supported with detached header device only."
 msgstr ""
 
-#: src/cryptsetup.c:3146 src/cryptsetup.c:3152
+#: src/cryptsetup.c:3196 src/cryptsetup.c:3202
 msgid "Not enough free keyslots for reencryption."
 msgstr "Ikke nok ledige nøglepladser for omkryptering."
 
-#: src/cryptsetup.c:3172 src/cryptsetup_reencrypt.c:1312
+#: src/cryptsetup.c:3222 src/cryptsetup_reencrypt.c:1312
 msgid "Key file can be used only with --key-slot or with exactly one key slot active."
 msgstr "Nøglefil kan kun bruges med --key-slot eller med præcis en aktiv nøgleplads."
 
-#: src/cryptsetup.c:3181 src/cryptsetup_reencrypt.c:1359
+#: src/cryptsetup.c:3231 src/cryptsetup_reencrypt.c:1359
 #: src/cryptsetup_reencrypt.c:1370
 #, c-format
 msgid "Enter passphrase for key slot %d: "
 msgstr "Indtast adgangsfrase for nøgleplads %d: "
 
-#: src/cryptsetup.c:3190
+#: src/cryptsetup.c:3240
 #, c-format
 msgid "Enter passphrase for key slot %u: "
 msgstr "Indtast adgangsfrase for nøgleplads %u: "
 
-#: src/cryptsetup.c:3236
+#: src/cryptsetup.c:3286
 #, c-format
 msgid "Switching data encryption cipher to %s.\n"
 msgstr ""
 
-#: src/cryptsetup.c:3369
+#: src/cryptsetup.c:3419
 msgid "Command requires device as argument."
 msgstr "Kommandoen kræver enhed som argument."
 
-#: src/cryptsetup.c:3391
+#: src/cryptsetup.c:3441
 msgid "Only LUKS2 format is currently supported. Please use cryptsetup-reencrypt tool for LUKS1."
 msgstr "Kun formatet LUKS2 er i øjeblikket understøttet. Brug venligst værktøjet cryptsetup-reencrypt for LUKS1."
 
-#: src/cryptsetup.c:3403
+#: src/cryptsetup.c:3453
 msgid "Legacy offline reencryption already in-progress. Use cryptsetup-reencrypt utility."
 msgstr "Forældet frakoblet omkryptering er allerede i gang. Brug redskabet cryptsetup-reencrypt."
 
-#: src/cryptsetup.c:3413 src/cryptsetup_reencrypt.c:196
+#: src/cryptsetup.c:3463 src/cryptsetup_reencrypt.c:196
 msgid "Reencryption of device with integrity profile is not supported."
 msgstr "Omkryptering af enhed med integritetsprofil er ikke understøttet."
 
-#: src/cryptsetup.c:3421
+#: src/cryptsetup.c:3471
 msgid "LUKS2 reencryption already initialized. Aborting operation."
 msgstr "LUKS2-omkryptering er allerede initialiseret. Afbryder operation."
 
-#: src/cryptsetup.c:3425
+#: src/cryptsetup.c:3475
 msgid "LUKS2 device is not in reencryption."
 msgstr "LUKS2-enheden er ikke i omkryptering."
 
-#: src/cryptsetup.c:3452
+#: src/cryptsetup.c:3502
 msgid "<device> [--type <type>] [<name>]"
 msgstr "<enhed> [--type <type>] [<navn>]"
 
-#: src/cryptsetup.c:3452 src/veritysetup.c:408 src/integritysetup.c:493
+#: src/cryptsetup.c:3502 src/veritysetup.c:408 src/integritysetup.c:493
 msgid "open device as <name>"
 msgstr "åbn enhed som <navn>"
 
-#: src/cryptsetup.c:3453 src/cryptsetup.c:3454 src/cryptsetup.c:3455
+#: src/cryptsetup.c:3503 src/cryptsetup.c:3504 src/cryptsetup.c:3505
 #: src/veritysetup.c:409 src/veritysetup.c:410 src/integritysetup.c:494
 #: src/integritysetup.c:495
 msgid "<name>"
 msgstr "<navn>"
 
-#: src/cryptsetup.c:3453 src/veritysetup.c:409 src/integritysetup.c:494
+#: src/cryptsetup.c:3503 src/veritysetup.c:409 src/integritysetup.c:494
 msgid "close device (remove mapping)"
 msgstr "luk enhed (fjern oversættelse)"
 
-#: src/cryptsetup.c:3454
+#: src/cryptsetup.c:3504
 msgid "resize active device"
 msgstr "ændr størrelse på aktiv enhed"
 
-#: src/cryptsetup.c:3455
+#: src/cryptsetup.c:3505
 msgid "show device status"
 msgstr "vis enhedsstatus"
 
-#: src/cryptsetup.c:3456
+#: src/cryptsetup.c:3506
 msgid "[--cipher <cipher>]"
 msgstr "[--cipher <krypteringsalgoritme>]"
 
-#: src/cryptsetup.c:3456
+#: src/cryptsetup.c:3506
 msgid "benchmark cipher"
 msgstr "krypteringsalgoritme for sammenligning"
 
-#: src/cryptsetup.c:3457 src/cryptsetup.c:3458 src/cryptsetup.c:3459
-#: src/cryptsetup.c:3460 src/cryptsetup.c:3461 src/cryptsetup.c:3468
-#: src/cryptsetup.c:3469 src/cryptsetup.c:3470 src/cryptsetup.c:3471
-#: src/cryptsetup.c:3472 src/cryptsetup.c:3473 src/cryptsetup.c:3474
-#: src/cryptsetup.c:3475 src/cryptsetup.c:3476
+#: src/cryptsetup.c:3507 src/cryptsetup.c:3508 src/cryptsetup.c:3509
+#: src/cryptsetup.c:3510 src/cryptsetup.c:3511 src/cryptsetup.c:3518
+#: src/cryptsetup.c:3519 src/cryptsetup.c:3520 src/cryptsetup.c:3521
+#: src/cryptsetup.c:3522 src/cryptsetup.c:3523 src/cryptsetup.c:3524
+#: src/cryptsetup.c:3525 src/cryptsetup.c:3526
 msgid "<device>"
 msgstr "<enhed>"
 
-#: src/cryptsetup.c:3457
+#: src/cryptsetup.c:3507
 msgid "try to repair on-disk metadata"
 msgstr "prøv at reparere on-disk-metadata"
 
-#: src/cryptsetup.c:3458
+#: src/cryptsetup.c:3508
 msgid "reencrypt LUKS2 device"
 msgstr "omkrypter LUKS2-enhed"
 
-#: src/cryptsetup.c:3459
+#: src/cryptsetup.c:3509
 msgid "erase all keyslots (remove encryption key)"
 msgstr "slet alle nøglepladser (fjern krypteringsnøgle)"
 
-#: src/cryptsetup.c:3460
+#: src/cryptsetup.c:3510
 msgid "convert LUKS from/to LUKS2 format"
 msgstr "konverter LUKS fra/til LUKS2-format"
 
-#: src/cryptsetup.c:3461
+#: src/cryptsetup.c:3511
 msgid "set permanent configuration options for LUKS2"
 msgstr "angiv permanente konfigurationstilvalg for LUKS2"
 
-#: src/cryptsetup.c:3462 src/cryptsetup.c:3463
+#: src/cryptsetup.c:3512 src/cryptsetup.c:3513
 msgid "<device> [<new key file>]"
 msgstr "<enhed> [<ny nøglefil>]"
 
-#: src/cryptsetup.c:3462
+#: src/cryptsetup.c:3512
 msgid "formats a LUKS device"
 msgstr "formaterer en LUKS-enhed"
 
-#: src/cryptsetup.c:3463
+#: src/cryptsetup.c:3513
 msgid "add key to LUKS device"
 msgstr "tilføj nøgle til LUKS-enhed"
 
-#: src/cryptsetup.c:3464 src/cryptsetup.c:3465 src/cryptsetup.c:3466
+#: src/cryptsetup.c:3514 src/cryptsetup.c:3515 src/cryptsetup.c:3516
 msgid "<device> [<key file>]"
 msgstr "<enhed> [<nøglefil>]"
 
-#: src/cryptsetup.c:3464
+#: src/cryptsetup.c:3514
 msgid "removes supplied key or key file from LUKS device"
 msgstr "fjerner leveret nøgle eller nøglefil fra LUKS-enhed"
 
-#: src/cryptsetup.c:3465
+#: src/cryptsetup.c:3515
 msgid "changes supplied key or key file of LUKS device"
 msgstr "ændrer leveret nøgle eller nøglefil for LUKS-enhed"
 
-#: src/cryptsetup.c:3466
+#: src/cryptsetup.c:3516
 msgid "converts a key to new pbkdf parameters"
 msgstr "konverterer en nøgle til nye pbkdf-parametre"
 
-#: src/cryptsetup.c:3467
+#: src/cryptsetup.c:3517
 msgid "<device> <key slot>"
 msgstr "<enhed> <nøgleplads>"
 
-#: src/cryptsetup.c:3467
+#: src/cryptsetup.c:3517
 msgid "wipes key with number <key slot> from LUKS device"
 msgstr "rydder nøgle med nummer <nøgleplads> fra LUKS-enhed"
 
-#: src/cryptsetup.c:3468
+#: src/cryptsetup.c:3518
 msgid "print UUID of LUKS device"
 msgstr "vis UUID for lUKS-enhed"
 
-#: src/cryptsetup.c:3469
+#: src/cryptsetup.c:3519
 msgid "tests <device> for LUKS partition header"
 msgstr "tester <enhed> for LUKS-partitionsteksthoved"
 
-#: src/cryptsetup.c:3470
+#: src/cryptsetup.c:3520
 msgid "dump LUKS partition information"
 msgstr "dump LUKS-partitionsinformation"
 
-#: src/cryptsetup.c:3471
+#: src/cryptsetup.c:3521
 msgid "dump TCRYPT device information"
 msgstr "dump TCRYPT-enhedsinformation"
 
-#: src/cryptsetup.c:3472
+#: src/cryptsetup.c:3522
 msgid "dump BITLK device information"
 msgstr "dump BITLK-enhedsinformation"
 
-#: src/cryptsetup.c:3473
+#: src/cryptsetup.c:3523
 msgid "Suspend LUKS device and wipe key (all IOs are frozen)"
 msgstr "Suspender LUKS-enhed og ryd nøgle (alle IO'er fryses fast)"
 
-#: src/cryptsetup.c:3474
+#: src/cryptsetup.c:3524
 msgid "Resume suspended LUKS device"
 msgstr "Genoptag suspenderet LUKS-enhed"
 
-#: src/cryptsetup.c:3475
+#: src/cryptsetup.c:3525
 msgid "Backup LUKS device header and keyslots"
 msgstr "Lav sikkerhedskopi af LUKS-enhedsteksthoved og nøglepladser"
 
-#: src/cryptsetup.c:3476
+#: src/cryptsetup.c:3526
 msgid "Restore LUKS device header and keyslots"
 msgstr "Gendan LUKS-teksthoved og nøglepladser"
 
-#: src/cryptsetup.c:3477
+#: src/cryptsetup.c:3527
 msgid "<add|remove|import|export> <device>"
 msgstr "<add|remove|import|export> <enhed>"
 
-#: src/cryptsetup.c:3477
+#: src/cryptsetup.c:3527
 msgid "Manipulate LUKS2 tokens"
 msgstr "Manipuler LUKS2-symboler"
 
-#: src/cryptsetup.c:3495 src/veritysetup.c:426 src/integritysetup.c:511
+#: src/cryptsetup.c:3545 src/veritysetup.c:426 src/integritysetup.c:511
 msgid ""
 "\n"
 "<action> is one of:\n"
@@ -2396,7 +2417,7 @@ msgstr ""
 "\n"
 "<handling> er en af:\n"
 
-#: src/cryptsetup.c:3501
+#: src/cryptsetup.c:3551
 msgid ""
 "\n"
 "You can also use old <action> syntax aliases:\n"
@@ -2408,7 +2429,7 @@ msgstr ""
 "\topen: create (plainOpen), luksOpen, loopaesOpen, tcryptOpen, bitlkOpen\n"
 "\tclose: remove (plainClose), luksClose, loopaesClose, tcryptClose, bitlkClose\n"
 
-#: src/cryptsetup.c:3505
+#: src/cryptsetup.c:3555
 #, c-format
 msgid ""
 "\n"
@@ -2423,7 +2444,7 @@ msgstr ""
 "<nøgleplads> er LUKS-nøglens pladsnummer, der skal ændres\n"
 "<nøglefil> valgfri nøglefil for den nye nøgle for luksAddKey-handling\n"
 
-#: src/cryptsetup.c:3512
+#: src/cryptsetup.c:3562
 #, c-format
 msgid ""
 "\n"
@@ -2432,7 +2453,7 @@ msgstr ""
 "\n"
 "Standardindkompileret metadataformat er %s (for luksFormat-handling).\n"
 
-#: src/cryptsetup.c:3517
+#: src/cryptsetup.c:3567
 #, c-format
 msgid ""
 "\n"
@@ -2449,7 +2470,7 @@ msgstr ""
 "Standard-PBKDF for LUKS2: %s\n"
 "\tTterationtid: %d, hukommelse krævet: %dkB, parallelle tråde: %d\n"
 
-#: src/cryptsetup.c:3528
+#: src/cryptsetup.c:3578
 #, c-format
 msgid ""
 "\n"
@@ -2464,90 +2485,90 @@ msgstr ""
 "\tplain: %s, Nøgle: %d bit, Adgangskodehashing: %s\n"
 "\tLUKS: %s, Nøgle: %d bit, LUKS-teksthovedhashing: %s, RNG: %s\n"
 
-#: src/cryptsetup.c:3537
+#: src/cryptsetup.c:3587
 msgid "\tLUKS: Default keysize with XTS mode (two internal keys) will be doubled.\n"
 msgstr "\tLUKS: Standardstørrelse på nøgle med XTS-tilstand (to interne nøgler) vil blive fordoblet.\n"
 
-#: src/cryptsetup.c:3555 src/veritysetup.c:587 src/integritysetup.c:665
+#: src/cryptsetup.c:3605 src/veritysetup.c:587 src/integritysetup.c:665
 #, c-format
 msgid "%s: requires %s as arguments"
 msgstr "%s: kræver %s som argumenter"
 
-#: src/cryptsetup.c:3587 src/veritysetup.c:472 src/integritysetup.c:553
+#: src/cryptsetup.c:3637 src/veritysetup.c:472 src/integritysetup.c:553
 #: src/cryptsetup_reencrypt.c:1627
 msgid "Show this help message"
 msgstr "Vis denne hjælpetekst"
 
-#: src/cryptsetup.c:3588 src/veritysetup.c:473 src/integritysetup.c:554
+#: src/cryptsetup.c:3638 src/veritysetup.c:473 src/integritysetup.c:554
 #: src/cryptsetup_reencrypt.c:1628
 msgid "Display brief usage"
 msgstr "Vis en kort brugsmanual"
 
-#: src/cryptsetup.c:3589 src/veritysetup.c:474 src/integritysetup.c:555
+#: src/cryptsetup.c:3639 src/veritysetup.c:474 src/integritysetup.c:555
 #: src/cryptsetup_reencrypt.c:1629
 msgid "Print package version"
 msgstr "Vis pakkeversion"
 
-#: src/cryptsetup.c:3593 src/veritysetup.c:478 src/integritysetup.c:559
+#: src/cryptsetup.c:3643 src/veritysetup.c:478 src/integritysetup.c:559
 #: src/cryptsetup_reencrypt.c:1633
 msgid "Help options:"
 msgstr "Hjælpetilvalg:"
 
-#: src/cryptsetup.c:3594 src/veritysetup.c:479 src/integritysetup.c:560
+#: src/cryptsetup.c:3644 src/veritysetup.c:479 src/integritysetup.c:560
 #: src/cryptsetup_reencrypt.c:1634
 msgid "Shows more detailed error messages"
 msgstr "Viser mere detaljerede fejlbeskeder"
 
-#: src/cryptsetup.c:3595 src/veritysetup.c:480 src/integritysetup.c:561
+#: src/cryptsetup.c:3645 src/veritysetup.c:480 src/integritysetup.c:561
 #: src/cryptsetup_reencrypt.c:1635
 msgid "Show debug messages"
 msgstr "Vis fejlsøgningsbeskeder"
 
-#: src/cryptsetup.c:3596
+#: src/cryptsetup.c:3646
 msgid "Show debug messages including JSON metadata"
 msgstr "Vis fejlsøgningsbeskeder inklusive JSON-metadata"
 
-#: src/cryptsetup.c:3597 src/cryptsetup_reencrypt.c:1637
+#: src/cryptsetup.c:3647 src/cryptsetup_reencrypt.c:1637
 msgid "The cipher used to encrypt the disk (see /proc/crypto)"
 msgstr "Krypteringsalgoritmen brugt til at kryptere disken (se /proc/crypto)"
 
-#: src/cryptsetup.c:3598 src/cryptsetup_reencrypt.c:1639
+#: src/cryptsetup.c:3648 src/cryptsetup_reencrypt.c:1639
 msgid "The hash used to create the encryption key from the passphrase"
 msgstr "Hashen brugt til at oprette krypteringsnøglen fra adgangsfrasen"
 
-#: src/cryptsetup.c:3599
+#: src/cryptsetup.c:3649
 msgid "Verifies the passphrase by asking for it twice"
 msgstr "Verificerer adgangsfrasen ved at anmode om den to gange"
 
-#: src/cryptsetup.c:3600 src/cryptsetup_reencrypt.c:1641
+#: src/cryptsetup.c:3650 src/cryptsetup_reencrypt.c:1641
 msgid "Read the key from a file"
 msgstr "Læs nøglen fra en fil"
 
-#: src/cryptsetup.c:3601
+#: src/cryptsetup.c:3651
 msgid "Read the volume (master) key from file."
 msgstr "Læs diskenhedens (master) nøgle fra fil."
 
-#: src/cryptsetup.c:3602
+#: src/cryptsetup.c:3652
 msgid "Dump volume (master) key instead of keyslots info"
 msgstr "Dump diskenheds (master) nøgle i stedet for information om nøgleplads"
 
-#: src/cryptsetup.c:3603 src/cryptsetup_reencrypt.c:1638
+#: src/cryptsetup.c:3653 src/cryptsetup_reencrypt.c:1638
 msgid "The size of the encryption key"
 msgstr "Krypteringsnøglens størrelse"
 
-#: src/cryptsetup.c:3603 src/cryptsetup.c:3666 src/integritysetup.c:579
+#: src/cryptsetup.c:3653 src/cryptsetup.c:3716 src/integritysetup.c:579
 #: src/integritysetup.c:583 src/integritysetup.c:587
 #: src/cryptsetup_reencrypt.c:1638
 msgid "BITS"
 msgstr "BIT"
 
-#: src/cryptsetup.c:3604 src/cryptsetup_reencrypt.c:1654
+#: src/cryptsetup.c:3654 src/cryptsetup_reencrypt.c:1654
 msgid "Limits the read from keyfile"
 msgstr "Begræns læsningen fra nøglefil"
 
-#: src/cryptsetup.c:3604 src/cryptsetup.c:3605 src/cryptsetup.c:3606
-#: src/cryptsetup.c:3607 src/cryptsetup.c:3610 src/cryptsetup.c:3663
-#: src/cryptsetup.c:3664 src/cryptsetup.c:3672 src/cryptsetup.c:3673
+#: src/cryptsetup.c:3654 src/cryptsetup.c:3655 src/cryptsetup.c:3656
+#: src/cryptsetup.c:3657 src/cryptsetup.c:3660 src/cryptsetup.c:3713
+#: src/cryptsetup.c:3714 src/cryptsetup.c:3722 src/cryptsetup.c:3723
 #: src/veritysetup.c:483 src/veritysetup.c:484 src/veritysetup.c:485
 #: src/veritysetup.c:488 src/veritysetup.c:489 src/integritysetup.c:568
 #: src/integritysetup.c:574 src/integritysetup.c:575
@@ -2556,368 +2577,368 @@ msgstr "Begræns læsningen fra nøglefil"
 msgid "bytes"
 msgstr "byte"
 
-#: src/cryptsetup.c:3605 src/cryptsetup_reencrypt.c:1653
+#: src/cryptsetup.c:3655 src/cryptsetup_reencrypt.c:1653
 msgid "Number of bytes to skip in keyfile"
 msgstr "Antallet af byte at udelade i nøglefil"
 
-#: src/cryptsetup.c:3606
+#: src/cryptsetup.c:3656
 msgid "Limits the read from newly added keyfile"
 msgstr "Begræns læsningnen fra nyligt tilføjet nøglefil"
 
-#: src/cryptsetup.c:3607
+#: src/cryptsetup.c:3657
 msgid "Number of bytes to skip in newly added keyfile"
 msgstr "Antallet af byte at udelade i senest tilføjet nøglefil"
 
-#: src/cryptsetup.c:3608
+#: src/cryptsetup.c:3658
 msgid "Slot number for new key (default is first free)"
 msgstr "Pladsnummer for ny nøgle (standard er den første ledige)"
 
-#: src/cryptsetup.c:3609
+#: src/cryptsetup.c:3659
 msgid "The size of the device"
 msgstr "Størrelse på enheden"
 
-#: src/cryptsetup.c:3609 src/cryptsetup.c:3611 src/cryptsetup.c:3612
-#: src/cryptsetup.c:3618 src/integritysetup.c:569 src/integritysetup.c:576
+#: src/cryptsetup.c:3659 src/cryptsetup.c:3661 src/cryptsetup.c:3662
+#: src/cryptsetup.c:3668 src/integritysetup.c:569 src/integritysetup.c:576
 msgid "SECTORS"
 msgstr "SEKTORER"
 
-#: src/cryptsetup.c:3610 src/cryptsetup_reencrypt.c:1656
+#: src/cryptsetup.c:3660 src/cryptsetup_reencrypt.c:1656
 msgid "Use only specified device size (ignore rest of device). DANGEROUS!"
 msgstr "Brug kun specificeret enhedstørrelse (ignorer resten af enheden). FARLIGT!"
 
-#: src/cryptsetup.c:3611
+#: src/cryptsetup.c:3661
 msgid "The start offset in the backend device"
 msgstr "Startforskydningen i motorenheden"
 
-#: src/cryptsetup.c:3612
+#: src/cryptsetup.c:3662
 msgid "How many sectors of the encrypted data to skip at the beginning"
 msgstr "Antal sektorer med krypterede data som skal udelades i begyndelsen"
 
-#: src/cryptsetup.c:3613
+#: src/cryptsetup.c:3663
 msgid "Create a readonly mapping"
 msgstr "Opret en skrivebeskyttet oversættelse"
 
-#: src/cryptsetup.c:3614 src/integritysetup.c:562
+#: src/cryptsetup.c:3664 src/integritysetup.c:562
 #: src/cryptsetup_reencrypt.c:1644
 msgid "Do not ask for confirmation"
 msgstr "Anmod ikke om bekræftelse"
 
-#: src/cryptsetup.c:3615
+#: src/cryptsetup.c:3665
 msgid "Timeout for interactive passphrase prompt (in seconds)"
 msgstr "Tidsudløb for interaktiv adgangsfraseprompt (i sekunder)"
 
-#: src/cryptsetup.c:3615 src/cryptsetup.c:3616 src/integritysetup.c:563
+#: src/cryptsetup.c:3665 src/cryptsetup.c:3666 src/integritysetup.c:563
 #: src/cryptsetup_reencrypt.c:1645
 msgid "secs"
 msgstr "sek"
 
-#: src/cryptsetup.c:3616 src/integritysetup.c:563
+#: src/cryptsetup.c:3666 src/integritysetup.c:563
 #: src/cryptsetup_reencrypt.c:1645
 msgid "Progress line update (in seconds)"
 msgstr "Statuslinjeopdatering (i sekunder)"
 
-#: src/cryptsetup.c:3617 src/cryptsetup_reencrypt.c:1646
+#: src/cryptsetup.c:3667 src/cryptsetup_reencrypt.c:1646
 msgid "How often the input of the passphrase can be retried"
 msgstr "Hvor ofte inddata for adgangsfrasen kan indhentes"
 
-#: src/cryptsetup.c:3618
+#: src/cryptsetup.c:3668
 msgid "Align payload at <n> sector boundaries - for luksFormat"
 msgstr "Juster belastning ved <n> sektorgrænser - for luksFormat"
 
-#: src/cryptsetup.c:3619
+#: src/cryptsetup.c:3669
 msgid "File with LUKS header and keyslots backup"
 msgstr "Fil med LUKS-teksthoved og sikkerhedskopi af nøglepladser"
 
-#: src/cryptsetup.c:3620 src/cryptsetup_reencrypt.c:1647
+#: src/cryptsetup.c:3670 src/cryptsetup_reencrypt.c:1647
 msgid "Use /dev/random for generating volume key"
 msgstr "Brug /dev/random til oprettelse af diskenhedsnøgle"
 
-#: src/cryptsetup.c:3621 src/cryptsetup_reencrypt.c:1648
+#: src/cryptsetup.c:3671 src/cryptsetup_reencrypt.c:1648
 msgid "Use /dev/urandom for generating volume key"
 msgstr "Brug /dev/urandom til oprettelse af diskenhedsnøgle"
 
-#: src/cryptsetup.c:3622
+#: src/cryptsetup.c:3672
 msgid "Share device with another non-overlapping crypt segment"
 msgstr "Del enhed med et andet ikkeoverlappende kryptsegment"
 
-#: src/cryptsetup.c:3623 src/veritysetup.c:492
+#: src/cryptsetup.c:3673 src/veritysetup.c:492
 msgid "UUID for device to use"
 msgstr "UUID som enheden skal bruge"
 
-#: src/cryptsetup.c:3624 src/integritysetup.c:599
+#: src/cryptsetup.c:3674 src/integritysetup.c:599
 msgid "Allow discards (aka TRIM) requests for device"
 msgstr "Tillader fjernelsesforespørgsler (a.k.a. TRIM) for enhed"
 
-#: src/cryptsetup.c:3625 src/cryptsetup_reencrypt.c:1665
+#: src/cryptsetup.c:3675 src/cryptsetup_reencrypt.c:1665
 msgid "Device or file with separated LUKS header"
 msgstr "Enhed eller fil med adskilt LUKS-teksthoved"
 
-#: src/cryptsetup.c:3626
+#: src/cryptsetup.c:3676
 msgid "Do not activate device, just check passphrase"
 msgstr "Aktiver ikke enhed, kontroller bare adgangsfrase"
 
-#: src/cryptsetup.c:3627
+#: src/cryptsetup.c:3677
 msgid "Use hidden header (hidden TCRYPT device)"
 msgstr "Brug skjult teksthoved (skjult TCRYPT-enhed)"
 
-#: src/cryptsetup.c:3628
+#: src/cryptsetup.c:3678
 msgid "Device is system TCRYPT drive (with bootloader)"
 msgstr "Enhed er system-TCRYPT-drev (med opstartsindlæser)"
 
-#: src/cryptsetup.c:3629
+#: src/cryptsetup.c:3679
 msgid "Use backup (secondary) TCRYPT header"
 msgstr "Brug sikkerhedskopi (sekundær) TCRYPT-teksthoved"
 
-#: src/cryptsetup.c:3630
+#: src/cryptsetup.c:3680
 msgid "Scan also for VeraCrypt compatible device"
 msgstr "Skan også for VeraCrypt-kompatibel enhed"
 
-#: src/cryptsetup.c:3631
+#: src/cryptsetup.c:3681
 msgid "Personal Iteration Multiplier for VeraCrypt compatible device"
 msgstr "Personlig iterationmultiplikator for VeraCrypt-kompatibel enhed"
 
-#: src/cryptsetup.c:3632
+#: src/cryptsetup.c:3682
 msgid "Query Personal Iteration Multiplier for VeraCrypt compatible device"
 msgstr "Forespørg personlig iterationmultiplikator for VeraCrypt-kompatibel enhed"
 
-#: src/cryptsetup.c:3633
+#: src/cryptsetup.c:3683
 msgid "Type of device metadata: luks, luks1, luks2, plain, loopaes, tcrypt, bitlk"
 msgstr "Type for enhedsmetadata: luks, luks1, luks2, plain, loopaes, tcrypt, bitlk"
 
-#: src/cryptsetup.c:3634
+#: src/cryptsetup.c:3684
 msgid "Disable password quality check (if enabled)"
 msgstr "Deaktiver kontrol af adgangskodens kvalitet (hvis aktiveret)"
 
-#: src/cryptsetup.c:3635
+#: src/cryptsetup.c:3685
 msgid "Use dm-crypt same_cpu_crypt performance compatibility option"
 msgstr "Brug tilvalgene dm-crypt og same_cpu_crypt for ydelseskompatibilitet"
 
-#: src/cryptsetup.c:3636
+#: src/cryptsetup.c:3686
 msgid "Use dm-crypt submit_from_crypt_cpus performance compatibility option"
 msgstr "Brug tilvalgene dm-crypt og submit_from_crypt_cpus for ydelseskompatibilitet"
 
-#: src/cryptsetup.c:3637
+#: src/cryptsetup.c:3687
 msgid "Bypass dm-crypt workqueue and process read requests synchronously"
 msgstr ""
 
-#: src/cryptsetup.c:3638
+#: src/cryptsetup.c:3688
 msgid "Bypass dm-crypt workqueue and process write requests synchronously"
 msgstr ""
 
-#: src/cryptsetup.c:3639
+#: src/cryptsetup.c:3689
 msgid "Device removal is deferred until the last user closes it"
 msgstr "Enhedsfjernelse er udskudt indtil den sidste bruger lukker enheden"
 
-#: src/cryptsetup.c:3640
+#: src/cryptsetup.c:3690
 msgid "Use global lock to serialize memory hard PBKDF (OOM workaround)"
 msgstr "Brug global lås til at serialisere memory-hard-PBKDF (OOM-alternativ)"
 
-#: src/cryptsetup.c:3641
+#: src/cryptsetup.c:3691
 msgid "PBKDF iteration time for LUKS (in ms)"
 msgstr "PBKDF-iterationstid for LUKS (i ms)"
 
-#: src/cryptsetup.c:3641 src/cryptsetup_reencrypt.c:1643
+#: src/cryptsetup.c:3691 src/cryptsetup_reencrypt.c:1643
 msgid "msecs"
 msgstr "ms"
 
-#: src/cryptsetup.c:3642 src/cryptsetup_reencrypt.c:1661
+#: src/cryptsetup.c:3692 src/cryptsetup_reencrypt.c:1661
 msgid "PBKDF algorithm (for LUKS2): argon2i, argon2id, pbkdf2"
 msgstr "PBKDF-algoritme (for LUKS2): argon2i, argon2id, pbkdf2"
 
-#: src/cryptsetup.c:3643 src/cryptsetup_reencrypt.c:1662
+#: src/cryptsetup.c:3693 src/cryptsetup_reencrypt.c:1662
 msgid "PBKDF memory cost limit"
 msgstr "PBKDF-hukommelsesomkostningsbegrænsning"
 
-#: src/cryptsetup.c:3643 src/cryptsetup_reencrypt.c:1662
+#: src/cryptsetup.c:3693 src/cryptsetup_reencrypt.c:1662
 msgid "kilobytes"
 msgstr "kilobyte"
 
-#: src/cryptsetup.c:3644 src/cryptsetup_reencrypt.c:1663
+#: src/cryptsetup.c:3694 src/cryptsetup_reencrypt.c:1663
 msgid "PBKDF parallel cost"
 msgstr "PBKDF-parallel omkostning"
 
-#: src/cryptsetup.c:3644 src/cryptsetup_reencrypt.c:1663
+#: src/cryptsetup.c:3694 src/cryptsetup_reencrypt.c:1663
 msgid "threads"
 msgstr "tråde"
 
-#: src/cryptsetup.c:3645 src/cryptsetup_reencrypt.c:1664
+#: src/cryptsetup.c:3695 src/cryptsetup_reencrypt.c:1664
 msgid "PBKDF iterations cost (forced, disables benchmark)"
 msgstr "PBKDF-iterationsomkostning (tvunget, deaktiverer sammenligning)"
 
-#: src/cryptsetup.c:3646
+#: src/cryptsetup.c:3696
 msgid "Keyslot priority: ignore, normal, prefer"
 msgstr "Nøglepladsprioritet: ignore, normal, prefer"
 
-#: src/cryptsetup.c:3647
+#: src/cryptsetup.c:3697
 msgid "Disable locking of on-disk metadata"
 msgstr "Deaktiver låsning af on-disk-metadata"
 
-#: src/cryptsetup.c:3648
+#: src/cryptsetup.c:3698
 msgid "Disable loading volume keys via kernel keyring"
 msgstr "Deaktiver indlæsning af diskenhedsnøgler via kernenøglering"
 
-#: src/cryptsetup.c:3649
+#: src/cryptsetup.c:3699
 msgid "Data integrity algorithm (LUKS2 only)"
 msgstr "Dataintegritetsalgoritme (kun LUKS2)"
 
-#: src/cryptsetup.c:3650 src/integritysetup.c:590
+#: src/cryptsetup.c:3700 src/integritysetup.c:590
 msgid "Disable journal for integrity device"
 msgstr "Deaktiver journal for integritetsenhed"
 
-#: src/cryptsetup.c:3651 src/integritysetup.c:564
+#: src/cryptsetup.c:3701 src/integritysetup.c:564
 msgid "Do not wipe device after format"
 msgstr "Ryd ikke enhed efter formatering"
 
-#: src/cryptsetup.c:3652 src/integritysetup.c:594
+#: src/cryptsetup.c:3702 src/integritysetup.c:594
 msgid "Use inefficient legacy padding (old kernels)"
 msgstr "Brug ineffektive forældede mellemrum (gamle kerner)"
 
-#: src/cryptsetup.c:3653
+#: src/cryptsetup.c:3703
 msgid "Do not ask for passphrase if activation by token fails"
 msgstr "Spørg ikke om adgangsfrase hvis aktivering via symbol mislykkes"
 
-#: src/cryptsetup.c:3654
+#: src/cryptsetup.c:3704
 msgid "Token number (default: any)"
 msgstr "Symbolnummer (standard: alle)"
 
-#: src/cryptsetup.c:3655
+#: src/cryptsetup.c:3705
 msgid "Key description"
 msgstr "Nøglebeskrivelse"
 
-#: src/cryptsetup.c:3656
+#: src/cryptsetup.c:3706
 msgid "Encryption sector size (default: 512 bytes)"
 msgstr "Sektorstørrelse for kryptering (standard: 512 byte)"
 
-#: src/cryptsetup.c:3657
+#: src/cryptsetup.c:3707
 #, fuzzy
 msgid "Use IV counted in sector size (not in 512 bytes)"
 msgstr "Sektorstørrelse for kryptering (standard: 512 byte)"
 
-#: src/cryptsetup.c:3658
+#: src/cryptsetup.c:3708
 msgid "Set activation flags persistent for device"
 msgstr "Angiv aktiveringsflag vedvarende for enhed"
 
-#: src/cryptsetup.c:3659
+#: src/cryptsetup.c:3709
 msgid "Set label for the LUKS2 device"
 msgstr "Angiv etiket for LUKS2-enhed"
 
-#: src/cryptsetup.c:3660
+#: src/cryptsetup.c:3710
 msgid "Set subsystem label for the LUKS2 device"
 msgstr "Angiv undersystemetiket for LUKS2-enhed"
 
-#: src/cryptsetup.c:3661
+#: src/cryptsetup.c:3711
 #, fuzzy
 msgid "Create or dump unbound (no assigned data segment) LUKS2 keyslot"
 msgstr "Opret ubunden (intet tildelt datasegment) LUKS2-nøgleplads"
 
-#: src/cryptsetup.c:3662
+#: src/cryptsetup.c:3712
 msgid "Read or write the json from or to a file"
 msgstr "Læs eller skriv json fra eller til en fil"
 
-#: src/cryptsetup.c:3663
+#: src/cryptsetup.c:3713
 msgid "LUKS2 header metadata area size"
 msgstr "Størrelse på metadataområdet for LUKS2-teksthovedet"
 
-#: src/cryptsetup.c:3664
+#: src/cryptsetup.c:3714
 msgid "LUKS2 header keyslots area size"
 msgstr "Størrelse på nøglepladsområdet for LUKS2-teksthovedet"
 
-#: src/cryptsetup.c:3665
+#: src/cryptsetup.c:3715
 msgid "Refresh (reactivate) device with new parameters"
 msgstr "Opdater (genaktiver) enhed med nye parametre"
 
-#: src/cryptsetup.c:3666
+#: src/cryptsetup.c:3716
 msgid "LUKS2 keyslot: The size of the encryption key"
 msgstr "LUKS2-nøgleplads: Krypteringsnøglens størrelse"
 
-#: src/cryptsetup.c:3667
+#: src/cryptsetup.c:3717
 msgid "LUKS2 keyslot: The cipher used for keyslot encryption"
 msgstr "LUKS2-nøgleplads: krypteringsalgoritmen brugt for nøglepladskryptering"
 
-#: src/cryptsetup.c:3668
+#: src/cryptsetup.c:3718
 msgid "Encrypt LUKS2 device (in-place encryption)."
 msgstr "Krypter LUKS2-enhed (på stedet kryptering)."
 
-#: src/cryptsetup.c:3669
+#: src/cryptsetup.c:3719
 msgid "Decrypt LUKS2 device (remove encryption)."
 msgstr "Dekrypter LUKS2-enhed (fjern kryptering)."
 
-#: src/cryptsetup.c:3670
+#: src/cryptsetup.c:3720
 msgid "Initialize LUKS2 reencryption in metadata only."
 msgstr "Initialiser LUKS2-omkryptering kun i metadata."
 
-#: src/cryptsetup.c:3671
+#: src/cryptsetup.c:3721
 msgid "Resume initialized LUKS2 reencryption only."
 msgstr "Genoptag kun initialiseret LUKS2-omkryptering."
 
-#: src/cryptsetup.c:3672 src/cryptsetup_reencrypt.c:1655
+#: src/cryptsetup.c:3722 src/cryptsetup_reencrypt.c:1655
 msgid "Reduce data device size (move data offset). DANGEROUS!"
 msgstr "Reducer dataenhedstørrelse (flyt dataforskydning). FARLIGT!"
 
-#: src/cryptsetup.c:3673
+#: src/cryptsetup.c:3723
 msgid "Maximal reencryption hotzone size."
 msgstr "Maksimal størrelse for omkrypteringshotzone."
 
-#: src/cryptsetup.c:3674
+#: src/cryptsetup.c:3724
 msgid "Reencryption hotzone resilience type (checksum,journal,none)"
 msgstr "Resilience-type for omkrypteringshotzonen (checksum,journal,none)"
 
-#: src/cryptsetup.c:3675
+#: src/cryptsetup.c:3725
 msgid "Reencryption hotzone checksums hash"
 msgstr "Kontrolsumshash for omkrypteringshotzonen"
 
-#: src/cryptsetup.c:3676
+#: src/cryptsetup.c:3726
 msgid "Override device autodetection of dm device to be reencrypted"
 msgstr "Overskriv automatisk registrering af enhed for dm-enhed der skal omkrypteres"
 
-#: src/cryptsetup.c:3692 src/veritysetup.c:515 src/integritysetup.c:615
+#: src/cryptsetup.c:3742 src/veritysetup.c:515 src/integritysetup.c:615
 msgid "[OPTION...] <action> <action-specific>"
 msgstr "[TILVALG...] <handling> <handling-specifik>"
 
-#: src/cryptsetup.c:3747 src/veritysetup.c:551 src/integritysetup.c:626
+#: src/cryptsetup.c:3797 src/veritysetup.c:551 src/integritysetup.c:626
 msgid "Argument <action> missing."
 msgstr "Argument <handling> mangler."
 
-#: src/cryptsetup.c:3817 src/veritysetup.c:582 src/integritysetup.c:660
+#: src/cryptsetup.c:3867 src/veritysetup.c:582 src/integritysetup.c:660
 msgid "Unknown action."
 msgstr "Ukendt handling."
 
-#: src/cryptsetup.c:3827
+#: src/cryptsetup.c:3877
 #, fuzzy
 msgid "Options --refresh and --test-passphrase are mutually exclusive."
 msgstr "Tilvalgene --refresh og --test-passphrase udelukker hinanden.\n"
 
-#: src/cryptsetup.c:3832
+#: src/cryptsetup.c:3882
 #, fuzzy
 msgid "Option --deferred is allowed only for close command."
 msgstr "Tilvalget --deferred er kun tilladt for kommandoen close (luk).\n"
 
-#: src/cryptsetup.c:3837
+#: src/cryptsetup.c:3887
 #, fuzzy
 msgid "Option --shared is allowed only for open of plain device."
 msgstr "Tilvalget --shared er kun tilladt for åbning af en ren enhed.\n"
 
-#: src/cryptsetup.c:3842 src/integritysetup.c:677
+#: src/cryptsetup.c:3892 src/integritysetup.c:677
 #, fuzzy
 msgid "Option --allow-discards is allowed only for open operation."
 msgstr "Tilvalget --allow-discards er kun tilladt for åbne operationer.\n"
 
-#: src/cryptsetup.c:3847
+#: src/cryptsetup.c:3897
 #, fuzzy
 msgid "Option --persistent is allowed only for open operation."
 msgstr "Tilvalget --persistent er kun tilladt for åben operation.\n"
 
-#: src/cryptsetup.c:3852
+#: src/cryptsetup.c:3902
 #, fuzzy
 msgid "Option --serialize-memory-hard-pbkdf is allowed only for open operation."
 msgstr "Tilvalget --serialize-memory-hard-pbkdf er kun tilladt for åbne operationer.\n"
 
-#: src/cryptsetup.c:3857
+#: src/cryptsetup.c:3907
 #, fuzzy
 msgid "Option --persistent is not allowed with --test-passphrase."
 msgstr "Tilvalget --persistent er ikke tilladt med --test-passphrase.\n"
 
-#: src/cryptsetup.c:3867
+#: src/cryptsetup.c:3917
 msgid ""
 "Option --key-size is allowed only for luksFormat, luksAddKey,\n"
 "open and benchmark actions. To limit read from keyfile use --keyfile-size=(bytes)."
@@ -2926,217 +2947,217 @@ msgstr ""
 "åbn- og sammenligningshandlinger. For at begrænse læsning fra nøglefilen bruges\n"
 "--keyfile-size=(bytes)."
 
-#: src/cryptsetup.c:3873
+#: src/cryptsetup.c:3923
 #, fuzzy
 msgid "Option --integrity is allowed only for luksFormat (LUKS2)."
 msgstr "Tilvalget --integrity er kun tilladt for luksFormat (LUKS2).\n"
 
-#: src/cryptsetup.c:3878
+#: src/cryptsetup.c:3928
 #, fuzzy
 msgid "Option --integrity-no-wipe can be used only for format action with integrity extension."
 msgstr "Tilvalget --integrity-no-wipe kan kun bruges for formathandling med integritetudvidelse.\n"
 
-#: src/cryptsetup.c:3884
+#: src/cryptsetup.c:3934
 #, fuzzy
 msgid "Options --label and --subsystem are allowed only for luksFormat and config LUKS2 operations."
 msgstr "Tilvalget --label og --subsystem er kun tilladt for luksFormat og config LUKS2-operationer.\n"
 
-#: src/cryptsetup.c:3890
+#: src/cryptsetup.c:3940
 #, fuzzy
 msgid "Option --test-passphrase is allowed only for open of LUKS, TCRYPT and BITLK devices."
 msgstr "Tilvalget --test-passphrase er kun tilladt for åbning af LUKS- TCRYPT- og BITLK-enheder.\n"
 
-#: src/cryptsetup.c:3895 src/cryptsetup_reencrypt.c:1728
+#: src/cryptsetup.c:3945 src/cryptsetup_reencrypt.c:1728
 msgid "Key size must be a multiple of 8 bits"
 msgstr "Nøglestørrelse skal gå op i 8 bit"
 
-#: src/cryptsetup.c:3901 src/cryptsetup_reencrypt.c:1412
+#: src/cryptsetup.c:3951 src/cryptsetup_reencrypt.c:1412
 #: src/cryptsetup_reencrypt.c:1733
 msgid "Key slot is invalid."
 msgstr "Nøgleplads er ugyldig."
 
-#: src/cryptsetup.c:3908
+#: src/cryptsetup.c:3958
 msgid "Option --key-file takes precedence over specified key file argument."
 msgstr "Tilvalget --key-file har forrang over specificeret nøglefilsargument."
 
-#: src/cryptsetup.c:3915 src/veritysetup.c:594 src/integritysetup.c:686
+#: src/cryptsetup.c:3965 src/veritysetup.c:594 src/integritysetup.c:686
 #: src/cryptsetup_reencrypt.c:1707
 msgid "Negative number for option not permitted."
 msgstr "Negativ nummer for tilvalg er ikke tilladt."
 
-#: src/cryptsetup.c:3919
+#: src/cryptsetup.c:3969
 msgid "Only one --key-file argument is allowed."
 msgstr "Kun et argument for --key-file er tilladt."
 
-#: src/cryptsetup.c:3923 src/cryptsetup_reencrypt.c:1699
+#: src/cryptsetup.c:3973 src/cryptsetup_reencrypt.c:1699
 #: src/cryptsetup_reencrypt.c:1737
 msgid "Only one of --use-[u]random options is allowed."
 msgstr "Kun et af tilvalgene --use-[u]random er tilladt."
 
-#: src/cryptsetup.c:3927
+#: src/cryptsetup.c:3977
 msgid "Option --use-[u]random is allowed only for luksFormat."
 msgstr "Tilvalget --use-[u]random er kun tilladt for luksFormat."
 
-#: src/cryptsetup.c:3931
+#: src/cryptsetup.c:3981
 msgid "Option --uuid is allowed only for luksFormat and luksUUID."
 msgstr "Tilvalget --uid er kun tilladt for luksFormat og luksUUID."
 
-#: src/cryptsetup.c:3935
+#: src/cryptsetup.c:3985
 msgid "Option --align-payload is allowed only for luksFormat."
 msgstr "Tilvalget --align-payload er kun tilladt for luksFormat."
 
-#: src/cryptsetup.c:3939
+#: src/cryptsetup.c:3989
 msgid "Options --luks2-metadata-size and --opt-luks2-keyslots-size are allowed only for luksFormat with LUKS2."
 msgstr "Tilvalgene --luks2-metadata-size og --opt-luks2-keyslots-size er kun tilladt for luksFormat med LUKS2."
 
-#: src/cryptsetup.c:3944
+#: src/cryptsetup.c:3994
 msgid "Invalid LUKS2 metadata size specification."
 msgstr "Ugyldig specifikation for størrelsen på LUKS2-metadata."
 
-#: src/cryptsetup.c:3948
+#: src/cryptsetup.c:3998
 msgid "Invalid LUKS2 keyslots size specification."
 msgstr "Ugyldig specifikation for størrelsen på LUKS2-nøgleplads."
 
-#: src/cryptsetup.c:3952
+#: src/cryptsetup.c:4002
 msgid "Options --align-payload and --offset cannot be combined."
 msgstr "Tilvalgene --align-payload og --offset kan ikke kombineres."
 
-#: src/cryptsetup.c:3958
+#: src/cryptsetup.c:4008
 #, fuzzy
 msgid "Option --skip is supported only for open of plain and loopaes devices."
 msgstr "Tilvalget --skip er kun understøttet for åbning af plain- og loopaes-enheder.\n"
 
-#: src/cryptsetup.c:3965
+#: src/cryptsetup.c:4015
 #, fuzzy
 msgid "Option --offset is supported only for open of plain and loopaes devices, luksFormat and device reencryption."
 msgstr "Tilvalget --offset er kun understøttet for åbning af plain- og loopaes-enheder, luksFormat og enhedsomkryptering.\n"
 
-#: src/cryptsetup.c:3971
+#: src/cryptsetup.c:4021
 #, fuzzy
 msgid "Option --tcrypt-hidden, --tcrypt-system or --tcrypt-backup is supported only for TCRYPT device."
 msgstr "Tilvalgene --tcrypt-hidden, --tcrypt-system eller --tcrypt-backup er kun understøttet for TCRYPT-enhed.\n"
 
-#: src/cryptsetup.c:3976
+#: src/cryptsetup.c:4026
 #, fuzzy
 msgid "Option --tcrypt-hidden cannot be combined with --allow-discards."
 msgstr "Tilvaget --tcrypt-hidden kan ikke kombineres med --allow-discards.\n"
 
-#: src/cryptsetup.c:3981
+#: src/cryptsetup.c:4031
 #, fuzzy
 msgid "Option --veracrypt is supported only for TCRYPT device type."
 msgstr "Tilvalget --veracrypt er kun understøttet for TCRYPT-enhedstype.\n"
 
-#: src/cryptsetup.c:3987
+#: src/cryptsetup.c:4037
 #, fuzzy
 msgid "Invalid argument for parameter --veracrypt-pim supplied."
 msgstr "Ugyldigt argument for parameteren --veracrypt-pim angivet.\n"
 
-#: src/cryptsetup.c:3991
+#: src/cryptsetup.c:4041
 #, fuzzy
 msgid "Option --veracrypt-pim is supported only for VeraCrypt compatible devices."
 msgstr "Tilvalget --veracrypt-pim er kun understøttet for VeraCrypt-kompatible enheder.\n"
 
-#: src/cryptsetup.c:3999
+#: src/cryptsetup.c:4049
 #, fuzzy
 msgid "Option --veracrypt-query-pim is supported only for VeraCrypt compatible devices."
 msgstr "Tilvalget --veracrypt-query-pim er kun understøttet for VeraCrypt-kompatible enheder.\n"
 
-#: src/cryptsetup.c:4003
+#: src/cryptsetup.c:4053
 #, fuzzy
 msgid "The options --veracrypt-pim and --veracrypt-query-pim are mutually exclusive."
 msgstr "Tilvalgene --veracrypt-pim og --veracrypt-query-pm udelukker hinanden.\n"
 
-#: src/cryptsetup.c:4010
+#: src/cryptsetup.c:4060
 #, fuzzy
 msgid "Option --priority can be only ignore/normal/prefer."
 msgstr "Tilvalget --priority kan kun være ignore/normal/prefer.\n"
 
-#: src/cryptsetup.c:4015 src/cryptsetup.c:4053
+#: src/cryptsetup.c:4065 src/cryptsetup.c:4103
 #, fuzzy
 msgid "Keyslot specification is required."
 msgstr "Nøglepladsspecifikation er krævet.\n"
 
-#: src/cryptsetup.c:4020 src/cryptsetup_reencrypt.c:1713
+#: src/cryptsetup.c:4070 src/cryptsetup_reencrypt.c:1713
 #, fuzzy
 msgid "Password-based key derivation function (PBKDF) can be only pbkdf2 or argon2i/argon2id."
 msgstr "Adgangskodebaseret nøgleudledningsfunktion (PBKDF) kan kun være pbkdf2 eller argon2i/argon2id.\n"
 
-#: src/cryptsetup.c:4025 src/cryptsetup_reencrypt.c:1718
+#: src/cryptsetup.c:4075 src/cryptsetup_reencrypt.c:1718
 #, fuzzy
 msgid "PBKDF forced iterations cannot be combined with iteration time option."
 msgstr "PBKDF-tvungne iterationer kan ikke kombineres med tilvalg for iterationstid.\n"
 
-#: src/cryptsetup.c:4031
+#: src/cryptsetup.c:4081
 #, fuzzy
 msgid "Sector size option is not supported for this command."
 msgstr "Tilvalg for sektorstørrelse er ikke understøttet for denne kommando.\n"
 
-#: src/cryptsetup.c:4043
+#: src/cryptsetup.c:4093
 msgid "Large IV sectors option is supported only for opening plain type device with sector size larger than 512 bytes."
 msgstr ""
 
-#: src/cryptsetup.c:4048
+#: src/cryptsetup.c:4098
 #, fuzzy
 msgid "Key size is required with --unbound option."
 msgstr "Nøglestørrelse er krævet med tilvalget --unbound.\n"
 
-#: src/cryptsetup.c:4058
+#: src/cryptsetup.c:4108
 #, fuzzy
 msgid "Option --unbound may be used only with luksAddKey and luksDump actions."
 msgstr "Tilvalget --unbound kan kun bruges med luksAddKey-handlingen.\n"
 
-#: src/cryptsetup.c:4063
+#: src/cryptsetup.c:4113
 #, fuzzy
 msgid "Option --refresh may be used only with open action."
 msgstr "Tilvalget --refresh kan kun bruges med open-handlingen.\n"
 
-#: src/cryptsetup.c:4074
+#: src/cryptsetup.c:4124
 #, fuzzy
 msgid "Cannot disable metadata locking."
 msgstr "Kan ikke deaktivere metadatalåsning.\n"
 
-#: src/cryptsetup.c:4085
+#: src/cryptsetup.c:4135
 msgid "Invalid max reencryption hotzone size specification."
 msgstr "Ugyldig maksimal størrelsesspecifikation for omkrypteringshotzonen."
 
-#: src/cryptsetup.c:4093 src/cryptsetup_reencrypt.c:1742
+#: src/cryptsetup.c:4143 src/cryptsetup_reencrypt.c:1742
 #: src/cryptsetup_reencrypt.c:1747
 msgid "Invalid device size specification."
 msgstr "Ugyldig specifikation for enhedsstørrelse."
 
-#: src/cryptsetup.c:4096
+#: src/cryptsetup.c:4146
 msgid "Maximum device reduce size is 1 GiB."
 msgstr "Maksimal reduceringsstørrelse for enhed er 1 GiB."
 
-#: src/cryptsetup.c:4099 src/cryptsetup_reencrypt.c:1753
+#: src/cryptsetup.c:4149 src/cryptsetup_reencrypt.c:1753
 msgid "Reduce size must be multiple of 512 bytes sector."
 msgstr "Reducer størrelse skal være multiplum af 512 byte sektor."
 
-#: src/cryptsetup.c:4104
+#: src/cryptsetup.c:4154
 msgid "Invalid data size specification."
 msgstr "Ugyldig størrelsesspecifikation for data."
 
-#: src/cryptsetup.c:4109
+#: src/cryptsetup.c:4159
 msgid "Reduce size overflow."
 msgstr "Reducer størrelsesoverløb."
 
-#: src/cryptsetup.c:4113
+#: src/cryptsetup.c:4163
 msgid "LUKS2 decryption requires option --header."
 msgstr "LUKS2-omkryptering kræver tilvalget --header."
 
-#: src/cryptsetup.c:4117
+#: src/cryptsetup.c:4167
 msgid "Device size must be multiple of 512 bytes sector."
 msgstr "Enhedsstørrelse skal være multiplum af 512 byte sektor."
 
-#: src/cryptsetup.c:4121
+#: src/cryptsetup.c:4171
 msgid "Options --reduce-device-size and --data-size cannot be combined."
 msgstr "Tilvalgene --reduce-device-size og --data-size kan ikke kombineres."
 
-#: src/cryptsetup.c:4125
+#: src/cryptsetup.c:4175
 msgid "Options --device-size and --size cannot be combined."
 msgstr "Tilvalgene --device-size og --size kan ikke kombineres."
 
-#: src/cryptsetup.c:4129
+#: src/cryptsetup.c:4179
 #, fuzzy
 msgid "Options --keyslot-cipher and --keyslot-key-size must be used together."
 msgstr "Tilvalgene --ignore-corruption og --restart-on-corruption kan ikke bruges sammen.\n"
@@ -4018,9 +4039,19 @@ msgstr "Kunne ikke skrive JSON-fil."
 #~ msgid "Invalid size parameters for verity device."
 #~ msgstr "Ugyldig størrelse for parametre for verity-enhed."
 
+#~ msgid "Failed to disable reencryption requirement flag."
+#~ msgstr "Kunne ikke deaktivere kravflag for omkrypteringen."
+
 #, c-format
 #~ msgid "Cipher %s is not available."
 #~ msgstr "Krypteringsalgoritmen %s er ikke tilgængelig."
+
+#~ msgid ""
+#~ "Seems device does not require reencryption recovery.\n"
+#~ "Do you want to proceed anyway?"
+#~ msgstr ""
+#~ "Ser ud til at enheden ikke kræver omkrypteringsgendannelse.\n"
+#~ "Ønsker du at fortsætte alligevel?"
 
 #~ msgid "Parameter --refresh is only allowed with open or refresh commands.\n"
 #~ msgstr "Parameteren --refresh er kun tilladt for kommandoerne open (åbn) eller refresh (opdater).\n"
