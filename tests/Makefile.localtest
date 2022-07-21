@@ -8,6 +8,10 @@ CFLAGS=-O2 -g -Wall
 LDLIBS=-lcryptsetup -ldevmapper
 TESTS=$(wildcard *-test *-test2) api-test api-test-2 all-symbols-test
 
+ifeq (,$(RUN_SSH_PLUGIN_TEST))
+TESTS:=$(filter-out ssh-plugin-test, $(TESTS))
+endif
+
 differ: differ.o
 	$(CC) -o $@ $^
 
