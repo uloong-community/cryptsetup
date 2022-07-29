@@ -45,6 +45,10 @@ Copyright: © 2005-2015 Jonas Meurer <jonas@freesources.org>
            © 2018 Erik Nellessen
 License: GPL-2+
 
+Files: debian/tests/*
+Copyright: © 2021-2022 Guilhem Moulin <guilhem@debian.org>
+License: GPL-2+
+
 Files: docs/examples/* tests/all-symbols-test.c
 Copyright: © 2011-2022 Red Hat, Inc.
 License: LGPL-2.1+
@@ -59,6 +63,11 @@ Files: tokens/ssh/*
 Copyright: © 2016-2022 Milan Broz <gmazyland@gmail.com>
            © 2020-2022 Vojtech Trefny
 License: LGPL-2.1+
+
+Files: tokens/ssh/cryptsetup-ssh.c
+Copyright: © 2016-2022 Milan Broz <gmazyland@gmail.com>
+           © 2021-2022 Vojtech Trefny
+License: GPL-2+
 
 Files: lib/crypto_backend/* lib/integrity/* lib/loopaes/* lib/tcrypt/* lib/verity/*
 Copyright: © 2009-2022 Red Hat, Inc.
