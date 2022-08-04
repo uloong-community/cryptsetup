@@ -47,22 +47,23 @@ Tests: cryptdisks, cryptdisks.init
 Depends: cryptsetup, xxd
 Restrictions: allow-stderr, needs-root, isolation-machine
 
-Tests: cryptroot-lvm, cryptroot-legacy, cryptroot-sysvinit
-# Only dependencies required to set the VM here are listed here;
-# cryptsetup is not listed since we only install it in the VM.
-Depends: cryptsetup-bin,
-         dosfstools [arm64 armhf],
-         fdisk,
-         genext2fs,
-         initramfs-tools-core,
-         lvm2,
-         qemu-efi-aarch64 [arm64],
-         qemu-efi-arm [armhf],
-         qemu-system-arm [arm64 armhf] | qemu-system-x86 [amd64 i386] | qemu-system
-# We only need root to create /dev/kvm, really.  And while it works
-# locally and on debci, it doesn't work on salsa CI..
-Restrictions: allow-stderr, needs-root
-Architecture: amd64 i386
+# Needs porting to Ubuntu: https://launchpad.net/bugs/1983522
+#Tests: cryptroot-lvm, cryptroot-legacy, cryptroot-sysvinit
+## Only dependencies required to set the VM here are listed here;
+## cryptsetup is not listed since we only install it in the VM.
+#Depends: cryptsetup-bin,
+#         dosfstools [arm64 armhf],
+#         fdisk,
+#         genext2fs,
+#         initramfs-tools-core,
+#         lvm2,
+#         qemu-efi-aarch64 [arm64],
+#         qemu-efi-arm [armhf],
+#         qemu-system-arm [arm64 armhf] | qemu-system-x86 [amd64 i386] | qemu-system
+## We only need root to create /dev/kvm, really.  And while it works
+## locally and on debci, it doesn't work on salsa CI..
+#Restrictions: allow-stderr, needs-root
+#Architecture: amd64 i386
 
 # Dummy test so that kernel updates trigger our other autopkgtests on debci
 Features: test-name=hint-testsuite-triggers
