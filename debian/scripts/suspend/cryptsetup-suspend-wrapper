@@ -1,6 +1,6 @@
 #!/bin/sh
 
-set -e
+set -ue
 PATH="/usr/sbin:/usr/bin:/sbin:/bin"
 export PATH
 
@@ -100,6 +100,7 @@ mount_initramfs() {
 }
 
 umount_initramfs() {
+    local p
     if [ "$KEEP_INITRAMFS" = "true" ]; then
         # recursively unmount bind mounts, but keep initramfs
         for p in $BIND_PATHS; do
@@ -114,6 +115,7 @@ umount_initramfs() {
 
 CGROUP_FREEZER=
 freeze_cgroups() {
+    local CGROUPS CGROUPS_SYSTEM CGROUP_SYSTEMD MY_CGROUP c val
     # add all machines/containers and user cgroups
     CGROUPS="$hierarchy/machine.slice/cgroup.freeze \
         $hierarchy/user.slice/cgroup.freeze"
@@ -129,15 +131,13 @@ freeze_cgroups() {
 
     # freeze all unfrozen cgroups
     for c in $CGROUPS $CGROUPS_SYSTEM "$CGROUP_SYSTEMD"; do
-        [ ! -f "$c" ] && continue
-        local val="$(cat "$c")"
-        printf "%s" "$c" | grep -qE "systemd-suspend|systemd-udev|$MY_CGROUP" && continue
+        [ -f "$c" ] || continue
+        val="$(cat "$c")"
 
         # dont freeze our cgroup, systemd-suspend/udevd or frozen cgroups
         # freezing udevd blocks luksResume
-        printf "%s" "$c" | grep -qE "systemd-suspend|systemd-udev|$MY_CGROUP" && continue
-
-        if [ 0 -eq "$val" ]; then
+        if ! printf "%s" "$c" | grep -qF -e "systemd-suspend" -e "systemd-udev" -e "$MY_CGROUP" \
+                && [ $val -eq 0 ]; then
             echo 1 > "$c"
             CGROUP_FREEZER="$c $CGROUP_FREEZER"
         fi
@@ -145,14 +145,16 @@ freeze_cgroups() {
 }
 
 thaw_cgroups() {
+    local c
     for c in $CGROUP_FREEZER; do
-       echo 0 > "$c"
+       echo 0 >"$c"
     done
 }
 
 get_active_devices() {
+    local m
     for m in $dm_devices; do
-        [ "x$m" = "x$CRYPTTAB_NAME" ] || continue
+        [ "$m" = "$CRYPTTAB_NAME" ] || continue
         crypttab_parse_options --quiet
         _get_crypt_type
         if [ "$CRYPTTAB_TYPE" != "luks" ]; then
@@ -198,9 +200,9 @@ clean_up() {
 
 # check unified cgroups hierarchy
 # https://github.com/systemd/systemd/blob/master/docs/CGROUP_DELEGATION.md
-if [ -d /sys/fs/cgroup/system.slice/ ]; then
-    hierarchy="/sys/fs/cgroup/"
-elif [ -d /sys/fs/cgroup/unified/system.slice/ ]; then
+if [ -d /sys/fs/cgroup/system.slice ]; then
+    hierarchy="/sys/fs/cgroup"
+elif [ -d /sys/fs/cgroup/unified/system.slice ]; then
     # hybrid cgroup hierarchy
     hierarchy="/sys/fs/cgroup/unified"
 else
@@ -210,7 +212,7 @@ fi
 
 # check that not run as user
 # XXX: We should catch also cases where libpam-systemd is not installed
-if grep -q "user.slice" /proc/self/cgroup; then
+if grep -Eq '^[0-9]+:[^:]*:/user\.slice/' /proc/self/cgroup; then
     log_error "Don't run this script as user"
     exit 1
 fi

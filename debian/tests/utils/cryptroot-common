@@ -22,8 +22,10 @@ set -eu
 TESTNAME="$(basename -- "$0")"
 TESTDIR="$(dirname -- "$0")"
 INTERACTIVE="n" # set to "y" to interact with the guest instead of mocking the session
-START_TIME="$(printf "%(%s)T")"
 export TESTNAME TESTDIR
+
+declare -a EXTRA_REPOS=( "$@" ) # blindly append any extra arguments to sources.list
+START_TIME="$(printf "%(%s)T")"
 
 # Try to create /dev/kvm if missing, for instance in a chroot where /dev isn't managed by udev.
 # Then we can drop root privileges and run the rest of the script as a normal user
@@ -71,6 +73,20 @@ if [ "$DEB_DISTRIBUTION" = "UNRELEASED" ]; then
     DEB_DISTRIBUTION="$(dpkg-parsechangelog -o1 -c1 -SDistribution)" || DEB_DISTRIBUTION="unstable"
     echo "WARN: Using Distribution: $DEB_DISTRIBUTION instead of UNRELEASED" >&2
 fi
+
+# determine suitable values for the APT repository Origin (for
+# autopkgtests) and URI (used outside autopkgtests) fields
+load_os_release() {
+    local os_release # see os-release(5)
+    [ -e "/etc/os-release" ] && os_release="/etc/os-release" || os_release="/usr/lib/os-release"
+    . "$os_release"
+}
+case "${DISTRIBUTOR_ID:="$(load_os_release && printf "%s" "${ID,,[A-Z]}")"}" in
+    debian) APT_REPO_ORIGIN="Debian"; APT_REPO_URI="http://deb.debian.org/debian";;
+    # suitable values for derivative can be added here
+    *) echo "ERROR: Unknown distributor ID '$DISTRIBUTOR_ID', can't extract APT origin" >&2;
+       exit 1;;
+esac
 
 # QEMU command and default options
 unset QEMU_MACHINE_TYPE QEMU_ACCEL QEMU_CPU_MODEL QEMU_SMP QEMU_MEMORY BOOT
@@ -211,8 +227,6 @@ trap "teardown 1" INT TERM
 
 # set up APT for the testbed
 setup_apt() {
-    local mirror="http://deb.debian.org/debian" # mirror for the new sources.list
-
     # we need a new cache to reliably determine essential and extra packages
     APT_CACHE="$TEMPDIR/apt/cache"
     APT_LISTS="$TEMPDIR/apt/lists"
@@ -222,35 +236,51 @@ setup_apt() {
 
     if [ -n "${AUTOPKGTEST_TMP-}" ]; then
         # reuse existing sources.list
-        apt-get indextargets --format "deb \$(SITE) \$(SUITE) \$(COMPONENT)" "Origin: Debian" >"$TEMPDIR/apt/sources.list"
-        # replace autopkgtests' file: URIs so --download-only actually copies .deb files
-        apt-get indextargets --format "\$(REPO_URI)" "Trusted: Yes" | \
-            sed -rn 's#^(file|copy):((/+[^/[:blank:]]+)*/autopkgtest[.-].*[^/])/?$#deb [trusted=yes] copy://\2 /#p' \
+        apt-get indextargets \
+            --format "\$(TARGET_OF) \$(REPO_URI) \$(RELEASE) \$(COMPONENT)" \
+            "Target-Of: deb" "Origin: $APT_REPO_ORIGIN" \
+            >"$TEMPDIR/apt/sources.list"
+        # local autopkgtest repo has Repo-URI: file:/tmp/autopkgtest.XXXXXX/binaries/ ,
+        # Release: (empty) and no Component:
+        apt-get indextargets \
+            --format "\$(TARGET_OF) \$(REPO_URI) /" \
+            "Target-Of: deb" "Trusted: Yes" "Release: " \
             >>"$TEMPDIR/apt/sources.list"
     else
         # generate new sources.list
         case "$DEB_DISTRIBUTION" in
             experimental) cat <<-EOF
-				deb $mirror unstable main
-				deb $mirror experimental main
+				deb $APT_REPO_URI unstable main
+				deb $APT_REPO_URI experimental main
 			EOF
             ;;
             *-security) cat <<-EOF
-				deb $mirror ${DEB_DISTRIBUTION%-security} main
-				deb $mirror-security $DEB_DISTRIBUTION main
+				deb $APT_REPO_URI ${DEB_DISTRIBUTION%-security} main
+				deb $APT_REPO_URI-security $DEB_DISTRIBUTION main
 			EOF
             ;;
             *-*) cat <<-EOF
-				deb $mirror ${DEB_DISTRIBUTION%%-*} main
-				deb $mirror $DEB_DISTRIBUTION main
+				deb $APT_REPO_URI ${DEB_DISTRIBUTION%%-*} main
+				deb $APT_REPO_URI $DEB_DISTRIBUTION main
 			EOF
             ;;
             *) cat <<-EOF
-				deb $mirror $DEB_DISTRIBUTION main
+				deb $APT_REPO_URI $DEB_DISTRIBUTION main
 			EOF
             ;;
         esac >"$TEMPDIR/apt/sources.list"
     fi
+
+    local apt_repo
+    for apt_repo in "${EXTRA_REPOS[@]}"; do
+        printf "%s\\n" "$apt_repo" >>"$TEMPDIR/apt/sources.list"
+    done
+
+    # replace file: URIs with copy: as we rely on --download-only copying .deb files to APT's cache
+    sed -ri 's/^(deb\S*)\s+\[([^]]+)\]\s+file:/\1 [\2,trusted=yes] copy:/;
+             s/^(deb\S*)\s+file:/\1 [trusted=yes] copy:/' \
+        -- "$TEMPDIR/apt/sources.list"
+
     apt-update
 }
 
@@ -333,8 +363,8 @@ makedist() {
 extract_kernel() {
     local destdir="$1" deb_version_regex kernel_deb_regex
     deb_version_regex="[0-9][A-Za-z0-9.+:~-]*" # per deb-version(7)
-    # we may a kernel version other than what we're running, however the arch much be the same
-    kernel_deb_regex="linux-image-[0-9.]+-[0-9]+-${KERNEL_ARCH}_${deb_version_regex}_${DEB_BUILD_ARCHITECTURE}.deb"
+    # we use may a kernel version other than what we're running, however the arch much be the same
+    kernel_deb_regex="linux-image-[0-9][a-z0-9.+-]*-${KERNEL_ARCH}_${deb_version_regex}_${DEB_BUILD_ARCHITECTURE}.deb"
     KERNEL_DEB="$(find -P "$APT_CACHE/archives" -mindepth 1 -maxdepth 1 \
         -regextype egrep -regex ".*/$kernel_deb_regex" -type f -printf "%P\\n" | \
         sort -Vt_ -k2 | tail -n1)"

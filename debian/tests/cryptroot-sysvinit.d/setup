@@ -8,7 +8,7 @@ sfdisk --append /dev/vda <<-EOF
 
 	start=$((64*1024*2)), size=$((128*1024*2)), type=${GUID_TYPE_Linux_FS}
 	start=$(((64+128)*1024*2)), size=$((64*1024*2)), type=${GUID_TYPE_LUKS}
-	start=$(((64+128+64)*1024*2)), size=$((64*1024*2))
+	start=$(((64+128+64)*1024*2)), size=$((64*1024*2)), type=${GUID_TYPE_DMCRYPT}
 	start=$(((64+128+64+64)*1024*2)), type=${GUID_TYPE_LUKS}
 EOF
 
@@ -27,13 +27,12 @@ cryptsetup luksOpen --key-file=/rootfs.key --allow-discards \
 cryptsetup open --type=plain --key-file=/dev/urandom --allow-discards \
     -- /dev/vda4 "vda4_crypt"
 
-mkdir /target
 mke2fs -Ft ext4 /dev/mapper/vda5_crypt
-mount -t ext4 /dev/mapper/vda5_crypt /target
+mount -t ext4 /dev/mapper/vda5_crypt "$ROOT"
 
-mkdir /target/boot
+mkdir "$ROOT/boot"
 mke2fs -Ft ext2 -m0 /dev/vda2
-mount -t ext2 /dev/vda2 /target/boot
+mount -t ext2 /dev/vda2 "$ROOT/boot"
 
 mkswap /dev/mapper/vda4_crypt
 swapon /dev/mapper/vda4_crypt
