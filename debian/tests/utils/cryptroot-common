@@ -6,7 +6,7 @@
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
-# the Free Software Foundation, either version 2 of the License, or
+# the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version.
 #
 # This program is distributed in the hope that it will be useful,
@@ -168,6 +168,7 @@ case "$BOOT" in
 esac
 PKG_KERNEL="linux-image-$KERNEL_ARCH"
 PKG_INIT="systemd-sysv" # default pid1
+MERGED_USR="" # use default layout for the target version
 declare -a PKGS_EXTRA=() DRIVE_SIZES=( "2G" )
 PKGS_EXTRA+=( "zstd" ) # default initrd compression, see #976054
 
@@ -202,6 +203,21 @@ if [ "$BOOT" = "efi" ]; then
         fi
     done
 fi
+
+case "${DEB_DISTRIBUTION%%-*}" in
+    etch|lenny|squeeze|wheezy|jessie|stretch|buster|bullseye)
+        if [ -z "$MERGED_USR" ]; then
+            MERGED_USR="no"
+        fi
+        ;;
+    *)  if [ -z "$MERGED_USR" ]; then
+            MERGED_USR="yes"
+        elif [ "$MERGED_USR" = "no" ]; then
+            # #978636: Debian 12 (codename Bookworm) should only support merged-/usr layout
+            echo "WARN: this system is not supported! (unmerged-/usr)" >&2
+        fi
+        ;;
+esac
 
 unset QEMU_PID
 TEMPDIR="$(mktemp --tmpdir="${AUTOPKGTEST_TMP:-"${TMPDIR:-/tmp}"}" --directory "$TESTNAME.XXXXXXXXXX")"
@@ -316,20 +332,27 @@ _apt() {
 
 # create a disk image with essential and extra packages
 create_debian_img() {
-    local img="$1" dir size deb
+    local img="$1" dir size deb usr_is_merged
 
     dir="$(mktemp --tmpdir="$TEMPDIR" --directory debian.XXXXXXXXXX)"
     mkdir -- "$dir/dists" "$dir/pool"
 
+    # TODO remove this once Bookworm is released, assuming
+    # init-system-helpers no longer has "Depends: usrmerge | usr-is-merged"
+    [ "$MERGED_USR" = "yes" ] && usr_is_merged="usr-is-merged" || usr_is_merged=""
+
     # apt considers itself essential so we explicitely exclude it for stage1
     mkdir -- "$dir/__stage1__"
-    apt-download -- "?and(?essential, ?not(?exact-name(apt)))"
+    apt-download -- "?and(?essential, ?not(?exact-name(apt)))" ${usr_is_merged:+"$usr_is_merged"}
     for deb in "$APT_CACHE"/archives/*.deb; do
         ln -sT "../pool/${deb##*/}" "$dir/__stage1__/${deb##*/}"
     done
 
+    # useless for stage1
+    rm -f "$dir"/__stage1__/usr-is-merged_*.deb "$dir"/__stage1__/usrmerge_*.deb
+
     mkdir -- "$dir/__essential__"
-    apt-download -- "?essential" "apt"
+    apt-download -- "?essential" "apt" ${usr_is_merged:+"$usr_is_merged"}
     for deb in "$APT_CACHE"/archives/*.deb; do
         ln -sT "../pool/${deb##*/}" "$dir/__essential__/${deb##*/}"
     done
@@ -348,7 +371,7 @@ create_debian_img() {
 makedist() {
     local basedir="$1"
     local distdir="$basedir/dists"
-    apt-download -- "?essential" "apt" \
+    apt-download -- "?essential" "apt" ${usr_is_merged:+"$usr_is_merged"} \
         "$PKG_BOOTLOADER" "$PKG_KERNEL" "$PKG_INIT" \
         "${PKGS_EXTRA[@]}"
     rm -f -- "$APT_CACHE/archives/$PKG_KERNEL"_*.deb # remove the generic .deb (only keep its dependency with versioned ABI)
@@ -400,7 +423,11 @@ case "$DEB_BUILD_ARCHITECTURE" in
     *) CONSOLE="ttyS0";;
 esac
 
-env PACKAGES="$PKG_BOOTLOADER linux-image-$KERNEL_VERSION $PKG_INIT ${PKGS_EXTRA[*]}" BOOT="$BOOT" CONSOLE="$CONSOLE" \
+env PACKAGES="$PKG_BOOTLOADER linux-image-$KERNEL_VERSION $PKG_INIT ${PKGS_EXTRA[*]}" \
+    BOOT="$BOOT" \
+    CONSOLE="$CONSOLE" \
+    ARCH="$DEB_BUILD_ARCHITECTURE" \
+    MERGED_USR="$MERGED_USR" \
     "$TESTDIR/utils/mkinitramfs" "$TEMPDIR/linux-image" "$KERNEL_VERSION" "$TEMPDIR/initrd.img-$KERNEL_VERSION"
 rm -rf -- "$TEMPDIR/apt" "$TEMPDIR/linux-image" # don't need that anymore
 
@@ -412,7 +439,7 @@ declare -a QEMU_COMMON_ARGS=(
     ${QEMU_CPU_MODEL:+-cpu "$QEMU_CPU_MODEL"}
     ${QEMU_SMP:+-smp "$QEMU_SMP"}
     ${QEMU_MEMORY:+-m "$QEMU_MEMORY"}
-    -vga virtio
+    -vga none
     -display none
     -object "rng-random,id=rng0,filename=/dev/urandom" -device "virtio-rng-pci,rng=rng0"
     -boot "order=c,strict=on"
@@ -435,10 +462,19 @@ if [ "$BOOT" = "efi" ]; then
     )
 fi
 
-QEMU_CHARDEV_LOG="logfile=$TEMPDIR/qemu.log,logappend=on"
+LOGDIR="$TEMPDIR"
+SOCKETDIR="$TEMPDIR"
+if [ "$INTERACTIVE" != "y" ]; then
+    QEMU_COMMON_ARGS+=(
+        -device "virtio-serial"
+        -chardev "socket,id=hvc0,path=$SOCKETDIR/hvc0,server=on,wait=off,logfile=$LOGDIR/hvc0.log,logappend=on"
+        -device "virtconsole,chardev=hvc0"
+    )
+fi
+
 declare -a QEMU_STDIO_ARGS=(
     # setup is always fully unattended
-    -chardev "stdio,id=char0,mux=on,$QEMU_CHARDEV_LOG"
+    -chardev "stdio,id=char0,mux=on,logfile=$LOGDIR/qemu.log,logappend=on"
     -serial "chardev:char0"
     -mon "chardev=char0,mode=readline"
 )
@@ -453,22 +489,19 @@ QEMU_DEBIANIMG_DRIVE="file=$DEBIAN_IMG,format=raw,if=virtio,readonly=on,media=cd
 
 if [ "$INTERACTIVE" = "y" ]; then
     for ((i=0; i <= GUEST_POWERCYCLE; i++)); do
-        "$QEMU_SYSTEM_CMD" "${QEMU_COMMON_ARGS[@]}" "${QEMU_STDIO_ARGS[@]}"
+        "$QEMU_SYSTEM_CMD" "${QEMU_COMMON_ARGS[@]}" "${QEMU_STDIO_ARGS[@]}" \
+            -netdev "user,id=net0" -device "virtio-net-pci,netdev=net0"
     done
 else
-    echo "To interact with the machine, run \`minicom -D unix#$TEMPDIR/hvc0\`" >&2
     for ((i=0; i <= GUEST_POWERCYCLE; i++)); do
         "$QEMU_SYSTEM_CMD" "${QEMU_COMMON_ARGS[@]}" \
-            -chardev "socket,id=mon0,path=$TEMPDIR/mon0,server=on,wait=off,$QEMU_CHARDEV_LOG" \
+            -chardev "socket,id=mon0,path=$SOCKETDIR/mon0,server=on,wait=off,logfile=$LOGDIR/mon0.log,logappend=on" \
             -mon "chardev=mon0,mode=control" \
-            -chardev "socket,id=ttyS0,path=$TEMPDIR/ttyS0,server=on,wait=on,$QEMU_CHARDEV_LOG" \
+            -chardev "socket,id=ttyS0,path=$SOCKETDIR/ttyS0,server=on,wait=on,logfile=$LOGDIR/ttyS0.log,logappend=on" \
             -serial "chardev:ttyS0" \
-            -chardev "socket,id=hvc0,path=$TEMPDIR/hvc0,server=on,wait=off,$QEMU_CHARDEV_LOG" \
-            -device "virtio-serial" \
-            -device "virtconsole,chardev=hvc0" \
             &
         QEMU_PID=$!
-        "$TESTDIR/$TESTNAME.d/mock" "$i" "$TEMPDIR" || exit 1
+        "$TESTDIR/$TESTNAME.d/mock" "$i" "$SOCKETDIR" || exit 1
         wait $QEMU_PID && rv=0 || rv=$?
         unset QEMU_PID
         [ $rv -eq 0 ] || exit $rv

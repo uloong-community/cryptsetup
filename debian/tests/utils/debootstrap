@@ -6,7 +6,7 @@
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
-# the Free Software Foundation, either version 2 of the License, or
+# the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version.
 #
 # This program is distributed in the hope that it will be useful,
@@ -47,16 +47,16 @@ for deb in "$ESSENTIAL"/*.deb; do
     dpkg-deb --show --showformat="\${Pre-Depends}\\n" "$deb" >"$TEMPDIR/predeps"
     dpkg-deb --show --showformat="\${Depends}\\n" "$deb" >"$TEMPDIR/deps"
     sed -ri "s/,\\s*/\\n/g" -- "$TEMPDIR/predeps" "$TEMPDIR/deps"
-    sed -i "s/\\s.*//; /^\\s*$/d" -- "$TEMPDIR/predeps" "$TEMPDIR/deps"
+    sed -i "s/[[:blank:]:].*//; /^[[:blank:]]*$/d" -- "$TEMPDIR/predeps" "$TEMPDIR/deps"
     mv -T -- "$TEMPDIR/predeps" "$TEMPDIR/dpkg/pre-depends/$pkg"
     mv -T -- "$TEMPDIR/deps" "$TEMPDIR/dpkg/depends/$pkg"
 done
 
-# XXX dash.postinst calls debian-utils' add-shell(8) if available, but
-# that requires awk; as of buster it's also used by apt's
-# /etc/kernel/postinst.d/apt-auto-removal
-echo awk >>"$TEMPDIR/dpkg/pre-depends/dash"
-echo awk >>"$TEMPDIR/dpkg/pre-depends/apt"
+if [ -L /bin ] && [ -L /sbin ] && [ -L /lib ]; then
+    # TODO remove this once Bookworm is released, assuming
+    # init-system-helpers no longer has "Depends: usrmerge | usr-is-merged"
+    sed -i "s/^usrmerge$/usr-is-merged/" -- "$TEMPDIR/dpkg/depends/init-system-helpers"
+fi
 
 # recursively append dependencies to $OUT; abort and return 1 if one of
 # the (recursive) dependency has an unsatisfied Pre-Depends

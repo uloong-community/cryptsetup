@@ -6,7 +6,7 @@
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
-# the Free Software Foundation, either version 2 of the License, or
+# the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version.
 #
 # This program is distributed in the hope that it will be useful,
@@ -46,6 +46,8 @@ cat >"$DESTDIR/init.conf" <<- EOF
 	PACKAGES="$PACKAGES"
 	BOOT="$BOOT"
 	CONSOLE="$CONSOLE"
+	ARCH="$ARCH"
+	MERGED_USR="$MERGED_USR"
 EOF
 
 for p in setup preinst postinst bottom; do
@@ -64,7 +66,7 @@ if [ "$BOOT" = "efi" ]; then
 fi
 
 depmod -ab "$EXTRACT_DIR" "$KERNEL_VERSION"
-for kmod in virtio_blk virtio_pci virtio_rng \
+for kmod in virtio_console virtio_blk virtio_pci virtio_rng \
         "$EXTRACT_DIR/lib/modules/$KERNEL_VERSION"/kernel/arch/*/crypto/*.ko \
         "$EXTRACT_DIR/lib/modules/$KERNEL_VERSION"/kernel/crypto/*.ko \
         $MODULES; do

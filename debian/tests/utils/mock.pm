@@ -1,12 +1,10 @@
-package Cryptsetup::Mock;
-
 # Mock terminal interaction on a guest system
 #
 # Copyright © 2021-2022 Guilhem Moulin <guilhem@debian.org>
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
-# the Free Software Foundation, either version 2 of the License, or
+# the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version.
 #
 # This program is distributed in the hope that it will be useful,
@@ -21,20 +19,22 @@ use v5.14.2;
 use warnings;
 use strict;
 
+our ($SERIAL, $CONSOLE, $MONITOR);
+our $PS1 = qr/root\@[\-\.0-9A-Z_a-z]+ : [~\/][\-\.\/0-9A-Z_a-z]* [\#\$]\ /aax;
+
+package CryptrootTest::Utils;
+
 use Socket qw/PF_UNIX SOCK_STREAM SOCK_CLOEXEC SOCK_NONBLOCK SHUT_RD SHUT_WR/;
 use Errno qw/EINTR ENOENT ECONNREFUSED/;
 use Time::HiRes ();
 
-my (%SOCKET, %BUFFER);
-my ($WBITS, $RBITS);
-my ($SERIAL, $MONITOR);
+my (%SOCKET, %BUFFER, $WBITS, $RBITS);
 
-use Exporter qw/import/;
 BEGIN {
-    ($SERIAL, $MONITOR) = qw/ttyS0 mon0/;
+    ($SERIAL, $CONSOLE, $MONITOR) = qw/ttyS0 hvc0 mon0/;
     my $dir = $ARGV[1] =~ m#\A(/\p{Print}+)\z# ? $1 : die "Invalid base directory\n"; # untaint
     my $epoch = Time::HiRes::time();
-    foreach my $id ($MONITOR, $SERIAL) {
+    foreach my $id ($SERIAL, $CONSOLE, $MONITOR) {
         my $path = $dir . "/" . $id;
         my $sockaddr = Socket::pack_sockaddr_un($path) // die;
         socket(my $socket, PF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) or die "socket: $!";
@@ -56,20 +56,6 @@ BEGIN {
         $SOCKET{$id} = $socket;
         $BUFFER{$id} = "";
     }
-
-    our @EXPORT = qw/
-        expect
-        unlock_disk
-        login
-        login_nopassword
-        type_password
-        type_at_prompt
-        shell_command
-        shell_command2
-        assert_command
-        poweroff
-        hibernate
-    /;
 }
 
 sub read_data($) {
@@ -87,11 +73,15 @@ sub read_data($) {
         }
     }
 }
+
 sub expect(;$$) {
     my ($chan, $prompt) = @_;
 
-    my $buffer = \$BUFFER{$chan} if defined $chan;
-    return wantarray ? %+ : undef if defined $buffer and $$buffer =~ s/$prompt//;
+    my $buffer = defined $chan ? \$BUFFER{$chan} : undef;
+    if (defined $buffer and $$buffer =~ $prompt) {
+        $$buffer = $' // die;
+        return %+;
+    }
 
     while(unpack("b*", $RBITS) != 0) {
         my $rout = $RBITS;
@@ -99,15 +89,15 @@ sub expect(;$$) {
             die "select: $!" unless $! == EINTR; # try again immediately if select(2) was interrupted
         }
         read_data($rout);
-        return wantarray ? %+ : undef if defined $buffer and $$buffer =~ s/$prompt//;
+        if (defined $buffer and $$buffer =~ $prompt) {
+            $$buffer = $' // die;
+            return %+;
+        }
     }
-}
-sub wait_for_prompt($$) {
-    my ($chan, $prompt) = @_;
-    return expect($chan => qr/\A(?:.*?\r\n)?$prompt/aasm);
+    #print STDERR "INFO done reading\n";
 }
 
-sub type_data($$%) {
+sub write_data($$%) {
     my $chan = shift;
     my $data = shift;
 
@@ -132,13 +122,15 @@ sub type_data($$%) {
         }
     }
 
-    if ($options{echo}) {
+    my $rdata = $options{echo} ? $data : "";
+    $rdata .= $options{reol};
+
+    if ($rdata ne "") {
         my $buf = \$BUFFER{$chan};
         my $rfh = $SOCKET{$chan} // die;
         my $rfd = fileno($rfh) // die;
         vec(my $rin, $rfd, 1) = 1;
 
-        my $rdata = $data . $options{reol};
         my $rlen = length($rdata);
         while($rlen > 0) {
             my $rout = $rin;
@@ -162,45 +154,28 @@ sub type_data($$%) {
     }
 }
 
-sub type_at_prompt($$%) {
-    my ($prompt, $data, %options) = @_;
-    wait_for_prompt($SERIAL => $prompt);
-    type_data($SERIAL => $data, %options);
-}
-sub type_password($$%) {
-    my ($prompt, $password, %options) = @_;
-    type_at_prompt($prompt => $password, %options, echo => 0);
+package CryptrootTest::Mock;
+
+use Exporter qw/import/;
+BEGIN {
+    our @EXPORT = qw/
+        unlock_disk
+        login
+        shell
+        suspend
+        wakeup
+        hibernate
+        poweroff
+        expect
+    /;
 }
 
-my $CSI = qr/\x1B\[ [\x30-\x3F]* [\x20-\x2F]* [\x40-\x7E] /x; # control sequence introducer
-my $PS1 = qr/$CSI? root\@[\-\.0-9A-Z_a-z]+ : [~\/][\-\.\/0-9A-Z_a-z]* [\#\$]\ /aax;
-my $COMMAND_OUTPUT = qr/\A$CSI? \r (?<result>.*?\r\n)? (?<rest>$PS1) /msx;
-
-sub shell_command($) {
-    my $command = shift;
-    wait_for_prompt($SERIAL => $PS1);
-    type_data($SERIAL => $command);
-    my %r = expect($SERIAL => $COMMAND_OUTPUT);
-    $BUFFER{$SERIAL} = $r{rest} . $BUFFER{$SERIAL}; # reinject prompt into buffered output
-    return $r{result} // "";
-}
-sub shell_command2($) {
-    my $out = shell_command(shift);
-    my $rv = shell_command("echo \$?");
-    return ($rv+0, $out);
-}
-sub assert_command($;$) {
-    my $command = shift;
-    my $assert_rv = shift // 0;
-    my ($rv, $out) = shell_command2($command);
-    die "Command \`$command\` exited with status $rv\n" unless $rv == $assert_rv;
-    return $out;
-}
+*expect     = \&CryptrootTest::Utils::expect;
+*write_data = \&CryptrootTest::Utils::write_data;
 
 sub unlock_disk($) {
     my $passphrase = shift;
-    my $console = "ttyS0";
-    my %r = expect($console => qr/\A(?:.*?(?:\r\n|\.\.\. ))?Please unlock disk (?<name>\p{Graph}+): /aasm);
+    my %r = expect($SERIAL => qr/\A(?:.*(?:\r\n|\.\.\. ))?Please unlock disk (?<name>\p{Graph}+): \z/aams);
     if ((my $ref = ref($passphrase)) ne "") {
         my $name = $r{name};
         unless (defined $name) {
@@ -214,34 +189,159 @@ sub unlock_disk($) {
         }
     }
     die "Unable to unlock, aborting.\n" unless defined $passphrase;
-    type_data($console => $passphrase, echo => 0);
+    write_data($SERIAL => $passphrase, echo => 0, reol => "\r");
 }
 
-my $LOGIN_PROMPT = qr/Debian [^\r\n]+ [0-9A-Za-z]+(?:\r\n)+(?<hostname>[[:alnum:]._-]+) login: /aa;
-sub login($$) {
+sub login($;$) {
     my ($username, $password) = @_;
-    type_at_prompt($LOGIN_PROMPT, $username, reol => "\r");
-    type_password(qr/Password: / => $password);
+    expect($CONSOLE => qr/\r\ncryptroot-[[:alnum:]._-]+ login: \z/aams);
+    write_data($CONSOLE => $username, reol => "\r");
+
+    if (defined $password) {
+        expect($CONSOLE => qr/\A[\r\n]*Password: \z/aams);
+        write_data($CONSOLE => $username, echo => 0, reol => "\r");
+    }
+
+    # consume motd(5) or similar
+    expect($CONSOLE => qr/\r\n $PS1 \z/aamsx);
 }
-sub login_nopassword($) {
-    my ($username) = @_;
-    type_at_prompt($LOGIN_PROMPT, $username, reol => "\r");
+
+sub shell($%);
+sub shell($%) {
+    my $command = shift;
+    my %options = @_;
+
+    write_data($CONSOLE => $command);
+    my %r = expect($CONSOLE => qr/\A (?<out>.*) $PS1 \z/aamsx);
+    my $out = $r{out};
+
+    if (exists $options{rv}) {
+        my $rv = shell(q{echo $?});
+        unless ($rv =~ s/\r?\n\z// and $rv =~ /\A[0-9]+\z/ and $rv == $options{rv}) {
+            my @loc = caller;
+            die "ERROR: Command \`$command\` exited with status $rv != $options{rv}",
+                " at line $loc[2] in $loc[1]\n";
+        }
+    }
+    return $out;
+}
+
+# enter S3 sleep state (suspend to ram aka standby)
+sub suspend() {
+    write_data($CONSOLE => q{systemctl suspend});
+    # while the command is asynchronous the system might suspend before
+    # we have a chance to read the next $PS1
+
+    # wait for the SUSPEND event
+    QMP::wait_for_event("SUSPEND");
+
+    # double check that the guest is indeed suspended
+    my $resp = QMP::command(q{query-status});
+    die unless defined $resp->{status} and  $resp->{status} eq "suspended" and
+        defined $resp->{running} and $resp->{running} == JSON::false();
+}
+
+sub wakeup() {
+    my $r = QMP::command(q{system_wakeup});
+    die if %$r;
+
+    # wait for the WAKEUP event
+    QMP::wait_for_event("WAKEUP");
+
+    # double check that the guest is indeed running
+    my $resp = QMP::command(q{query-status});
+    die unless defined $resp->{status} and  $resp->{status} eq "running" and
+        defined $resp->{running} and $resp->{running} == JSON::true();
+}
+
+# enter S4 sleep state (suspend to disk aka hibernate)
+sub hibernate() {
+    # an alternative is to send {"execute":"guest-suspend-disk"} on the
+    # guest agent socket, but we don't want to require qemu-guest-agent
+    # on the guest so this will have to do
+    write_data($CONSOLE => q{systemctl hibernate});
+    # while the command is asynchronous the system might hibernate
+    # before we have a chance to read the next $PS1
+    QMP::wait_for_event("SUSPEND_DISK");
+    expect();# wait for QEMU to terminate
 }
 
 sub poweroff() {
     # XXX would be nice to use the QEMU monitor here but the guest
     # doesn't seem to respond to system_powerdown QMP commands
-    wait_for_prompt($SERIAL => $PS1);
-    type_data($SERIAL => q{echo o >/proc/sysrq-trigger});
+    write_data($CONSOLE => q{poweroff});
+    # while the command is asynchronous the system might shutdown
+    # before we have a chance to read the next $PS1
+    QMP::wait_for_event("SHUTDOWN");
     expect(); # wait for QEMU to terminate
 }
-sub hibernate() {
-    # an alternative is to send {"execute":"guest-suspend-disk"} on the
-    # guest agent socket, but we don't want to require qemu-guest-agent
-    # on the guest so this will have to do
-    wait_for_prompt($SERIAL => $PS1);
-    type_data($SERIAL => q{echo disk >/sys/power/state});
-    expect(); # wait for QEMU to terminate
+
+
+package QMP;
+
+# QMP protocol
+# https://qemu.readthedocs.io/en/latest/interop/qemu-qmp-ref.html
+
+use JSON ();
+
+# read and decode a QMP server line
+sub getline() {
+    my %r = CryptrootTest::Utils::expect($MONITOR => qr/\A(?<str>.+?)\r\n/m);
+    my $str = $r{str} // die;
+    return JSON::->new->decode($str);
+}
+
+# send a QMP command and optional arguments
+sub command($;$) {
+    my ($command, $arguments) = @_;
+    my $cmd = { execute => $command };
+    $cmd->{arguments} = $arguments if defined $arguments;
+
+    $cmd = JSON::->new->encode($cmd);
+    STDOUT->printflush($cmd . "\n");
+    CryptrootTest::Utils::write_data($MONITOR => $cmd, eol => "\r\n", echo => 0, reol => "");
+
+    while(1) {
+        my $resp = QMP::getline() // next;
+        # ignore unsolicited server responses (such as events)
+        return $resp->{return} if exists $resp->{return};
+    }
+}
+
+# wait for the QMP greeting line
+my @CAPABILITIES;
+sub greeting() {
+    my $greeting = QMP::getline() // die;
+    $greeting = $greeting->{QMP} // die;
+    @CAPABILITIES = @{$greeting->{capabilities}} if defined $greeting->{capabilities};
+}
+
+# negotiate QMP capabilities
+sub capabilities(@) {
+    my $r = QMP::command(qmp_capabilities => {enable => \@_});
+    die if %$r;
+}
+
+BEGIN {
+    # https://gitlab.com/qemu-project/qemu/-/blob/master/docs/interop/qmp-spec.txt sec 4
+    QMP::greeting();
+    QMP::capabilities();
+}
+
+sub wait_for_event($) {
+    my $event_name = shift;
+    while(1) {
+        my $resp = QMP::getline() // next;
+        return if exists $resp->{event} and $resp->{event} eq $event_name;
+    }
+}
+
+sub quit() {
+    # don't use QMP::command() here since we might never receive a response
+    my $cmd = JSON::->new->encode({ execute => "quit" });
+    STDOUT->printflush($cmd . "\n");
+    CryptrootTest::Utils::write_data($MONITOR => $cmd, eol => "\r\n", echo => 0, reol => "");
+    CryptrootTest::Utils::expect(); # wait for QEMU to terminate
 }
 
 1;
