@@ -53,6 +53,7 @@ crypttab_parse_options() {
     done
 
     local IFS=',' x OPTION VALUE
+    CRYPTTAB_TYPE=""
     unset -v CRYPTTAB_OPTION_cipher \
              CRYPTTAB_OPTION_size \
              CRYPTTAB_OPTION_sector_size \
@@ -388,11 +389,6 @@ unlock_mapping() {
 resume_mapping() {
     local keyfile="${1:--}"
 
-    if [ "$CRYPTTAB_TYPE" != "luks" ]; then
-        cryptsetup_message "ERROR: $CRYPTTAB_NAME: unable to resume non-luks device"
-        return 1
-    fi
-
     /sbin/cryptsetup -T1 \
         ${CRYPTTAB_OPTION_header:+--header="$CRYPTTAB_OPTION_header"} \
         ${CRYPTTAB_OPTION_keyslot:+--key-slot="$CRYPTTAB_OPTION_keyslot"} \
@@ -407,19 +403,24 @@ resume_mapping() {
 resume_device() {
     local device="$1"
     # check if device is really suspended
-    if dmsetup info -c --noheadings -o suspended -- "$device" 2>/dev/null | grep -Fxq "Active"; then
-        cryptsetup_message "ERROR: $CRYPTTAB_NAME: device was not suspendend"
-        sleep 5
+    if [ "$(dmsetup info -c --noheadings -o suspended -- "$device" 2>/dev/null)" != "Suspended" ]; then
+        cryptsetup_message "ERROR: $device: device was not suspendend"
         return 1
     fi
 
-    crypttab_find_entry "$device"
-    crypttab_parse_options --quiet
-    _get_crypt_type
+    if ! crypttab_find_entry "$device" || ! crypttab_parse_options --quiet; then
+        cryptsetup_message "ERROR: $device: not found in $TABFILE"
+        return 1
+    fi
+
+    if [ "$CRYPTTAB_TYPE" != "luks" ]; then
+        cryptsetup_message "ERROR: $CRYPTTAB_NAME: unable to resume non-LUKS device"
+        return 1
+    fi
 
     # Loop endlessly until the resume command succeeded
     while true; do
-        if [ "$CRYPTTAB_KEY" != "none" ]; then
+        if [ -z "${CRYPTTAB_OPTION_keyscript+x}" ] && [ "$CRYPTTAB_KEY" != "none" ]; then
             resume_mapping "$CRYPTTAB_KEY" && break || true
         else
             run_keyscript 1 | resume_mapping && break || true
@@ -480,13 +481,6 @@ dm_blkdevname() {
     else
         return 1
     fi
-}
-
-# dm_active_crypt_devices()
-#   Print list of active dm-crypt devices.
-dm_active_crypt_devices() {
-    # XXX: that's not robust wrt udev mangling of special characters such as blank or colons
-    dmsetup table --target crypt | sed -n 's/:.*//p'
 }
 
 # crypttab_find_entry([--quiet], $target)

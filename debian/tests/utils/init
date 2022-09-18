@@ -6,7 +6,7 @@
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
-# the Free Software Foundation, either version 2 of the License, or
+# the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version.
 #
 # This program is distributed in the hope that it will be useful,
@@ -37,6 +37,7 @@ mount -t sysfs -o nodev,noexec,nosuid sysfs /sys
 modprobe virtio_rng # /dev/hwrng (avoid entropy starvation)
 modprobe virtio_pci
 modprobe virtio_blk # /dev/vd[a-z]
+modprobe virtio_console # /dev/hvc[0-7]
 
 # start udevd
 /lib/systemd/systemd-udevd --daemon
@@ -82,15 +83,34 @@ mkdir -m0755 "$ROOT"
 . /init.setup
 udevadm settle
 
-# NOTE: we don't explicitely create a merged-/usr directories scheme on
-# the target system, but we'll do once Bookworm is released and usrmerge
-# becomes (transitively) essential
+# inspired by debootstrap's /usr/share/debootstrap/functions
+if [ "$MERGED_USR" = "yes" ]; then
+    case "$ARCH" in
+        amd64) libdir="lib32 lib64 libx32";;
+        i386) libdir="lib64 libx32";;
+        mips|mipsel) libdir="lib32 lib64";;
+        mips64*|mipsn32*) libdir="lib32 lib64 libo32";;
+        loongarch64*) libdir="lib32 lib64";;
+        powerpc) libdir="lib64";;
+        ppc64) libdir="lib32 lib64";;
+        ppc64el) libdir="lib64";;
+        s390x) libdir="lib32";;
+        sparc) libdir="lib64";;
+        sparc64) libdir="lib32 lib64";;
+        x32) libdir="lib32 lib64 libx32";;
+        *) libdir="";;
+    esac
+    for dir in bin sbin lib $libdir; do
+        ln -s "usr/$dir" "$ROOT/$dir"
+        mkdir -p "$ROOT/usr/$dir"
+    done
+fi
 
 mkdir /media
 DEBIAN_DIST="$(blkid -l -t LABEL="debian_dist" -o device)"
 mount -t ext2 -o ro "$DEBIAN_DIST" /media
 for pkg in /media/__stage1__/*.deb; do
-    dpkg-deb --extract "$pkg" "$ROOT"
+    dpkg-deb --fsys-tarfile "$pkg" | tar -C "$ROOT" -xf - --keep-directory-symlink
 done
 
 # setup hosts(5) and hostname(5)
@@ -163,7 +183,7 @@ cat >"$ROOT/etc/default/grub" <<-EOF
 	GRUB_DEFAULT=0
 	GRUB_TIMEOUT=0
 	GRUB_CMDLINE_LINUX_DEFAULT=""
-	GRUB_CMDLINE_LINUX="console=tty0 console=hvc0 console=$CONSOLE,115200n8"
+	GRUB_CMDLINE_LINUX="console=$CONSOLE,115200n8"
 	GRUB_DISABLE_RECOVERY=true
 	GRUB_TERMINAL="console serial"
 	GRUB_SERIAL_COMMAND="serial --speed=115200"
@@ -185,11 +205,34 @@ cat >"$ROOT/root/.profile" <<-EOF
 	run_verbose df -h
 EOF
 
+cat >"$ROOT/root/.inputrc" <<-EOF
+	# disabled bracketed paste mode
+	set enable-bracketed-paste off
+EOF
+
+if [ -d "$ROOT/etc/systemd/system" ]; then
+    # systemd
+    if [ -c "$ROOT/dev/hvc0" ]; then
+        # serial-getty@ttyS0.service is automatically enabled due to the console= kernel parameter
+        ln -s "/dev/null" "$ROOT/etc/systemd/system/serial-getty@ttyS0.service"
+        ln -s "/lib/systemd/system/serial-getty@.service" \
+            "$ROOT/etc/systemd/system/getty.target.wants/serial-getty@hvc0.service"
+    fi
+
+    # mask all timer units
+    for t in "$ROOT"/lib/systemd/system/*.timer; do
+        test -f "$t" || continue
+        ln -s "/dev/null" "$ROOT/etc/systemd/system/${t##*/}"
+    done
+fi
+
 if [ -f "$ROOT/etc/inittab" ]; then
-    # for sysvinit
-    cat >>"$ROOT/etc/inittab" <<-EOF
-		S0:23:respawn:/sbin/getty -8 -L 115200 $CONSOLE linux
-	EOF
+    # sysvinit
+    if [ -c "$ROOT/dev/hvc0" ]; then
+        echo "h0:2345:respawn:/sbin/agetty -8 -L 115200 hvc0 linux"
+    else
+        echo "S0:23:respawn:/sbin/getty -8 -L 115200 $CONSOLE linux"
+    fi >>"$ROOT/etc/inittab"
 fi
 
 if [ -f /init.postinst ]; then

@@ -1,3 +1,64 @@
+cryptsetup (2:2.5.0-3) unstable; urgency=low
+
+  * d/t/cryptroot-*: Disable VGA card on the guest.
+  * d/t/cryptroot-*: Communicate with guests on /dev/hvc0 and remove
+    console=hvc0 from the kernel command line to get a noise-free channel.
+  * d/t/cryptroot-*: poweroff(): Use poweroff(8) not `echo o
+    >/proc/sysrq-trigger`.
+  * d/t/cryptroot-*: hibernate(): Use systemctl(1) not `echo disk
+    >/sys/power/state`.
+  * d/t/cryptroot-*: Use a separate logfile for each communication channel.
+  * Refactor d/t/utils/mock.pm and add QMP support; this adds 'Depends:
+    libjson-perl' to cryptroot-* autopkgtests.
+  * d/t/cryptroot-*: Use the QMP "quit" command to destroy guests early.
+  * d/t/cryptroot-*: Start getty on /dev/hvc0 only (not /dev/ttyS0) in
+    non-interactive mode.
+  * d/t/cryptroot-*: Remove console=tty0 from the kernel command line.
+  * d/t/cryptroot-*: Mask all timer units to avoid cluttering test
+    environments with background jobs.
+  * d/t/cryptroot-lvm: Also test cryptsetup-suspend (enter to and resume from
+    S3 state).
+  * d/t/cryptroot-*: Simplify login prompt regex.
+  * d/t/cryptroot-*: Use $' when consuming input buffers.
+  * Salsa CI: Include recipes/debian.yml.
+  * Salsa CI: Remove redundant variable RELEASE=unstable.
+  * Salsa CI: Re-enable autopkgtest job with partial coverage.
+  * cryptsetup-suspend-wrapper: Improve quoting.
+  * cryptsetup-suspend-wrapper: Use crypttab_find_entry()'s return status.
+  * d/copyright: Improve wording.
+  * d/copyright: Fix license for d/scripts/suspend/cryptsetup-suspend.c .
+  * Add license headers for d/scripts/suspend/*.
+  * Relicense own code from GPLv2+ to GPLv3+.
+  * cryptsetup-suspend-wrapper: Don't bindmount temporary filesystems.
+  * cryptsetup-suspend-wrapper: Improve $INITRAMFS_DIR detection and cleanup.
+  * cryptsetup-suspend-wrapper: Improve TODO comment.
+  * d/t/cryptroot-*: Add a network device in interactive mode.
+  * d/t/cryptroot-lvm: Test I/O on the root FS after wakeup to make sure the
+    device is not suspended.
+  * cryptsetup-suspend-wrapper: Harden chroot environment: mount ramfs
+    read-only and with the 'nodev' option, make it unbindable, and use a
+    restrictive root mode.
+  * initramfs hook: Remove duplicate unmangling.
+  * initramfs hook: populate_CRYPTO_HASHES(): Add missing call to
+    crypttab_parse_options().
+  * d/functions: crypttab_parse_options(): Always reset $CRYPTTAB_TYPE.
+  * cryptsetup-suspend-wrapper: Ignore $KEEP_INITRAMFS if a newer initrd is
+    detected.
+  * d/functions: resume_device(): Fix resuming by keyscript.
+  * d/functions: Refactor resume_device() and freeze_cgroups().
+  * cryptsetup-suspend-wrapper: Don't copy /lib/firmware if it already exists
+    in the initrd.
+  * cryptsetup-suspend-wrapper: Don't treat udevd specially as luksResume now
+    appears to work when udevd is still frozen.
+  * cryptsetup-suspend-wrapper: Populate ACTIVE_DEVICES via callback.
+  * cryptsetup-suspend-wrapper: Use FD3 to list remaining devices.
+  * d/t/utils/debootstrap: Strip colon and suffix from package (Pre-)Depends.
+  * d/t/utils/debootstrap: Remove obsolete comment and Pre-Depends.
+  * d/t/cryptroot-*: Manually create merged-/usr layout and install
+    usr-is-merged.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Sun, 18 Sep 2022 23:01:46 +0200
+
 cryptsetup (2:2.5.0-2) unstable; urgency=low
 
   [ Matthias Klose ]
@@ -27,12 +88,12 @@ cryptsetup (2:2.5.0-2) unstable; urgency=low
     starting with /dev/disk/by- or /dev/mapper/.
   * d/README.initramfs: Improve section about cryptopts= kernel parameter.
   * d/Debian.README: Mention that systemd masks /etc/init.d/cryptdisks.
+    (Closes: #1010708)
   * Rename systemd_cryptsetup-suspend.conf to systemd/cryptsetup-suspend.conf.
   * cryptsetup-suspend-wrapper: Fix grep calls in some corner cases such as
     template cgroups.
   * cryptsetup-suspend-wrapper: Avoid double slash in cgroup paths.
   * cryptsetup-suspend-wrapper: Consolidate style.
-    (Closes: #1010708)
   * d/t/cryptroot-*: Relax the kernel.deb regex to account for release
     candidates.
   * d/t/cryptroot-*: Add more partition type GUIDs.
