@@ -59,8 +59,6 @@ export PATH
 if [ -t 1 ]; then
     # set VT100 autowrap mode (DECAWM)
     printf '\033[?7h'
-else
-    INTERACTIVE="n"
 fi
 
 # get src:cryptsetup current version and distribution
@@ -176,6 +174,10 @@ if [ -f "$TESTDIR/$TESTNAME.d/config" ]; then
     . "$TESTDIR/$TESTNAME.d/config" || exit 1
 fi
 
+if [ -n "${AUTOPKGTEST_TMP+x}" ] || [ ! -t 0 ] || [ ! -t 1 ]; then
+    INTERACTIVE="n"
+fi
+
 unset EFI_CODE EFI_VARS
 if [ "$BOOT" = "efi" ]; then
     case "$DEB_BUILD_ARCHITECTURE" in
@@ -219,6 +221,18 @@ case "${DEB_DISTRIBUTION%%-*}" in
         ;;
 esac
 
+# pin versions for all packages in PKGS_EXTRA that are part of this source package
+declare -a MYPKGS
+MYPKGS=( $(sed -nr 's/^Package:\s*//Ip' debian/control) )
+for i in "${!PKGS_EXTRA[@]}"; do
+    [ "${PKGS_EXTRA[i]%[=/]*}" = "${PKGS_EXTRA[i]}" ] || continue
+    for mypkg in "${MYPKGS[@]}"; do
+        if [ "${PKGS_EXTRA[i]}" = "$mypkg" ]; then
+            PKGS_EXTRA[i]="${PKGS_EXTRA[i]}=$DEB_VERSION"
+        fi
+    done
+done
+
 unset QEMU_PID
 TEMPDIR="$(mktemp --tmpdir="${AUTOPKGTEST_TMP:-"${TMPDIR:-/tmp}"}" --directory "$TESTNAME.XXXXXXXXXX")"
 teardown() {
@@ -254,13 +268,13 @@ setup_apt() {
         # reuse existing sources.list
         apt-get indextargets \
             --format "\$(TARGET_OF) \$(REPO_URI) \$(RELEASE) \$(COMPONENT)" \
-            "Target-Of: deb" "Origin: $APT_REPO_ORIGIN" \
+            "Target-Of: deb" "Identifier: Packages" "Origin: $APT_REPO_ORIGIN" \
             >"$TEMPDIR/apt/sources.list"
         # local autopkgtest repo has Repo-URI: file:/tmp/autopkgtest.XXXXXX/binaries/ ,
         # Release: (empty) and no Component:
         apt-get indextargets \
             --format "\$(TARGET_OF) \$(REPO_URI) /" \
-            "Target-Of: deb" "Trusted: Yes" "Release: " \
+            "Target-Of: deb" "Identifier: Packages" "Trusted: Yes" "Release: " \
             >>"$TEMPDIR/apt/sources.list"
     else
         # generate new sources.list
@@ -472,29 +486,37 @@ if [ "$INTERACTIVE" != "y" ]; then
     )
 fi
 
-declare -a QEMU_STDIO_ARGS=(
+declare -a QEMU_TIMEOUT=() QEMU_STDIO_ARGS=(
     # setup is always fully unattended
     -chardev "stdio,id=char0,mux=on,logfile=$LOGDIR/qemu.log,logappend=on"
     -serial "chardev:char0"
     -mon "chardev=char0,mode=readline"
 )
+if [ "$INTERACTIVE" != "y" ] || [ -n "${AUTOPKGTEST_TMP+x}" ]; then
+    # XXX if KVM is detected we could reduce the timeout to 300s or so
+    QEMU_TIMEOUT=( timeout 1800s )
+    exec </dev/null
+fi
 
 QEMU_DEBIANIMG_DRIVE="file=$DEBIAN_IMG,format=raw,if=virtio,readonly=on,media=cdrom"
-"$QEMU_SYSTEM_CMD" "${QEMU_COMMON_ARGS[@]}" "${QEMU_STDIO_ARGS[@]}" \
+${QEMU_TIMEOUT[@]} "$QEMU_SYSTEM_CMD" \
+    "${QEMU_COMMON_ARGS[@]}" "${QEMU_STDIO_ARGS[@]}" \
     -drive "$QEMU_DEBIANIMG_DRIVE" \
     -kernel "$TEMPDIR/vmlinuz-$KERNEL_VERSION" \
     -append "console=$CONSOLE,115200n8" \
     -initrd "$TEMPDIR/initrd.img-$KERNEL_VERSION" \
-    || exit 1
+    || exit $?
 
 if [ "$INTERACTIVE" = "y" ]; then
     for ((i=0; i <= GUEST_POWERCYCLE; i++)); do
-        "$QEMU_SYSTEM_CMD" "${QEMU_COMMON_ARGS[@]}" "${QEMU_STDIO_ARGS[@]}" \
+        ${QEMU_TIMEOUT[@]} "$QEMU_SYSTEM_CMD" \
+            "${QEMU_COMMON_ARGS[@]}" "${QEMU_STDIO_ARGS[@]}" \
             -netdev "user,id=net0" -device "virtio-net-pci,netdev=net0"
     done
 else
     for ((i=0; i <= GUEST_POWERCYCLE; i++)); do
-        "$QEMU_SYSTEM_CMD" "${QEMU_COMMON_ARGS[@]}" \
+        ${QEMU_TIMEOUT[@]} "$QEMU_SYSTEM_CMD" \
+            "${QEMU_COMMON_ARGS[@]}" \
             -chardev "socket,id=mon0,path=$SOCKETDIR/mon0,server=on,wait=off,logfile=$LOGDIR/mon0.log,logappend=on" \
             -mon "chardev=mon0,mode=control" \
             -chardev "socket,id=ttyS0,path=$SOCKETDIR/ttyS0,server=on,wait=on,logfile=$LOGDIR/ttyS0.log,logappend=on" \
