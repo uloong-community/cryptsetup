@@ -321,7 +321,7 @@ apt-download() {
     _apt get install --download-only "$@"
 }
 apt-update() {
-    _apt get -oAcquire::Languages="none" update
+    _apt get -o Acquire::Languages="none" update
 }
 apt-show() {
     _apt cache show "$@"
@@ -331,15 +331,16 @@ _apt() {
     shift
     env -i DEBIAN_FRONTEND="noninteractive" \
     "apt-$cmd" \
-            -o Apt::Architecture="$DEB_BUILD_ARCHITECTURE" \
-            -o Apt::Architectures="$DEB_BUILD_ARCHITECTURE" \
-            -o APT::Install-Recommends=false \
-            -o Dir::State::Status="$TEMPDIR/apt/status" \
-            -o Dir::Cache="$APT_CACHE" \
+            -o APT::Architecture="$DEB_BUILD_ARCHITECTURE" \
+            -o APT::Architectures="$DEB_BUILD_ARCHITECTURE" \
             -o APT::Get::Assume-Yes=true \
-            -o Dir::Etc::sourcelist="$TEMPDIR/apt/sources.list" \
-            -o Dir::Etc::sourceparts="" \
-            -o Dir::State::lists="$APT_LISTS" \
+            -o APT::Install-Recommends=false \
+            -o Dir::Cache="$APT_CACHE" \
+            -o Dir::Etc::SourceList="$TEMPDIR/apt/sources.list" \
+            -o Dir::Etc::SourceParts="" \
+            -o Dir::State::Lists="$APT_LISTS" \
+            -o Dir::State::Status="$TEMPDIR/apt/status" \
+            ${AUTOPKGTEST_TMP+-o Dir::Etc::Preferences="/etc/apt/preferences" -o Dir::Etc::PreferencesParts="/etc/apt/preferences.d/"} \
             "$@"
 }
 
