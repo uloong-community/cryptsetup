@@ -55,6 +55,7 @@ Tests: initramfs-hook
 Depends: cryptsetup-initramfs, e2fsprogs, zstd
 Restrictions: allow-stderr, needs-root, isolation-machine
 
+# cryptroot-* tests need porting to Ubuntu: https://launchpad.net/bugs/1983522
 Tests: cryptroot-lvm, cryptroot-legacy
 # Only dependencies required to set the VM here are listed here;
 # cryptsetup is not listed since we only install it in the VM.
@@ -72,7 +73,7 @@ Depends: cryptsetup-bin,
 # We only need root to create /dev/kvm, really.  And while it works
 # locally and on debci, it doesn't work on salsa CI..
 Restrictions: allow-stderr, needs-root
-Architecture: amd64 i386
+Architecture: none # amd64 i386
 
 Tests: cryptroot-md
 Depends: cryptsetup-bin,
