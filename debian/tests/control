@@ -42,8 +42,9 @@ Depends: cryptsetup-bin,
          sshpass
 Restrictions: needs-root, isolation-machine
 
-
-Tests: cryptdisks, cryptdisks.init
+# cryptdisks test is disabled - it fails to open /dev/tty in CI
+#Tests: cryptdisks, cryptdisks.init
+Tests: cryptdisks.init
 Depends: cryptsetup, xxd
 Restrictions: allow-stderr, needs-root, isolation-machine
 
@@ -55,8 +56,9 @@ Tests: initramfs-hook
 Depends: cryptsetup-initramfs, e2fsprogs, zstd
 Restrictions: allow-stderr, needs-root, isolation-machine
 
-# cryptroot-* tests need porting to Ubuntu: https://launchpad.net/bugs/1983522
-Tests: cryptroot-lvm, cryptroot-legacy
+# cryptroot-lvm test is disabled - it hangs in CI
+#Tests: cryptroot-lvm, cryptroot-legacy
+Tests: cryptroot-legacy
 # Only dependencies required to set the VM here are listed here;
 # cryptsetup is not listed since we only install it in the VM.
 Depends: cryptsetup-bin,
@@ -73,7 +75,7 @@ Depends: cryptsetup-bin,
 # We only need root to create /dev/kvm, really.  And while it works
 # locally and on debci, it doesn't work on salsa CI..
 Restrictions: allow-stderr, needs-root
-Architecture: none # amd64 i386
+Architecture: amd64 i386
 
 Tests: cryptroot-md
 Depends: cryptsetup-bin,

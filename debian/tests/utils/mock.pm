@@ -97,6 +97,26 @@ sub expect(;$$) {
     #print STDERR "INFO done reading\n";
 }
 
+sub consume($) {
+    my $chan = shift;
+    my $buffer = defined $chan ? \$BUFFER{$chan} : undef;
+    if (! defined $buffer) {
+        return;
+    }
+
+    while(unpack("b*", $RBITS) != 0) {
+        my $rout = $RBITS;
+        while (select($rout, undef, undef, undef) == -1) {
+            die "select: $!" unless $! == EINTR; # try again immediately if select(2) was interrupted
+        }
+        read_data($rout);
+        if (length($$buffer) == 0) {
+            return;
+        }
+        $$buffer = "";
+    }
+}
+
 sub write_data($$%) {
     my $chan = shift;
     my $data = shift;
@@ -167,11 +187,13 @@ BEGIN {
         hibernate
         poweroff
         expect
+        consume
     /;
 }
 
 *expect     = \&CryptrootTest::Utils::expect;
 *write_data = \&CryptrootTest::Utils::write_data;
+*consume = \&CryptrootTest::Utils::consume;
 
 sub unlock_disk($) {
     my $passphrase = shift;
@@ -228,7 +250,9 @@ sub shell($%) {
 
 # enter S3 sleep state (suspend to ram aka standby)
 sub suspend() {
-    write_data($CONSOLE => q{systemctl suspend});
+    # there is a race condition that causes suspend to fail.
+    # retry until success. Note, this may leave clutter in the console
+    write_data($CONSOLE => q{until systemctl suspend; do sleep 1; done});
     # while the command is asynchronous the system might suspend before
     # we have a chance to read the next $PS1
 
