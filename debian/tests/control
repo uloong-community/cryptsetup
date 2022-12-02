@@ -56,9 +56,7 @@ Tests: initramfs-hook
 Depends: cryptsetup-initramfs, e2fsprogs, zstd
 Restrictions: allow-stderr, needs-root, isolation-machine
 
-# cryptroot-lvm test is disabled - it hangs in CI
-#Tests: cryptroot-lvm, cryptroot-legacy
-Tests: cryptroot-legacy
+Tests: cryptroot-lvm, cryptroot-legacy
 # Only dependencies required to set the VM here are listed here;
 # cryptsetup is not listed since we only install it in the VM.
 Depends: cryptsetup-bin,
