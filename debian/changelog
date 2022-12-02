@@ -1,3 +1,22 @@
+cryptsetup (2:2.5.0-6ubuntu2) lunar; urgency=medium
+
+  * Fix cryptroot-* autopkgtests on Ubuntu. (LP: #1983522)
+    - debian/tests/utils/cryptroot-common: fix apt source and kernel package
+      names for Ubuntu
+    - debian/tests/cryptroot-sysvinit.d: use systemd-sysv init for Ubuntu
+      cryptroot-sysvinit package test
+    - debian/tests/cryptroot-nested.d: fix cryptsetup-nested test, add
+      workaround for LP1831747 by adding a e2fsprogs dependency
+    - debian/tests/control: disable cryptdisks, cryptroot-lvm due to CI
+      failures and update comments
+    - debian/tests/utils/mock.pm: fix cryptoroot-lvm test adding retries to the
+      suspend operation and consuming the console buffer before making
+      assertions. It still hangs in CI and requires further work.
+    - debian/tests/initramfs-hook: fix test's initramfs layout for Ubuntu and
+      allow blowfish test use 64Mb of provisioned space (drop --size)
+
+ -- Vladimir Petko <vladimir.petko@canonical.com>  Fri, 02 Dec 2022 14:14:42 +1300
+
 cryptsetup (2:2.5.0-6ubuntu1) lunar; urgency=low
 
   * Merge from Debian unstable. Remaining changes:
