@@ -1,3 +1,12 @@
+cryptsetup (2:2.5.0-6ubuntu3) lunar; urgency=medium
+
+  * Fix cryptroot-lvm autopkgtest on Ubuntu. (LP: #1983522)
+    - debian/tests/control: enable cryptroot-lvm
+    - debian/tests/utils/mock.pm: return from consume() function if select()
+      times out or fails
+
+ -- Vladimir Petko <vladimir.petko@canonical.com>  Fri, 02 Dec 2022 15:53:42 +1300
+
 cryptsetup (2:2.5.0-6ubuntu2) lunar; urgency=medium
 
   * Fix cryptroot-* autopkgtests on Ubuntu. (LP: #1983522)

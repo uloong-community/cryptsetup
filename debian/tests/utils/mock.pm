@@ -106,8 +106,8 @@ sub consume($) {
 
     while(unpack("b*", $RBITS) != 0) {
         my $rout = $RBITS;
-        while (select($rout, undef, undef, undef) == -1) {
-            die "select: $!" unless $! == EINTR; # try again immediately if select(2) was interrupted
+        if (select($rout, undef, undef, 1) == -1) {
+            return;
         }
         read_data($rout);
         if (length($$buffer) == 0) {
