@@ -61,7 +61,7 @@ const struct crypt_pbkdf_type *crypt_get_pbkdf_type_params(const char *pbkdf_typ
 	return NULL;
 }
 
-static uint32_t adjusted_phys_memory(void)
+uint32_t pbkdf_adjusted_phys_memory_kb(void)
 {
 	uint64_t free_kb, memory_kb = crypt_getphysmemory_kb();
 
@@ -76,10 +76,17 @@ static uint32_t adjusted_phys_memory(void)
 	memory_kb /= 2;
 
 	/*
-	 * Never use more that available free space on system without swap.
+	 * Never use more that half of available free memory on system without swap.
 	 */
 	if (!crypt_swapavailable()) {
 		free_kb = crypt_getphysmemoryfree_kb();
+
+		/*
+		 * Using exactly free memory causes OOM too, use only half of the value.
+		 * Ignore small values (< 64MB), user should use PBKDF2 in such environment.
+		 */
+		free_kb /= 2;
+
 		if (free_kb > (64 * 1024) && free_kb < memory_kb)
 			return free_kb;
 	}
@@ -258,7 +265,7 @@ int init_pbkdf_type(struct crypt_device *cd,
 	}
 
 	if (cd_pbkdf->max_memory_kb) {
-		memory_kb = adjusted_phys_memory();
+		memory_kb = pbkdf_adjusted_phys_memory_kb();
 		if (cd_pbkdf->max_memory_kb > memory_kb) {
 			log_dbg(cd, "Not enough physical memory detected, "
 				"PBKDF max memory decreased from %dkB to %dkB.",
