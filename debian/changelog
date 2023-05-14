@@ -1,8 +1,20 @@
 cryptsetup (2:2.6.1-4ubuntu1) mantic; urgency=medium
 
-  * Merge with Debian unstable. Remaining changes:
-Fixed FTBFS due to a restricted build environment
-    - Fix cryptroot-* autopkgtests on Ubuntu. (LP #1983522)
+  * Merge with Debian unstable (LP: #2019292). Remaining changes:
+    - debian/control:
+      + Recommend plymouth.
+      + Depend on busybox-initramfs instead of busybox | busybox-static.
+      + Move cryptsetup-initramfs back to cryptsetup's Recommends.
+      + Do not build cryptsetup-suspend binary package on i386.
+    - Fix cryptroot-unlock for busybox compatibility.
+    - Fix warning and error when running on ZFS on root
+      - d/functions: Return an empty devno for ZFS devices as they don't have
+        major:minor device numbers.
+      - d/initramfs/hooks/cryptroot: Ignore and don't print an error message
+        when devices don't have a devno.
+    - debian/patches/decrease_memlock_ulimit.patch
+      Fixed FTBFS due to a restricted build environment
+    - Fix cryptroot-* autopkgtests on Ubuntu. (LP: #1983522)
       + debian/tests/utils/mock.pm: return from consume() function if select()
         times out or fails
       + debian/tests/utils/cryptroot-common: fix apt source and kernel package
@@ -14,17 +26,6 @@ Fixed FTBFS due to a restricted build environment
       + debian/tests/initramfs-hook: fix test's initramfs layout for Ubuntu and
         allow blowfish test use 64Mb of provisioned space (drop --size)
       + debian/tests/control: disable cryptdisks test
-debian/control:
-      + Recommend plymouth.
-      + Depend on busybox-initramfs instead of busybox | busybox-static.
-      + Move cryptsetup-initramfs back to cryptsetup's Recommends.
-      + Do not build cryptsetup-suspend binary package on i386.
-Fix warning and error when running on ZFS on root
-      - d/functions: Return an empty devno for ZFS devices as they don't have
-        major:minor device numbers.
-      - d/initramfs/hooks/cryptroot: Ignore and don't print an error message
-        when devices don't have a devno.
-Fix cryptroot-unlock for busybox compatibility.
 
  -- Vladimir Petko <vladimir.petko@canonical.com>  Mon, 15 May 2023 09:55:25 +1200
 
