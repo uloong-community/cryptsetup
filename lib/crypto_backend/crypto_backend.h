@@ -135,4 +135,7 @@ static inline void crypt_backend_memzero(void *s, size_t n)
 #endif
 }
 
+/* crypto backend running in FIPS mode */
+bool crypt_fips_mode(void);
+
 #endif /* _CRYPTO_BACKEND_H */
