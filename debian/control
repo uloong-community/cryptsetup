@@ -44,8 +44,6 @@ Depends: cryptsetup-bin (>= 2:1.6.0),
          ${misc:Depends},
          ${shlibs:Depends}
 Suggests: cryptsetup-initramfs, dosfstools, keyutils, liblocale-gettext-perl
-Replaces: cryptsetup-run (<< 2:2.1.0-6)
-Breaks: cryptsetup-run (<< 2:2.1.0-6)
 Description: disk encryption support - startup scripts
  Cryptsetup provides an interface for configuring encryption on block
  devices (such as /home or swap partitions), using the Linux kernel
@@ -131,16 +129,6 @@ Description: disk encryption support - suspend mode integration
  Please note that the suspend mode integration is limited to LUKS devices
  and requires systemd.  Moreover, this is an early implementation and may not
  be as mature as the other cryptsetup-* packages yet.
-
-Package: cryptsetup-run
-Section: oldlibs
-Architecture: all
-Multi-Arch: foreign
-Depends: cryptsetup (>= 2:2.1.0-6), ${misc:Depends}
-Description: transitional dummy package for cryptsetup
- This is a transitional dummy package to get upgrading systems to install the
- cryptsetup package. It can safely be removed once no other package depends on
- it.
 
 Package: libcryptsetup12
 Section: libs

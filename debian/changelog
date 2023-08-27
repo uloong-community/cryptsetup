@@ -1,3 +1,16 @@
+cryptsetup (2:2.6.1-5) unstable; urgency=medium
+
+  [ Guilhem Moulin ]
+  * d/control: Drop cryptsetup-run transitional binary package.
+    (Closes: #1038285)
+
+  [ Michael Biebl ]
+  * cryptsetup-suspend-wrapper: Don't error out on missing
+    /lib/systemd/system-sleep directory, which was removed from the systemd
+    package. (Closes: #1050606)
+
+ -- Guilhem Moulin <guilhem@debian.org>  Sun, 27 Aug 2023 12:24:57 +0200
+
 cryptsetup (2:2.6.1-4) unstable; urgency=medium
 
   * Backport upstream MR !498, see #1028250:
