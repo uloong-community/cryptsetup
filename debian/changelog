@@ -1,3 +1,26 @@
+cryptsetup (2:2.7.0~rc0-1) experimental; urgency=medium
+
+  * New upstream release candidate 2.7.0:
+    + Add support for (opt-in) hardware OPAL disk encryption.
+    + plain mode: Set default cipher to aes-xts-plain64 and password hashing
+      to sha256.  This is a backward incompatible change for plain mode when
+      relying on the defaults.  It doesn't affect LUKS volumes.  Defaults for
+      plain mode should not be relied upon anyway; for many releases the
+      Debian wrappers found in the ‘cryptsetup’ binary package spew a loud
+      warning when ‘cipher=’ or ‘hash=’ are not explicitly specified in the
+      crypttab(5) options of plain devices.  The cryptsetup(8) executable now
+      issue such a warning as well.
+    + Allow activation (open), luksResume, and luksAddKey to use the volume
+      key stored in a keyring.
+    + Allow one to store volume key to a user-specified keyring in open and
+      luksResume commands.
+  * Update d/libcryptsetup12.symbols.
+  * Remove d/patches applied upstream.
+  * Update debian/* to reflect current cipher and hash for plain mode.
+  * d/tests: Replace `passwd --delete` with `busybox passwd -d`.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Wed, 29 Nov 2023 17:19:10 +0100
+
 cryptsetup (2:2.6.1-5) unstable; urgency=medium
 
   [ Guilhem Moulin ]
