@@ -220,7 +220,7 @@ populate_CRYPTO_HASHES() {
     elif [ "$CRYPTTAB_TYPE" = "plain" ]; then
         # --hash is being ignored when opening via key file
         if [ "$CRYPTTAB_KEY" = "none" ] && [ -z "${CRYPTTAB_OPTION_keyscript+x}" ]; then
-            hash="${CRYPTTAB_OPTION_hash-ripemd160}" # default password hashing as of cryptsetup 2.5
+            hash="${CRYPTTAB_OPTION_hash-sha256}" # default password hashing as of cryptsetup 2.7
         fi
     else
         hash="" # or hash="@@UNKNOWN@@"?
