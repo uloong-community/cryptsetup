@@ -1,3 +1,16 @@
+cryptsetup (2:2.6.1-6) unstable; urgency=medium
+
+  [ Kevin Locke ]
+  * cryptsetup-initramfs: Add support from compressed kernel modules.
+    (Closes: #1036049, #1057441)
+
+  [ Guilhem Moulin ]
+  * d/tests: Replace `passwd --delete` with `busybox passwd -d`.
+  * add_modules(): Change suffix drop logic to match initramfs-tools.
+  * Fix DEP-8 tests with kernels shipping compressed modules.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Tue, 05 Dec 2023 17:48:58 +0100
+
 cryptsetup (2:2.6.1-5) unstable; urgency=medium
 
   [ Guilhem Moulin ]
