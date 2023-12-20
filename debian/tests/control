@@ -131,3 +131,7 @@ Depends: linux-image-generic,
          linux-image-686-pae [i386]
 Restrictions: hint-testsuite-triggers
 Architecture: amd64 i386
+
+Tests: crypto-backend
+Depends: cryptsetup-bin
+Restrictions: superficial
