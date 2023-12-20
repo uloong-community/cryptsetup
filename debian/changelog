@@ -1,3 +1,14 @@
+cryptsetup (2:2.7.0~rc1-1) experimental; urgency=medium
+
+  * New upstream release candidate.
+  * d/gbp.conf: Set ‘debian-branch = debian/experimental’.
+  * Add new DEP-8 test to check crypto backend flags.  (And whether system
+    libargon2 is used.)
+  * OpenSSL's own argon2 implementation rather than libargon2.  This requires
+    OpenSSL 3.2 or later.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Wed, 20 Dec 2023 18:28:36 +0100
+
 cryptsetup (2:2.7.0~rc0-2) experimental; urgency=medium
 
   Rebuild for experimental.
