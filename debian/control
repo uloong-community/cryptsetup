@@ -24,7 +24,7 @@ Build-Depends: asciidoctor <!nodoc>,
                libssh-dev,
                libssl-dev (>> 3.2~),
                libtool,
-               pkg-config,
+               pkgconf,
                po-debconf,
                procps <!nocheck>,
                uuid-dev,
@@ -38,10 +38,11 @@ Vcs-Git: https://salsa.debian.org/cryptsetup-team/cryptsetup.git -b debian/lates
 Package: cryptsetup
 Architecture: linux-any
 Multi-Arch: foreign
-Depends: cryptsetup-bin (>= 2:1.6.0),
+Depends: cryptsetup-bin (>= 2:2.7~),
          dmsetup,
          ${misc:Depends},
          ${shlibs:Depends}
+Conflicts: cryptsetup-nuke-password (<< 4+nmu2~)
 Suggests: cryptsetup-initramfs, dosfstools, keyutils, liblocale-gettext-perl
 Description: disk encryption support - startup scripts
  Cryptsetup provides an interface for configuring encryption on block
