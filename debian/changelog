@@ -1,3 +1,18 @@
+cryptsetup (2:2.7.0-1) unstable; urgency=medium
+
+  * Upload to unstable.
+  * Revert "d/gbp.conf: Set ‘debian-branch = debian/experimental’."
+  * Revert "Use OpenSSL's own argon2 implementation" (since sid doesn't have
+    OpenSSL 3.2 yet).
+  * Revert "d/control: cryptsetup Depends: Bump minimum cryptsetup-bin version
+    to 2.7~."
+  * Revert "d/cryptsetup.lintian-overrides: Ignore ‘conflicts-with-version
+    cryptsetup-nuke-password’."
+  * Revert "d/cryptsetup.lintian-overrides: Remove unused overrides."
+  * Revert "/lib/cryptsetup/askpass: coordinated move to /usr for DEP17"
+
+ -- Guilhem Moulin <guilhem@debian.org>  Mon, 26 Feb 2024 12:50:46 +0100
+
 cryptsetup (2:2.7.0-1+exp) experimental; urgency=medium
 
   * New upstream release.

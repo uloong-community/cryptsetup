@@ -15,6 +15,7 @@ Build-Depends: asciidoctor <!nodoc>,
                docbook-xsl <!nodoc>,
                gettext,
                jq <!nocheck>,
+               libargon2-dev,
                libblkid-dev,
                libdevmapper-dev,
                libjson-c-dev,
@@ -22,7 +23,7 @@ Build-Depends: asciidoctor <!nodoc>,
                libselinux1-dev,
                libsepol-dev,
                libssh-dev,
-               libssl-dev (>> 3.2~),
+               libssl-dev,
                libtool,
                pkgconf,
                po-debconf,
@@ -38,11 +39,10 @@ Vcs-Git: https://salsa.debian.org/cryptsetup-team/cryptsetup.git -b debian/lates
 Package: cryptsetup
 Architecture: linux-any
 Multi-Arch: foreign
-Depends: cryptsetup-bin (>= 2:2.7~),
+Depends: cryptsetup-bin (>= 2:1.6.0),
          dmsetup,
          ${misc:Depends},
          ${shlibs:Depends}
-Conflicts: cryptsetup-nuke-password (<< 4+nmu2~)
 Suggests: cryptsetup-initramfs, dosfstools, keyutils, liblocale-gettext-perl
 Description: disk encryption support - startup scripts
  Cryptsetup provides an interface for configuring encryption on block
@@ -149,7 +149,8 @@ Architecture: linux-any
 Multi-Arch: same
 # XXX [#1025065] ideal we would have "Depends: libcryptsetup12
 # (= ${binary:Version}), ${misc:Depends}, ${pkgconf:Depends}"
-Depends: libblkid-dev,
+Depends: libargon2-dev,
+         libblkid-dev,
          libcryptsetup12 (= ${binary:Version}),
          libdevmapper-dev,
          libjson-c-dev,
