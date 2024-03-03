@@ -42,7 +42,7 @@ Depends: cryptsetup-bin (>= 2:2.7~),
          dmsetup,
          ${misc:Depends},
          ${shlibs:Depends}
-Conflicts: cryptsetup-nuke-password (<< 4+nmu2~)
+Conflicts: cryptsetup-nuke-password (<< 5~)
 Suggests: cryptsetup-initramfs, dosfstools, keyutils, liblocale-gettext-perl
 Description: disk encryption support - startup scripts
  Cryptsetup provides an interface for configuring encryption on block
