@@ -1,3 +1,21 @@
+cryptsetup (2:2.7.1-1) unstable; urgency=medium
+
+  * New bugfix upstream release.
+
+  [ Guilhem Moulin ]
+  * d/functions: get_mnt_devno(): Speed up execution time on large
+    /proc/mounts.
+  * d/t/cryptroot-*: Fix DEP-8 tests when the kernel .deb installs modules in
+    /usr/lib/modules not /lib/modules, such as
+    linux-image-6.6.15-686-pae_6.6.15-2_i386.deb.
+  * d/cryptsetup.lintian-overrides: Remove unused overrides.
+
+  [ Helmut Grohne ]
+  * /lib/cryptsetup/askpass: Coordinated move to /usr for DEP17
+    (Closes: #1060270)
+
+ -- Guilhem Moulin <guilhem@debian.org>  Sat, 09 Mar 2024 23:05:42 +0100
+
 cryptsetup (2:2.7.0-1) unstable; urgency=medium
 
   * Upload to unstable.
