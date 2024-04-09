@@ -1,3 +1,18 @@
+cryptsetup (2:2.7.2-1) unstable; urgency=medium
+
+  * New bugfix upstream release.
+    + Fix various issues with OPAL devices.
+  * Use OpenSSL's own argon2 implementation rather than libargon2.  This drops
+    libargon2 from (Build-)Depends and bumps the minimum required OpenSSL
+    version to 3.2.
+  * d/control: cryptsetup Depends: Bump minimum cryptsetup-bin version to
+    2:2.7.2-1 as the wrapper no longer contain workarounds for libargon2 and
+    libgcc_s.
+  * d/copyright: Update licensing information to reflect upstream's
+    relicensing of its FAQ and an older miscellaneous script.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Tue, 09 Apr 2024 15:18:49 +0200
+
 cryptsetup (2:2.7.1-1) unstable; urgency=medium
 
   * New bugfix upstream release.

@@ -42,7 +42,7 @@ sed -ri 's/^[^\[]*//' "$DEBUG"
 # " [cryptsetup libargon2]": bundled libargon2
 # " [external libargon2]": system libargon2
 # "][argon2]": crypto backend's own implementation
-if ! grep -qF " [external libargon2]" <"$DEBUG"; then
+if ! grep -qF "][argon2]" <"$DEBUG"; then
     echo "ERROR: Unexpected argon2 backend" >&2
     exit 1
 fi
@@ -55,8 +55,8 @@ fi
 
 assert_linked_argon2() {
     local path="$1"
-    if ! env --unset=LD_PRELOAD ldd "$path" | grep -qE '^\s*libargon2\.so(\.[0-9]+)*\s+=>\s'; then
-        echo "ERROR: $path does not link against libargon2" >&2
+    if env --unset=LD_PRELOAD ldd "$path" | grep -qE '^\s*libargon2\.so(\.[0-9]+)*\s+=>\s'; then
+        echo "ERROR: $path links against libargon2" >&2
         exit 1
     fi
     return 0
