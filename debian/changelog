@@ -1,3 +1,13 @@
+cryptsetup (2:2.7.2-2) unstable; urgency=medium
+
+  * Update standards version to 4.7.0, no changes needed.
+  * d/crontrol: cryptsetup-initramfs: Add Breaks: libcryptsetup12 (<<
+    2:2.7.2-1) since the hook assumes libcryptsetup.so.12 is not linked with
+    libargon2.so. (Closes: #1068849)
+  * d/t/utils/mkinitramfs: Remove obsolete copy_libgcc() call.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Mon, 15 Apr 2024 00:51:12 +0200
+
 cryptsetup (2:2.7.2-1) unstable; urgency=medium
 
   * New bugfix upstream release.
