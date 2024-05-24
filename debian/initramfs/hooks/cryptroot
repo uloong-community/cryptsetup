@@ -367,8 +367,7 @@ if [ -r "$TABFILE" ]; then
 fi
 
 # add required components
-manual_add_modules dm_mod
-manual_add_modules dm_crypt
+manual_add_modules dm_mod dm_crypt
 
 copy_exec /sbin/cryptsetup
 copy_exec /sbin/dmsetup
