@@ -40,14 +40,8 @@ fi
 pgrep_exe() {
 	local exe pid
 	exe="$(readlink -f -- "$1" 2>/dev/null)" && [ -f "$exe" ] || return 0
-	ps | awk '{print $1, $5}' | while read LINE; do
-		set $LINE
-		local pid=$1
-		local cmd=$(readlink -f -- "$2")
-		if [ "$cmd" == "$exe" ]; then
-			echo $pid
-			break
-		fi
+	ps | sed 1d | while read pid _; do
+		[ "$(readlink -f "/proc/$pid/exe")" != "$exe" ] || printf '%d\n' "$pid"
 	done
 }
 
