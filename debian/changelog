@@ -1,3 +1,9 @@
+cryptsetup (2:2.7.0-1ubuntu4.1) noble; urgency=medium
+
+  * initramfs hook: Combine calls to manual_add_modules (LP: #2065180)
+
+ -- Benjamin Drung <bdrung@ubuntu.com>  Mon, 01 Jul 2024 20:38:08 +0200
+
 cryptsetup (2:2.7.0-1ubuntu4) noble; urgency=high
 
   * No change rebuild against libssl3t64.
