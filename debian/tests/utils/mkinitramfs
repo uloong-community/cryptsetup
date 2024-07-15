@@ -65,6 +65,8 @@ if [ "$BOOT" = "efi" ]; then
     MODULES="$MODULES efivarfs nls_ascii nls_cp437 vfat"
 fi
 
+find "$EXTRACT_DIR" -name '*.zst' -exec zstd -d {} \;
+
 depmod -ab "$EXTRACT_DIR" "$KERNEL_VERSION"
 for kmod in virtio_console virtio_blk virtio_pci virtio_rng \
         "$EXTRACT_DIR/lib/modules/$KERNEL_VERSION"/kernel/arch/*/crypto/*.ko* \
