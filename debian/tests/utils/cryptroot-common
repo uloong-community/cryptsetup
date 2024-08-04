@@ -169,6 +169,7 @@ PKG_INIT="systemd-sysv" # default pid1
 MERGED_USR="" # use default layout for the target version
 declare -a PKGS_EXTRA=() DRIVE_SIZES=( "2G" )
 PKGS_EXTRA+=( "zstd" ) # default initrd compression, see #976054
+PKGS_EXTRA+=( "passwd" ) # for passwd(1)
 
 if [ -f "$TESTDIR/$TESTNAME.d/config" ]; then
     . "$TESTDIR/$TESTNAME.d/config" || exit 1
