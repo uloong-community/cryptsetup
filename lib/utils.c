@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 /*
  * utils - miscellaneous device utilities for cryptsetup
  *
@@ -5,20 +6,6 @@
  * Copyright (C) 2004-2007 Clemens Fruhwirth <clemens@endorphin.org>
  * Copyright (C) 2009-2024 Red Hat, Inc. All rights reserved.
  * Copyright (C) 2009-2024 Milan Broz
- *
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version 2
- * of the License, or (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
 #include <stdio.h>
@@ -203,6 +190,7 @@ int crypt_keyfile_device_read(struct crypt_device *cd,  const char *keyfile,
 	size_t buflen, i;
 	uint64_t file_read_size;
 	struct stat st;
+	bool close_fd = false;
 
 	if (!key || !key_size_read)
 		return -EINVAL;
@@ -210,11 +198,15 @@ int crypt_keyfile_device_read(struct crypt_device *cd,  const char *keyfile,
 	*key = NULL;
 	*key_size_read = 0;
 
-	fd = keyfile ? open(keyfile, O_RDONLY) : STDIN_FILENO;
-	if (fd < 0) {
-		log_err(cd, _("Failed to open key file."));
-		return -EINVAL;
-	}
+	if (keyfile) {
+		fd = open(keyfile, O_RDONLY);
+		if (fd < 0) {
+			log_err(cd, _("Failed to open key file."));
+			return -EINVAL;
+		}
+		close_fd = true;
+	} else
+		fd = STDIN_FILENO;
 
 	if (isatty(fd)) {
 		log_err(cd, _("Cannot read keyfile from a terminal."));
@@ -328,7 +320,7 @@ int crypt_keyfile_device_read(struct crypt_device *cd,  const char *keyfile,
 	*key_size_read = i;
 	r = 0;
 out:
-	if (fd != STDIN_FILENO)
+	if (close_fd)
 		close(fd);
 
 	if (r)

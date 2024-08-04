@@ -1,33 +1,10 @@
-.dnf-openssl-backend:
-  variables:
-    DISTRO: cryptsetup-fedora-rawhide
-  extends:
-    - .fail_if_coredump_generated
-  before_script:
-    - >
-      [ -z "$RUN_SYSTEMD_PLUGIN_TEST" ] ||
-      sudo dnf -y -q install
-      swtpm meson ninja-build python3-jinja2 gperf libcap-devel tpm2-tss-devel
-      libmount-devel swtpm-tools
-    - >
-      sudo dnf -y -q install
-      autoconf automake device-mapper-devel gcc gettext-devel json-c-devel
-      libargon2-devel libblkid-devel libpwquality-devel libselinux-devel
-      libssh-devel libtool libuuid-devel make popt-devel
-      libsepol-devel.x86_64 netcat openssh-clients passwd pkgconfig sharutils
-      sshpass tar uuid-devel vim-common device-mapper expect gettext git jq
-      keyutils openssl-devel openssl asciidoctor
-    - sudo -E git clean -xdf
-    - ./autogen.sh
-    - ./configure --enable-fips --enable-pwquality --enable-libargon2 --with-crypto_backend=openssl --enable-asciidoc
-
 .opal-template-fedora:
   extends:
     - .dnf-openssl-backend
   tags:
     - libvirt
     - cryptsetup-fedora-rawhide
-  stage: test
+  stage: test-opal
   interruptible: false
   variables:
     OPAL2_DEV: "/dev/nvme0n1"
@@ -50,7 +27,7 @@ test-commit-rawhide-samsung980:
     - .opal-template-fedora
   tags:
     - tiber
-  stage: test
+  resource_group: samsung980-on-tiber
   interruptible: false
   variables:
     PCI_PASSTHROUGH_VENDOR_ID: "144d"
@@ -65,7 +42,7 @@ test-mergerq-rawhide-samsung980:
     - .opal-template-fedora
   tags:
     - tiber
-  stage: test
+  resource_group: samsung980-on-tiber
   interruptible: false
   variables:
     PCI_PASSTHROUGH_VENDOR_ID: "144d"
@@ -81,7 +58,7 @@ test-commit-rawhide-sn740:
     - .opal-template-fedora
   tags:
     - tiber
-  stage: test
+  resource_group: sn740-on-tiber
   interruptible: false
   variables:
     PCI_PASSTHROUGH_VENDOR_ID: "15b7"
@@ -96,11 +73,42 @@ test-mergerq-rawhide-sn740:
     - .opal-template-fedora
   tags:
     - tiber
-  stage: test
+  resource_group: sn740-on-tiber
   interruptible: false
   variables:
     PCI_PASSTHROUGH_VENDOR_ID: "15b7"
     PCI_PASSTHROUGH_DEVICE_ID: "5017"
+
+# Samsung SSD 980 PRO 1TB (on trantor machine)
+test-commit-rawhide-samsung980pro:
+  rules:
+    - if: $CI_PROJECT_PATH != "cryptsetup/cryptsetup"
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_BRANCH =~ /v2\..\.x$/
+  extends:
+    - .opal-template-fedora
+  tags:
+    - trantor
+  resource_group: samsung980pro-on-trantor
+  interruptible: false
+  variables:
+    PCI_PASSTHROUGH_VENDOR_ID: "144d"
+    PCI_PASSTHROUGH_DEVICE_ID: "a80a"
+
+test-mergerq-rawhide-samsung980pro:
+  rules:
+    - if: $CI_PROJECT_PATH != "cryptsetup/cryptsetup"
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  extends:
+    - .opal-template-fedora
+  tags:
+    - trantor
+  resource_group: samsung980pro-on-trantor
+  interruptible: false
+  variables:
+    PCI_PASSTHROUGH_VENDOR_ID: "144d"
+    PCI_PASSTHROUGH_DEVICE_ID: "a80a"
 
 # # UMIS RPETJ256MGE2MDQ (on tiber machine)
 # test-commit-rawhide-umis:
@@ -112,6 +120,7 @@ test-mergerq-rawhide-sn740:
 #     - .opal-template-fedora
 #   tags:
 #     - tiber
+#   resource_group: umis-on-tiber
 #   stage: test
 #   interruptible: false
 #   variables:
@@ -127,6 +136,7 @@ test-mergerq-rawhide-sn740:
 #     - .opal-template-fedora
 #   tags:
 #     - tiber
+#   resource_group: umis-on-tiber
 #   stage: test
 #   interruptible: false
 #   variables:

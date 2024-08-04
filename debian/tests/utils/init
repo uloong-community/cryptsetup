@@ -192,7 +192,7 @@ EOF
 chroot "$ROOT" grub-install --no-floppy --modules=part_gpt /dev/vda
 chroot "$ROOT" update-grub
 
-chroot "$ROOT" busybox passwd -d root # make root account passwordless
+chroot "$ROOT" passwd --delete root # make root account passwordless
 
 # show some system info right after login to ease troubleshooting
 cat >"$ROOT/root/.profile" <<-EOF
