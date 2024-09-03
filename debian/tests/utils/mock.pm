@@ -200,7 +200,7 @@ sub login($;$) {
 
     if (defined $password) {
         expect($CONSOLE => qr/\A[\r\n]*Password: \z/aams);
-        write_data($CONSOLE => $username, echo => 0, reol => "\r");
+        write_data($CONSOLE => $password, echo => 0, reol => "\r");
     }
 
     # consume motd(5) or similar

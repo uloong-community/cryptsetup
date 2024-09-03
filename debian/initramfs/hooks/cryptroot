@@ -306,7 +306,7 @@ copy_libssl_legacy_library() {
 
     crypttab_foreach_entry populate_CRYPTO_HASHES
     # See https://www.openssl.org/docs/man3.0/man7/OSSL_PROVIDER-legacy.html#Hashing-Algorithms-Message-Digests
-    if printf '%s\n' "$CRYPTO_HASHES" | grep -Fxq -e @@UNKNOWN@@ -e ripemd160 -e whirlpool; then
+    if printf '%s\n' "$CRYPTO_HASHES" | grep -Fxq -e @@UNKNOWN@@ -e whirlpool; then
         # legacy hashes are used so legacy.so needs to be copied to the initramfs
         # (assume ossl-modules/legacy.so is relative to the linked libcrypto.so)
         copy_exec "$libcryptodir/ossl-modules/legacy.so" || true

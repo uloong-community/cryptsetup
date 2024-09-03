@@ -1,3 +1,20 @@
+cryptsetup (2:2.7.5-1) unstable; urgency=medium
+
+  * New bugfix upstream release.
+  * d/t/cryptroot-*: Always install login(1) inside the guest to fix DEP-8
+    tests.
+  * d/t/utils/mock.pm: Fix login().
+  * initramfs hook: Don't let ripemd160 trigger copying legacy.so into the
+    initramfs image.  Since OpenSSL 3.0.7 RIPEMD160 is in both legacy and
+    default providers.
+  * Adjust build-deps and DEP-8 tests to account for OpenSSL legacy provider
+    being shipped in its own package.
+  * DEP-8: Fix d/t/initramfs-hook-legacy.
+  * crypttab(5): Don't claim that ‘noauto’ is not supported by systemd.
+    (Closes: #1071602)
+
+ -- Guilhem Moulin <guilhem@debian.org>  Tue, 03 Sep 2024 12:23:09 +0200
+
 cryptsetup (2:2.7.4-1) unstable; urgency=medium
 
   [ Guilhem Moulin ]
