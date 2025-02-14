@@ -57,6 +57,20 @@ mkinitramfs() {
     # `mkinitramfs -k` would be better but we can't set $DESTDIR in advance
     cleanup_initrd_dir
     command unmkinitramfs "$INITRD_IMG" "$INITRD_DIR"
+
+    # find subdirectory with the root file system relative to the cryptsetup location
+    CRYPTSETUP_PATH=sbin/cryptsetup
+    ROOTFS_DIR=`find "$INITRD_DIR" -name cryptsetup | grep "/usr/$CRYPTSETUP_PATH" | sed -e "s|/usr/$CRYPTSETUP_PATH||"`
+
+    if [[ -z "$ROOTFS_DIR" ]]; then
+        ROOTFS_DIR=`find "$INITRD_DIR" -name cryptsetup | grep "/$CRYPTSETUP_PATH" | sed -e "s|/$CRYPTSETUP_PATH||"`
+    fi
+
+    if [[ ! -z "$ROOTFS_DIR" ]] && [[ "$ROOTFS_DIR" != "$INITRD_DIR" ]] && [[ -d "$ROOTFS_DIR" ]]; then
+        echo move root filesystem from "$ROOTFS_DIR" to "$INITRD_DIR"
+        mv "$ROOTFS_DIR"/* "$INITRD_DIR"
+    fi
+
     for d in dev proc sys; do
         mkdir -p "$INITRD_DIR/$d"
         mount --bind "/$d" "$INITRD_DIR/$d"
