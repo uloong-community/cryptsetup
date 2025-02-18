@@ -1,3 +1,9 @@
+cryptsetup (2:2.7.5-1ubuntu2) plucky; urgency=medium
+
+  * Fix mismerge of autopkgtest changes
+
+ -- Mate Kukri <mate.kukri@canonical.com>  Tue, 18 Feb 2025 15:09:18 +0000
+
 cryptsetup (2:2.7.5-1ubuntu1) plucky; urgency=medium
 
   * Merge with Debian unstable. Remaining changes:
