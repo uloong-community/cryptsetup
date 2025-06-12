@@ -297,19 +297,9 @@ The *tcryptDump* command should work for all recognized TCRYPT devices
 and doesn't require superuser privilege.
 
 To map system device (device with boot loader where the whole encrypted
-system resides) use *--tcrypt-system* option. You can use partition
-device as the parameter (parameter must be real partition device, not an
-image in a file), then only this partition is mapped.
-
-If you have the whole TCRYPT device as a file image and you want to map
-multiple partition encrypted with system encryption, please create
-loopback mapping with partitions first (*losetup -P*, see *losetup(8)*
-man page for more info), and use loop partition as the device parameter.
-
-If you use the whole base device as a parameter, one device for the
-whole system encryption is mapped. This mode is available only for
-backward compatibility with older cryptsetup versions which mapped
-TCRYPT system encryption using the whole device.
+system resides) use *--tcrypt-system* option.
+Please read specific info in *cryptsetup-tcryptOpen*(8) *--tcrypt-system*
+option section as mapping system-encrypted device is tricky.
 
 To use hidden header (and map hidden device, if available), use
 *--tcrypt-hidden* option.
@@ -459,6 +449,9 @@ Securely erase a partition or device. Requires admin password.
 Additionally specify *--hw-opal-factory-reset* for a FULL factory reset of the
 drive, using the drive's *PSID* (typically printed on the label) instead of the
 admin password.
+
+*NOTE*: PSID must be entered without any dashes, spaces or underscores.
+
 *WARNING*: a factory reset will cause ALL data on the device to be lost,
 regardless of the partition it is ran on, if any, and regardless of any LUKS2
 header backup.
@@ -707,7 +700,7 @@ Albeit Linux kernel 5.7 added TRIM support for standalone dm-integrity devices,
 *cryptsetup(8)* can't offer support for discards (TRIM) in authenticated
 encryption mode, because the underlying dm-crypt kernel module does not support
 this functionality when dm-integrity is used as auth tag space allocator
-(see *--allow-discards* in *cryptsetup-luksFormat(8)*).
+(see *--allow-discards* in *cryptsetup-open(8)*).
 
 Some integrity modes requires two independent keys (key for encryption
 and for authentication). Both these keys are stored in one LUKS keyslot.

@@ -39,7 +39,8 @@ test-scan-build-backends:
           "gcrypt",
           "nss",
           "kernel",
-          "nettle"
+          "nettle",
+          "mbedtls"
       ]
   rules:
     - if: $CI_PROJECT_PATH != "cryptsetup/cryptsetup"
@@ -48,10 +49,11 @@ test-scan-build-backends:
       changes:
         - lib/crypto_backend/*
   script:
-    - DEBIAN_FRONTEND=noninteractive apt-get -yq install libgcrypt20-dev libnss3-dev nettle-dev
+    - DEBIAN_FRONTEND=noninteractive apt-get -yq install libgcrypt20-dev libnss3-dev nettle-dev libmbedtls-dev
     - ./autogen.sh
     - echo "Configuring with crypto backend $BACKENDS"
     - scan-build${COMPILER_VERSION:+-$COMPILER_VERSION} -V ./configure CFLAGS="-g -O0" --with-crypto_backend=$BACKENDS
     - make clean
     - scan-build${COMPILER_VERSION:+-$COMPILER_VERSION} --status-bugs -maxloop 10 make -j
     - scan-build${COMPILER_VERSION:+-$COMPILER_VERSION} --status-bugs -maxloop 10 make -j check-programs
+    - ./tests/vectors-test

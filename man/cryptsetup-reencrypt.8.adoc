@@ -34,6 +34,9 @@ You can regenerate *volume key* (the real key used in on-disk encryption
 unlocked by passphrase), *cipher*, *cipher mode* or *encryption sector size*
 (LUKS2 only).
 
+*WARNING:* If you need to use both luksChangeKey and reencrypt (e.g. to recover
+from a leak) you need to use them in that order to not leak the new volume key.
+
 Reencryption process may be safely interrupted by a user via SIGINT
 signal (ctrl+c). Same applies to SIGTERM signal (i.e. issued by systemd
 during system shutdown).
@@ -138,6 +141,13 @@ Encrypt LUKS2 device (in-place). Make sure last 32 MiB on _/dev/plaintext_
 is unused (e.g.: does not contain filesystem data):
 
 *cryptsetup reencrypt --encrypt --type luks2 --reduce-device-size 32m /dev/plaintext_device*
+
+Encrypt LUKS2 device (in-place). Only the initial 1 GiB of original
+_/dev/plaintext_ data is encrypted while being shifted backwards.
+Make sure last 32 MiB (tail) on the data device is unused (e.g.: does
+not contain any data):
+
+*cryptsetup reencrypt --encrypt --type luks2 --device-size 1g --reduce-device-size 32m /dev/plaintext_device*
 
 Encrypt LUKS2 device (in-place) with detached header put in a file:
 
