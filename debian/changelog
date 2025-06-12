@@ -1,3 +1,14 @@
+cryptsetup (2:2.8.0~rc0-1) experimental; urgency=low
+
+  * New upstream release candidate 2.8.0.
+  * DEP-8: Add Depends: e2fsprogs.
+  * d/libcryptsetup14.symbols: Add new symbols.
+  * Adjust d/copyright.
+  * DEP-8: Build libcrypto_backend.la and crypto-check before running the
+    upstream test suite.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Thu, 12 Jun 2025 19:00:45 +0200
+
 cryptsetup (2:2.7.5-2) unstable; urgency=medium
 
   [ Christoph Anton Mitterer ]
@@ -30,8 +41,8 @@ cryptsetup (2:2.7.5-2) unstable; urgency=medium
   * Fix cryptroot-* autopkgtests on Ubuntu. (Closes: #1031198)
 
   [ Nicolas Melot ]
-  * initramfs: Preserve crypttab order for entries with the 'initramfs' option.
-    (Closes: #1055024)
+  * initramfs: Process crypttab entries with the 'initramfs' option first and
+    preserve their order. (Closes: #1055024)
 
  -- Guilhem Moulin <guilhem@debian.org>  Sun, 04 May 2025 21:55:13 +0200
 

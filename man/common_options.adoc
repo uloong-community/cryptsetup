@@ -124,6 +124,13 @@ ifdef::ACTION_REENCRYPT[]
 It means that only specified area (from the start of the device
 to the specified size) will be reencrypted.
 +
+*LUKS2*:
+When used together with --reduce-device-size, only the initial _size_ value
+(--device-size parameter) of data is shifted backwards while being encrypted.
++
+*NOTE*:
+The sum of --device-size and --reduce-device-size values must not exceed real device size.
++
 *WARNING:* This is destructive operation. Data beyond --device-size limit may
 be lost after operation gets finished.
 endif::[]
@@ -195,6 +202,20 @@ ifdef::ACTION_RESIZE,ACTION_OPEN,ACTION_LUKSADDKEY,ACTION_LUKSDUMP,ACTION_LUKSRE
 *--external-tokens-path* _absolute_path_::
 Override system directory path where cryptsetup searches for external token
 handlers (or token plugins). It must be absolute path (starting with '/' character).
+endif::[]
+
+ifdef::ACTION_REENCRYPT[]
+*--force-no-keyslots (LUKS2 only)*::
+Enforce initialization of reencryption operation with additional --volume-key-file,
+--new-volume-key-file, --volume-key-keyring or --new-volume-key-keyring parameters
+that would result in deletion of all remaining LUKS2 keyslots containing volume key.
++
+*NOTE:* LUKS2 keyslot with new volume key may be added after the reencryption
+operation is finished. See *cryptsetup-luksAddKey*(8) command.
++
+*WARNING:* Use with extreme caution! If you loose volume key stored in a file or
+in a kernel keyring before adding LUKS2 keyslot containing new volume key
+the device will become unusable and all data will be lost.
 endif::[]
 
 ifdef::ACTION_REENCRYPT[]
@@ -337,7 +358,13 @@ ifdef::ACTION_ERASE[]
 Erase *ALL* data on the OPAL self-encrypted device, regardless of the partition it is ran on, if any,
 and does not require a valid LUKS2 header to be present on the device to run. After providing
 correct PSID via interactive prompt or via *--key-file* parameter the device is erased.
-PSID is usually printed on the OPAL device label (either directly or as a QR code).
++
+PSID is usually printed on the OPAL device label (either directly or as a QR code). PSID must be
+entered without any dashes, spaces or underscores.
++
+*NOTE*: PSID should be treated as sensitive information as it allows anyone with remote access to
+the OPAL device to destroy data even if the device is locked. Be sure you do not leak PSID through
+transparent packaging during transport or images of the drive posted online.
 endif::[]
 
 ifdef::ACTION_LUKSFORMAT[]
@@ -374,6 +401,27 @@ modes, also enable "User-space interface for AEAD cipher algorithms" in
 option).
 +
 For more info, see _AUTHENTICATED DISK ENCRYPTION_ section in *cryptsetup*(8).
+endif::[]
+
+ifdef::ACTION_LUKSFORMAT[]
+*--integrity-inline*::
+Store integrity tags to hardware sector integrity fields.
+The device must support sectors with additional protection information
+(PI, also known as DIF - data integrity field) of the requested size.
+Another storage subsystem must not use the additional field
+(the device must present a "nop" profile in the kernel).
+Note that some devices must be reformatted at a low level to support
+this option; for NVMe devices, see nvme(1) id-ns LBA profiles.
++
+No journal or bitmap is used in this mode. The device should operate
+with native speed (without any overhead).
+This option is available since the Linux kernel version 6.11.
+endif::[]
+
+ifdef::ACTION_LUKSFORMAT[]
+*--integrity-key-size BYTES*::
+The size of the data integrity key. Configurable only for HMAC integrity.
+Default integrity key size is set to the same as hash output length.
 endif::[]
 
 ifdef::ACTION_LUKSFORMAT[]
@@ -442,9 +490,9 @@ it is requested.
 Reencrypt only the LUKS1 header and keyslots. Skips data in-place reencryption.
 endif::[]
 
-ifdef::ACTION_TOKEN[]
+ifdef::ACTION_OPEN,ACTION_LUKSFORMAT,ACTION_LUKSDUMP,ACTION_RESIZE,ACTION_LUKSRESUME,ACTION_LUKSADDKEY,ACTION_TOKEN[]
 *--key-description <text>*::
-Set key description in keyring for use with _token_ command.
+Set key description in keyring that will be used for passphrase retrieval.
 endif::[]
 
 ifdef::ACTION_OPEN,ACTION_RESIZE,ACTION_LUKSFORMAT,ACTION_LUKSRESUME,ACTION_LUKSADDKEY,ACTION_LUKSREMOVEKEY,ACTION_LUKSCHANGEKEY,ACTION_LUKSCONVERTKEY,ACTION_LUKSKILLSLOT,ACTION_LUKSDUMP,ACTION_TCRYPTDUMP,ACTION_REENCRYPT,ACTION_REPAIR,ACTION_BITLKDUMP[]
@@ -515,7 +563,7 @@ endif::[]
 
 ifdef::ACTION_OPEN,ACTION_LUKSFORMAT,ACTION_REENCRYPT,ACTION_BENCHMARK,ACTION_LUKSADDKEY[]
 *--key-size, -s* _bits_::
-ifndef::ACTION_LUKSADDKEY[]
+ifndef::ACTION_LUKSADDKEY,ACTION_REENCRYPT[]
 Sets key size in _bits_. The argument has to be a multiple of 8. The
 possible key-sizes are limited by the cipher and mode used.
 +
@@ -531,7 +579,10 @@ current volume key. Also, it is used when new unbound keyslot is created by
 specifying --unbound parameter.
 endif::[]
 ifdef::ACTION_OPEN[]
-This option can be used for _plain_ device type only.
+This option can be used for _plain_ and _luks_ devices. For LUKS2 devices
+in reencryption you may use the parameter twice to specify both old and new volume key
+sizes. Each --key-size option corresponds to the respective --volume-key-file parameter
+(also allowed to be used up to two times).
 endif::[]
 ifndef::ACTION_REENCRYPT,ACTION_OPEN,ACTION_LUKSADDKEY[]
 This option can be used for _open --type plain_ or _luksFormat_. All
@@ -539,13 +590,12 @@ other LUKS actions will use the key-size specified in the LUKS header.
 Use _cryptsetup --help_ to show the compiled-in defaults.
 endif::[]
 ifdef::ACTION_REENCRYPT[]
-*LUKS1*:
-If you are increasing key size, there must be enough space in the LUKS header
-for enlarged keyslots (data offset must be large enough) or reencryption
-cannot be performed.
+*LUKS2*:
+Provide current key size in _bits_. The argument has to be a multiple of 8.
+Useful when specifying the size of current volume key when no keyslot is active.
 +
-If there is not enough space for keyslots with new key size,
-you can destructively shrink device with --reduce-device-size option.
+*LUKS1*:
+See --new-key-size.
 endif::[]
 endif::[]
 
@@ -668,6 +718,29 @@ Supplying more than the compiled in maximum aborts the operation. When
 endif::[]
 
 ifdef::ACTION_LUKSADDKEY[]
+*--new-key-description <text>*::
+Set key description in keyring that will be used for new passphrase retrieval.
+endif::[]
+
+ifdef::ACTION_REENCRYPT[]
+*--new-key-size* _bits_::
+Sets new key size in _bits_. The argument has to be a multiple of 8. The
+possible key-sizes are limited by the new cipher and mode used in
+reencryption.
++
+See /proc/crypto for more information. Note that key-size in
+/proc/crypto is stated in bytes.
++
+*LUKS1*:
+If you are increasing key size, there must be enough space in the LUKS header
+for enlarged keyslots (data offset must be large enough) or reencryption
+cannot be performed.
++
+If there is not enough space for keyslots with new key size,
+you can destructively shrink device with --reduce-device-size option.
+endif::[]
+
+ifdef::ACTION_LUKSADDKEY[]
 *--new-key-slot <0-N>*::
 This option allows you to specify which key slot is selected for
 the new key.
@@ -683,6 +756,35 @@ endif::[]
 ifdef::ACTION_LUKSADDKEY[]
 *--new-token-id*::
 Specify what token to use to get the passphrase for a new keyslot.
+endif::[]
+
+ifdef::ACTION_REENCRYPT[]
+*--new-volume-key-file*::
+Use (set) new volume key stored in a file. The option must be paired
+with --new-key-size parameter when initializing reencryption
+operation.
++
+*WARNING:* If you create your own volume key, you need to make sure to
+do it right. Otherwise, you can end up with a low-entropy or otherwise
+partially predictable volume key which will compromise security.
+endif::[]
+
+ifdef::ACTION_REENCRYPT[]
+*--new-volume-key-keyring* _<key description>_::
+Use (set) new volume key stored in a keyring.
++
+The size of key stored in a keyring must be compatible with new cipher used
+in reencryption operation. See /proc/crypto for more information.
+Note that key-size in /proc/crypto is stated in bytes.
++
+The _<key description>_ uses keyctl-compatible syntax. This can either be a
+numeric key ID or a string name in the format _%<key type>:<key name>_. See
+also *KEY IDENTIFIERS* section of *keyctl*(1). When no _%<key type>:_ prefix
+is specified we assume the key type is _user_ (default type).
++
+*WARNING:* If you create your own volume key, you need to make sure to
+do it right. Otherwise, you can end up with a low-entropy or otherwise
+partially predictable volume key which will compromise security.
 endif::[]
 
 ifdef::ACTION_OPEN,ACTION_LUKSFORMAT,ACTION_REENCRYPT[]
@@ -772,6 +874,17 @@ ifdef::ACTION_LUKSFORMAT,ACTION_LUKSADDKEY,ACTION_LUKSCHANGEKEY,ACTION_LUKSCONVE
 Set the parallel cost for PBKDF (number of threads, up to 4). Note
 that it is maximal value, it is decreased automatically if CPU online
 count is lower. This option is not available for PBKDF2.
+endif::[]
+
+ifdef::ACTION_REFRESH,ACTION_OPEN[]
+*--perf-high_priority*::
+Set dm-crypt workqueues and the writer thread to high priority.
+This i mproves throughput and latency of dm-crypt while degrading general
+responsiveness of the system.
++
+*NOTE:* This option is available only for low-level dm-crypt
+performance tuning, use only if you need a change to default dm-crypt
+behaviour. Needs kernel 6.10 or later.
 endif::[]
 
 ifdef::ACTION_REFRESH,ACTION_OPEN[]
@@ -887,10 +1000,17 @@ unrecoverable.
 +
 *LUKS2*:
 Initialize LUKS2 reencryption with data device size reduction
-(currently only encryption mode is supported).
+(currently only encryption mode is supported). The last _size_ sectors
+on the original plaintext device is used for temporarily storing original
+first data segment. The former first data segment is replaced with LUKS2
+header (half the _size_ value) and plaintext data are shifted backwards (
+again half the _size_ value) while being encrypted.
 +
 Recommended minimal size is twice the default LUKS2 header size
 (--reduce-device-size 32M) for encryption mode.
++
+*NOTE*:
+The sum of --device-size and --reduce-device-size values must not exceed real device size.
 +
 *LUKS1*:
 Enlarge data offset to specified value by shrinking device size.
@@ -1036,6 +1156,32 @@ ifdef::ACTION_OPEN,ACTION_TCRYPTDUMP[]
 Specify which TrueCrypt on-disk
 header will be used to open the device. See _TCRYPT_ section in
 *cryptsetup*(8) for more info.
++
+Using a system-encrypted device with the *--tcrypt-system* option
+requires specific settings to work as expected.
++
+TrueCrypt/VeraCrypt supports full system encryption
+(only a partition table is not encrypted) or system partition encryption
+(only a system partition is encrypted).
+The metadata header then contains the offset and size of the encrypted area.
+Cryptsetup needs to know the specific partition offset to calculate
+encryption parameters. To properly map a partition, you must specify
+a real partition device so cryptsetup can calculate this offset.
++
+While you can use a full device as a parameter (/dev/sdb), always prefer
+to specify the partition you want to map (/dev/sdb1) as only system partition
+mode can be detected this way.
++
+For mapping images (stored in a file), you can use the additional
+*--header* option with the real partition device.
+If the *--header* is used (and it is different from the data image),
+cryptsetup expects that the data image contains a snapshot of the data partition only.
++
+If *--header* is not used (or points to the same image), cryptsetup expects that
+the image contains a full disk (including the partition table).
+This can map a full encrypted area not directly mountable as a filesystem.
+Please prefer creating a loop device with partitions (*losetup -P*,
+see *losetup(8)* man page) and use a real partition (/dev/loopXp1) as the device parameter.
 endif::[]
 
 ifdef::ACTION_OPEN[]
@@ -1055,8 +1201,18 @@ does not input a passphrase, e.g. during boot. The default is a value
 of 0 seconds, which means to wait forever.
 endif::[]
 
-ifdef::ACTION_OPEN,ACTION_RESIZE,ACTION_LUKSRESUME,ACTION_TOKEN,ACTION_LUKSADDKEY[]
+ifdef::ACTION_OPEN,ACTION_RESIZE,ACTION_LUKSRESUME,ACTION_TOKEN,ACTION_LUKSADDKEY,ACTION_REENCRYPT[]
 *--token-id*::
+ifdef::ACTION_REENCRYPT[]
+*LUKS2 reencryption initialization:*
+Specify what keyslots (associated with selected token) to use for LUKS2 reencryption.
+If reencryption operation changes effective volume key only keyslots associated
+the token and unlocked successfully will be available after the reencryption operation
+is finished.
++
+*LUKS2 reencryption resume:*
+// paragraph continues below
+endif::[]
 ifndef::ACTION_TOKEN,ACTION_LUKSADDKEY[]
 Specify what token to use and allow token PIN prompt to take precedence over interactive
 keyslot passphrase prompt. If omitted, all available tokens (not protected by PIN)
@@ -1071,8 +1227,17 @@ new token.
 endif::[]
 endif::[]
 
-ifdef::ACTION_OPEN,ACTION_RESIZE,ACTION_LUKSRESUME,ACTION_LUKSADDKEY[]
+ifdef::ACTION_OPEN,ACTION_RESIZE,ACTION_LUKSRESUME,ACTION_LUKSADDKEY,ACTION_REENCRYPT[]
 *--token-only*::
+ifdef::ACTION_REENCRYPT[]
+*LUKS2 reencryption initialization:*
+Specify all keyslots associated with any token will be used for LUKS2 reencryption.
+If reencryption operation changes effective volume key only keyslots associated
+with any token will be available after the reencryption operation is finished.
++
+*LUKS2 reencryption resume:*
+// paragraph continues below
+endif::[]
 ifndef::ACTION_LUKSADDKEY[]
 Do not proceed further with action if token based keyslot unlock failed. Without the
 option, action asks for passphrase to proceed further.
@@ -1093,8 +1258,18 @@ Replace an existing token when adding or importing a token with the
 --token-id option.
 endif::[]
 
-ifdef::ACTION_OPEN,ACTION_RESIZE,ACTION_LUKSRESUME,ACTION_LUKSADDKEY[]
+ifdef::ACTION_OPEN,ACTION_RESIZE,ACTION_LUKSRESUME,ACTION_LUKSADDKEY,ACTION_REENCRYPT[]
 *--token-type* _type_::
+ifdef::ACTION_REENCRYPT[]
+*LUKS2 reencryption initialization:*
+Specify what keyslots (associated with selected token type) to use for LUKS2 reencryption.
+If reencryption operation changes effective volume key only keyslots associated
+the token type and unlocked successfully will be available after the reencryption operation
+is finished.
++
+*LUKS2 reencryption resume:*
+// paragraph continues below
+endif::[]
 ifndef::ACTION_LUKSADDKEY[]
 Restrict tokens eligible for operation to specific token _type_.
 Mostly useful when no --token-id is specified.
@@ -1259,23 +1434,38 @@ It may be also used when no keyslot is active.
 endif::[]
 ifdef::ACTION_OPEN[]
 This allows one to open _luks_ and _bitlk_ device types without giving a passphrase. +
+For devices in reencryption the option may be used twice to specify both old and new volume keys.
+When using the option twice make sure you pair each --volume-key-file option with respective
+--key-size parameter as well.
 endif::[]
 ifdef::ACTION_REENCRYPT[]
-Use (set) new volume key stored in a file. +
+*LUKS2*:
+Provides current volume key stored in a file. It can be used to reencrypt the device with
+no active keyslot together with --new-volume-key-file or --new-volume-key-keyring options.
++
+*LUKS1*:
+See --new-volume-key-file.
++
 endif::[]
-ifdef::ACTION_LUKSFORMAT,ACTION_LUKSADDKEY,ACTION_REENCRYPT[]
+ifdef::ACTION_LUKSFORMAT,ACTION_LUKSADDKEY[]
 *WARNING:* If you create your own volume key, you need to make sure to
 do it right. Otherwise, you can end up with a low-entropy or otherwise
 partially predictable volume key which will compromise security.
 endif::[]
 endif::[]
 
-ifdef::ACTION_OPEN,ACTION_LUKSRESUME,ACTION_LUKSADDKEY[]
+ifdef::ACTION_OPEN,ACTION_RESIZE,ACTION_LUKSRESUME,ACTION_LUKSADDKEY[]
 *--volume-key-keyring* _<key description>_::
 Use a volume key stored in a keyring.
-This allows one to open _luks_ and device types without giving a passphrase.
-The key and associated type has to be readable from userspace so that volume
-key digest may be verified in before activation.
+This allows one to open _luks_ and _plain_ device types without giving a passphrase.
++
+For LUKS, the key and associated type has to be readable from userspace so that volume
+key digest may be verified in before activation. For devices in reencryption the option may be
+used twice to specify both old and new volume keys.
++
+For PLAIN type, the user must ensure that the key in the keyring is unchanged since activation.
+Otherwise, reloading the key can cause data corruption after an unexpected key change.
+
 +
 The _<key description>_ uses keyctl-compatible syntax. This can either be a
 numeric key ID or a string name in the format _%<key type>:<key name>_. See

@@ -2,8 +2,8 @@
 /*
  * utils_pbkdf - PBKDF settings for libcryptsetup
  *
- * Copyright (C) 2009-2024 Red Hat, Inc. All rights reserved.
- * Copyright (C) 2009-2024 Milan Broz
+ * Copyright (C) 2009-2025 Red Hat, Inc. All rights reserved.
+ * Copyright (C) 2009-2025 Milan Broz
  */
 
 #include <stdlib.h>
@@ -63,9 +63,11 @@ uint32_t pbkdf_adjusted_phys_memory_kb(void)
 	memory_kb /= 2;
 
 	/*
-	 * Never use more that half of available free memory on system without swap.
+	 * On systems with < 4GB RAM without swap
+	 * never use more that half of available free memory.
+	 * This is a temporary hack to avoid OOM on small systems.
 	 */
-	if (!crypt_swapavailable()) {
+	if (memory_kb < (2 * 1024 * 1024) && !crypt_swapavailable()) {
 		free_kb = crypt_getphysmemoryfree_kb();
 
 		/*
@@ -157,6 +159,10 @@ int verify_pbkdf_params(struct crypt_device *cd,
 	if (pbkdf->max_memory_kb > pbkdf_limits.max_memory) {
 		log_err(cd, _("Requested maximum PBKDF memory cost is too high (maximum is %d kilobytes)."),
 			pbkdf_limits.max_memory);
+		r = -EINVAL;
+	}
+	if (1024ULL * pbkdf->max_memory_kb > SIZE_MAX) {
+		log_err(cd, _("Requested maximum PBKDF memory cost is too high (limited by the integer maximal size)."));
 		r = -EINVAL;
 	}
 	if (!pbkdf->max_memory_kb) {
