@@ -1,8 +1,16 @@
+cryptsetup (2:2.8.0~rc1-1) experimental; urgency=low
+
+  * New upstream release candidate.
+  * Drop d/patches/* applied upstream.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Mon, 16 Jun 2025 15:44:19 +0200
+
 cryptsetup (2:2.8.0~rc0-1) experimental; urgency=low
 
-  * New upstream release candidate 2.8.0.
+  * New upstream release candidate 2.8.0, with support for inline mode (use HW
+    sectors with additional hardware metadata space).
   * DEP-8: Add Depends: e2fsprogs.
-  * d/libcryptsetup14.symbols: Add new symbols.
+  * d/libcryptsetup12.symbols: Add new symbols.
   * Adjust d/copyright.
   * DEP-8: Build libcrypto_backend.la and crypto-check before running the
     upstream test suite.
