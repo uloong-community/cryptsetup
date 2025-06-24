@@ -1,3 +1,9 @@
+cryptsetup (2:2.8.0-1) experimental; urgency=medium
+
+  * New upstream release.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Tue, 24 Jun 2025 11:40:36 +0200
+
 cryptsetup (2:2.8.0~rc1-1) experimental; urgency=low
 
   * New upstream release candidate.
