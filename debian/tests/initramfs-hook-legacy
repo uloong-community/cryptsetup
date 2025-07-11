@@ -31,9 +31,9 @@ cryptsetup close test3_crypt
 # plain, blowfish + whirlpool (ignored due to keyfile)
 disk_setup
 head -c32 /dev/urandom >"$TMPDIR/keyfile"
-cryptsetup open --type=plain --cipher="blowfish" --key-file="$TMPDIR/keyfile" --size=256 --hash="whirlpool" "$CRYPT_DEV" test3_crypt
+cryptsetup open --type=plain --cipher="blowfish" --key-file="$TMPDIR/keyfile" --hash="whirlpool" "$CRYPT_DEV" test3_crypt
 mkfs.ext2 -m0 /dev/mapper/test3_crypt
-echo "test3_crypt $CRYPT_DEV $TMPDIR/keyfile plain,cipher=blowfish,hash=whirlpool,size=256,initramfs" >/etc/crypttab
+echo "test3_crypt $CRYPT_DEV $TMPDIR/keyfile plain,cipher=blowfish,hash=whirlpool,initramfs" >/etc/crypttab
 mkinitramfs
 legacy_so="$(find "$INITRD_DIR" -xdev -type f -path "*/ossl-modules/legacy.so")"
 test -z "$legacy_so" || exit 1 # don't need legacy.so here
@@ -53,13 +53,13 @@ cryptsetup close test3_crypt
 # plain, ripemd160 (old default)
 disk_setup
 cat /proc/sys/kernel/random/uuid >"$TMPDIR/passphrase"
-cryptsetup open --type=plain --cipher="aes-cbc-essiv:sha256" --size=256 --hash="ripemd160" "$CRYPT_DEV" test3_crypt <"$TMPDIR/passphrase"
-echo "test3_crypt $CRYPT_DEV none plain,cipher=aes-cbc-essiv:sha256,hash=ripemd160,size=256,initramfs" >/etc/crypttab
+cryptsetup open --type=plain --cipher="aes-cbc-essiv:sha256" --hash="ripemd160" "$CRYPT_DEV" test3_crypt <"$TMPDIR/passphrase"
+echo "test3_crypt $CRYPT_DEV none plain,cipher=aes-cbc-essiv:sha256,hash=ripemd160,initramfs" >/etc/crypttab
 mkinitramfs
 volume_key="$(dmsetup table --target crypt --showkeys -- test3_crypt | cut -s -d' ' -f5)"
 test -n "$volume_key" || exit 1
 cryptsetup close test3_crypt
-chroot "$INITRD_DIR" cryptsetup open --type=plain --cipher="aes-cbc-essiv:sha256" --size=256 --hash="ripemd160" "$CRYPT_DEV" test3_crypt <"$TMPDIR/passphrase"
+chroot "$INITRD_DIR" cryptsetup open --type=plain --cipher="aes-cbc-essiv:sha256" --hash="ripemd160" "$CRYPT_DEV" test3_crypt <"$TMPDIR/passphrase"
 test -b /dev/mapper/test3_crypt || exit 1
 volume_key2="$(dmsetup table --target crypt --showkeys -- test3_crypt | cut -s -d' ' -f5)"
 test "$volume_key" = "$volume_key2" || exit 1
@@ -68,15 +68,15 @@ cryptsetup close test3_crypt
 # plain, whirlpool
 disk_setup
 cat /proc/sys/kernel/random/uuid >"$TMPDIR/passphrase"
-cryptsetup open --type=plain --cipher="aes-cbc-essiv:sha256" --size=256 --hash="whirlpool" "$CRYPT_DEV" test3_crypt <"$TMPDIR/passphrase"
-echo "test3_crypt $CRYPT_DEV none plain,cipher=aes-cbc-essiv:sha256,hash=whirlpool,size=256,initramfs" >/etc/crypttab
+cryptsetup open --type=plain --cipher="aes-cbc-essiv:sha256" --hash="whirlpool" "$CRYPT_DEV" test3_crypt <"$TMPDIR/passphrase"
+echo "test3_crypt $CRYPT_DEV none plain,cipher=aes-cbc-essiv:sha256,hash=whirlpool,initramfs" >/etc/crypttab
 mkinitramfs
 legacy_so="$(find "$INITRD_DIR" -xdev -type f -path "*/ossl-modules/legacy.so")"
 test -n "$legacy_so" || exit 1 # checks that we have legacy.so (positive check for the above)
 volume_key="$(dmsetup table --target crypt --showkeys -- test3_crypt | cut -s -d' ' -f5)"
 test -n "$volume_key" || exit 1
 cryptsetup close test3_crypt
-chroot "$INITRD_DIR" cryptsetup open --type=plain --cipher="aes-cbc-essiv:sha256" --size=256 --hash="whirlpool" "$CRYPT_DEV" test3_crypt <"$TMPDIR/passphrase"
+chroot "$INITRD_DIR" cryptsetup open --type=plain --cipher="aes-cbc-essiv:sha256" --hash="whirlpool" "$CRYPT_DEV" test3_crypt <"$TMPDIR/passphrase"
 test -b /dev/mapper/test3_crypt || exit 1
 volume_key2="$(dmsetup table --target crypt --showkeys -- test3_crypt | cut -s -d' ' -f5)"
 test "$volume_key" = "$volume_key2" || exit 1
