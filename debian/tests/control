@@ -44,8 +44,9 @@ Depends: cryptsetup-bin,
          sshpass
 Restrictions: needs-root, isolation-machine
 
-
-Tests: cryptdisks, cryptdisks.init
+# cryptdisks test is disabled - it fails to open /dev/tty in CI
+#Tests: cryptdisks, cryptdisks.init
+Tests: cryptdisks.init
 Depends: cryptsetup, xxd
 Restrictions: allow-stderr, needs-root, isolation-machine
 
