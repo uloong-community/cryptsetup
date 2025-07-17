@@ -242,7 +242,7 @@ for i in "${!PKGS_EXTRA[@]}"; do
 done
 
 unset QEMU_PID
-TEMPDIR="$(mktemp --tmpdir="${AUTOPKGTEST_TMP:-"${TMPDIR:-/tmp}"}" --directory "$TESTNAME.XXXXXXXXXX")"
+TEMPDIR="$(mktemp --tmpdir="$HOME" --directory "$TESTNAME.XXXXXXXXXX")"
 teardown() {
     local rv=$? ts
     if [ -n "${QEMU_PID+x}" ]; then

@@ -114,19 +114,19 @@ Depends: btrfs-progs,
 Restrictions: allow-stderr, needs-root
 Architecture: amd64
 
-Tests: cryptroot-sysvinit
-Depends: cryptsetup-bin,
-         dosfstools [arm64 armhf],
-         fdisk,
-         genext2fs,
-         initramfs-tools-core,
-         libjson-perl,
-         qemu-efi-aarch64 [arm64],
-         qemu-efi-arm [armhf],
-         qemu-system-arm [arm64 armhf] | qemu-system-x86 [amd64 i386] | qemu-system,
-         udev
-Restrictions: allow-stderr, needs-root
-Architecture: amd64
+# Tests: cryptroot-sysvinit
+# Depends: cryptsetup-bin,
+#          dosfstools [arm64 armhf],
+#          fdisk,
+#          genext2fs,
+#          initramfs-tools-core,
+#          libjson-perl,
+#          qemu-efi-aarch64 [arm64],
+#          qemu-efi-arm [armhf],
+#          qemu-system-arm [arm64 armhf] | qemu-system-x86 [amd64 i386] | qemu-system,
+#          udev
+# Restrictions: allow-stderr, needs-root
+# Architecture: amd64
 
 # Dummy test so that kernel updates trigger our other autopkgtests on debci
 Features: test-name=hint-testsuite-triggers

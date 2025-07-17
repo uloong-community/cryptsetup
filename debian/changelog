@@ -1,3 +1,9 @@
+cryptsetup (2:2.7.5-2ubuntu2) questing; urgency=medium
+
+  * Fix autopkgtest
+
+ -- Mate Kukri <mate.kukri@canonical.com>  Thu, 17 Jul 2025 14:02:28 +0100
+
 cryptsetup (2:2.7.5-2ubuntu1) questing; urgency=medium
 
   * Merge with Debian unstable. Remaining changes:
