@@ -242,7 +242,7 @@ for i in "${!PKGS_EXTRA[@]}"; do
 done
 
 unset QEMU_PID
-TEMPDIR="$(mktemp --tmpdir="${AUTOPKGTEST_TMP:-"${TMPDIR:-/tmp}"}" --directory "$TESTNAME.XXXXXXXXXX")"
+TEMPDIR="$(mktemp --tmpdir="$HOME" --directory "$TESTNAME.XXXXXXXXXX")"
 teardown() {
     local rv=$? ts
     if [ -n "${QEMU_PID+x}" ]; then
@@ -432,10 +432,20 @@ extract_kernel() {
     mkdir "$destdir"
     mkdir "$destdir/usr" "$destdir/usr/lib"
     ln -sT "usr/lib" "$destdir/lib"
-    dpkg-deb --fsys-tarfile "$APT_CACHE/archives/$KERNEL_DEB" | tar -C "$destdir" -xf- \
-        --wildcards --wildcards-match-slash \
-        "./boot/vmlinuz-$KERNEL_VERSION" \
-        "*/lib/modules/$KERNEL_VERSION"
+    if [ "$DISTRIBUTOR_ID" == "debian" ]; then
+        dpkg-deb --fsys-tarfile "$APT_CACHE/archives/$KERNEL_DEB" | tar -C "$destdir" -xf- \
+            --wildcards --wildcards-match-slash \
+            "./boot/vmlinuz-$KERNEL_VERSION" \
+            "*/lib/modules/$KERNEL_VERSION"
+    elif [ "$DISTRIBUTOR_ID" == "ubuntu" ]; then
+        dpkg-deb --fsys-tarfile "$APT_CACHE/archives/$KERNEL_DEB" | tar -C "$destdir" -xf- \
+            "./boot/vmlinuz-$KERNEL_VERSION"; MODULES_DEB="$(echo $KERNEL_DEB |  sed s/-image-/-modules-/)"; \
+        dpkg-deb --fsys-tarfile "$APT_CACHE/archives/$MODULES_DEB" | tar -C "$destdir" -xf- \
+            "./lib/modules/$KERNEL_VERSION"
+    else
+        echo "ERROR: Unknown distributor ID '$DISTRIBUTOR_ID', can't extract kernel" >&2
+        exit 1
+    fi
     ln -T -- "$destdir/boot/vmlinuz-$KERNEL_VERSION" "$TEMPDIR/vmlinuz-$KERNEL_VERSION"
 }
 
