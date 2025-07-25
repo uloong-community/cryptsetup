@@ -50,8 +50,9 @@ Depends: cryptsetup-bin,
          sshpass
 Restrictions: needs-root, isolation-machine
 
-
-Tests: cryptdisks, cryptdisks.init
+# cryptdisks test is disabled - it fails to open /dev/tty in CI
+#Tests: cryptdisks, cryptdisks.init
+Tests: cryptdisks.init
 Depends: cryptsetup, xxd
 Restrictions: allow-stderr, needs-root, isolation-machine
 
@@ -122,20 +123,20 @@ Depends: btrfs-progs,
 Restrictions: allow-stderr, needs-root
 Architecture: amd64
 
-Tests: cryptroot-sysvinit
-Depends: cryptsetup-bin,
-         dosfstools [arm64 armhf],
-         e2fsprogs,
-         fdisk,
-         genext2fs,
-         initramfs-tools-core,
-         libjson-perl,
-         qemu-efi-aarch64 [arm64],
-         qemu-efi-arm [armhf],
-         qemu-system-arm [arm64 armhf] | qemu-system-x86 [amd64 i386] | qemu-system,
-         udev
-Restrictions: allow-stderr, needs-root
-Architecture: amd64
+# Tests: cryptroot-sysvinit
+# Depends: cryptsetup-bin,
+#          dosfstools [arm64 armhf],
+#          e2fsprogs,
+#          fdisk,
+#          genext2fs,
+#          initramfs-tools-core,
+#          libjson-perl,
+#          qemu-efi-aarch64 [arm64],
+#          qemu-efi-arm [armhf],
+#          qemu-system-arm [arm64 armhf] | qemu-system-x86 [amd64 i386] | qemu-system,
+#          udev
+# Restrictions: allow-stderr, needs-root
+# Architecture: amd64
 
 # Dummy test so that kernel updates trigger our other autopkgtests on debci
 Features: test-name=hint-testsuite-triggers

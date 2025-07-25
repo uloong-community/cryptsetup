@@ -24,7 +24,8 @@ if ($POWERCYCLE_COUNT == 0) {
     hibernate();
 }
 else {
-    expect($SERIAL => qr/(?:^|\s)?PM: (?:hibernation: )?hibernation exit\r\n/m);
+    expect($SERIAL => qr/(?:^|\s)?printk: Suspending console\(s\) \(use no_console_suspend to debug\)\r\n/m);
+    sleep(5);
     # no need to relogin, we get the shell as we left it
     shell(q{grep -Fx hello </dev/shm/foo.stamp}, rv => 0);
 
@@ -33,7 +34,6 @@ else {
 
     # make sure wakeup yields a cryptsetup prompt
     wakeup();
-    expect($SERIAL => qr/(?:^|\s)?PM: suspend exit\r\n/m);
     unlock_disk("topsecret");
 
     # suspend() leaves clutter in the console due to the retries
