@@ -1,3 +1,15 @@
+cryptsetup (2:2.8.0-3) unstable; urgency=medium
+
+  [ Nuri KÜÇÜKLER ]
+  * Add Turkish debconf templates translation.
+
+  [ Luca Boccassi ]
+  * DEP-8: Remove 80-systemd-osc-context.sh bash profile drop-in from
+    cryptroot-* test images in order to fix compatibility with systemd v258.
+    (Closes: #1110818)
+
+ -- Guilhem Moulin <guilhem@debian.org>  Wed, 13 Aug 2025 13:38:32 +0200
+
 cryptsetup (2:2.8.0-2) unstable; urgency=medium
 
   * Upload to unstable.
