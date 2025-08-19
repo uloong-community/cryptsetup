@@ -1,3 +1,13 @@
+cryptsetup (2:2.8.1-1) unstable; urgency=medium
+
+  * New upstream release.
+  * DEP-8: Don't skip TPM trusted upstream tests.  This adds `Depends:
+    swtpm, swtpm-tools, tpm2-tools` to the upstream testsuite autopkgtest.
+  * DEP-8: Don't skip upstream's systemd plugin tests.  This adds `Depends:
+    systemd-cryptsetup` to the upstream testsuite autopkgtest.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Tue, 19 Aug 2025 13:38:37 +0200
+
 cryptsetup (2:2.8.0-3) unstable; urgency=medium
 
   [ Nuri KÜÇÜKLER ]
