@@ -1,3 +1,9 @@
+cryptsetup (2:2.8.0-1ubuntu2) questing; urgency=medium
+
+  * Rebuild to include updated RISC-V base ISA RVA23
+
+ -- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>  Wed, 03 Sep 2025 15:13:13 +0000
+
 cryptsetup (2:2.8.0-1ubuntu1) questing; urgency=medium
 
   * Merge with Debian experimental. (LP: #2116736) Remaining changes:
