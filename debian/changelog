@@ -1,3 +1,9 @@
+cryptsetup (2:2.8.3-1) unstable; urgency=medium
+
+  * New upstream bugfix release.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Fri, 19 Dec 2025 15:53:17 +0100
+
 cryptsetup (2:2.8.2-1) unstable; urgency=medium
 
   * New upstream bugfix release.
