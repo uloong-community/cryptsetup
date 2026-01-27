@@ -103,7 +103,7 @@ case "$DEB_BUILD_ARCHITECTURE" in
         else
             QEMU_SYSTEM_CMD="qemu-system-$DEB_BUILD_ARCHITECTURE"
         fi
-        QEMU_MACHINE_TYPE="q35"
+        QEMU_MACHINE_TYPE=""
         if [ "${QEMU_ACCEL-}" = "kvm" ]; then
             QEMU_CPU_MODEL="kvm$DEB_BUILD_ARCH_BITS,+aes,+sha-ni"
         else
@@ -133,7 +133,7 @@ fi
 CPU_COUNT="$(getconf _NPROCESSORS_ONLN)" && [ -n "$CPU_COUNT" ] || CPU_COUNT=0
 if [ $CPU_COUNT -ge 8 ]; then
     QEMU_SMP="cpus=4"
-elif [ $CPU_COUNT -ge 4 ]; then
+elif [ $CPU_COUNT -ge 2 ]; then
     QEMU_SMP="cpus=2"
 else
     QEMU_SMP="cpus=1"
@@ -177,6 +177,7 @@ MERGED_USR="" # use default layout for the target version
 declare -a PKGS_EXTRA=() DRIVE_SIZES=( "2G" )
 PKGS_EXTRA+=( "zstd" ) # default initrd compression, see #976054
 PKGS_EXTRA+=( "login" "passwd" ) # for login(1) and passwd(1)
+PKGS_EXTRA+=( "initramfs-tools" )
 
 if [ -f "$TESTDIR/$TESTNAME.d/config" ]; then
     . "$TESTDIR/$TESTNAME.d/config" || exit 1

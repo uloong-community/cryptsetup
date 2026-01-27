@@ -1,3 +1,30 @@
+cryptsetup (2:2.8.4-1) unstable; urgency=medium
+
+  * New upstream bugfix release.
+
+  [ Guilhem Moulin ]
+  * d/t/cryptroot-*: Use default QEMU machine type and lower host CPU count
+    threshold for >1 vCPU guests.  This might fix #1123760.
+  * d/t/cryptroot-*: Load `md_mod` kernel module before calling mdadm(8).
+  * d/t/cryptroot-*: Explicitly install initramfs-tools as extra package.
+  * DEP-8: Add `Depends: initramfs-tools-core` for initramfs-hook and
+    initramfs-hook-legacy.
+  * DEP-8: Temporarily disable cryptroot-nested test.
+  * Update Standards-Version to 4.7.3.
+    + Remove "Priority: optional" which is the current default and spelling it
+      out is no longer recommended per Policy.
+
+  [ Huey Chen ]
+  * Fix typo in cryptsetup-suspend-wrapper. (Closes: #1123990)
+
+  [ Yangfl ]
+  * Add Chinese debconf templates translations. (Closes: #1124408)
+
+  [ Paul Richards ]
+  * Add support for `tcrypt-system` crypttab(5) option. (Closes: #1037973)
+
+ -- Guilhem Moulin <guilhem@debian.org>  Tue, 27 Jan 2026 17:27:23 +0100
+
 cryptsetup (2:2.8.3-1) unstable; urgency=medium
 
   * New upstream bugfix release.
