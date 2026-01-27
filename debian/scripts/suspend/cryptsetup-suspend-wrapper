@@ -111,7 +111,7 @@ mount_initramfs() {
             fi
         done
         if [ ! -f "$INITRAMFS_DIR/sbin/cryptsetup" ]; then
-            log_error "Directory $INITRAMFS_MNT has unpected content" >&2
+            log_error "Directory $INITRAMFS_MNT has unexpected content" >&2
             exit 1
         fi
     fi

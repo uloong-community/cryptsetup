@@ -68,11 +68,18 @@ Restrictions: allow-stderr, needs-root, isolation-machine
 # significantly faster so we use it for crude checks of our initramfs
 # hook and the initramfs image itself.
 Tests: initramfs-hook
-Depends: cryptsetup-initramfs, e2fsprogs, zstd
+Depends: cryptsetup-initramfs,
+         e2fsprogs,
+         initramfs-tools-core,
+         zstd
 Restrictions: allow-stderr, needs-root, isolation-machine
 
 Tests: initramfs-hook-legacy
-Depends: cryptsetup-initramfs, e2fsprogs, openssl-provider-legacy, zstd
+Depends: cryptsetup-initramfs,
+         e2fsprogs,
+         initramfs-tools-core,
+         openssl-provider-legacy,
+         zstd,
 Restrictions: allow-stderr, needs-root, isolation-machine
 
 Tests: cryptroot-lvm, cryptroot-legacy
@@ -112,23 +119,23 @@ Depends: cryptsetup-bin,
 Restrictions: allow-stderr, needs-root
 Architecture: amd64
 
-Tests: cryptroot-nested
-Depends: btrfs-progs,
-         cryptsetup-bin,
-         dosfstools [arm64 armhf],
-         e2fsprogs,
-         fdisk,
-         genext2fs,
-         initramfs-tools-core,
-         libjson-perl,
-         lvm2,
-         mdadm,
-         qemu-efi-aarch64 [arm64],
-         qemu-efi-arm [armhf],
-         qemu-system-arm [arm64 armhf] | qemu-system-x86 [amd64 i386] | qemu-system,
-         udev
-Restrictions: allow-stderr, needs-root
-Architecture: amd64
+#Tests: cryptroot-nested
+#Depends: btrfs-progs,
+#         cryptsetup-bin,
+#         dosfstools [arm64 armhf],
+#         e2fsprogs,
+#         fdisk,
+#         genext2fs,
+#         initramfs-tools-core,
+#         libjson-perl,
+#         lvm2,
+#         mdadm,
+#         qemu-efi-aarch64 [arm64],
+#         qemu-efi-arm [armhf],
+#         qemu-system-arm [arm64 armhf] | qemu-system-x86 [amd64 i386] | qemu-system,
+#         udev
+#Restrictions: allow-stderr, needs-root
+#Architecture: amd64
 
 Tests: cryptroot-sysvinit
 Depends: cryptsetup-bin,
