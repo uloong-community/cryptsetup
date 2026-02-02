@@ -1,3 +1,9 @@
+cryptsetup (2:2.8.0-1ubuntu3) resolute; urgency=medium
+
+  * No-change mass rebuild for Ubuntu 26.04 (LP: #2132257)
+
+ -- Sebastien Bacher <seb128@debian.org>  Mon, 02 Feb 2026 21:25:37 +0100
+
 cryptsetup (2:2.8.0-1ubuntu2) questing; urgency=medium
 
   * Rebuild to include updated RISC-V base ISA RVA23
