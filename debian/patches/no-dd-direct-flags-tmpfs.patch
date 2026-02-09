@@ -1,0 +1,180 @@
+Description: Disable O_DIRECT on dd calls in device-test
+ This test normally fails because O_DIRECT doesn't work on tmpfs.
+ Disabling the O_DIRECT flags allows the I/O check to work as intended.
+Author: Max Gilmour <max.gilmour@canonical.com>
+Forwarded: no
+Last-Update: 2026-01-30
+---
+--- a/tests/device-test
++++ b/tests/device-test
+@@ -139,8 +139,8 @@
+ 
+ check_io()
+ {
+-	dd if=/dev/mapper/$DEV_NAME of=/dev/null bs=1M count=32 iflag=direct 2>/dev/null || fail
+-	dd if=/dev/zero of=/dev/mapper/$DEV_NAME bs=1M count=32 oflag=direct 2>/dev/null || fail
++	dd if=/dev/mapper/$DEV_NAME of=/dev/null bs=1M count=32 2>/dev/null || fail
++	dd if=/dev/zero of=/dev/mapper/$DEV_NAME bs=1M count=32 2>/dev/null || fail
+ }
+ 
+ [ ! -x "$CRYPTSETUP" ] && skip "Cannot find $CRYPTSETUP, test skipped."
+--- a/tests/api-test-2.c
++++ b/tests/api-test-2.c
+@@ -2525,7 +2525,7 @@
+ 	OK_(create_dmdevice_over_loop(L_DEVICE_1S, r_payload_offset + 1));
+ 
+ 	// do not allow conversion for legacy luks1 device (non-aligned keyslot offset)
+-	OK_(_system("dd if=" CONV_DIR "/" CONV_L1_256_LEGACY " of=" DMDIR L_DEVICE_1S " bs=1M count=2 oflag=direct 2>/dev/null", 1));
++	OK_(_system("dd if=" CONV_DIR "/" CONV_L1_256_LEGACY " of=" DMDIR L_DEVICE_1S " bs=1M count=2 2>/dev/null", 1));
+ 	OK_(crypt_init(&cd, DMDIR L_DEVICE_1S));
+ 	OK_(crypt_load(cd, CRYPT_LUKS1, NULL));
+ 	FAIL_(crypt_convert(cd, CRYPT_LUKS2, NULL), "Can't convert device with unaligned keyslot offset");
+@@ -2536,7 +2536,7 @@
+ 	 * last keyslot and data offset (should not happen on headers created
+ 	 * with cryptsetup)
+ 	 */
+-	OK_(_system("dd if=" CONV_DIR "/" CONV_L1_256_UNMOVABLE " of=" DMDIR L_DEVICE_1S " bs=1M count=2 oflag=direct 2>/dev/null", 1));
++	OK_(_system("dd if=" CONV_DIR "/" CONV_L1_256_UNMOVABLE " of=" DMDIR L_DEVICE_1S " bs=1M count=2 2>/dev/null", 1));
+ 	OK_(crypt_init(&cd, DMDIR L_DEVICE_1S));
+ 	OK_(crypt_load(cd, CRYPT_LUKS1, NULL));
+ 	FAIL_(crypt_convert(cd, CRYPT_LUKS2, NULL), "Can't convert device with unaligned keyslot offset");
+@@ -2546,7 +2546,7 @@
+ 	// LUKS1 -> LUKS2
+ 
+ 	// 128b key
+-	OK_(_system("dd if=" CONV_DIR "/" CONV_L1_128 " of=" DMDIR L_DEVICE_1S " bs=1M count=2 oflag=direct 2>/dev/null", 1));
++	OK_(_system("dd if=" CONV_DIR "/" CONV_L1_128 " of=" DMDIR L_DEVICE_1S " bs=1M count=2 2>/dev/null", 1));
+ 
+ 	OK_(crypt_init(&cd, DMDIR L_DEVICE_1S));
+ 	OK_(crypt_load(cd, CRYPT_LUKS1, NULL));
+@@ -2565,7 +2565,7 @@
+ 	CRYPT_FREE(cd);
+ 
+ 	// 256b key
+-	OK_(_system("dd if=" CONV_DIR "/" CONV_L1_256 " of=" DMDIR L_DEVICE_1S " bs=1M count=2 oflag=direct 2>/dev/null", 1));
++	OK_(_system("dd if=" CONV_DIR "/" CONV_L1_256 " of=" DMDIR L_DEVICE_1S " bs=1M count=2 2>/dev/null", 1));
+ 
+ 	OK_(crypt_init(&cd, DMDIR L_DEVICE_1S));
+ 	OK_(crypt_load(cd, CRYPT_LUKS1, NULL));
+@@ -2584,7 +2584,7 @@
+ 	CRYPT_FREE(cd);
+ 
+ 	// 512b key
+-	OK_(_system("dd if=" CONV_DIR "/" CONV_L1_512 " of=" DMDIR L_DEVICE_1S " bs=1M count=2 oflag=direct 2>/dev/null", 1));
++	OK_(_system("dd if=" CONV_DIR "/" CONV_L1_512 " of=" DMDIR L_DEVICE_1S " bs=1M count=2 2>/dev/null", 1));
+ 
+ 	OK_(crypt_init(&cd, DMDIR L_DEVICE_1S));
+ 	OK_(crypt_load(cd, CRYPT_LUKS1, NULL));
+@@ -2655,7 +2655,7 @@
+ 
+ 	// LUKS2 -> LUKS1
+ 	// 128b key
+-	OK_(_system("dd if=" CONV_DIR "/" CONV_L2_128 " of=" DMDIR L_DEVICE_1S " bs=1M count=4 oflag=direct 2>/dev/null", 1));
++	OK_(_system("dd if=" CONV_DIR "/" CONV_L2_128 " of=" DMDIR L_DEVICE_1S " bs=1M count=4 2>/dev/null", 1));
+ 
+ 	OK_(crypt_init(&cd, DMDIR L_DEVICE_1S));
+ 	OK_(crypt_load(cd, CRYPT_LUKS2, NULL));
+@@ -2674,7 +2674,7 @@
+ 	CRYPT_FREE(cd);
+ 
+ 	// 128b all LUKS1 keyslots used
+-	OK_(_system("dd if=" CONV_DIR "/" CONV_L2_128_FULL " of=" DMDIR L_DEVICE_1S " bs=1M count=4 oflag=direct 2>/dev/null", 1));
++	OK_(_system("dd if=" CONV_DIR "/" CONV_L2_128_FULL " of=" DMDIR L_DEVICE_1S " bs=1M count=4 2>/dev/null", 1));
+ 	OK_(crypt_init(&cd, DMDIR L_DEVICE_1S));
+ 	OK_(crypt_load(cd, CRYPT_LUKS2, NULL));
+ 	OK_(crypt_convert(cd, CRYPT_LUKS1, NULL));
+@@ -2693,7 +2693,7 @@
+ 	CRYPT_FREE(cd);
+ 
+ 	// 256b key
+-	OK_(_system("dd if=" CONV_DIR "/" CONV_L2_256 " of=" DMDIR L_DEVICE_1S " bs=1M count=4 oflag=direct 2>/dev/null", 1));
++	OK_(_system("dd if=" CONV_DIR "/" CONV_L2_256 " of=" DMDIR L_DEVICE_1S " bs=1M count=4 2>/dev/null", 1));
+ 
+ 	OK_(crypt_init(&cd, DMDIR L_DEVICE_1S));
+ 	OK_(crypt_load(cd, CRYPT_LUKS2, NULL));
+@@ -2712,7 +2712,7 @@
+ 	CRYPT_FREE(cd);
+ 
+ 	// 256b all LUKS1 keyslots used
+-	OK_(_system("dd if=" CONV_DIR "/" CONV_L2_256_FULL " of=" DMDIR L_DEVICE_1S " bs=1M count=4 oflag=direct 2>/dev/null", 1));
++	OK_(_system("dd if=" CONV_DIR "/" CONV_L2_256_FULL " of=" DMDIR L_DEVICE_1S " bs=1M count=4 2>/dev/null", 1));
+ 	OK_(crypt_init(&cd, DMDIR L_DEVICE_1S));
+ 	OK_(crypt_load(cd, CRYPT_LUKS2, NULL));
+ 	OK_(crypt_convert(cd, CRYPT_LUKS1, NULL));
+@@ -2731,7 +2731,7 @@
+ 	CRYPT_FREE(cd);
+ 
+ 	// 512b key
+-	OK_(_system("dd if=" CONV_DIR "/" CONV_L2_512 " of=" DMDIR L_DEVICE_1S " bs=1M count=4 oflag=direct 2>/dev/null", 1));
++	OK_(_system("dd if=" CONV_DIR "/" CONV_L2_512 " of=" DMDIR L_DEVICE_1S " bs=1M count=4 2>/dev/null", 1));
+ 
+ 	OK_(crypt_init(&cd, DMDIR L_DEVICE_1S));
+ 	OK_(crypt_load(cd, CRYPT_LUKS2, NULL));
+@@ -2750,7 +2750,7 @@
+ 	CRYPT_FREE(cd);
+ 
+ 	// 512b all LUKS1 keyslots used
+-	OK_(_system("dd if=" CONV_DIR "/" CONV_L2_512_FULL " of=" DMDIR L_DEVICE_1S " bs=1M count=4 oflag=direct 2>/dev/null", 1));
++	OK_(_system("dd if=" CONV_DIR "/" CONV_L2_512_FULL " of=" DMDIR L_DEVICE_1S " bs=1M count=4 2>/dev/null", 1));
+ 	OK_(crypt_init(&cd, DMDIR L_DEVICE_1S));
+ 	OK_(crypt_load(cd, CRYPT_LUKS2, NULL));
+ 	OK_(crypt_convert(cd, CRYPT_LUKS1, NULL));
+@@ -3765,7 +3765,7 @@
+ 	OK_(get_luks2_offsets(0, 8192, 0, NULL, &r_payload_offset));
+ 	OK_(create_dmdevice_over_loop(L_DEVICE_OK, r_payload_offset + 2));
+ 	//OK_(_system("dd if=" NO_REQS_LUKS2_HEADER " of=" NO_REQS_LUKS2_HEADER " bs=4096 2>/dev/null", 1));
+-	OK_(_system("dd if=" NO_REQS_LUKS2_HEADER " of=" DMDIR L_DEVICE_OK " bs=1M count=4 oflag=direct 2>/dev/null", 1));
++	OK_(_system("dd if=" NO_REQS_LUKS2_HEADER " of=" DMDIR L_DEVICE_OK " bs=1M count=4 2>/dev/null", 1));
+ 
+ 	/* need to fake activated LUKSv2 device with requirements features */
+ 	CRYPT_FREE(cd);
+@@ -3774,7 +3774,7 @@
+ 	OK_(crypt_activate_by_passphrase(cd, CDEVICE_1, 0, PASSPHRASE, strlen(PASSPHRASE), 0));
+ 	OK_(crypt_header_backup(cd, CRYPT_LUKS2, BACKUP_FILE));
+ 	/* replace header with no requirements */
+-	OK_(_system("dd if=" REQS_LUKS2_HEADER " of=" DMDIR L_DEVICE_OK " bs=1M count=4 oflag=direct 2>/dev/null", 1));
++	OK_(_system("dd if=" REQS_LUKS2_HEADER " of=" DMDIR L_DEVICE_OK " bs=1M count=4 2>/dev/null", 1));
+ 	CRYPT_FREE(cd);
+ 
+ 	OK_(crypt_init_by_name_and_header(&cd, CDEVICE_1, DEVICE_5));
+@@ -3785,7 +3785,7 @@
+ 	/* allow force restore over device header w/ requirements */
+ 	OK_(crypt_header_restore(cd, CRYPT_LUKS2, BACKUP_FILE));
+ 	remove(BACKUP_FILE);
+-	OK_(_system("dd if=" REQS_LUKS2_HEADER " of=" DMDIR L_DEVICE_OK " bs=1M count=4 oflag=direct 2>/dev/null", 1));
++	OK_(_system("dd if=" REQS_LUKS2_HEADER " of=" DMDIR L_DEVICE_OK " bs=1M count=4 2>/dev/null", 1));
+ 	OK_(crypt_header_backup(cd, CRYPT_LUKS2, BACKUP_FILE)); /* create backup with requirements */
+ 
+ 	/* crypt_suspend (restricted) */
+@@ -3794,7 +3794,7 @@
+ 	CRYPT_FREE(cd);
+ 
+ 	/* replace header again to suspend the device */
+-	OK_(_system("dd if=" NO_REQS_LUKS2_HEADER " of=" DMDIR L_DEVICE_OK " bs=1M count=4 oflag=direct 2>/dev/null", 1));
++	OK_(_system("dd if=" NO_REQS_LUKS2_HEADER " of=" DMDIR L_DEVICE_OK " bs=1M count=4 2>/dev/null", 1));
+ 	OK_(crypt_init_by_name(&cd, CDEVICE_1));
+ 	OK_(crypt_suspend(cd, CDEVICE_1));
+ 
+@@ -3805,7 +3805,7 @@
+ 
+ 	CRYPT_FREE(cd);
+ 
+-	OK_(_system("dd if=" REQS_LUKS2_HEADER " of=" DMDIR L_DEVICE_OK " bs=1M count=4 oflag=direct 2>/dev/null", 1));
++	OK_(_system("dd if=" REQS_LUKS2_HEADER " of=" DMDIR L_DEVICE_OK " bs=1M count=4 2>/dev/null", 1));
+ 	OK_(crypt_init_by_name(&cd, CDEVICE_1));
+ 
+ 	/* crypt_resume_by_passphrase (restricted) */
+@@ -3821,11 +3821,11 @@
+ 	EQ_(r, -ETXTBSY);
+ 	CRYPT_FREE(cd);
+ 
+-	OK_(_system("dd if=" NO_REQS_LUKS2_HEADER " of=" DMDIR L_DEVICE_OK " bs=1M count=4 oflag=direct 2>/dev/null", 1));
++	OK_(_system("dd if=" NO_REQS_LUKS2_HEADER " of=" DMDIR L_DEVICE_OK " bs=1M count=4 2>/dev/null", 1));
+ 	OK_(crypt_init_by_name(&cd, CDEVICE_1));
+ 	OK_(crypt_resume_by_passphrase(cd, CDEVICE_1, 0, PASSPHRASE, strlen(PASSPHRASE)));
+ 	CRYPT_FREE(cd);
+-	OK_(_system("dd if=" REQS_LUKS2_HEADER " of=" DMDIR L_DEVICE_OK " bs=1M count=4 oflag=direct 2>/dev/null", 1));
++	OK_(_system("dd if=" REQS_LUKS2_HEADER " of=" DMDIR L_DEVICE_OK " bs=1M count=4 2>/dev/null", 1));
+ 
+ 	OK_(crypt_init_by_name(&cd, CDEVICE_1));
+ 	/* load VK in keyring */
