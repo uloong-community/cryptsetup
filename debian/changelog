@@ -1,3 +1,9 @@
+cryptsetup (2:2.8.4-1ubuntu2) resolute; urgency=medium
+
+  * cryptsetup: recommend dracut over cryptsetup-initramfs (LP: #2142775)
+
+ -- Benjamin Drung <bdrung@ubuntu.com>  Tue, 10 Mar 2026 12:24:16 +0100
+
 cryptsetup (2:2.8.4-1ubuntu1) resolute; urgency=medium
 
   * Merge with Debian unstable (LP: #2130707). Remaining changes:

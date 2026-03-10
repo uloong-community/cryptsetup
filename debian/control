@@ -43,7 +43,7 @@ Depends: cryptsetup-bin (>= 2:2.7.2-1),
          ${misc:Depends},
          ${shlibs:Depends}
 Conflicts: cryptsetup-nuke-password (<< 5~)
-Recommends: cryptsetup-initramfs
+Recommends: dracut | cryptsetup-initramfs
 Suggests: dosfstools, keyutils, liblocale-gettext-perl
 Description: disk encryption support - startup scripts
  Cryptsetup provides an interface for configuring encryption on block
