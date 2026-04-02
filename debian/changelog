@@ -1,3 +1,12 @@
+cryptsetup (2:2.8.6-1) unstable; urgency=medium
+
+  * New upstream bugfix release.
+  * askpass: Fix FTBFS with glibc 2.43. (Closes: #1128538)
+  * d/control: Replace B-D: libselinux1-dev with libselinux-dev.
+  * d/t/cryptroot-*: Account for the linux-image package split.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Thu, 02 Apr 2026 20:39:12 +0200
+
 cryptsetup (2:2.8.4-1) unstable; urgency=medium
 
   * New upstream bugfix release.

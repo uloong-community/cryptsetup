@@ -433,10 +433,12 @@ extract_kernel() {
     mkdir "$destdir"
     mkdir "$destdir/usr" "$destdir/usr/lib"
     ln -sT "usr/lib" "$destdir/lib"
-    dpkg-deb --fsys-tarfile "$APT_CACHE/archives/$KERNEL_DEB" | tar -C "$destdir" -xf- \
-        --wildcards --wildcards-match-slash \
-        "./boot/vmlinuz-$KERNEL_VERSION" \
-        "*/lib/modules/$KERNEL_VERSION"
+    dpkg-deb --fsys-tarfile "$APT_CACHE/archives/linux-binary-${KERNEL_DEB#linux-image-}" \
+        | tar -C "$destdir" -xf- "./boot/vmlinuz-$KERNEL_VERSION"
+    dpkg-deb --fsys-tarfile "$APT_CACHE/archives/linux-modules-${KERNEL_DEB#linux-image-}" \
+        | tar -C "$destdir" -xf- "./usr/lib/modules/$KERNEL_VERSION"
+    dpkg-deb --fsys-tarfile "$APT_CACHE/archives/linux-base-${KERNEL_DEB#linux-image-}" \
+        | tar -C "$destdir" -xf- "./usr/lib/modules/$KERNEL_VERSION"
     ln -T -- "$destdir/boot/vmlinuz-$KERNEL_VERSION" "$TEMPDIR/vmlinuz-$KERNEL_VERSION"
 }
 
