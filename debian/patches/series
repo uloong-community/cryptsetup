@@ -1,1 +1,3 @@
 Exclude-reencryption-compat-test-from-Makefile.localtest.patch
+ci-Replace-jq-with-bash-wrapper.patch
+ci-Fix-jq-no-longer-handling-0x00-characters.patch
