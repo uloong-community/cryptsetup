@@ -1,3 +1,10 @@
+cryptsetup (2:2.8.7~rc1-1) experimental; urgency=medium
+
+  * New upstream release candidate.
+  * Drop d/patches/* applied upstream.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Tue, 30 Jun 2026 12:24:18 +0200
+
 cryptsetup (2:2.8.6-2) unstable; urgency=medium
 
   * Backport upstream changes to fix FTBFS with recent jq(1). The jq upstream
