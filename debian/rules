@@ -53,8 +53,8 @@ endif
 	$(MAKE) -C debian/scripts/po all luksformat.pot
 
 execute_before_dh_auto_test:
-	# tests/fake_token_path.so is built without global $(CFLAGS)
-	@echo "blhc: ignore-line-regexp: gcc\\s.*\\s\\.\\./tests/[0-9A-Za-z_-]+\\.c\\s.*"
+	# tests/fake_token_path.so and tests/fake_systemd_tpm_path.so are built without global $(CFLAGS)
+	@echo "blhc: ignore-line-regexp: ([0-9A-Za-z_]+-)*gcc\\s.*\\s\\.\\./tests/[0-9A-Za-z_-]+\\.c(\\s.*)?"
 
 execute_after_dh_auto_install:
 	# install gettext po files (for luksformat)

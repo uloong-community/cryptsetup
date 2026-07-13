@@ -46,8 +46,13 @@ read_config() {
 # Run all executable scripts in directory SYSTEM_SLEEP_PATH with arguments ARGS
 # mimic systemd behavior
 run_dir() {
+    local p
     [ -d "$SYSTEM_SLEEP_PATH" ] || return 0
-    find "$SYSTEM_SLEEP_PATH" -type f -executable -execdir {} "$@" \;
+    for p in "$SYSTEM_SLEEP_PATH"/*; do
+        if [ -x "$p" ]; then
+            "$p" "$@" || return $?
+        fi
+    done
 }
 
 log_error() {

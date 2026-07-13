@@ -1,3 +1,14 @@
+cryptsetup (2:2.8.7~rc2-1) experimental; urgency=medium
+
+  * New upstream release candidate. (Closes: #1141257)
+  * d/rules: Adjust blhc's ignore-line-regexp.
+  * cryptsetup-suspend-wrapper: Replace `find … -execdir {}` call with a shell
+    loop. (Closes: #1141157)
+  * Refresh d/patches.
+  * d/t/cryptroot-*: Install mount in the guests.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Mon, 13 Jul 2026 16:47:12 +0200
+
 cryptsetup (2:2.8.7~rc1-1) experimental; urgency=medium
 
   * New upstream release candidate.
