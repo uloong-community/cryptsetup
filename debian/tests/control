@@ -1,6 +1,12 @@
 # Run the installed binaries and libraries through the full upstream test suite.
 Features: test-name=upstream-testsuite
-Test-Command: make -C ./tests -f Makefile.localtest -j tests CRYPTSETUP_PATH=/sbin TESTSUITE_NOSKIP=y
+Test-Command:
+# install linux-modules-extra for the scsi_debug kernel module
+# we cannot use dependency to install this package because we need to install
+# for the kernel version being used whereas linux-image-generic points to the
+# latest version in the archive.
+ apt-get install -y linux-modules-extra-$(uname -r) || : &&
+ make -C ./tests -f Makefile.localtest -j tests CRYPTSETUP_PATH=/sbin TESTSUITE_NOSKIP=y
 Depends: cryptsetup-bin,
 # to compile tests/*.c
   gcc,
