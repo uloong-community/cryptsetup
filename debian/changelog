@@ -1,3 +1,13 @@
+cryptsetup (2:2.7.0-1ubuntu4.3) noble; urgency=medium
+
+  * d/t/control: fix upstream-testsuite test failure due to missing
+    scsi_debug module (LP: #2160630)
+  * d/p/lp2160676-ci-Fix-jq-not-handling-0x00-chars-*.patch: Fix jq not
+    handling 0x00 chars due to CVE-2026-33948
+    (LP: #2160676)
+
+ -- Hector Cao <hector.cao@canonical.com>  Tue, 14 Jul 2026 17:17:06 +0200
+
 cryptsetup (2:2.7.0-1ubuntu4.2) noble; urgency=medium
 
   * Refine proc mounts entries traversal (LP: #2054390)
