@@ -1,0 +1,34 @@
+From 6298269486354834d4037ba294c91452dec4c2f5 Mon Sep 17 00:00:00 2001
+From: Milan Broz <gmazyland@gmail.com>
+Date: Fri, 17 Apr 2026 18:02:12 +0200
+Subject: [PATCH] ci: Fix jq no longer handling 0x00 characters
+
+Due to jq fix for CVE-2026-33948, we cannot use json with trailing 0x00.
+
+Just remove them and parse through jq.
+
+Fixes: #989
+
+Origin: upstream, https://github.com/mbroz/cryptsetup/commit/6298269486354834d4037ba294c91452dec4c2f5
+Bug-Ubuntu: https://bugs.launchpad.net/ubuntu/+bug/2160676
+Forwarded: no
+---
+ tests/generators/lib.sh | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+--- a/tests/generators/lib.sh
++++ b/tests/generators/lib.sh
+@@ -175,9 +175,12 @@
+ 	dd $@ status=none
+ }
+ 
++# Remove all trailing 0x00 characters
++# Last parameter must be an input file
+ _jq()
+ {
+-	jq -c "$@"
++	local last="${!#}"
++	sed 's/\x00*$//' "$last" | jq -c "${@:1:$#-1}"
+ }
+ 
+ function write_bin_hdr_size() {
