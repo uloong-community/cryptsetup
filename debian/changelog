@@ -1,3 +1,10 @@
+cryptsetup (2:2.8.4-1ubuntu5) stonking; urgency=medium
+
+  * Depend on busybox | busybox-static instead of busybox-initramfs
+    (LP: #2157328)
+
+ -- Benjamin Drung <bdrung@ubuntu.com>  Fri, 17 Jul 2026 12:23:57 +0200
+
 cryptsetup (2:2.8.4-1ubuntu4) resolute; urgency=medium
 
   * Cherry-pick fixes from upstream:
