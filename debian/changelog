@@ -1,3 +1,9 @@
+cryptsetup (2:2.8.4-1ubuntu6) stonking; urgency=medium
+
+  * No-change rebuild against libssl4
+
+ -- Ravi Kant Sharma <ravi.kant.sharma@canonical.com>  Fri, 24 Jul 2026 07:56:08 +0000
+
 cryptsetup (2:2.8.4-1ubuntu5) stonking; urgency=medium
 
   * Depend on busybox | busybox-static instead of busybox-initramfs
