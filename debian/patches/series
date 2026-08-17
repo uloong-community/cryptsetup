@@ -1,1 +1,3 @@
 Exclude-reencryption-compat-test-from-Makefile.localtest.patch
+no-dd-direct-flags-tmpfs.patch
+test-use-gnudd-as-workaround-in-luks2-reencryption-mangle.patch

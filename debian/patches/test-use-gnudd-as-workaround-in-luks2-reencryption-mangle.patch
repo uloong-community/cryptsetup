@@ -1,0 +1,54 @@
+From: Benjamin Drung <benjamin.drung@canonical.com>
+Date: Wed, 11 Mar 2026 18:55:27 +0100
+Subject: test: use gnudd as workaround in luks2-reencryption-mangle-test
+
+cryptsetup 2:2.8.4-1ubuntu3 fails to build from source on arm64 and
+armhf because luks2-reencryption-mangle-test fails:
+
+```
+[1] Reencryption with old flag is rejected
+[2] Old reencryption in-progress (journal)
+[3] Old reencryption in-progress (checksum)
+FAILED backtrace:
+140 img_update_json ./luks2-reencryption-mangle-test
+300 main ./luks2-reencryption-mangle-test
+FAIL: luks2-reencryption-mangle-test
+```
+
+The failing code:
+
+```
+img_update_json() {
+    [...]
+    local SUM1_HEX=$(_dd if=$_hdr count=$JSON_MSIZE | sha256sum | cut -d ' ' -f 1)
+    echo $SUM1_HEX | xxd -r -p | _dd of=$_hdr seek=$LUKS2_BIN1_OFFSET count=64 || fail
+
+    local SUM2_HEX=$(_dd if=$_hdr skip=$JSON_MSIZE count=$JSON_MSIZE | sha256sum | cut -d ' ' -f 1)
+    echo $SUM2_HEX | xxd -r -p | _dd of=$_hdr seek=$LUKS2_BIN2_OFFSET count=64 || fail
+}
+```
+
+_dd just calls dd with additional parameters. Enhancing the fail
+functions show that dd exits with code 141 (SIGPIPE).
+
+rust-coreutils 0.6.0-0ubuntu1 is affected. switching to gnudd solved
+this failure.
+
+Bug: https://bugs.launchpad.net/ubuntu/+source/rust-coreutils/+bug/2143933
+---
+ tests/luks2-reencryption-mangle-test | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tests/luks2-reencryption-mangle-test b/tests/luks2-reencryption-mangle-test
+index afbce11..fa908f2 100755
+--- a/tests/luks2-reencryption-mangle-test
++++ b/tests/luks2-reencryption-mangle-test
+@@ -102,7 +102,7 @@ img_prepare() # $1 options
+ 
+ _dd()
+ {
+-	dd $@ status=none conv=notrunc bs=1
++	gnudd $@ status=none conv=notrunc bs=1
+ }
+ 
+ # header mangle functions

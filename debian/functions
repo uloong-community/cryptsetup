@@ -609,6 +609,7 @@ _resolve_device() {
 #   Print the major:minor device ID(s) holding the file system currently
 #   mounted currenty mounted on $mountpoint.
 #   Return 0 on success, 1 on error (if $mountpoint is not a mountpoint).
+#   devno will be empty if the filesystem must be excluded.
 get_mnt_devno() {
     local wantmount="$1" devnos="" uuid dev
     local out spec fstype DEV MAJ MIN
@@ -641,19 +642,28 @@ get_mnt_devno() {
         }' </proc/mounts)" || out=""
 
     spec="$(printf '%b' "${out%	*}")"
-    if [ -n "$out" ] && _resolve_device "$spec"; then # _resolve_device() already warns on error
+    if [ -n "$out" ]; then
         fstype="${out##*	}"
-        if [ "$fstype" = "btrfs" ]; then
-            # btrfs can span over multiple devices
-            if uuid="$(_device_uuid "$DEV")"; then
-                for dev in "/sys/fs/$fstype/$uuid/devices"/*/dev; do
-                    devnos="${devnos:+$devnos }$(cat "$dev")"
-                done
-            else
-                cryptsetup_message "ERROR: $spec: Couldn't determine UUID"
+        if [ "$fstype" = "zfs" ]; then
+            # Ignore ZFS entries as they don't have a major/minor and won't
+            # be imported when local-top cryptroot script will ran.
+            # Returns success with empty devno
+            printf ''
+            return 0
+        fi
+        if _resolve_device "$spec"; then # _resolve_device() already warns on error
+            if [ "$fstype" = "btrfs" ]; then
+                # btrfs can span over multiple devices
+                if uuid="$(_device_uuid "$DEV")"; then
+                    for dev in "/sys/fs/$fstype/$uuid/devices"/*/dev; do
+                        devnos="${devnos:+$devnos }$(cat "$dev")"
+                    done
+                else
+                    cryptsetup_message "ERROR: $spec: Couldn't determine UUID"
+                fi
+            elif [ -n "$fstype" ]; then
+                devnos="$MAJ:$MIN"
             fi
-        elif [ -n "$fstype" ]; then
-            devnos="$MAJ:$MIN"
         fi
     fi
 
