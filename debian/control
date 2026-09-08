@@ -7,7 +7,7 @@ Build-Depends: asciidoctor <!nodoc>,
                autoconf,
                automake (>= 1:1.12),
                autopoint,
-               debhelper-compat (= 13),
+               debhelper-compat (= 14),
                dh-strip-nondeterminism,
                docbook-xml <!nodoc>,
                docbook-xsl <!nodoc>,
@@ -37,10 +37,7 @@ Vcs-Git: https://salsa.debian.org/cryptsetup-team/cryptsetup.git -b debian/lates
 Package: cryptsetup
 Architecture: linux-any
 Multi-Arch: foreign
-Depends: cryptsetup-bin (>= 2:2.7.2-1),
-         dmsetup,
-         ${misc:Depends},
-         ${shlibs:Depends}
+Depends: cryptsetup-bin (>= 2:2.7.2-1), dmsetup
 Conflicts: cryptsetup-nuke-password (<< 5~)
 Suggests: cryptsetup-initramfs, dosfstools, keyutils, liblocale-gettext-perl
 Description: disk encryption support - startup scripts
@@ -61,7 +58,6 @@ Description: disk encryption support - startup scripts
 Package: cryptsetup-bin
 Architecture: linux-any
 Multi-Arch: foreign
-Depends: ${misc:Depends}, ${shlibs:Depends}
 Description: disk encryption support - command line tools
  Cryptsetup provides an interface for configuring encryption on block
  devices (such as /home or swap partitions), using the Linux kernel
@@ -74,7 +70,6 @@ Description: disk encryption support - command line tools
 Package: cryptsetup-ssh
 Architecture: linux-any
 Multi-Arch: foreign
-Depends: ${misc:Depends}, ${shlibs:Depends}
 Recommends: cryptsetup-bin (>= ${source:Version})
 Breaks: cryptsetup (<< 2:2.5.0~rc1-3), cryptsetup-bin (<< 2:2.5.0~rc1-3)
 Replaces: cryptsetup (<< 2:2.5.0~rc1-3), cryptsetup-bin (<< 2:2.5.0~rc1-3)
@@ -93,8 +88,7 @@ Package: cryptsetup-initramfs
 Architecture: all
 Depends: busybox | busybox-static,
          cryptsetup (>= ${source:Version}),
-         initramfs-tools (>= 0.137) | linux-initramfs-tool,
-         ${misc:Depends}
+         initramfs-tools (>= 0.137) | linux-initramfs-tool
 Recommends: console-setup, kbd
 Breaks: cryptsetup (<< 2:2.0.3-1), libcryptsetup12 (<< 2:2.7.2-1)
 Replaces: cryptsetup (<< 2:2.0.3-1)
@@ -113,9 +107,7 @@ Multi-Arch: foreign
 Depends: cryptsetup-initramfs (>= ${source:Version}),
          initramfs-tools-core,
          kbd,
-         systemd,
-         ${misc:Depends},
-         ${shlibs:Depends}
+         systemd
 Description: disk encryption support - suspend mode integration
  Cryptsetup provides an interface for configuring encryption on block
  devices (such as /home or swap partitions), using the Linux kernel
@@ -133,7 +125,6 @@ Package: libcryptsetup12
 Section: libs
 Architecture: linux-any
 Multi-Arch: same
-Depends: ${misc:Depends}, ${shlibs:Depends}
 Description: disk encryption support - shared library
  Cryptsetup provides an interface for configuring encryption on block
  devices (such as /home or swap partitions), using the Linux kernel
@@ -153,8 +144,7 @@ Depends: libblkid-dev,
          libdevmapper-dev,
          libjson-c-dev,
          libssl-dev,
-         uuid-dev,
-         ${misc:Depends}
+         uuid-dev
 Description: disk encryption support - development files
  Cryptsetup provides an interface for configuring encryption on block
  devices (such as /home or swap partitions), using the Linux kernel
@@ -168,7 +158,7 @@ Section: debian-installer
 Package-Type: udeb
 Build-Profiles: <!noudeb>
 Architecture: linux-any
-Depends: dmsetup-udeb, ${misc:Depends}, ${shlibs:Depends}
+Depends: dmsetup-udeb
 Description: disk encryption support - commandline tools (udeb)
  Cryptsetup provides an interface for configuring encryption on block
  devices (such as /home or swap partitions), using the Linux kernel
@@ -182,7 +172,6 @@ Section: debian-installer
 Package-Type: udeb
 Build-Profiles: <!noudeb>
 Architecture: linux-any
-Depends: ${misc:Depends}, ${shlibs:Depends}
 Description: disk encryption support - shared library (udeb)
  Cryptsetup provides an interface for configuring encryption on block
  devices (such as /home or swap partitions), using the Linux kernel

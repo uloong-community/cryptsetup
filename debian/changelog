@@ -1,3 +1,21 @@
+cryptsetup (2:2.8.8-1) unstable; urgency=medium
+
+  * New upstream bugfix release with minor extensions.
+    + integritysetup: add support for keyed discards.
+    + Avoid time-of-check/time-of-use (TOCTOU) issue in LUKS header restore.
+    + BITLK: harden metadata validation.
+    + Fix possible integer overflow in LUKS metadata parsing.
+    + cryptsetup: fix local memory corruption bug in reencrypt init.
+
+    Full release notes are availables at
+    /usr/share/doc/cryptsetup/v2.8.8-ReleaseNotes
+
+  * Bump debhelper compatibility level to 14.
+    + Remove `Depends: ${misc:Depends}, ${shlibs:Depends}` from binary
+      packages per debhelper-compat-upgrade-checklist(7).
+
+ -- Guilhem Moulin <guilhem@debian.org>  Tue, 08 Sep 2026 10:09:59 +0200
+
 cryptsetup (2:2.8.7-1) unstable; urgency=medium
 
   * New upstream bugfix release.
