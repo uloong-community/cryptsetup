@@ -1,3 +1,10 @@
+cryptsetup (2:2.8.7-1ubuntu2) stonking; urgency=medium
+
+  * Drop test-use-gnudd-as-workaround-in-luks2-reencryption-mangle.patch
+    This workaround is not needed with rust-coreutils 0.10 any more.
+
+ -- Benjamin Drung <bdrung@ubuntu.com>  Thu, 10 Sep 2026 16:29:47 +0200
+
 cryptsetup (2:2.8.7-1ubuntu1) stonking; urgency=medium
 
   * Merge with Debian unstable (LP: #2163661). Remaining changes:
