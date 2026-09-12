@@ -1,3 +1,9 @@
+cryptsetup (2:2.8.7-1ubuntu3) stonking; urgency=medium
+
+  * Drop alternative busybox-static dependency (LP: #2167087)
+
+ -- Benjamin Drung <bdrung@ubuntu.com>  Sat, 12 Sep 2026 23:44:41 +0200
+
 cryptsetup (2:2.8.7-1ubuntu2) stonking; urgency=medium
 
   * Drop test-use-gnudd-as-workaround-in-luks2-reencryption-mangle.patch
