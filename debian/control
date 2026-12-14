@@ -110,7 +110,7 @@ Description: disk encryption support - initramfs integration
  This package provides initramfs integration for cryptsetup.
 
 Package: cryptsetup-suspend
-Architecture: amd64 arm64 armhf ppc64el riscv64 s390x
+Architecture: amd64 arm64 armhf ppc64el riscv64 s390x loong64
 Multi-Arch: foreign
 Depends: cryptsetup-initramfs (>= ${source:Version}),
          initramfs-tools-core,

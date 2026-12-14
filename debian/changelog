@@ -1,3 +1,9 @@
+cryptsetup (2:2.8.4-1uloong1) resolute; urgency=medium
+
+  * d/control: enable cryptsetup-suspend for loong64
+
+ -- ULoong Community <uloong@loongfans.cn>  Tue, 25 Aug 2026 22:09:52 +0800
+
 cryptsetup (2:2.8.4-1ubuntu4) resolute; urgency=medium
 
   * Cherry-pick fixes from upstream:
